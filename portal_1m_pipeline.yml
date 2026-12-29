@@ -6,10 +6,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  scrape-to-postgres:
+  scrape-and-save:
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -37,10 +37,10 @@ jobs:
           pip install --upgrade pip
           pip install -r requirements_1m.txt
 
-      - name: Run scraper_1m.py -> PostgreSQL
+      - name: Run scraper_1m.py
         env:
-          # WAJIB isi secret DATABASE_URL di Settings -> Secrets -> Actions
-          # agar data langsung masuk ke PostgreSQL (Supabase/Neon/Railway) tanpa memenuhi Git repo.
+          # Isi secret DATABASE_URL di Settings -> Secrets -> Actions untuk mode PostgreSQL 1M+.
+          # Jika masih kosong, artikel otomatis disimpan ke articles_1m.sqlite dan di-commit ke repo agar tidak hilang.
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BATCH_SIZE: "500"
           MAX_WORKERS: "12"
@@ -48,3 +48,29 @@ jobs:
           RSS_LIST_FILE: "rss_list.txt"
           NON_RSS_FILE: "non_rss_sites.txt"
         run: python scraper_1m.py
+
+      - name: Commit SQLite fallback (hanya jika DATABASE_URL kosong)
+        if: env.DATABASE_URL == ''
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f articles_1m.sqlite ]; then
+            DB_BYTES=$(stat -c%s articles_1m.sqlite 2>/dev/null || echo 0)
+            # Guard aman agar tidak gagal push melewati batas 100 MB GitHub (stop di 95 MB)
+            if [ "$DB_BYTES" -lt 99614720 ]; then
+              git add articles_1m.sqlite
+            else
+              echo "[WARN] articles_1m.sqlite >= 95 MB! Segera isi secret DATABASE_URL (PostgreSQL/Supabase)."
+            fi
+          fi
+          [ -f checkpoint_1m.json ] && git add checkpoint_1m.json
+          [ -f feed_cache.json ] && git add feed_cache.json
+          [ -f dead_feeds.log ] && git add dead_feeds.log
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan SQLite baru."
+          else
+            git commit -m "chore: save scraped articles (SQLite fallback)"
+            git push
+          fi
