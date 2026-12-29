@@ -1,0 +1,50 @@
+name: Portal 1M Scraper (RSS + Non-RSS)
+
+on:
+  schedule:
+    - cron: "0 */1 * * *" # Jalan otomatis setiap 1 jam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scrape-to-postgres:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache HTTP ETag/Last-Modified & Checkpoint
+        uses: actions/cache@v4
+        with:
+          path: |
+            feed_cache.json
+            checkpoint_1m.json
+          key: portal1m-cache-${{ github.run_id }}
+          restore-keys: |
+            portal1m-cache-
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements_1m.txt
+
+      - name: Run scraper_1m.py -> PostgreSQL
+        env:
+          # WAJIB isi secret DATABASE_URL di Settings -> Secrets -> Actions
+          # agar data langsung masuk ke PostgreSQL (Supabase/Neon/Railway) tanpa memenuhi Git repo.
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BATCH_SIZE: "500"
+          MAX_WORKERS: "12"
+          MAX_RUNTIME_MINUTES: "20"
+          RSS_LIST_FILE: "rss_list.txt"
+          NON_RSS_FILE: "non_rss_sites.txt"
+        run: python scraper_1m.py
