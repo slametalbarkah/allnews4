@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>texfont – a font that typesets LaTeX as you type — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/theblazehen/texfont
+Comments URL:
+https://news.ycombinator.com/item?id=51118833
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/texfont-a-font-that-typesets-latex-as-you-type-b3cf8596.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>texfont – a font that typesets LaTeX as you type</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 13:47 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/85094ab98f7f8c592ddb6c917fb720430098978aedc8ff1635caced89137440d/theblazehen/texfont" alt="texfont – a font that typesets LaTeX as you type" loading="lazy">
+<div class="content"><p>A font that typesets LaTeX as you type. Set a text box in TexFont, type $\frac{a}{b}$, and the closing $ turns it into a fraction. The box still holds your LaTeX: copy it and you get the source back.</p>
+<p>Try it in your browser · Download the font · How it works · What it can&#x27;t do</p>
+<p>Install texfont.otf and pick it in any app that shapes text with HarfBuzz, or put it on a web page:</p>
+<p>&lt;style&gt;</p>
+<p>@font-face { font-family: TexFont; src: url(texfont.woff2); }</p>
+<p>textarea { font: 24px/3 TexFont; text-rendering: geometricPrecision; }</p>
+<p>&lt;/style&gt;</p>
+<p>&lt;textarea&gt;Euler: $e^{i\pi}+1=0$&lt;/textarea&gt;</p>
+<p>Leave plenty of line height, because a font can&#x27;t push lines apart to make room for a tall formula.</p>
+<p>Press Backspace after a formula and its source comes back, so you can edit it and type the $ again. It costs $5 and $6 stays as it is, because a closing $ can&#x27;t follow a space.</p>
+<p>&quot;Typeset&quot; means that nothing was left as source, not that every formula was compared with TeX by eye. The papers go through flatten.js first, which puts each paragraph on one line and expands package macros. The demo page does the same when you open a paper there.</p>
+<p>Fonts can carry rules for replacing and moving glyphs. They exist so that fi can become a ligature and Arabic letters can join up. TexFont has 158,816 of them, and together they lay out math:</p>
+<p>- Read. Ligature rules turn \frac into one glyph. Contextual rules match up the braces, up to 7 deep, and only accept a formula that is complete.</p>
+<p>- Measure. Every piece carries its width as digits, in base 16. The digits are invisible glyphs.</p>
+<p>- Add. More rules add those digits up, with carries. That&#x27;s how the font knows how long to draw a fraction bar, and how far back to go to center the numerator over it.</p>
+<p>- Draw. The result is a row of visible glyphs with invisible &quot;move&quot; glyphs in between. They are chained with cursive attachment, the feature that lets Urdu script slope down along a line.</p>
+<p>Macros run before all that, as their own little machine: \newcommand stores the body, and each use copies it back in with its arguments.</p>
+<p>src/engine.py is the small assembler the rules are written with, src/build.py is the math, and src/macros.py is the macro machine.</p>
+<p>- Formulas can&#x27;t wrap. If a line breaks in the middle of one, you see its source.</p>
+<p>- No memory between lines. A macro works on the line that defines it. There&#x27;s no equation numbering and no \ref, other than what the demo page fills in when it opens a paper.</p>
+<p>- Seven levels of nesting. Deeper than that stays as source.</p>
+<p>- Size. The OTF is 14 MB, and the WOFF2 is 1.9 MB.</p>
+<p>- Safari wraps too early. It measures a line by its source, so it can break a formula that would fit. In your own pages, white-space: pre on the text box keeps formulas whole.</p>
+<p>- I&#x27;ve tested it in Chromium and Firefox. People report that it also works in TextEdit and LibreOffice. If you try Word or another app, please open an issue and say what happened.</p>
+<p>You need mise, which brings the rest.</p>
+<p>The code is under the MIT license. The font is under the GUST Font License, because its letters come from New Computer Modern by Antonis Tsolomitis and Latin Modern by Bogusław Jackowski and Janusz M. Nowacki, which are based on Donald Knuth&#x27;s Computer Modern. The spacing follows TeX&#x27;s own font metrics.</p></div>
+<a class="btn" href="https://github.com/theblazehen/texfont" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

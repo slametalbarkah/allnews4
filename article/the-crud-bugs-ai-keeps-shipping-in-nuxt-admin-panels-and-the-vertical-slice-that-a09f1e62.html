@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>The CRUD bugs AI keeps shipping in Nuxt admin panels — and the vertical slice that prevents them — AllNews Portal</title>
+<meta name="description" content="Ask an AI agent to build an admin panel and it will usually produce something that
+looks
+finished. The table renders, the form submits, the buttons hide fo">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/the-crud-bugs-ai-keeps-shipping-in-nuxt-admin-panels-and-the-vertical-slice-that-a09f1e62.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>The CRUD bugs AI keeps shipping in Nuxt admin panels — and the vertical slice that prevents them</h1>
+<div class="meta">DEV Community · 2026-12-30 13:51 UTC</div>
+
+<div class="content"><p>Ask an AI agent to build an admin panel and it will usually produce something that</p>
+<p>looks</p>
+<p>finished. The table renders, the form submits, the buttons hide for read-only users. The bugs show up later, and they are almost always the same ones — not syntax errors, but slice-shaped errors: the form, the API, and the table each made a locally reasonable decision that contradicts the others.</p>
+<p>Here are the seven I kept fixing:</p>
+<p>Validation defined twice.</p>
+<p>The form checks one thing, the server checks a slightly different thing, and they drift with every edit.</p>
+<p>Table state in component refs.</p>
+<p>Page, filters, and sort vanish on refresh, and you can&#x27;t share a link to &quot;the filtered view I&#x27;m looking at.&quot;</p>
+<p>Permissions that only hide buttons.</p>
+<p>The UI looks locked down; the API accepts the write from anyone who asks directly.</p>
+<p>Queries by bare</p>
+<p>id</p>
+<p>.</p>
+<p>No tenant scoping, so one tenant can read or mutate another tenant&#x27;s record by guessing an ID. That&#x27;s IDOR, shipped by default.</p>
+<p>Forms that discard edits.</p>
+<p>Navigate away mid-edit, or hit a server error on save, and the user&#x27;s input is gone.</p>
+<p>Optimistic updates with no rollback.</p>
+<p>The UI says &quot;saved,&quot; the server said no, and now the screen is lying.</p>
+<p>Server errors flattened into a toast.</p>
+<p>&quot;Something went wrong&quot; instead of &quot;this SKU already exists,&quot; rendered on the SKU field where the user can fix it.</p>
+<p>Generic best-practice rules (&quot;use TypeScript,&quot; &quot;validate input,&quot; &quot;handle errors&quot;) don&#x27;t prevent these, because none of them live in a single file. The unit of correctness is the whole resource slice: schema → API handler → table → form, designed as one thing.</p>
+<p>So I wrote that slice down as agent-executable rules and shipped it two ways: a free skill for coding agents (Claude Code / Cursor / Codex) and a runnable Nuxt 4 + Nuxt UI template implementing one</p>
+<p>products</p>
+<p>resource end to end. Disclosure: I built both; links at the end. First, the slice itself.</p>
+<p>One schema, three consumers</p>
+<p>The form, the Nitro handlers, and the tests import the</p>
+<p>same</p>
+<p>Zod schema. There is no second definition to drift:</p>
+<p>export</p>
+<p>const</p>
+<p>productWriteSchema</p>
+<p>=</p>
+<p>z</p>
+<p>.</p>
+<p>object</p>
+<p>(</p>
+<p>{</p>
+<p>name</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>string</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>trim</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>min</p>
+<p>(</p>
+<p>1</p>
+<p>,</p>
+<p>&#x27;Name is required&#x27;</p>
+<p>)</p>
+<p>.</p>
+<p>max</p>
+<p>(</p>
+<p>120</p>
+<p>)</p>
+<p>,</p>
+<p>sku</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>string</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>trim</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>regex</p>
+<p>(</p>
+<p>/^</p>
+<p>[</p>
+<p>A</p>
+<p>-</p>
+<p>Z0</p>
+<p>-</p>
+<p>9</p>
+<p>-</p>
+<p>]</p>
+<p>+</p>
+<p>$</p>
+<p>/</p>
+<p>,</p>
+<p>&#x27;Uppercase letters, digits and dashes only&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>// Money is integer minor units, never floats. Format at render time only.</p>
+<p>priceCents</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>number</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>int</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>min</p>
+<p>(</p>
+<p>0</p>
+<p>,</p>
+<p>&#x27;Price cannot be negative&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>status</p>
+<p>:</p>
+<p>productStatus</p>
+<p>.</p>
+<p>default</p>
+<p>(</p>
+<p>&#x27;draft&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>The list query gets its own schema, and this is the part agents skip: sort and filter fields are</p>
+<p>enums, not free strings</p>
+<p>. The schema</p>
+<p>is</p>
+<p>the allowlist, so an arbitrary</p>
+<p>sort</p>
+<p>value from the URL can never reach the query builder:</p>
+<p>export</p>
+<p>const</p>
+<p>productListQuerySchema</p>
+<p>=</p>
+<p>z</p>
+<p>.</p>
+<p>object</p>
+<p>(</p>
+<p>{</p>
+<p>page</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>coerce</p>
+<p>.</p>
+<p>number</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>int</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>min</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>.</p>
+<p>default</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>,</p>
+<p>pageSize</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>coerce</p>
+<p>.</p>
+<p>number</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>int</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>min</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>.</p>
+<p>max</p>
+<p>(</p>
+<p>100</p>
+<p>)</p>
+<p>.</p>
+<p>default</p>
+<p>(</p>
+<p>20</p>
+<p>)</p>
+<p>,</p>
+<p>sort</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>enum</p>
+<p>(</p>
+<p>[</p>
+<p>&#x27;name&#x27;</p>
+<p>,</p>
+<p>&#x27;priceCents&#x27;</p>
+<p>,</p>
+<p>&#x27;createdAt&#x27;</p>
+<p>]</p>
+<p>)</p>
+<p>.</p>
+<p>default</p>
+<p>(</p>
+<p>&#x27;createdAt&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>dir</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>enum</p>
+<p>(</p>
+<p>[</p>
+<p>&#x27;asc&#x27;</p>
+<p>,</p>
+<p>&#x27;desc&#x27;</p>
+<p>]</p>
+<p>)</p>
+<p>.</p>
+<p>default</p>
+<p>(</p>
+<p>&#x27;desc&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>q</p>
+<p>:</p>
+<p>z</p>
+<p>.</p>
+<p>string</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>trim</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>max</p>
+<p>(</p>
+<p>100</p>
+<p>)</p>
+<p>.</p>
+<p>optional</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>status</p>
+<p>:</p>
+<p>productStatus</p>
+<p>.</p>
+<p>optional</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>Handlers in a fixed order</p>
+<p>Every handler runs the same sequence:</p>
+<p>validate → authorize → tenant-scope → act</p>
+<p>. The order matters. Authorization before tenant-scoping leaks nothing; tenant-scoping before acting means a record from another tenant is a 404, not a 403 that confirms it exists.</p>
+<p>Status codes are a contract the form can render, not decoration:</p>
+<p>400</p>
+<p>— validation failed, with per-field errors</p>
+<p>401</p>
+<p>— no session</p>
+<p>403</p>
+<p>— session exists, role can&#x27;t write</p>
+<p>404</p>
+<p>— not found</p>
+<p>in your tenant</p>
+<p>409</p>
+<p>— conflict, e.g. duplicate SKU, again with the field named</p>
+<p>That last one is what kills the generic toast. The server returns field errors, the form maps them back onto inputs, and the user&#x27;s typed input stays intact.</p>
+<p>The URL is the table state</p>
+<p>Pagination, search, filters, and sort live in query params, not refs. Refresh reproduces the view. Back button works. You can paste the URL to a colleague and they see exactly what you see. Two details that make or break it: changing a filter resets the page to 1 (otherwise you land on page 7 of a 2-page result), and search input is debounced before it writes to the URL. Loading, empty, and error are three distinct renders — an empty result is not an error, and a spinner is not an empty state.</p>
+<p>Forms that respect the user&#x27;s typing</p>
+<p>Dirty-check with a navigation guard:</p>
+<p>leaving with unsaved changes asks first.</p>
+<p>Server field errors mapped to fields</p>
+<p>, input preserved (see the 409 above).</p>
+<p>Double-submit protection:</p>
+<p>the save button disables while in flight.</p>
+<p>Optimistic updates with snapshot and rollback:</p>
+<p>if the server rejects, the UI returns to the truth and says why.</p>
+<p>Permissions exist at both layers for different reasons: route middleware and hidden buttons are UX; the server check is security. The template ships a demo role switcher (Admin / Viewer / Guest) specifically so you can verify this — switch to Viewer and the write buttons disappear</p>
+<p>and</p>
+<p>the API returns 403 when you call it directly. Guest gets 401. If your permission system can&#x27;t pass that test, it&#x27;s a costume, not a boundary.</p>
+<p>Try it in two minutes</p>
+<p>git clone https://github.com/okayjk13-maker/nuxt-crud-vertical-slice</p>
+<p>cd</p>
+<p>nuxt-crud-vertical-slice/template</p>
+<p>npm install</p>
+<p>&amp;&amp;</p>
+<p>npm run dev</p>
+<p>No database or auth setup — the data layer is in-memory (57 seeded products, plus rows from another tenant that must never leak). Three things to poke:</p>
+<p>Filter and sort the table, copy the URL into a new tab — the exact view reproduces.</p>
+<p>Edit a product, change its SKU to an existing one (</p>
+<p>SKU-1000</p>
+<p>), save — the server&#x27;s 409 renders on the SKU field, your input intact.</p>
+<p>Archive a product as Admin, switch to Viewer, and try the API directly — the server, not the button, is the boundary.</p>
+<p>To make your agent follow the same conventions on your own resources:</p>
+<p>npx skills add okayjk13-maker/nuxt-crud-vertical-slice</p>
+<p>Honest scope: this is one resource slice, deliberately narrow. The in-memory store and demo session are placeholders — swap in your ORM and real auth, and the slice structure stays identical across resources. That consistency is the point: the tenth resource should be boring in exactly the same way as the first.</p>
+<p>Repo (MIT):</p>
+<p>https://github.com/okayjk13-maker/nuxt-crud-vertical-slice</p>
+<p>Which AI-generated CRUD failure modes am I missing? Real examples especially welcome — if your agent shipped a slice-shaped bug this doesn&#x27;t catch, I want to hear about it. And if a multi-resource version (relations, bulk actions, audit trails, role matrices) would be useful to your team, there&#x27;s a full-pack interest issue template in the repo; that list decides whether it gets built.</p></div>
+<a class="btn" href="https://dev.to/okayjk13maker/the-crud-bugs-ai-keeps-shipping-in-nuxt-admin-panels-and-the-vertical-slice-that-prevents-them-55jh" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

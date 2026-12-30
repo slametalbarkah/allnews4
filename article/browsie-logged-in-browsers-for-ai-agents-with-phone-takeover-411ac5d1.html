@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Browsie – Logged-in browsers for AI agents, with phone takeover — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/mahdidaemon/browsie
+Comments URL:
+https://news.ycombinator.com/item?id=51118780
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/browsie-logged-in-browsers-for-ai-agents-with-phone-takeover-411ac5d1.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Browsie – Logged-in browsers for AI agents, with phone takeover</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 13:41 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/ed46ce4787bcc5911f5292379a0cf8e9b661f860ad65b54ab49bf0b723487961/mahdidaemon/browsie" alt="Browsie – Logged-in browsers for AI agents, with phone takeover" loading="lazy">
+<div class="content"><p>Give any AI agent its own logged-in browsers, and take over from your phone whenever a site asks for a human.</p>
+<p>- Sign in once, stay signed in. Each agent owns a persistent Chromium profile on your machine. Tasks run on throwaway copies, and renewed cookies write back after a human hand-off (or on every run when write-back is set to always).</p>
+<p>- Take over from your phone in one tap. A login, captcha, 2FA code, or blocked page pauses the run and alerts you via Telegram, ntfy, or the web app.</p>
+<p>- You keep the last click. By default, the agent is told to stop at the draft before Post, Send, Buy, or Delete, backed by word-list checks (limits).</p>
+<p>Demo · Features · How it works · Install · Any agent · Compare · Guardrails · Docs</p>
+<p>Real back-office capture with sample tasks: a task pauses before Publish, you check it and tap Done, and its receipt keeps the result.</p>
+<p>Most browser automation breaks the moment a session expires or a site asks for a human. Browsie runs persistent, isolated Chromium profiles on your own hardware and treats human hand-off as a first-class step instead of a crash.</p>
+<p>bin/admin serve starts the local web app on http://127.0.0.1:8090 (installable as a web app on your phone). To do shows what waits for you: one sentence, a capture of the page, one button. History keeps every task, and a finished one ends on a receipt: result, files, last page, time, and cost. On desktop, a toggle collapses the sidebar to a narrow icon rail that keeps New task and the views reachable, and remembers the choice across reloads.</p>
+<p>When a run hits a login, captcha, 2FA prompt, or final button, tap Take over in the back-office (or open /wake/&lt;name&gt; to wake a profile browser) to control the live tab, in a panel beside your tasks on a computer or full screen on your phone, with Task details, Done, Skip (Skip this step), or Can&#x27;t do it (say why, the AI goes on from there). On a phone, the page opens zoomed on the form. Expired sessions and blocked sites also expose Log back in in the back-office, plus Full result and Lift pause in Telegram alerts.</p>
+<p>Pick the default AI in Settings (#settings). Under Advanced, add models and CLI agents using the cascading Harness -&gt; Provider -&gt; Model picker, or edit config.toml directly. Browsie imposes no single AI vendor: mix OpenCode, Claude Code, Antigravity, Pi (local models via llama-swap), any OpenAI-compatible HTTP endpoint, or a custom CLI command, and pick your click-decision model (Jev, OpenRouter, or your own endpoint).</p>
+<p>Each profile (#profiles) lives in its own folder under profiles/&lt;name&gt;/ with separate cookies, browser state, tags, site list, and avatar. Wake an agent on demand, schedule recurring runs, or keep it asleep until the next task arrives.</p>
+<p>flowchart LR</p>
+<p>A[&quot;You or any AI agent&quot;] --&gt; B[&quot;Browsie queue &amp; reconciler&quot;] --&gt; C[&quot;Isolated Chromium copy (Neko + CDP)&quot;] --&gt; D[&quot;Receipt or phone takeover&quot;]</p>
+<p>- Queue a task from the back-office (#tasks), the CLI (bin/admin task add), or any coding agent.</p>
+<p>- A local reconciler starts a worker: rootless podman or Docker launches a throwaway copy of that profile&#x27;s Chromium container, streamed via Neko and driven over CDP.</p>
+<p>- Click or read: the configured click model (jev-ultrafast, pinned in bin/browser-attach) picks each UI action, while plain page reads (admin read) use no model at all.</p>
+<p>- Pause on human steps, return artifacts: logins, captchas, and (by default) final clicks pause for Take over on your phone or PC; text, files, screenshots, and costs land in the task&#x27;s receipt.</p>
+<p>Requirements: Linux, uv, and podman (+ podman-compose) or Docker with the compose plugin. No model is bundled: pick any OpenAI-compatible API, local server (such as llama-swap or Ollama), or CLI agent in Settings or config.toml (docs/engines.md). Plain reads (admin read) need no model. The default click model, Jev, needs a TYPESAFE_API_KEY in your environment; any other model can take its place.</p>
+<p>git clone https://github.com/mahdidaemon/browsie.git</p>
+<p>cd browsie</p>
+<p>cp .env.example .env            # secrets (gitignored, chmod 600): BACKOFFICE_PASSWORD, API keys</p>
+<p>bin/admin install --enable      # once: creates config.toml and enables the user reconciler</p>
+<p>bin/admin profile add work      # creates a profile and prints its live browser link to sign in once</p>
+<p>bin/admin serve                 # opens the back-office on http://127.0.0.1:8090</p>
+<p>Once signed in and configured (via #settings or bin/admin config --path), queue and run your first task:</p>
+<p>bin/admin task add work &quot;Read the 12 newest listings on example.com&quot; --sites example.com</p>
+<p>bin/admin run 1 --sites example.com   # autopilot: picks clicks and stops on any human step</p>
+<p>Expose the back-office, the take-over page, and the Neko/WebRTC ports to your phone over tailscale serve (or a private reverse proxy), never on a public interface: anyone who reaches a worker controls its logged-in browser. See docs/deploy.md for port ranges, Tailscale setup, multiple instances, and backups.</p>
+<p>Drive Browsie from the back-office, from any terminal (bin/admin --help), or from any coding agent that runs shell commands. Standard management verbs (install, uninstall, doctor [--json], config [--path], status [--json], serve) work the same across setups.</p>
+<p>The bundled skill in .claude/skills/browsie/ follows the open Agent Skills format so one skill works across harnesses:</p>
+<p>bin/admin skill install    # once: installs the skill for all local harnesses and ~/.local/bin/browsie</p>
+<p>It links the skill into ~/.claude/skills/ and ~/.agents/skills/ and creates ~/.local/bin/browsie pointing to this checkout&#x27;s bin/admin (bin/admin skill status checks it; uninstall removes only what it wrote). In any project, ask your agent to &quot;do task 1&quot; or &quot;check the latest listings on example.com with browsie&quot;.</p>
+<p>Inside this repository no skill install is needed. Any agent without native skills support can read SKILL.md directly: every action goes through bin/admin.</p>
+<p>- 50 pages, 50 IPs, 16 seconds, measured on books.toscrape.com: each page runs in its own clean browser context.</p>
+<p>- No identity on the proxy. Proxy reads never carry your profile cookies; logged-in tasks stay on your own connection.</p>
+<p>- Automatic refusal memory. A site blocked on one exit path is tried on the other; if both fail, it pauses cleanly. PROXY_BUDGET_GB caps monthly traffic.</p>
+<p>- Zero LLM cost for reads. admin read extracts text, links, structured page data, and images (--out archives them).</p>
+<p>Any HTTP proxy works (PROXY_HOST, PROXY_USER, PROXY_PASS): setup and budget in docs/proxy.md.</p>
+<p>Browsie uses Browser Use&#x27;s jev-ultrafast as its default click picker.</p>
+<p>- Throwaway copies, additive cookies. Every task runs on a disposable copy of the profile. Cookies write back only after a human hand-off, add or extend only, never delete.</p>
+<p>- Final clicks stay with you by default. Launched runs pause at a_valider (Ready to send), and admin click refuses Post / Send / Buy / Delete buttons unless explicitly confirmed at the terminal. This relies on a word list (English and French) and goal patterns, so it is a guardrail rather than a hard sandbox: unusual phrasing, other languages, or bare icons can slip past. Bypass all approvals (Settings, off by default) removes it: the agent publishes, sends, buys and deletes without asking.</p>
+<p>- Cookie banners refused. Consent dialogs are rejected by default, never blindly accepted.</p>
+<p>- Site refusal pacing. A blocked page pauses that site instead of hammering it and escalates to a human step.</p>
+<p>- Self-audit. bin/admin doctor checks .env permissions, services, workers, ports, disk usage, and config health.</p>
+<p>- .env at the instance root (chmod 600, gitignored): secrets and optional integrations, documented in .env.example.</p>
+<p>- config.toml: engines, default click picker, hidden built-ins, and per-use overrides (docs/engines.md).</p>
+<p>- instance.env and BROWSIE_HOME: run separate isolated instances from the same checkout (docs/deploy.md).</p>
+<p>Run bin/admin config at any time to inspect the active configuration without printing secrets.</p>
+<p>- Account creation helpers (SIGNUP=1): IMAP verification-code reading and alias generation for admin account new. Off by default; the final account creation click stays with you by default.</p>
+<p>- Residential proxy (PROXY_*): unauthenticated reads can route through your HTTP proxy while logged-in profiles remain on your own IP.</p>
+<p>The full list, with what each module changes, is in docs/policy.md: read it first, and enable them only on sites where automated access is permitted.</p>
+<p>Browsie owns the persistent browser profiles, the task queue and back-office, the live human take-over flow, and browser reads/clicks. It does not bundle a model or lock you to one agent harness, bypass logins automatically, create accounts unless you opt in, or expose ports beyond 127.0.0.1. Final clicks remain yours within the limits documented under Built-in guardrails.</p>
+<p>Whenever a site provides an official API that fits your task, prefer that API over browser automation. Automating logged-in accounts can violate a site&#x27;s terms and trigger restrictions: see docs/policy.md.</p>
+<p>Every integration below is optional; Browsie works standalone without any of them.</p>
+<p>- OpenCode, Claude Code, Antigravity, Pi, or any custom CLI: powers Run with in the back-office. Without one, use the built-in autopilot (admin run) or bin/admin directly.</p>
+<p>- Local model server (llama-swap, Ollama, vLLM, or any OpenAI-compatible server): runs autopilot, translation, and local harnesses on your own machine.</p>
+<p>- egpu (GPU arbiter): queues local GPU runs cleanly when present; starts immediately otherwise.</p>
+<p>- limite-claude (usage-limit reader): resumes a subscription-capped run after reset (up to 5 retries per instruction before marking echec and releasing the browser copy).</p>
+<p>- Tailscale: serves the back-office and take-over page privately to your phone.</p>
+<p>cd browsie &amp;&amp; uv run pytest -q</p>
+<p>Fully offline: no browser, no network calls, no containers required.</p>
+<p>Linux only, requiring rootless podman or Docker. Running on one machine means every logged-in identity shares one exit IP unless routed explicitly. Websites change markup and access policies frequently; docs/policy.md documents what Browsie refuses to do.</p>
+<p>- docs/policy.md: rules, guardrails, and where data goes.</p>
+<p>- docs/engines.md: configuring models, harnesses, and custom CLI engines.</p>
+<p>- docs/deploy.md: ports, Tailscale, remote hosts, multiple instances, and backups.</p>
+<p>- docs/operations.md: full CLI and runtime reference.</p>
+<p>- docs/engineering-notes.md: four real bugs, from symptom to measured root cause, fix, and test.</p>
+<p>- docs/index.html: interactive visual documentation, also served at /docs in the back-office.</p>
+<p>MIT. See LICENSE and NOTICE.md for third-party components (jev-ultrafast, Neko, Google Chrome, Inter, and Python packages).</p></div>
+<a class="btn" href="https://github.com/mahdidaemon/browsie" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

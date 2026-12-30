@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Understanding Supervised Learning Through a Practical Model Comparison — AllNews Portal</title>
+<meta name="description" content="Machine Learning helps computers identify patterns in data and use those patterns to make predictions. One of its most widely used approaches is supervised">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/understanding-supervised-learning-through-a-practical-model-comparison-4c6d68b4.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Understanding Supervised Learning Through a Practical Model Comparison</h1>
+<div class="meta">DEV Community · 2026-12-30 13:51 UTC</div>
+
+<div class="content"><p>Machine Learning helps computers identify patterns in data and use those patterns to make predictions. One of its most widely used approaches is supervised learning, where a model learns from examples that contain both input information and the correct output. After training, the model can use what it has learned to predict outcomes for new data.</p>
+<p>During my internship at Valentius Kryptix, I worked on a supervised learning project to explore how different classification algorithms behave when they are trained and evaluated under the same conditions. I used the Breast Cancer Wisconsin dataset, a real dataset available through Scikit-learn. It contains numerical measurements and labels that identify observations as malignant or benign. The task was to build models that could classify the observations based on their features.</p>
+<p>I implemented five algorithms: Logistic Regression, Decision Tree, K-Nearest Neighbors (KNN), Support Vector Machine (SVM), and Gaussian Naive Bayes. Each algorithm approaches classification differently. Logistic Regression estimates the probability of a class, while a Decision Tree makes predictions through a sequence of feature-based decisions. KNN looks at nearby training examples, SVM searches for a separating boundary between classes, and Gaussian Naive Bayes uses probability calculations based on assumptions about the feature distributions.</p>
+<p>A fair comparison requires more than simply running five models. I used the same training and testing split for every algorithm so that each model was evaluated on the same unseen observations. I also checked the dataset for missing values and applied preprocessing consistently. StandardScaler was used for algorithms that are sensitive to feature scales, including Logistic Regression, KNN, and SVM. The scaler was fitted on the training data and then applied to the test data to avoid using test information during training. Tree-based methods do not generally require this type of scaling.</p>
+<p>To understand model performance from different angles, I evaluated the classifiers using accuracy, precision, recall, and F1-score. Accuracy gives an overall measure of correct predictions. Precision and recall help explain the types of classification errors a model makes, while the F1-score combines precision and recall into one measure. Looking at several metrics is useful because a single score may not describe every aspect of a model&#x27;s performance.</p>
+<p>This project helped me connect machine learning theory with a practical workflow: loading data, preparing features, splitting the dataset, training models, evaluating predictions, and comparing results. It also showed me that no algorithm is automatically best for every dataset. Performance depends on the structure of the data, the assumptions made by each algorithm, and the evaluation criteria.</p>
+<p>The work strengthened my understanding of classification, preprocessing, and model evaluation, and gave me hands-on experience with Python and Scikit-learn.</p>
+<p>Read the full article:</p>
+<p>https://valentiuskryptix.com/supervised-learning-a-practical-comparison-of-five-machine-learning-algorithms/</p></div>
+<a class="btn" href="https://dev.to/adrina_rayen_c/understanding-supervised-learning-through-a-practical-model-comparison-27dg" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

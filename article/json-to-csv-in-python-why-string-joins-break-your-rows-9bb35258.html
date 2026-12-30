@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>JSON to CSV in Python: Why String Joins Break Your Rows — AllNews Portal</title>
+<meta name="description" content="TL;DR
+Some bad exports raise no error.
+A positional join writes one object&#x27;s phone number under the email header and nothing raises an error
+, while
+csv.Di">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/json-to-csv-in-python-why-string-joins-break-your-rows-9bb35258.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>JSON to CSV in Python: Why String Joins Break Your Rows</h1>
+<div class="meta">DEV Community · 2026-12-30 13:50 UTC</div>
+
+<div class="content"><p>TL;DR</p>
+<p>Some bad exports raise no error.</p>
+<p>A positional join writes one object&#x27;s phone number under the email header and nothing raises an error</p>
+<p>, while</p>
+<p>csv.DictWriter</p>
+<p>pinned to the first object&#x27;s keys raises on the drifted input.</p>
+<p>A field with a comma, a double quote or a line break must be wrapped in double quotes, with inner quotes doubled. A string join writes none of that.</p>
+<p>csv.DictWriter</p>
+<p>with default quoting and a header built from every object&#x27;s keys is the stdlib fix. Nested values go into one cell as JSON text.</p>
+<p>You exported a JSON array from an API, turned each object into a line with an f-string join, and opened the result in a spreadsheet. One note sprouted an extra cell to the right. Another record started a row mid-note. A string join never quotes anything, so a comma, quote or line break inside a value reads as part of the file&#x27;s layout.</p>
+<p>What CSV actually promises</p>
+<p>RFC 4180</p>
+<p>section 2 sets out the two rules that matter here. &quot;Fields containing line breaks (CRLF), double quotes, and commas should be enclosed in double-quotes&quot;, and &quot;a double-quote appearing inside a field must be escaped by preceding it with another double quote&quot;. The line terminator is CRLF, and the csv module writes it even to an in-memory buffer:</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>io</p>
+<p># Line endings: the csv module writes \r\n by default (RFC 4180 CRLF),</p>
+<p># even when you hand it a StringIO.</p>
+<p>buf</p>
+<p>=</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>)</p>
+<p>w</p>
+<p>=</p>
+<p>csv</p>
+<p>.</p>
+<p>writer</p>
+<p>(</p>
+<p>buf</p>
+<p>)</p>
+<p>w</p>
+<p>.</p>
+<p>writerow</p>
+<p>(</p>
+<p>[</p>
+<p>&quot;a&quot;</p>
+<p>,</p>
+<p>&quot;b&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>repr</p>
+<p>(</p>
+<p>buf</p>
+<p>.</p>
+<p>getvalue</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>&#x27;a,b\r\n&#x27;</p>
+<p>Where naive conversion breaks (the failure map)</p>
+<p>A string join breaks wherever a value contains a character CSV uses as structure. The three classic failures are specials inside values, objects whose keys disagree, and nested values.</p>
+<p>Embedded comma: the join writes</p>
+<p>gift wrap, ribbon</p>
+<p>as if the comma were a separator, so that line carries an extra field the header never promised. A spreadsheet shows it as an extra cell to the right.</p>
+<p>import</p>
+<p>json</p>
+<p># Pinned payload: a flat API export, one order note contains a comma.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>1001</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;TS-01&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;ship ASAP&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>1002</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;TS-02&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;gift wrap, ribbon&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>1003</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;TS-03&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;hold&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p># The naive join: one f-string per row, comma-separated, no quoting.</p>
+<p>lines</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id,sku,note&quot;</p>
+<p>]</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>lines</p>
+<p>.</p>
+<p>append</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{r[&#x27;id&#x27;]},{r[&#x27;sku&#x27;]},{r[&#x27;note&#x27;]}&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;\n&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>lines</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p># Column count per line, the way a CSV reader sees it: the note with a</p>
+<p># comma now looks like 4 fields in a 3-field schema.</p>
+<p>for</p>
+<p>ln</p>
+<p>in</p>
+<p>lines</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>len</p>
+<p>(</p>
+<p>ln</p>
+<p>.</p>
+<p>split</p>
+<p>(</p>
+<p>&quot;,&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>,</p>
+<p>repr</p>
+<p>(</p>
+<p>ln</p>
+<p>)</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>sku</p>
+<p>,</p>
+<p>note</p>
+<p>1001</p>
+<p>,</p>
+<p>TS</p>
+<p>-</p>
+<p>01</p>
+<p>,</p>
+<p>ship</p>
+<p>ASAP</p>
+<p>1002</p>
+<p>,</p>
+<p>TS</p>
+<p>-</p>
+<p>02</p>
+<p>,</p>
+<p>gift</p>
+<p>wrap</p>
+<p>,</p>
+<p>ribbon</p>
+<p>1003</p>
+<p>,</p>
+<p>TS</p>
+<p>-</p>
+<p>03</p>
+<p>,</p>
+<p>hold</p>
+<p>---</p>
+<p>3</p>
+<p>&#x27;id,sku,note&#x27;</p>
+<p>3</p>
+<p>&#x27;1001,TS-01,ship ASAP&#x27;</p>
+<p>4</p>
+<p>&#x27;1002,TS-02,gift wrap, ribbon&#x27;</p>
+<p>3</p>
+<p>&#x27;1003,TS-03,hold&#x27;</p>
+<p>Embedded double-quote: the RFC asks for the field to be enclosed with its inner quotes doubled, and the join writes</p>
+<p>the &quot;big&quot; mug</p>
+<p>raw. Python&#x27;s</p>
+<p>csv.reader</p>
+<p>accepts a quote in the middle of a field unchanged, so this file may open fine for you. Nothing in the join required the quoting, though, and a reader is free to be stricter.</p>
+<p>import</p>
+<p>json</p>
+<p># Same join, now the note contains a double quote - the character CSV</p>
+<p># itself uses for quoting.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>2001</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;MUG-07&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&#x27;the &quot;big&quot; mug&#x27;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>2002</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;MUG-08&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;plain&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>lines</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id,sku,note&quot;</p>
+<p>]</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>lines</p>
+<p>.</p>
+<p>append</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{r[&#x27;id&#x27;]},{r[&#x27;sku&#x27;]},{r[&#x27;note&#x27;]}&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;\n&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>lines</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>ln</p>
+<p>in</p>
+<p>lines</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>ln</p>
+<p>.</p>
+<p>count</p>
+<p>(</p>
+<p>&#x27;&quot;&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;quote chars:&quot;</p>
+<p>,</p>
+<p>repr</p>
+<p>(</p>
+<p>ln</p>
+<p>)</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>sku</p>
+<p>,</p>
+<p>note</p>
+<p>2001</p>
+<p>,</p>
+<p>MUG</p>
+<p>-</p>
+<p>07</p>
+<p>,</p>
+<p>the</p>
+<p>&quot;big&quot;</p>
+<p>mug</p>
+<p>2002</p>
+<p>,</p>
+<p>MUG</p>
+<p>-</p>
+<p>08</p>
+<p>,</p>
+<p>plain</p>
+<p>---</p>
+<p>0</p>
+<p>quote</p>
+<p>chars</p>
+<p>:</p>
+<p>&#x27;id,sku,note&#x27;</p>
+<p>2</p>
+<p>quote</p>
+<p>chars</p>
+<p>:</p>
+<p>&#x27;2001,MUG-07,the &quot;big&quot; mug&#x27;</p>
+<p>0</p>
+<p>quote</p>
+<p>chars</p>
+<p>:</p>
+<p>&#x27;2002,MUG-08,plain&#x27;</p>
+<p>The same</p>
+<p>csv.reader</p>
+<p>gives a different result when a note opens with a quote and never closes it. The reader treats that quote as the start of a quoted field, and the next record disappears into the cell. Balanced quotes in the middle of a field are the lenient case above.</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>io</p>
+<p># A naive line whose note BEGINS with a double-quote: a strict reader</p>
+<p># treats the quote as an opened quoted field and keeps consuming - the</p>
+<p># record boundary disappears into the cell.</p>
+<p>lines</p>
+<p>=</p>
+<p>&#x27;id,sku,note\r\n3001,BK-11,&quot;gift wrap, ribbon\r\n4002,MUG-07,plain\r\n&#x27;</p>
+<p>print</p>
+<p>(</p>
+<p>lines</p>
+<p>,</p>
+<p>end</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>row</p>
+<p>in</p>
+<p>csv</p>
+<p>.</p>
+<p>reader</p>
+<p>(</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>lines</p>
+<p>)</p>
+<p>)</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>row</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>sku</p>
+<p>,</p>
+<p>note</p>
+<p>3001</p>
+<p>,</p>
+<p>BK</p>
+<p>-</p>
+<p>11</p>
+<p>,</p>
+<p>&quot;gift wrap, ribbon</p>
+<p>4002</p>
+<p>,</p>
+<p>MUG</p>
+<p>-</p>
+<p>07</p>
+<p>,</p>
+<p>plain</p>
+<p>---</p>
+<p>[&#x27;id&#x27;, &#x27;sku&#x27;, &#x27;note&#x27;]</p>
+<p>[&#x27;3001&#x27;, &#x27;BK-11&#x27;, &#x27;gift wrap, ribbon\r\n4002,MUG-07,plain\r\n&#x27;]</p>
+<p>Embedded newline: a line break inside a note gives the file an extra line beyond the header, so anything that counts rows by counting lines disagrees with the API. In a spreadsheet, the second half of the note starts a row of its own.</p>
+<p>import</p>
+<p>json</p>
+<p># Same join, now the note contains a newline: one JSON record becomes</p>
+<p># two physical CSV rows.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>3001</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;BK-11&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;line one\nline two&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>3002</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;BK-12&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;single&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>lines</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id,sku,note&quot;</p>
+<p>]</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>lines</p>
+<p>.</p>
+<p>append</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{r[&#x27;id&#x27;]},{r[&#x27;sku&#x27;]},{r[&#x27;note&#x27;]}&quot;</p>
+<p>)</p>
+<p>out</p>
+<p>=</p>
+<p>&quot;\n&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>lines</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>out</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;records in JSON:&quot;</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>rows</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;physical lines out:&quot;</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>out</p>
+<p>.</p>
+<p>splitlines</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>sku</p>
+<p>,</p>
+<p>note</p>
+<p>3001</p>
+<p>,</p>
+<p>BK</p>
+<p>-</p>
+<p>11</p>
+<p>,</p>
+<p>line</p>
+<p>one</p>
+<p>line</p>
+<p>two</p>
+<p>3002</p>
+<p>,</p>
+<p>BK</p>
+<p>-</p>
+<p>12</p>
+<p>,</p>
+<p>single</p>
+<p>---</p>
+<p>records</p>
+<p>in</p>
+<p>JSON</p>
+<p>:</p>
+<p>2</p>
+<p>physical</p>
+<p>lines</p>
+<p>out</p>
+<p>:</p>
+<p>4</p>
+<p>Header drift: objects in one array need not share keys. Pin</p>
+<p>DictWriter</p>
+<p>to the first object&#x27;s fields and it raises a ValueError that names the extra</p>
+<p>phone</p>
+<p>key, so the export stops at the first object that disagrees.</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>json</p>
+<p>,</p>
+<p>io</p>
+<p># Header drift: objects in one array disagree on keys.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>4001</p>
+<p>,</p>
+<p>&quot;email&quot;</p>
+<p>:</p>
+<p>&quot;a@example.com&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>4002</p>
+<p>,</p>
+<p>&quot;email&quot;</p>
+<p>:</p>
+<p>&quot;b@example.com&quot;</p>
+<p>,</p>
+<p>&quot;phone&quot;</p>
+<p>:</p>
+<p>&quot;555-0100&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>4003</p>
+<p>,</p>
+<p>&quot;phone&quot;</p>
+<p>:</p>
+<p>&quot;555-0101&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p># DictWriter pinned to the first object&#x27;s keys: the extra key raises.</p>
+<p>buf</p>
+<p>=</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>)</p>
+<p>w</p>
+<p>=</p>
+<p>csv</p>
+<p>.</p>
+<p>DictWriter</p>
+<p>(</p>
+<p>buf</p>
+<p>,</p>
+<p>fieldnames</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id&quot;</p>
+<p>,</p>
+<p>&quot;email&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>try</p>
+<p>:</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>w</p>
+<p>.</p>
+<p>writerow</p>
+<p>(</p>
+<p>r</p>
+<p>)</p>
+<p>except</p>
+<p>ValueError</p>
+<p>as</p>
+<p>e</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;ValueError:&quot;</p>
+<p>,</p>
+<p>e</p>
+<p>)</p>
+<p>ValueError: dict contains fields not in fieldnames: &#x27;phone&#x27;</p>
+<p>A join over each object&#x27;s values has no check like that. It writes values by position under the first object&#x27;s header. An f-string that reads</p>
+<p>r[&#x27;email&#x27;]</p>
+<p>would raise a KeyError on the last object, so this is the shape that stays quiet.</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>io</p>
+<p># Header drift without DictWriter: a naive join maps values by POSITION.</p>
+<p># No error is raised - the phone number of the last object simply lands</p>
+<p># in the email column for anyone reading by position.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>4001</p>
+<p>,</p>
+<p>&quot;email&quot;</p>
+<p>:</p>
+<p>&quot;a@example.com&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>4002</p>
+<p>,</p>
+<p>&quot;email&quot;</p>
+<p>:</p>
+<p>&quot;b@example.com&quot;</p>
+<p>,</p>
+<p>&quot;phone&quot;</p>
+<p>:</p>
+<p>&quot;555-0100&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>4003</p>
+<p>,</p>
+<p>&quot;phone&quot;</p>
+<p>:</p>
+<p>&quot;555-0101&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>lines</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id,email&quot;</p>
+<p>]</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>lines</p>
+<p>.</p>
+<p>append</p>
+<p>(</p>
+<p>&quot;,&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>str</p>
+<p>(</p>
+<p>v</p>
+<p>)</p>
+<p>for</p>
+<p>v</p>
+<p>in</p>
+<p>r</p>
+<p>.</p>
+<p>values</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;\n&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>lines</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>row</p>
+<p>in</p>
+<p>csv</p>
+<p>.</p>
+<p>reader</p>
+<p>(</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>&quot;\n&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>lines</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>row</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>email</p>
+<p>4001</p>
+<p>,</p>
+<p>a</p>
+<p>@</p>
+<p>example</p>
+<p>.</p>
+<p>com</p>
+<p>4002</p>
+<p>,</p>
+<p>b</p>
+<p>@</p>
+<p>example</p>
+<p>.</p>
+<p>com</p>
+<p>,</p>
+<p>555</p>
+<p>-</p>
+<p>0100</p>
+<p>4003</p>
+<p>,</p>
+<p>555</p>
+<p>-</p>
+<p>0101</p>
+<p>---</p>
+<p>[&#x27;id&#x27;, &#x27;email&#x27;]</p>
+<p>[&#x27;4001&#x27;, &#x27;a@example.com&#x27;]</p>
+<p>[&#x27;4002&#x27;, &#x27;b@example.com&#x27;, &#x27;555-0100&#x27;]</p>
+<p>[&#x27;4003&#x27;, &#x27;555-0101&#x27;]</p>
+<p>Output: no exception. The last object&#x27;s phone number sits under the email header, and the object before it carries an extra field that no header names.</p>
+<p>Nested values: a join runs</p>
+<p>str()</p>
+<p>on a dict, so the cell holds Python repr with single quotes, which</p>
+<p>json.loads</p>
+<p>cannot read back. The commas inside it also split the cell, and that is the part CSV cares about. A nested list does the same.</p>
+<p>import</p>
+<p>json</p>
+<p># Nested values under a naive join: the dict goes through str(), and its</p>
+<p># repr carries commas AND quotes into the cell text.</p>
+<p>row</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>5001</p>
+<p>,</p>
+<p>&quot;cart&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;items&quot;</p>
+<p>:</p>
+<p>2</p>
+<p>,</p>
+<p>&quot;total&quot;</p>
+<p>:</p>
+<p>49.9</p>
+<p>}</p>
+<p>}</p>
+<p>line</p>
+<p>=</p>
+<p>&quot;,&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>str</p>
+<p>(</p>
+<p>v</p>
+<p>)</p>
+<p>for</p>
+<p>v</p>
+<p>in</p>
+<p>row</p>
+<p>.</p>
+<p>values</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>line</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;fields a comma-split reader sees:&quot;</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>line</p>
+<p>.</p>
+<p>split</p>
+<p>(</p>
+<p>&quot;,&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>5001,{&#x27;items&#x27;: 2, &#x27;total&#x27;: 49.9}</p>
+<p>---</p>
+<p>fields a comma-split reader sees: 3</p>
+<p>The stdlib recipe</p>
+<p>Use</p>
+<p>csv.DictWriter</p>
+<p>and leave quoting on its default, QUOTE_MINIMAL. The</p>
+<p>Python csv docs</p>
+<p>say what it does: &quot;Instructs writer objects to only quote those fields which contain special characters&quot;. Here the comma, quote and line-break notes go through the recipe, with the naive comma split printed under the result:</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>io</p>
+<p># The stdlib recipe: DictWriter with QUOTE_MINIMAL quotes exactly the</p>
+<p># fields that need it (comma, quote, newline) and doubles inner quotes.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>1001</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;TS-01&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;ship ASAP&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>1002</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;TS-02&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;gift wrap, ribbon&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>2001</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;MUG-07&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&#x27;the &quot;big&quot; mug&#x27;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>3001</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>:</p>
+<p>&quot;BK-11&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>:</p>
+<p>&quot;line one\nline two&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>buf</p>
+<p>=</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>)</p>
+<p>w</p>
+<p>=</p>
+<p>csv</p>
+<p>.</p>
+<p>DictWriter</p>
+<p>(</p>
+<p>buf</p>
+<p>,</p>
+<p>fieldnames</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id&quot;</p>
+<p>,</p>
+<p>&quot;sku&quot;</p>
+<p>,</p>
+<p>&quot;note&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>w</p>
+<p>.</p>
+<p>writeheader</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>w</p>
+<p>.</p>
+<p>writerow</p>
+<p>(</p>
+<p>r</p>
+<p>)</p>
+<p>out</p>
+<p>=</p>
+<p>buf</p>
+<p>.</p>
+<p>getvalue</p>
+<p>(</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>out</p>
+<p>,</p>
+<p>end</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>ln</p>
+<p>in</p>
+<p>out</p>
+<p>.</p>
+<p>splitlines</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>len</p>
+<p>(</p>
+<p>ln</p>
+<p>.</p>
+<p>split</p>
+<p>(</p>
+<p>&quot;,&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>,</p>
+<p>repr</p>
+<p>(</p>
+<p>ln</p>
+<p>)</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>sku</p>
+<p>,</p>
+<p>note</p>
+<p>1001</p>
+<p>,</p>
+<p>TS</p>
+<p>-</p>
+<p>01</p>
+<p>,</p>
+<p>ship</p>
+<p>ASAP</p>
+<p>1002</p>
+<p>,</p>
+<p>TS</p>
+<p>-</p>
+<p>02</p>
+<p>,</p>
+<p>&quot;gift wrap, ribbon&quot;</p>
+<p>2001</p>
+<p>,</p>
+<p>MUG</p>
+<p>-</p>
+<p>07</p>
+<p>,</p>
+<p>&quot;the &quot;&quot;big&quot;&quot; mug&quot;</p>
+<p>3001</p>
+<p>,</p>
+<p>BK</p>
+<p>-</p>
+<p>11</p>
+<p>,</p>
+<p>&quot;line one</p>
+<p>line</p>
+<p>two</p>
+<p>&quot;</p>
+<p>---</p>
+<p>3</p>
+<p>&#x27;id,sku,note&#x27;</p>
+<p>3</p>
+<p>&#x27;1001,TS-01,ship ASAP&#x27;</p>
+<p>4</p>
+<p>&#x27;1002,TS-02,&quot;gift wrap, ribbon&quot;&#x27;</p>
+<p>3</p>
+<p>&#x27;2001,MUG-07,&quot;the &quot;&quot;big&quot;&quot; mug&quot;&#x27;</p>
+<p>3</p>
+<p>&#x27;3001,BK-11,&quot;line one&#x27;</p>
+<p>1</p>
+<p>&#x27;line two&quot;&#x27;</p>
+<p>Output: the quoting is correct, yet the naive split still miscounts the comma row and cuts the multi-line note in half. Splitting on commas repeats the join&#x27;s mistake on the reading side, so quoted output needs a real CSV reader at the other end.</p>
+<p>So read it back with one. The literal below is a copy of the recipe&#x27;s output, hardcoded so the block runs offline.</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>io</p>
+<p># Read the recipe output back: every note survives byte-for-byte.</p>
+<p>written</p>
+<p>=</p>
+<p>(</p>
+<p>&#x27;id,sku,note\r\n&#x27;</p>
+<p>&#x27;1001,TS-01,ship ASAP\r\n&#x27;</p>
+<p>&#x27;1002,TS-02,&quot;gift wrap, ribbon&quot;\r\n&#x27;</p>
+<p>&#x27;2001,MUG-07,&quot;the &quot;&quot;big&quot;&quot; mug&quot;\r\n&#x27;</p>
+<p>&#x27;3001,BK-11,&quot;line one\nline two&quot;\r\n&#x27;</p>
+<p>)</p>
+<p>got</p>
+<p>=</p>
+<p>list</p>
+<p>(</p>
+<p>csv</p>
+<p>.</p>
+<p>DictReader</p>
+<p>(</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>written</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>notes</p>
+<p>=</p>
+<p>[</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;note&quot;</p>
+<p>]</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>got</p>
+<p>]</p>
+<p>for</p>
+<p>n</p>
+<p>in</p>
+<p>notes</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>repr</p>
+<p>(</p>
+<p>n</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;round-trip equal:&quot;</p>
+<p>,</p>
+<p>notes</p>
+<p>==</p>
+<p>[</p>
+<p>&quot;ship ASAP&quot;</p>
+<p>,</p>
+<p>&quot;gift wrap, ribbon&quot;</p>
+<p>,</p>
+<p>&#x27;the &quot;big&quot; mug&#x27;</p>
+<p>,</p>
+<p>&quot;line one\nline two&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>&#x27;ship ASAP&#x27;</p>
+<p>&#x27;gift wrap, ribbon&#x27;</p>
+<p>&#x27;the &quot;big&quot; mug&#x27;</p>
+<p>&#x27;line one\nline two&#x27;</p>
+<p>---</p>
+<p>round-trip equal: True</p>
+<p>Every note comes back byte-for-byte, line break included, because the quotes tell the reader where each field ends.</p>
+<p>Many APIs return a wrapper such as</p>
+<p>{&quot;data&quot;: [...]}</p>
+<p>instead of a bare array, so take the list out of it right after</p>
+<p>json.loads</p>
+<p>.</p>
+<p>The docs say &quot;If csvfile is a file object, it should be opened with newline=&#x27;&#x27;&quot;. The writer emits its own</p>
+<p>\r\n</p>
+<p>, and text mode would translate line endings a second time.</p>
+<p>Open the output file with</p>
+<p>newline=&quot;&quot;</p>
+<p>so Python leaves the line endings the csv module wrote alone.</p>
+<p>dict.fromkeys</p>
+<p>over every key of every object gives the union header in first-seen order, so a key that appears only in a later object still gets a column.</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>json</p>
+<p>,</p>
+<p>os</p>
+<p># The complete recipe: a JSON array string in, a CSV file out. The union</p>
+<p># header is computed from the data, so drifted keys cannot surprise you.</p>
+<p># newline=&quot;&quot; tells Python not to translate line endings - the csv module</p>
+<p># writes the \r\n the format promises.</p>
+<p>raw</p>
+<p>=</p>
+<p>&quot;&quot;&quot;</p>
+<p>[</p>
+<p>{&quot;id&quot;: 4001, &quot;email&quot;: &quot;a@example.com&quot;},</p>
+<p>{&quot;id&quot;: 4002, &quot;email&quot;: &quot;b@example.com&quot;, &quot;phone&quot;: &quot;555-0100&quot;},</p>
+<p>{&quot;id&quot;: 4003, &quot;phone&quot;: &quot;555-0101&quot;}</p>
+<p>]</p>
+<p>&quot;&quot;&quot;</p>
+<p>rows</p>
+<p>=</p>
+<p>json</p>
+<p>.</p>
+<p>loads</p>
+<p>(</p>
+<p>raw</p>
+<p>)</p>
+<p>fieldnames</p>
+<p>=</p>
+<p>list</p>
+<p>(</p>
+<p>dict</p>
+<p>.</p>
+<p>fromkeys</p>
+<p>(</p>
+<p>k</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>for</p>
+<p>k</p>
+<p>in</p>
+<p>r</p>
+<p>)</p>
+<p>)</p>
+<p>with</p>
+<p>open</p>
+<p>(</p>
+<p>&quot;export.csv&quot;</p>
+<p>,</p>
+<p>&quot;w&quot;</p>
+<p>,</p>
+<p>newline</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>,</p>
+<p>encoding</p>
+<p>=</p>
+<p>&quot;utf-8&quot;</p>
+<p>)</p>
+<p>as</p>
+<p>f</p>
+<p>:</p>
+<p>w</p>
+<p>=</p>
+<p>csv</p>
+<p>.</p>
+<p>DictWriter</p>
+<p>(</p>
+<p>f</p>
+<p>,</p>
+<p>fieldnames</p>
+<p>=</p>
+<p>fieldnames</p>
+<p>)</p>
+<p>w</p>
+<p>.</p>
+<p>writeheader</p>
+<p>(</p>
+<p>)</p>
+<p>w</p>
+<p>.</p>
+<p>writerows</p>
+<p>(</p>
+<p>rows</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;fieldnames:&quot;</p>
+<p>,</p>
+<p>fieldnames</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>open</p>
+<p>(</p>
+<p>&quot;export.csv&quot;</p>
+<p>,</p>
+<p>encoding</p>
+<p>=</p>
+<p>&quot;utf-8&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>read</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>end</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>os</p>
+<p>.</p>
+<p>remove</p>
+<p>(</p>
+<p>&quot;export.csv&quot;</p>
+<p>)</p>
+<p>fieldnames</p>
+<p>:</p>
+<p>[</p>
+<p>&#x27;id&#x27;</p>
+<p>,</p>
+<p>&#x27;email&#x27;</p>
+<p>,</p>
+<p>&#x27;phone&#x27;</p>
+<p>]</p>
+<p>id</p>
+<p>,</p>
+<p>email</p>
+<p>,</p>
+<p>phone</p>
+<p>4001</p>
+<p>,</p>
+<p>a</p>
+<p>@</p>
+<p>example</p>
+<p>.</p>
+<p>com</p>
+<p>,</p>
+<p>4002</p>
+<p>,</p>
+<p>b</p>
+<p>@</p>
+<p>example</p>
+<p>.</p>
+<p>com</p>
+<p>,</p>
+<p>555</p>
+<p>-</p>
+<p>0100</p>
+<p>4003</p>
+<p>,</p>
+<p>,</p>
+<p>555</p>
+<p>-</p>
+<p>0101</p>
+<p>The blanks come from</p>
+<p>restval</p>
+<p>, the fill for a missing key, whose default is an empty string. Pass</p>
+<p>restval=&quot;N/A&quot;</p>
+<p>when you want an explicit marker instead. Leave</p>
+<p>extrasaction</p>
+<p>at its default so an unexpected key raises, as it did above, and pass</p>
+<p>extrasaction=&quot;ignore&quot;</p>
+<p>only when you are dropping columns on purpose, since it discards those keys silently.</p>
+<p>A cell holds text, so nested values need one convention:</p>
+<p>json.dumps</p>
+<p>the value into one cell and</p>
+<p>json.loads</p>
+<p>it on the way back. That repairs the unreadable repr from the nested failure above, and nested lists take the same route.</p>
+<p>sort_keys=True</p>
+<p>keeps cell text stable across objects whose keys were built in a different order.</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>io</p>
+<p>,</p>
+<p>json</p>
+<p># Nested values have no CSV cell: pin a convention - serialize the</p>
+<p># nested value as a JSON string, one cell, and read it back with</p>
+<p># json.loads.</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>5001</p>
+<p>,</p>
+<p>&quot;cart&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;items&quot;</p>
+<p>:</p>
+<p>2</p>
+<p>,</p>
+<p>&quot;total&quot;</p>
+<p>:</p>
+<p>49.9</p>
+<p>}</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>5002</p>
+<p>,</p>
+<p>&quot;cart&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;items&quot;</p>
+<p>:</p>
+<p>1</p>
+<p>,</p>
+<p>&quot;total&quot;</p>
+<p>:</p>
+<p>9.0</p>
+<p>,</p>
+<p>&quot;tag&quot;</p>
+<p>:</p>
+<p>&quot;sale&quot;</p>
+<p>}</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>buf</p>
+<p>=</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>)</p>
+<p>w</p>
+<p>=</p>
+<p>csv</p>
+<p>.</p>
+<p>DictWriter</p>
+<p>(</p>
+<p>buf</p>
+<p>,</p>
+<p>fieldnames</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;id&quot;</p>
+<p>,</p>
+<p>&quot;cart&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>w</p>
+<p>.</p>
+<p>writeheader</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>w</p>
+<p>.</p>
+<p>writerow</p>
+<p>(</p>
+<p>{</p>
+<p>&quot;id&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;id&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;cart&quot;</p>
+<p>:</p>
+<p>json</p>
+<p>.</p>
+<p>dumps</p>
+<p>(</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;cart&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>sort_keys</p>
+<p>=</p>
+<p>True</p>
+<p>)</p>
+<p>}</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>buf</p>
+<p>.</p>
+<p>getvalue</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>end</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;---&quot;</p>
+<p>)</p>
+<p>back</p>
+<p>=</p>
+<p>list</p>
+<p>(</p>
+<p>csv</p>
+<p>.</p>
+<p>DictReader</p>
+<p>(</p>
+<p>io</p>
+<p>.</p>
+<p>StringIO</p>
+<p>(</p>
+<p>buf</p>
+<p>.</p>
+<p>getvalue</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>type</p>
+<p>(</p>
+<p>back</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>[</p>
+<p>&quot;cart&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>.</p>
+<p>__name__</p>
+<p>,</p>
+<p>json</p>
+<p>.</p>
+<p>loads</p>
+<p>(</p>
+<p>back</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>[</p>
+<p>&quot;cart&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>json</p>
+<p>.</p>
+<p>loads</p>
+<p>(</p>
+<p>back</p>
+<p>[</p>
+<p>1</p>
+<p>]</p>
+<p>[</p>
+<p>&quot;cart&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>)</p>
+<p>id</p>
+<p>,</p>
+<p>cart</p>
+<p>5001</p>
+<p>,</p>
+<p>&quot;{&quot;&quot;items&quot;&quot;: 2, &quot;&quot;total&quot;&quot;: 49.9}&quot;</p>
+<p>5002</p>
+<p>,</p>
+<p>&quot;{&quot;&quot;items&quot;&quot;: 1, &quot;&quot;tag&quot;&quot;: &quot;&quot;sale&quot;&quot;, &quot;&quot;total&quot;&quot;: 9.0}&quot;</p>
+<p>---</p>
+<p>str</p>
+<p>{</p>
+<p>&#x27;items&#x27;</p>
+<p>:</p>
+<p>2</p>
+<p>,</p>
+<p>&#x27;total&#x27;</p>
+<p>:</p>
+<p>49.9</p>
+<p>}</p>
+<p>{</p>
+<p>&#x27;items&#x27;</p>
+<p>:</p>
+<p>1</p>
+<p>,</p>
+<p>&#x27;tag&#x27;</p>
+<p>:</p>
+<p>&#x27;sale&#x27;</p>
+<p>,</p>
+<p>&#x27;total&#x27;</p>
+<p>:</p>
+<p>9.0</p>
+<p>}</p>
+<p>The extra</p>
+<p>tag</p>
+<p>key needs no new column, because the whole value sits in one cell with its inner quotes doubled like any other field. Spreading nested keys into their own columns is a separate job that depends on your payload.</p>
+<p>Pick the module and check the raw file</p>
+<p>When an export breaks, close the spreadsheet and</p>
+<p>open the file raw</p>
+<p>in a text editor, at the first row that looks wrong. A comma or quote with no enclosing quotes means the converter had no quoting stage, so the value read as layout. A line that is only a fragment of a note means a line break inside a value. A value under the wrong header means the keys differ between objects and the header came from only one of them.</p>
+<p>Try this:</p>
+<p>If a one-off export does not justify a script, paste the array into this</p>
+<p>browser-based JSON to CSV converter</p>
+<p>and run the raw-file check on the file it gives you.</p></div>
+<a class="btn" href="https://dev.to/dan_lumatic/json-to-csv-in-python-why-string-joins-break-your-rows-1ech" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

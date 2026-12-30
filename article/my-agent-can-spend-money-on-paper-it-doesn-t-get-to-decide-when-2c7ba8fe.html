@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>My agent can spend money on paper. It doesn&#x27;t get to decide when. — AllNews Portal</title>
+<meta name="description" content="Running a household is a steady drip of small decisions. Have the kids outgrown their shoes? Is there a gift for the anniversary? Is it time to reorder gro">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/my-agent-can-spend-money-on-paper-it-doesn-t-get-to-decide-when-2c7ba8fe.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>My agent can spend money on paper. It doesn&#x27;t get to decide when.</h1>
+<div class="meta">DEV Community · 2026-12-30 13:51 UTC</div>
+
+<div class="content"><p>Running a household is a steady drip of small decisions. Have the kids outgrown their shoes? Is there a gift for the anniversary? Is it time to reorder groceries? Is this a good week to book flights?</p>
+<p>None of them is hard. Remembering all of them is.</p>
+<p>I built a household &quot;chief of staff&quot; with the Strands Agents SDK on Amazon Bedrock (Nova Lite). Once a day it looks at family data, writes a proposal with a reason, and emails me Approve and Reject links. Transactions are simulated: nothing moves real money.</p>
+<p>The interesting part is what the model is not allowed to do.</p>
+<p>Two questions the model never answers</p>
+<p>Should we act? Plain Python decides.</p>
+<p>def</p>
+<p>grocery_candidates</p>
+<p>(</p>
+<p>today</p>
+<p>=</p>
+<p>None</p>
+<p>)</p>
+<p>:</p>
+<p>today</p>
+<p>=</p>
+<p>today</p>
+<p>or</p>
+<p>date</p>
+<p>.</p>
+<p>today</p>
+<p>(</p>
+<p>)</p>
+<p>return</p>
+<p>[</p>
+<p>g</p>
+<p>for</p>
+<p>g</p>
+<p>in</p>
+<p>repo</p>
+<p>.</p>
+<p>get_grocery_items</p>
+<p>(</p>
+<p>)</p>
+<p>if</p>
+<p>g</p>
+<p>.</p>
+<p>last_ordered_date</p>
+<p>+</p>
+<p>timedelta</p>
+<p>(</p>
+<p>days</p>
+<p>=</p>
+<p>g</p>
+<p>.</p>
+<p>frequency_days</p>
+<p>)</p>
+<p>&lt;=</p>
+<p>today</p>
+<p>]</p>
+<p>Clothing sizes become a candidate after 90 days or a season change. Gifts, 14 days before the date. Travel, when the latest price is within 10% of the target. If nothing qualifies, the gift agent returns early and no model is called.</p>
+<p>Can we afford it?</p>
+<p>def</p>
+<p>check_budget</p>
+<p>(</p>
+<p>category</p>
+<p>,</p>
+<p>amount</p>
+<p>)</p>
+<p>:</p>
+<p>budget</p>
+<p>=</p>
+<p>repo</p>
+<p>.</p>
+<p>get_budget</p>
+<p>(</p>
+<p>category</p>
+<p>)</p>
+<p>if</p>
+<p>budget</p>
+<p>.</p>
+<p>spent_this_period</p>
+<p>+</p>
+<p>amount</p>
+<p>&lt;=</p>
+<p>budget</p>
+<p>.</p>
+<p>monthly_limit</p>
+<p>:</p>
+<p>return</p>
+<p>&quot;within_limit&quot;</p>
+<p>return</p>
+<p>&quot;needs_override&quot;</p>
+<p>An over-budget proposal is not silently dropped. It is flagged and still sent, because maybe this is the month I want to overspend. That is my call.</p>
+<p>What the model does do</p>
+<p>It gets a candidate that already qualified, plus the facts, and writes the proposal: what to buy and why. For gifts it receives past years&#x27; presents and is told not to repeat one. Output comes back as a typed batch through Strands structured output, and the sweep owns every write and every email. The category agents never touch DynamoDB or SES.</p>
+<p>EventBridge Scheduler (daily)</p>
+<p>-&gt; triggers      is there a candidate?     [Python]</p>
+<p>-&gt; Strands agent what, and why?            [Nova Lite]</p>
+<p>-&gt; guardrail     within budget?            [Python]</p>
+<p>-&gt; DynamoDB      save the proposal</p>
+<p>-&gt; SES           Approve / Reject email</p>
+<p>There is also a conversational side: an orchestrator that uses the specialists as tools, on Bedrock AgentCore Runtime with AgentCore Memory, so I can ask &quot;why did you suggest that?&quot;</p>
+<p>A detail that bites</p>
+<p>The approval link is opened from an email, so it cannot carry an AWS signature. Each transaction gets its own random token in the link, and the admin dashboard has a separate password.</p>
+<p>Where my guardrail was weaker than it sounded</p>
+<p>Reading my own code again, two things stood out.</p>
+<p>The first version of the budget check counted money already spent, not money pending. Three proposals could each be within limit and together blow the budget. The fix is to count everything still waiting for a decision:</p>
+<p>pending</p>
+<p>=</p>
+<p>sum</p>
+<p>(</p>
+<p>tx</p>
+<p>.</p>
+<p>amount</p>
+<p>for</p>
+<p>tx</p>
+<p>in</p>
+<p>repo</p>
+<p>.</p>
+<p>get_transactions</p>
+<p>(</p>
+<p>)</p>
+<p>if</p>
+<p>tx</p>
+<p>.</p>
+<p>category</p>
+<p>==</p>
+<p>category</p>
+<p>and</p>
+<p>tx</p>
+<p>.</p>
+<p>status</p>
+<p>in</p>
+<p>(</p>
+<p>&quot;proposed&quot;</p>
+<p>,</p>
+<p>&quot;approved&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>round</p>
+<p>(</p>
+<p>budget</p>
+<p>.</p>
+<p>spent_this_period</p>
+<p>+</p>
+<p>pending</p>
+<p>+</p>
+<p>amount</p>
+<p>,</p>
+<p>2</p>
+<p>)</p>
+<p>&lt;=</p>
+<p>budget</p>
+<p>.</p>
+<p>monthly_limit</p>
+<p>:</p>
+<p>return</p>
+<p>&quot;within_limit&quot;</p>
+<p>The second is still open. &quot;Don&#x27;t repeat last year&#x27;s gift&quot; and &quot;stay under the gift budget&quot; are instructions in a prompt. The monthly category limit is enforced in code; these two are not. If they matter, they belong in code as well.</p>
+<p>The link that clicks itself</p>
+<p>Writing this up, I looked at the approval path again, and I don&#x27;t like what I see.</p>
+<p>/approve</p>
+<p>is a GET request. Plenty of email security tools open every link in a message to check it is safe. To my endpoint, a scanner following the Approve link looks exactly like me clicking it. The token proves the link came from my email. It does not prove a person pressed it.</p>
+<p>Here is the handler as it stands:</p>
+<p>@app</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;/approve&quot;</p>
+<p>)</p>
+<p>def</p>
+<p>approve</p>
+<p>(</p>
+<p>tx</p>
+<p>:</p>
+<p>str</p>
+<p>,</p>
+<p>token</p>
+<p>:</p>
+<p>str</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>dict</p>
+<p>:</p>
+<p>transaction</p>
+<p>=</p>
+<p>_validate</p>
+<p>(</p>
+<p>tx</p>
+<p>,</p>
+<p>token</p>
+<p>)</p>
+<p>_execute_approval</p>
+<p>(</p>
+<p>transaction</p>
+<p>)</p>
+<p>return</p>
+<p>{</p>
+<p>&quot;status&quot;</p>
+<p>:</p>
+<p>&quot;executed&quot;</p>
+<p>,</p>
+<p>&quot;tx&quot;</p>
+<p>:</p>
+<p>transaction</p>
+<p>.</p>
+<p>id</p>
+<p>}</p>
+<p>The</p>
+<p>better</p>
+<p>shape</p>
+<p>is</p>
+<p>a</p>
+<p>link</p>
+<p>that</p>
+<p>only</p>
+<p>shows</p>
+<p>a</p>
+<p>button</p>
+<p>.</p>
+<p>The</p>
+<p>change</p>
+<p>happens</p>
+<p>on</p>
+<p>the</p>
+<p>POST</p>
+<p>:</p>
+<p>@app</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;/approve&quot;</p>
+<p>,</p>
+<p>response_class</p>
+<p>=</p>
+<p>HTMLResponse</p>
+<p>)</p>
+<p>def</p>
+<p>confirm</p>
+<p>(</p>
+<p>tx</p>
+<p>:</p>
+<p>str</p>
+<p>,</p>
+<p>token</p>
+<p>:</p>
+<p>str</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>str</p>
+<p>:</p>
+<p>_validate</p>
+<p>(</p>
+<p>tx</p>
+<p>,</p>
+<p>token</p>
+<p>)</p>
+<p># read only</p>
+<p>action</p>
+<p>=</p>
+<p>html</p>
+<p>.</p>
+<p>escape</p>
+<p>(</p>
+<p>&quot;?&quot;</p>
+<p>+</p>
+<p>urlencode</p>
+<p>(</p>
+<p>{</p>
+<p>&quot;tx&quot;</p>
+<p>:</p>
+<p>tx</p>
+<p>,</p>
+<p>&quot;token&quot;</p>
+<p>:</p>
+<p>token</p>
+<p>}</p>
+<p>)</p>
+<p>)</p>
+<p>return</p>
+<p>f</p>
+<p>&#x27;&lt;form method=&quot;post&quot; action=&quot;{action}&quot;&gt;&lt;button&gt;Approve&lt;/button&gt;&lt;/form&gt;&#x27;</p>
+<p>@app</p>
+<p>.</p>
+<p>post</p>
+<p>(</p>
+<p>&quot;/approve&quot;</p>
+<p>)</p>
+<p>def</p>
+<p>approve</p>
+<p>(</p>
+<p>tx</p>
+<p>:</p>
+<p>str</p>
+<p>,</p>
+<p>token</p>
+<p>:</p>
+<p>str</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>dict</p>
+<p>:</p>
+<p>transaction</p>
+<p>=</p>
+<p>_validate</p>
+<p>(</p>
+<p>tx</p>
+<p>,</p>
+<p>token</p>
+<p>)</p>
+<p>_execute_approval</p>
+<p>(</p>
+<p>transaction</p>
+<p>)</p>
+<p>return</p>
+<p>{</p>
+<p>&quot;status&quot;</p>
+<p>:</p>
+<p>&quot;executed&quot;</p>
+<p>,</p>
+<p>&quot;tx&quot;</p>
+<p>:</p>
+<p>transaction</p>
+<p>.</p>
+<p>id</p>
+<p>}</p>
+<p>There</p>
+<p>is</p>
+<p>a</p>
+<p>quieter</p>
+<p>problem</p>
+<p>behind</p>
+<p>it</p>
+<p>.</p>
+<p>The</p>
+<p>handler</p>
+<p>reads</p>
+<p>the</p>
+<p>transaction</p>
+<p>,</p>
+<p>checks</p>
+<p>that</p>
+<p>it</p>
+<p>is</p>
+<p>still</p>
+<p>proposed</p>
+<p>,</p>
+<p>and</p>
+<p>then</p>
+<p>writes</p>
+<p>the</p>
+<p>new</p>
+<p>status</p>
+<p>without</p>
+<p>a</p>
+<p>condition</p>
+<p>.</p>
+<p>Two</p>
+<p>requests</p>
+<p>arriving</p>
+<p>together</p>
+<p>could</p>
+<p>both</p>
+<p>pass</p>
+<p>the</p>
+<p>check</p>
+<p>and</p>
+<p>count</p>
+<p>the</p>
+<p>amount</p>
+<p>twice</p>
+<p>.</p>
+<p>A</p>
+<p>DynamoDB</p>
+<p>ConditionExpression</p>
+<p>on</p>
+<p>the</p>
+<p>status</p>
+<p>closes</p>
+<p>that</p>
+<p>:</p>
+<p>table</p>
+<p>.</p>
+<p>update_item</p>
+<p>(</p>
+<p>Key</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;PK&quot;</p>
+<p>:</p>
+<p>PK</p>
+<p>,</p>
+<p>&quot;SK&quot;</p>
+<p>:</p>
+<p>f</p>
+<p>&quot;TXN#{tx_id}&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>UpdateExpression</p>
+<p>=</p>
+<p>&quot;SET #s = :new&quot;</p>
+<p>,</p>
+<p>ConditionExpression</p>
+<p>=</p>
+<p>&quot;#s = :proposed&quot;</p>
+<p>,</p>
+<p>ExpressionAttributeNames</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;#s&quot;</p>
+<p>:</p>
+<p>&quot;status&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>ExpressionAttributeValues</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;:new&quot;</p>
+<p>:</p>
+<p>&quot;executed&quot;</p>
+<p>,</p>
+<p>&quot;:proposed&quot;</p>
+<p>:</p>
+<p>&quot;proposed&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>)</p>
+<p>The second request now fails with ConditionalCheckFailedException, so it never reaches the budget.</p>
+<p>And my &quot;monthly&quot; limit has no month. Approved amounts are added to spent_this_period, and outside the demo reset nothing ever sets it back.</p>
+<p>I found all three by reading the code. I have not reproduced them against the running system or fixed them yet. Transactions here are simulated. In a version with real money, I would fix them before anything else.</p>
+<p>Testing without a model</p>
+<p>Because the decisions around the model are deterministic, the tests run with an in-memory table, stubbed agents and no AWS credentials. The wording of a justification changes from run to run. Whether a proposal should exist does not.</p>
+<p>The code is on</p>
+<p>GitHub</p>
+<p>. The 21 tests run in under a second. Start with</p>
+<p>guardrail.py</p>
+<p>and s</p>
+<p>weep.py</p>
+<p>: both are short, and together they are the whole argument.</p>
+<p>The takeaway</p>
+<p>When people ask how much autonomy to give an agent, I now split the question. Which decisions can be written as an if statement? Write them as an if statement. Give the model the part that really needs language, and be honest about which of your rules live only in the prompt.</p></div>
+<a class="btn" href="https://dev.to/shamnad_shaji/my-agent-can-spend-money-on-paper-it-doesnt-get-to-decide-when-5gf7" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

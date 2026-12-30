@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>UUID v4 vs v7 in Python: Which One Sorts as a Database Key — AllNews Portal</title>
+<meta name="description" content="TL;DR
+A v4 UUID is 122 random bits plus fixed version and variant fields. A v7 starts with a 48-bit millisecond timestamp, so in Python&#x27;s generator every n">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/uuid-v4-vs-v7-in-python-which-one-sorts-as-a-database-key-455db86c.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>UUID v4 vs v7 in Python: Which One Sorts as a Database Key</h1>
+<div class="meta">DEV Community · 2026-12-30 13:51 UTC</div>
+
+<div class="content"><p>TL;DR</p>
+<p>A v4 UUID is 122 random bits plus fixed version and variant fields. A v7 starts with a 48-bit millisecond timestamp, so in Python&#x27;s generator every new v7 sorts after the ones before it, and a v4 almost never does.</p>
+<p>Python 3.14 generates v7 with</p>
+<p>uuid.uuid7()</p>
+<p>; earlier versions raise AttributeError. JavaScript&#x27;s</p>
+<p>crypto.randomUUID()</p>
+<p>makes v4 only.</p>
+<p>Collisions are not why you avoid v4. Index size and exposure decide it: v7 for tables that outgrow memory, v4 or a separate public id when the id is exposed, because a v7 reveals roughly when its row was made.</p>
+<p>A UUIDv4 primary key sends every insert to a random spot in the index. A UUIDv7 key sends it to the end. Both are 128 bits, and how those bits are laid out decides which one behaves as a database key. If you are picking a format for a new table, or inherited a codebase that calls</p>
+<p>uuid4</p>
+<p>everywhere, which version an id holds is one character of its text, and the checks below show which to use and when v4 still wins.</p>
+<p>The problem: random keys scatter your writes</p>
+<p>A random primary key makes the database write to a different place in its index on every insert. A primary key is always an indexed column (in many engines the table itself is stored in key order), so each new v4 lands on an arbitrary page among the existing keys. If that page is full it splits, and if the index is bigger than memory the page may first have to be read from disk. A time-ordered key keeps landing on the right-most page, which stays in cache and fills in order.</p>
+<p>The snippets here ran on Python 3.14.11 and Node v26.15.1. Sample ids are example-run values that change every run, so the nibble and boolean lines are the claims.</p>
+<p>uuid.uuid7()</p>
+<p>exists from Python 3.14 and raises AttributeError on older versions, so check</p>
+<p>python --version</p>
+<p>first; the collision math later is the only Python snippet that runs on an older one. This ruler prints a v4 and a v7 with carets under the positions that matter:</p>
+<p>import</p>
+<p>uuid</p>
+<p># Position map: the version nibble sits at string index 14 and the</p>
+<p># variant at index 19, counting from 0. The ruler and the carets mark</p>
+<p># both, on a v4 and a v7 side by side.</p>
+<p>v4</p>
+<p>=</p>
+<p>str</p>
+<p>(</p>
+<p>uuid</p>
+<p>.</p>
+<p>uuid4</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>v7</p>
+<p>=</p>
+<p>str</p>
+<p>(</p>
+<p>uuid</p>
+<p>.</p>
+<p>uuid7</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>ruler</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>str</p>
+<p>(</p>
+<p>i</p>
+<p>%</p>
+<p>10</p>
+<p>)</p>
+<p>for</p>
+<p>i</p>
+<p>in</p>
+<p>range</p>
+<p>(</p>
+<p>36</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;ruler :&quot;</p>
+<p>,</p>
+<p>ruler</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;v4    :&quot;</p>
+<p>,</p>
+<p>v4</p>
+<p>,</p>
+<p>&quot;(example-run value)&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;        &quot;</p>
+<p>+</p>
+<p>&quot; &quot;</p>
+<p>*</p>
+<p>14</p>
+<p>+</p>
+<p>&quot;^ idx 14: version&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;        &quot;</p>
+<p>+</p>
+<p>&quot; &quot;</p>
+<p>*</p>
+<p>19</p>
+<p>+</p>
+<p>&quot;^ idx 19: variant&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;v7    :&quot;</p>
+<p>,</p>
+<p>v7</p>
+<p>,</p>
+<p>&quot;(example-run value)&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;        &quot;</p>
+<p>+</p>
+<p>&quot; &quot;</p>
+<p>*</p>
+<p>14</p>
+<p>+</p>
+<p>&quot;^ idx 14: version&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;        &quot;</p>
+<p>+</p>
+<p>&quot; &quot;</p>
+<p>*</p>
+<p>19</p>
+<p>+</p>
+<p>&quot;^ idx 19: variant&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;v4[14] == &#x27;4&#x27;:&quot;</p>
+<p>,</p>
+<p>v4</p>
+<p>[</p>
+<p>14</p>
+<p>]</p>
+<p>==</p>
+<p>&quot;4&quot;</p>
+<p>,</p>
+<p>&quot;| v7[14] == &#x27;7&#x27;:&quot;</p>
+<p>,</p>
+<p>v7</p>
+<p>[</p>
+<p>14</p>
+<p>]</p>
+<p>==</p>
+<p>&quot;7&quot;</p>
+<p>)</p>
+<p>ruler : 012345678901234567890123456789012345</p>
+<p>v4    : b32a8927-3979-4fbe-bf5c-e32fc9813e3e (example-run value)</p>
+<p>^ idx 14: version</p>
+<p>^ idx 19: variant</p>
+<p>v7    : 01a2c5af-3afa-76cd-bf02-6ab36683a3c8 (example-run value)</p>
+<p>^ idx 14: version</p>
+<p>^ idx 19: variant</p>
+<p>v4[14] == &#x27;4&#x27;: True | v7[14] == &#x27;7&#x27;: True</p>
+<p>Index 14, counting from 0, holds the version: 4 in a v4, 7 in a v7. Index 19 holds the variant, which is always 8, 9, a or b because the top two of its four bits are fixed. That makes six fixed bits, 4 for the version and 2 for the variant. The other 122 bits of a v4 are random, so nothing in a v4 says when it was made.</p>
+<p>What RFC 9562 puts in the 128 bits</p>
+<p>A v7 puts time first, and</p>
+<p>RFC 9562</p>
+<p>pins down the split. Section 1 says &quot;A UUID is 128 bits long and is intended to guarantee uniqueness across space and time&quot;. Section 5.7 builds v7 by &quot;allocating a Unix timestamp in milliseconds in the most significant 48 bits&quot; and &quot;filling the remaining 74 bits, excluding the required version and variant bits, with random bits for each new UUIDv7 generated&quot;.</p>
+<p>The arithmetic is 128 - 48 - 6 = 74, where 6 is the version and variant bits. As fields:</p>
+<p>unix_ts_ms (48) | ver (4) | rand_a (12) | var (2) | rand_b (62)</p>
+<p>. This snippet slices one v7 along them:</p>
+<p>import</p>
+<p>uuid</p>
+<p># RFC 9562 bit-map, read off a generated v7: the 128 bits are</p>
+<p># unix_ts_ms (48) | ver (4) | rand_a (12) | var (2) | rand_b (62).</p>
+<p># The fixed fields sit at fixed string positions even though the</p>
+<p># random parts change every run.</p>
+<p>v7</p>
+<p>=</p>
+<p>uuid</p>
+<p>.</p>
+<p>uuid7</p>
+<p>(</p>
+<p>)</p>
+<p>s</p>
+<p>=</p>
+<p>str</p>
+<p>(</p>
+<p>v7</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;id                :&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>,</p>
+<p>&quot;(example-run value)&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;unix_ts_ms chars  :&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>[</p>
+<p>0</p>
+<p>:</p>
+<p>8</p>
+<p>]</p>
+<p>+</p>
+<p>&quot;-&quot;</p>
+<p>+</p>
+<p>s</p>
+<p>[</p>
+<p>9</p>
+<p>:</p>
+<p>13</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;(48 bits, changes every ms)&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;version char pos  :&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>[</p>
+<p>14</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;== &#x27;7&#x27;:&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>[</p>
+<p>14</p>
+<p>]</p>
+<p>==</p>
+<p>&quot;7&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;rand_a chars      :&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>[</p>
+<p>15</p>
+<p>:</p>
+<p>18</p>
+<p>]</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;variant char pos  :&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>[</p>
+<p>19</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;in &#x27;89ab&#x27;:&quot;</p>
+<p>,</p>
+<p>s</p>
+<p>[</p>
+<p>19</p>
+<p>]</p>
+<p>in</p>
+<p>&quot;89ab&quot;</p>
+<p>)</p>
+<p>id                : 01a2c5af-3ac7-74ec-b8e1-6691230828e2 (example-run value)</p>
+<p>unix_ts_ms chars  : 01a2c5af-3ac7 (48 bits, changes every ms)</p>
+<p>version char pos  : 7 == &#x27;7&#x27;: True</p>
+<p>rand_a chars      : 4ec</p>
+<p>variant char pos  : b in &#x27;89ab&#x27;: True</p>
+<p>Because the timestamp comes first, ids from different milliseconds sort by time before any random bit is compared.</p>
+<p>Python&#x27;s v7 inserts land at the end of the index</p>
+<p>In Python&#x27;s generator, each new v7 sorts after every v7 before it, and a random v4 almost never does. The</p>
+<p>Python uuid docs</p>
+<p>say</p>
+<p>uuid7</p>
+<p>will &quot;embed a 48-bit timestamp and use a 42-bit counter to guarantee monotonicity within a millisecond&quot;. The counter takes over part of the random fields, and the guarantee belongs to Python&#x27;s generator: not every v7 generator promises order inside a millisecond. This snippet inserts each new id into the sorted list of the ids before it, the way an index insert works, and records whether it landed at the end:</p>
+<p>import</p>
+<p>bisect</p>
+<p>,</p>
+<p>uuid</p>
+<p># The index property, made literal: each new id is inserted into the</p>
+<p># sorted list of the ids before it. A time-ordered id lands at the end;</p>
+<p># a random v4 almost never does.</p>
+<p>v4s</p>
+<p>,</p>
+<p>v7s</p>
+<p>=</p>
+<p>[</p>
+<p>]</p>
+<p>,</p>
+<p>[</p>
+<p>]</p>
+<p>v4_end</p>
+<p>=</p>
+<p>v7_end</p>
+<p>=</p>
+<p>0</p>
+<p>for</p>
+<p>_</p>
+<p>in</p>
+<p>range</p>
+<p>(</p>
+<p>100</p>
+<p>)</p>
+<p>:</p>
+<p>v4</p>
+<p>=</p>
+<p>str</p>
+<p>(</p>
+<p>uuid</p>
+<p>.</p>
+<p>uuid4</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>bisect</p>
+<p>.</p>
+<p>bisect_left</p>
+<p>(</p>
+<p>v4s</p>
+<p>,</p>
+<p>v4</p>
+<p>)</p>
+<p>==</p>
+<p>len</p>
+<p>(</p>
+<p>v4s</p>
+<p>)</p>
+<p>:</p>
+<p>v4_end</p>
+<p>+=</p>
+<p>1</p>
+<p>bisect</p>
+<p>.</p>
+<p>insort</p>
+<p>(</p>
+<p>v4s</p>
+<p>,</p>
+<p>v4</p>
+<p>)</p>
+<p>v7</p>
+<p>=</p>
+<p>str</p>
+<p>(</p>
+<p>uuid</p>
+<p>.</p>
+<p>uuid7</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>bisect</p>
+<p>.</p>
+<p>bisect_left</p>
+<p>(</p>
+<p>v7s</p>
+<p>,</p>
+<p>v7</p>
+<p>)</p>
+<p>==</p>
+<p>len</p>
+<p>(</p>
+<p>v7s</p>
+<p>)</p>
+<p>:</p>
+<p>v7_end</p>
+<p>+=</p>
+<p>1</p>
+<p>bisect</p>
+<p>.</p>
+<p>insort</p>
+<p>(</p>
+<p>v7s</p>
+<p>,</p>
+<p>v7</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;v4 inserts that landed at the end:&quot;</p>
+<p>,</p>
+<p>v4_end</p>
+<p>,</p>
+<p>&quot;of 100&quot;</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;v7 inserts that landed at the end:&quot;</p>
+<p>,</p>
+<p>v7_end</p>
+<p>,</p>
+<p>&quot;of 100&quot;</p>
+<p>)</p>
+<p>v4 inserts that landed at the end: 5 of 100</p>
+<p>v7 inserts that landed at the end: 100 of 100</p>
+<p>Python&#x27;s v7 lands at the end every time</p>
+<p>, because the counter guarantees it, while a random v4 lands there only rarely (an example-run number). That end is the right-most page described above, which stays in cache, and a scattered insert can touch a cold page and force a split. The ordering holds per generator, so several app servers, or clock skew between them, make it approximate. SQL Server sorts its native GUID type by its own byte order, so a v7 will not sort chronologically inside it, and a UUID stored as text takes more index space than the native type. The snippet demonstrates insert position and makes no claim about measured speed.</p>
+<p>Node&#x27;s native</p>
+<p>crypto.randomUUID()</p>
+<p>generates v4 only, which a batch of generated ids confirms:</p>
+<p>import</p>
+<p>crypto</p>
+<p>from</p>
+<p>&quot;node:crypto&quot;</p>
+<p>;</p>
+<p>// JavaScript: the native generator is crypto.randomUUID, and it is v4.</p>
+<p>// A batch of generated ids all shows the same version nibble at index 14.</p>
+<p>const</p>
+<p>ids</p>
+<p>=</p>
+<p>Array</p>
+<p>.</p>
+<p>from</p>
+<p>(</p>
+<p>{</p>
+<p>length</p>
+<p>:</p>
+<p>100</p>
+<p>}</p>
+<p>,</p>
+<p>(</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>crypto</p>
+<p>.</p>
+<p>randomUUID</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>nibbles</p>
+<p>=</p>
+<p>new</p>
+<p>Set</p>
+<p>(</p>
+<p>ids</p>
+<p>.</p>
+<p>map</p>
+<p>(</p>
+<p>(</p>
+<p>u</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>u</p>
+<p>[</p>
+<p>14</p>
+<p>]</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>&quot;example-run id :&quot;</p>
+<p>,</p>
+<p>ids</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>)</p>
+<p>;</p>
+<p>// example-run value, regenerated each run</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>&quot;version nibbles across a batch:&quot;</p>
+<p>,</p>
+<p>[</p>
+<p>.</p>
+<p>.</p>
+<p>.</p>
+<p>nibbles</p>
+<p>]</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;(expect only 4)&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>&quot;all v4:&quot;</p>
+<p>,</p>
+<p>[</p>
+<p>.</p>
+<p>.</p>
+<p>.</p>
+<p>nibbles</p>
+<p>]</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>===</p>
+<p>&quot;4&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>example-run id : efe24763-7cd4-498a-bc02-057953c6afec</p>
+<p>version nibbles across a batch: 4 (expect only 4)</p>
+<p>all v4: true</p>
+<p>For time-ordered ids in Node, use a library that implements v7.</p>
+<p>When v4 is still the right pick</p>
+<p>v4 is the right pick when the index is small enough to stay in memory, and for any id you expose outside your system. An index that fits in memory takes random inserts without trouble, so the variables are its size relative to memory and whether the id is public. The birthday estimate for a v4 uses its 122 random bits:</p>
+<p># v4 collision math, computed not asserted from samples: 122 random</p>
+<p># bits. The birthday estimate for ~50 percent collision odds is</p>
+<p># N ~ sqrt(2 * space * ln 2), about 2^61 ids.</p>
+<p>import</p>
+<p>math</p>
+<p>bits</p>
+<p>=</p>
+<p>122</p>
+<p>space</p>
+<p>=</p>
+<p>2</p>
+<p>**</p>
+<p>bits</p>
+<p># N for p = 0.5: N ~ sqrt(2 * space * ln 2)</p>
+<p>n_half</p>
+<p>=</p>
+<p>math</p>
+<p>.</p>
+<p>isqrt</p>
+<p>(</p>
+<p>int</p>
+<p>(</p>
+<p>2</p>
+<p>*</p>
+<p>space</p>
+<p>*</p>
+<p>math</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>2</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;random bits          :&quot;</p>
+<p>,</p>
+<p>bits</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;ids for ~50% odds    : 2^{math.log2(n_half):.1f}&quot;</p>
+<p>)</p>
+<p># At a billion UUIDs per second, how long is that?</p>
+<p>seconds</p>
+<p>=</p>
+<p>n_half</p>
+<p>/</p>
+<p>1e9</p>
+<p>years</p>
+<p>=</p>
+<p>seconds</p>
+<p>/</p>
+<p>31_557_600</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;at 1e9 ids/s, years  : %.3g&quot;</p>
+<p>%</p>
+<p>years</p>
+<p>)</p>
+<p>random bits          : 122</p>
+<p>ids for ~50% odds    : 2^61.2</p>
+<p>at 1e9 ids/s, years  : 86</p>
+<p>Even odds of a single collision take about 2^61 ids, roughly 86 years of generation at a billion ids per second.</p>
+<p>The case against v7 is its timestamp.</p>
+<p>Anyone holding a v7 id can read roughly when its row was made</p>
+<p>, which leaks account age, order volume and signup bursts if ids appear in URLs or API responses. The decode takes the leading 12 hex characters as milliseconds since the Unix epoch:</p>
+<p>import</p>
+<p>time</p>
+<p>,</p>
+<p>uuid</p>
+<p># The privacy claim, checked: the first 12 hex chars of a v7 are the</p>
+<p># unix millisecond timestamp. Decode them against the clock - printed</p>
+<p># as a boolean only, so no timestamp appears in the output.</p>
+<p>v7</p>
+<p>=</p>
+<p>uuid</p>
+<p>.</p>
+<p>uuid7</p>
+<p>(</p>
+<p>)</p>
+<p>s</p>
+<p>=</p>
+<p>str</p>
+<p>(</p>
+<p>v7</p>
+<p>)</p>
+<p>ms</p>
+<p>=</p>
+<p>int</p>
+<p>(</p>
+<p>s</p>
+<p>[</p>
+<p>0</p>
+<p>:</p>
+<p>8</p>
+<p>]</p>
+<p>+</p>
+<p>s</p>
+<p>[</p>
+<p>9</p>
+<p>:</p>
+<p>13</p>
+<p>]</p>
+<p>,</p>
+<p>16</p>
+<p>)</p>
+<p># the 12 hex chars of unix_ts_ms</p>
+<p>now_ms</p>
+<p>=</p>
+<p>time</p>
+<p>.</p>
+<p>time</p>
+<p>(</p>
+<p>)</p>
+<p>*</p>
+<p>1000</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;within 5 seconds of now:&quot;</p>
+<p>,</p>
+<p>abs</p>
+<p>(</p>
+<p>ms</p>
+<p>-</p>
+<p>now_ms</p>
+<p>)</p>
+<p>&lt;</p>
+<p>5000</p>
+<p>)</p>
+<p>within 5 seconds of now: True</p>
+<p>Anyone can run that decode on a v7 they find in a URL. Ids created in the same millisecond share the whole prefix, and ids created across a millisecond boundary differ in it, so a burst of signups shows up as ids that share a prefix. If that matters, use v4 for the exposed column, or keep v7 internal and give each row a separate random public id.</p>
+<p>Use v7 for new tables that will outgrow memory, or that you read newest-first, since recent rows cluster and those scans touch a small hot region of the index. If you inherited a v4-everywhere codebase, leave it alone and reach for v7 on the next large table.</p>
+<p>Layout decides how an id behaves as a key, so find out which layout your table already has before you pick. In Postgres,</p>
+<p>SELECT substr(id::text, 15, 1), count(*) FROM yourtable GROUP BY 1</p>
+<p>reads index 14 (character 15, since SQL counts from 1). All 4s means v4, all 7s means v7, and a mix means more than one generator writes to the column.</p>
+<p>Try this:</p>
+<p>For a few v4 ids to test with and no Python setup, the</p>
+<p>browser-based UUID generator</p>
+<p>makes them in your browser.</p></div>
+<a class="btn" href="https://dev.to/dan_lumatic/uuid-v4-vs-v7-in-python-which-one-sorts-as-a-database-key-33g8" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

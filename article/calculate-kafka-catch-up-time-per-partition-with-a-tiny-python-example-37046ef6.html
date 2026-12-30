@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Calculate Kafka Catch-Up Time Per Partition (With a Tiny Python Example) — AllNews Portal</title>
+<meta name="description" content="When a Kafka consumer group falls behind, a single lag value can hide very different recovery states.
+Imagine a consumer group is 24,000 records behind. Ho">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/calculate-kafka-catch-up-time-per-partition-with-a-tiny-python-example-37046ef6.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Calculate Kafka Catch-Up Time Per Partition (With a Tiny Python Example)</h1>
+<div class="meta">DEV Community · 2026-12-30 13:49 UTC</div>
+
+<div class="content"><p>When a Kafka consumer group falls behind, a single lag value can hide very different recovery states.</p>
+<p>Imagine a consumer group is 24,000 records behind. How long will it take to catch up?</p>
+<p>The answer depends on two rates:</p>
+<p>How quickly new records arrive.</p>
+<p>How quickly records are successfully processed.</p>
+<p>1. Calculate the Net Drain Rate</p>
+<p>Net drain = Processing rate - Arrival rate</p>
+<p>Estimated catch-up time = Backlog / Net drain</p>
+<p>For example:</p>
+<p>Backlog: 24,000 records</p>
+<p>Arrival rate: 600 records/second</p>
+<p>Processing rate: 800 records/second</p>
+<p>Net drain = 800 - 600 = 200 records/second</p>
+<p>Catch-up time = 24,000 / 200 = 120 seconds</p>
+<p>The backlog would clear in approximately two minutes if the rates remain constant.</p>
+<p>But if processing drops to 600 records/second, the backlog no longer shrinks.</p>
+<p>2. Implement the Calculation in Python</p>
+<p>This example uses Python 3 and requires no dependencies or Kafka cluster.</p>
+<p>from</p>
+<p>math</p>
+<p>import</p>
+<p>inf</p>
+<p>def</p>
+<p>catchup_seconds</p>
+<p>(</p>
+<p>lag</p>
+<p>,</p>
+<p>arrivals_per_s</p>
+<p>,</p>
+<p>processed_per_s</p>
+<p>)</p>
+<p>:</p>
+<p>if</p>
+<p>min</p>
+<p>(</p>
+<p>lag</p>
+<p>,</p>
+<p>arrivals_per_s</p>
+<p>,</p>
+<p>processed_per_s</p>
+<p>)</p>
+<p>&lt;</p>
+<p>0</p>
+<p>:</p>
+<p>raise</p>
+<p>ValueError</p>
+<p>(</p>
+<p>&quot;Counts and rates must be non-negative&quot;</p>
+<p>)</p>
+<p>if</p>
+<p>lag</p>
+<p>==</p>
+<p>0</p>
+<p>:</p>
+<p>return</p>
+<p>0.0</p>
+<p>net</p>
+<p>=</p>
+<p>processed_per_s</p>
+<p>-</p>
+<p>arrivals_per_s</p>
+<p>return</p>
+<p>lag</p>
+<p>/</p>
+<p>net</p>
+<p>if</p>
+<p>net</p>
+<p>&gt;</p>
+<p>0</p>
+<p>else</p>
+<p>inf</p>
+<p>assert</p>
+<p>catchup_seconds</p>
+<p>(</p>
+<p>24_000</p>
+<p>,</p>
+<p>600</p>
+<p>,</p>
+<p>800</p>
+<p>)</p>
+<p>==</p>
+<p>120</p>
+<p>assert</p>
+<p>catchup_seconds</p>
+<p>(</p>
+<p>24_000</p>
+<p>,</p>
+<p>600</p>
+<p>,</p>
+<p>600</p>
+<p>)</p>
+<p>==</p>
+<p>inf</p>
+<p>assert</p>
+<p>catchup_seconds</p>
+<p>(</p>
+<p>24_000</p>
+<p>,</p>
+<p>600</p>
+<p>,</p>
+<p>500</p>
+<p>)</p>
+<p>==</p>
+<p>inf</p>
+<p>assert</p>
+<p>catchup_seconds</p>
+<p>(</p>
+<p>0</p>
+<p>,</p>
+<p>600</p>
+<p>,</p>
+<p>800</p>
+<p>)</p>
+<p>==</p>
+<p>0</p>
+<p>A positive net drain means the backlog is shrinking. A zero or negative net drain means there is no finite catch-up time at the current rates.</p>
+<p>3. Why an Aggregate Can Mislead You</p>
+<p>Suppose a topic has two partitions:</p>
+<p>Partition</p>
+<p>Lag</p>
+<p>Arrivals/s</p>
+<p>Available processing capacity/s</p>
+<p>P0</p>
+<p>24,000</p>
+<p>500</p>
+<p>500</p>
+<p>P1</p>
+<p>0</p>
+<p>100</p>
+<p>300</p>
+<p>P1 has unused processing capacity, but that capacity cannot automatically process records from P0 simply because both belong to the same consumer group.</p>
+<p>Aggregating the capacity incorrectly suggests a two-minute recovery time, while P0 is not draining at all.</p>
+<p>Calculate recovery per partition using observed processing rates:</p>
+<p>partitions</p>
+<p>=</p>
+<p>[</p>
+<p>(</p>
+<p>&quot;P0&quot;</p>
+<p>,</p>
+<p>24_000</p>
+<p>,</p>
+<p>500</p>
+<p>,</p>
+<p>500</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>&quot;P1&quot;</p>
+<p>,</p>
+<p>0</p>
+<p>,</p>
+<p>100</p>
+<p>,</p>
+<p>100</p>
+<p>)</p>
+<p>,</p>
+<p>]</p>
+<p>for</p>
+<p>name</p>
+<p>,</p>
+<p>lag</p>
+<p>,</p>
+<p>incoming</p>
+<p>,</p>
+<p>processed</p>
+<p>in</p>
+<p>partitions</p>
+<p>:</p>
+<p>eta</p>
+<p>=</p>
+<p>catchup_seconds</p>
+<p>(</p>
+<p>lag</p>
+<p>,</p>
+<p>incoming</p>
+<p>,</p>
+<p>processed</p>
+<p>)</p>
+<p>result</p>
+<p>=</p>
+<p>&quot;not draining&quot;</p>
+<p>if</p>
+<p>eta</p>
+<p>==</p>
+<p>inf</p>
+<p>else</p>
+<p>f</p>
+<p>&quot;{eta:.0f}s&quot;</p>
+<p>print</p>
+<p>(</p>
+<p>name</p>
+<p>,</p>
+<p>result</p>
+<p>)</p>
+<p>Expected output:</p>
+<p>P0 not draining</p>
+<p>P1 0s</p>
+<p>A zero backlog does not guarantee future safety if incoming traffic increases. It simply means there is no existing backlog to drain.</p>
+<p>4. Should You Add More Kafka Consumers?</p>
+<p>Not necessarily.</p>
+<p>In a conventional Kafka consumer group, each partition is assigned to one consumer at a time.</p>
+<p>If a topic has four partitions and eight consumers in the same group, some consumers will have no partition assigned.</p>
+<p>Before scaling, inspect:</p>
+<p>Per-partition lag</p>
+<p>Arrival and successful processing rates</p>
+<p>Partition assignments</p>
+<p>Processing errors and retries</p>
+<p>Downstream database or service latency</p>
+<p>5. Verify That Recovery Is Real</p>
+<p>After taking action, check whether lag is consistently declining on the affected partitions.</p>
+<p>An advancing committed offset is not necessarily proof that the downstream business operation succeeded. That depends on the processing and commit strategy.</p>
+<p>Recalculate the recovery estimate as conditions change and verify the actual business outcome.</p>
+<p>Conclusion</p>
+<p>Kafka lag tells you how much work is outstanding. The difference between incoming and processing rates tells you whether that work is being cleared.</p>
+<p>Before scaling consumers, identify which partition is falling behind and understand why.</p>
+<p>Measure first. Intervene safely. Verify recovery.</p>
+<p>Reference:</p>
+<p>Apache Kafka Consumer documentation</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/qavilocareer/calculate-kafka-catch-up-time-per-partition-with-a-tiny-python-example-m0l" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

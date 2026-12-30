@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Modem Citizens: Unleashing Qualcomm&#x27;s Hidden RF Capabilities [video] — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://media.ccc.de/v/40c3-3915-modem-citizens-unleashing-qualcomm-s-hidden-rf-capabilities
+Comments URL:
+https://news.ycombinator.com/item?i">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/modem-citizens-unleashing-qualcomm-s-hidden-rf-capabilities-video-6448e572.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Modem Citizens: Unleashing Qualcomm&#x27;s Hidden RF Capabilities [video]</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 13:42 UTC</div>
+<img class="hero" src="https://static.media.ccc.de/media/congress/2026/3915-7e8525f8-9e64-56ff-ab07-05056bd84abf_preview.jpg" alt="Modem Citizens: Unleashing Qualcomm&#x27;s Hidden RF Capabilities [video]" loading="lazy">
+<div class="content"><p>- 37 min</p>
+<p>- 2026-12-29</p>
+<p>- 732</p>
+<p>- Fahrplan</p>
+<p>Modern smartphones boast support for dozens of 4G and 5G frequency bands. Awesome! Except that supporting a band doesn&#x27;t necessarily mean your phone can use it together with the others. And that&#x27;s often where both speed and reliable connectivity come from.</p>
+<p>I bought a Chinese-market OnePlus 15 to get flagship hardware on a student budget. It had all the right bands on paper, but wasn&#x27;t making particularly good use of European networks. The internet promised a simple fix: change a few lines of XML. Spoiler: it wasn&#x27;t quite that simple.</p>
+<p>What followed was a massive Qualcomm modem rabbit hole: obscure Chinese engineering forums, unexpected development leftovers in firmware, mysterious binary structures, some rather funny discoveries, and plenty of modem crashes...</p>
+<p>With AI as an incredibly capable, but sometimes equally frustrating, companion, I eventually reverse-engineered Qualcomm&#x27;s proprietary &quot;RF Card&quot; configurations and built software to decode, modify, and rebuild them.</p>
+<p>The result so far?</p>
+<p>From spending most of the day on a single 20 MHz LTE carrier to regularly combining 130 MHz of 4G and 5G spectrum. And I&#x27;m now getting close to enabling an entirely new frequency band that my phone was never configured to support.</p>
+<p>Join me for a journey into how modern cellular radios work, how manufacturers configure their capabilities, and how we can get more out of the hardware we already own. The tools will be released as open source, so you can explore your own modem rabbit holes!</p>
+<p>I didn&#x27;t set out to reverse-engineer a Qualcomm modem. I just wanted a nice phone without paying European flagship prices.</p>
+<p>A Chinese-market OnePlus 15 seemed like a pretty good deal. Same powerful chipset, impressive specifications, plenty of supported 4G and 5G bands.</p>
+<p>What could possibly go wrong?</p>
+<p>Well, quite a lot, apparently.</p>
+<p>Modern cellular modems are incredibly flexible, but simply supporting a frequency band is only half the story. Much of their performance comes from carrier aggregation: combining multiple 4G and 5G carriers, through carrier aggregation and dual connectivity, across different frequency bands, RF paths and antennas. And exactly which combinations are supported depends on a surprisingly complicated set of proprietary configurations.</p>
+<p>Interestingly, many of the missing combinations don&#x27;t seem to be deliberately disabled. They simply weren&#x27;t needed for the Chinese market, and apparently nobody bothered to configure them. The hardware may be perfectly capable of much more.</p>
+<p>I started with the usual advice from XDA Developers and various GitHub Gists: change a few XML settings and magically unlock all the missing bands. Except that, while some things improved, the real problem turned out to be several layers deeper.</p>
+<p>One rabbit hole led to another. Qualcomm diagnostic tools, obscure Chinese and Russian engineering communities, development configurations left behind in OnePlus firmware, and proprietary binary structures with thousands of interconnected entries. Some discoveries were rather amusing, like hashes apparently corresponding to the string None, hinting at how the manufacturer&#x27;s tooling was built. Others mostly resulted in spectacular modem crashes.</p>
+<p>And then there&#x27;s AI. It&#x27;s frankly astonishing how much more accessible this kind of research has become. AI helped me find resources in languages I don&#x27;t speak, recognise patterns I would have missed, and develop software I probably wouldn&#x27;t have attempted on my own. But working with it is also an adventure: subtle bugs buried deep in generated code, unexpected limitations, and sometimes rather strange negotiations with safety guardrails while working on my own hardware.</p>
+<p>One particularly useful breakthrough was approaching the binary configurations as a relational database. Instead of writing endless custom Python code to manipulate interconnected structures, I started modelling them in SQLite. Not exactly the obvious choice for reverse-engineering modem firmware, but surprisingly powerful for understanding, validating, and rebuilding it.</p>
+<p>Eventually, all these little pieces started coming together. Work from open-source projects, forum posts from halfway across the world, unusual development tools, AI, and a few of my own ideas turned into software that can decode, modify, and reconstruct Qualcomm RF Card configurations.</p>
+<p>I&#x27;ve now managed to add previously unavailable carrier aggregation combinations, going from one or two simultaneous carriers to four in testing, with real improvements in connectivity on European networks. I&#x27;m exploring even more ambitious modifications, including enabling bands that my particular phone model was never officially configured to support.</p>
+<p>In this talk, I&#x27;ll take you through the architecture of modern cellular radios and the journey of figuring out how their proprietary configurations actually work. We&#x27;ll look at the discoveries that made the difference, the techniques that helped piece everything together, and the resulting software in action.</p>
+<p>The tooling will be released as open source alongside the talk, so others can start experimenting, extend support to more devices, and hopefully discover things I haven&#x27;t even thought of yet.</p>
+<p>This isn&#x27;t a talk about exploiting modem security or gaining access to locked devices. It&#x27;s about understanding how incredibly capable our everyday hardware has become, how manufacturers put it all together, and what becomes possible once we can understand and modify those configurations ourselves.</p>
+<p>Licensed to the public under http://creativecommons.org/licenses/by/4.0</p>
+<p>Download</p>
+<p>These files contain multiple languages.</p>
+<p>This Talk was translated into multiple languages. The files available for download contain all languages as separate audio-tracks. Most desktop video players allow you to choose between them.</p>
+<p>Please look for &quot;audio tracks&quot; in your desktop video player.</p></div>
+<a class="btn" href="https://media.ccc.de/v/40c3-3915-modem-citizens-unleashing-qualcomm-s-hidden-rf-capabilities" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Running an agent on a Mac and two VPS? One inventory script tells you what is missing — AllNews Portal</title>
+<meta name="description" content="If your AI agents run on one laptop and two Linux boxes, the first question is not which model to buy. It is: does every machine have the same tools, keys ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/running-an-agent-on-a-mac-and-two-vps-one-inventory-script-tells-you-what-is-mis-fc301e35.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Running an agent on a Mac and two VPS? One inventory script tells you what is missing</h1>
+<div class="meta">DEV Community · 2026-12-30 13:51 UTC</div>
+
+<div class="content"><p>If your AI agents run on one laptop and two Linux boxes, the first question is not which model to buy. It is: does every machine have the same tools, keys and permissions? Today I ran the check across my own fleet — a Mac over SSH, and two Debian-family VDS/VPS nodes — and found three gaps in about ten minutes of commands.</p>
+<p>The problem</p>
+<p>A mixed fleet fails in boring ways: one node lacks curl, another has an old Node, a third has no firewall rule for the agent&#x27;s port. Agents then &quot;hang&quot; or silently degrade, and the logs look like model errors. Fixing it means diffing environments by hand. Instead, write down each node&#x27;s identity and tool versions once, then re-run the same line everywhere.</p>
+<p>What I actually ran today</p>
+<p>Inventory each node.</p>
+<p>On every machine, one line writes a fingerprint file:</p>
+<p>(uname -sr; lsb_release -ds 2&gt;/dev/null || cat /etc/os-release | head -2; \</p>
+<p>node -v 2&gt;/dev/null; npm -v 2&gt;/dev/null; curl --version | head -1) &gt; ~/node-fingerprint.txt</p>
+<p>Pull them together.</p>
+<p>From the control box: for h in mac vps1 vps2; do ssh $h &#x27;cat ~/node-fingerprint.txt&#x27;; done. If one block is shorter than the others, that node is missing a component.</p>
+<p>Prove the link path before wiring agents.</p>
+<p>An SSH alias that resolves on paper is not proof. Run ssh -o BatchMode=yes vps2 &#x27;echo ok&#x27;; if it prompts for anything, the automation will fail at 3am.</p>
+<p>Check disk before scheduling anything.</p>
+<p>Indexers and writers must stop when root filesystem usage hits the gate (85% on my rule). df -h / on each node — this morning it read 87% on mine, so I moved heavy indexing jobs to another node instead of fighting the clock.</p>
+<p>What it caught</p>
+<p>The gap list was concrete: one node had no current LTS Node even though the desktop driver requires it; the mesh key existed only on the Mac; and one service listened on a loopback port nobody documented. Each fix was one command: install the runtime via the package manager, copy the key with restricted permissions, add the port to the allowlist or close it.</p>
+<p>The rule that matters</p>
+<p>Do not let agents discover differences at runtime. Keep a small fingerprint script, run it after any change, and treat &quot;not in the output&quot; as a real failure — the same way you would treat a dead health endpoint.</p>
+<p>If you want this wired up for you — Mac, Linux VDS and VPS nodes behind a zero-trust mesh, with the inventory, watchdog and access gates already configured — the setup services are listed on</p>
+<p>vds.computer</p>
+<p>, including a one-command auto-setup path and a form to describe your stack.</p></div>
+<a class="btn" href="https://dev.to/coreintentdev/running-an-agent-on-a-mac-and-two-vps-one-inventory-script-tells-you-what-is-missing-2b0l" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

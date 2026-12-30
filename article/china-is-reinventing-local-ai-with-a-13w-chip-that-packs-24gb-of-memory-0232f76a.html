@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>China Is Reinventing Local AI with a 13W Chip That Packs 24GB of Memory — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://sff-index.com/en/news/houmo-m50-lq50-local-ai-accelerator
+Comments URL:
+https://news.ycombinator.com/item?id=51118804
+Points: 1
+# Comm">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/china-is-reinventing-local-ai-with-a-13w-chip-that-packs-24gb-of-memory-0232f76a.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>China Is Reinventing Local AI with a 13W Chip That Packs 24GB of Memory</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 13:44 UTC</div>
+<img class="hero" src="https://sff-index.com/api/og/news/en/houmo-m50-lq50-local-ai-accelerator?v=2026-12-29-2" alt="China Is Reinventing Local AI with a 13W Chip That Packs 24GB of Memory" loading="lazy">
+<div class="content"><p>Imagine installing an AI accelerator with the same memory capacity as an NVIDIA GeForce RTX 4090 into the M.2 slot of a mini PC, without requiring a massive cooling system or a dedicated high-wattage power supply.</p>
+<p>That is the proposition behind the LQ50 from Chinese semiconductor company Houmo AI. Measuring just 80 × 22 mm, the accelerator resembles a conventional NVMe SSD but houses a dedicated AI processor and 24 GB of onboard memory.</p>
+<p>At its heart is the MOMAGIC M50, officially introduced on July 25, 2025. While the processor itself is not a new announcement, its growing adoption in commercial AI computers throughout 2026 makes it increasingly relevant to the compact PC market.</p>
+<p>The interesting question is whether this architecture can make local AI inference practical without the cost, physical size and power requirements of conventional desktop graphics cards.</p>
+<p>Compute-in-memory: Rethinking how AI processors work</p>
+<p>One of the biggest obstacles in running large language models locally is the movement of data between memory and processing units.</p>
+<p>A 70-billion-parameter model quantized to four bits requires approximately 35 GB just to store its weights, before accounting for quantization metadata, context memory and runtime overhead.</p>
+<p>Even if a system has enough RAM to load a model, its performance can be severely restricted by how quickly the processor can access that memory.</p>
+<p>Houmo approaches this problem through a technology known as compute-in-memory (CIM).</p>
+<p>Its second-generation architecture integrates certain mathematical operations into SRAM-based memory circuits, allowing model weights to be loaded while matrix calculations are taking place.</p>
+<p>By reducing unnecessary data movement, the architecture aims to improve energy efficiency and make specialized AI inference possible in smaller devices.</p>
+<p>External LPDDR5 or LPDDR5X memory is still required to store large models, however, and memory bandwidth remains a significant limitation.</p>
+<p>24 GB of memory does not make it an RTX 4090</p>
+<p>Although the LQ50 matches the RTX 4090&#x27;s memory capacity, the two products operate in dramatically different performance and power categories.</p>
+<p>The following comparison illustrates why memory capacity alone is insufficient when evaluating local AI hardware.</p>
+<p>The RTX 4090 offers approximately 6.6 times the memory bandwidth of a single M50, while the RTX 5090 increases that advantage to nearly 12 times.</p>
+<p>Houmo&#x27;s advantage is its compact footprint and low advertised power consumption. A complete 13 W accelerator fits into a space where installing a traditional desktop graphics card would be impossible.</p>
+<p>Its PCIe 4.0 ×4 interface also means mini PC manufacturers could potentially integrate dedicated AI acceleration without significantly increasing chassis size, provided motherboard power delivery, cooling and software compatibility are addressed.</p>
+<p>The price is less exciting. Firefly&#x27;s storefronts display prices between $1,199 and $1,299 for the 24 GB accelerator alone. At that price, Houmo will need to demonstrate compelling inference efficiency and software support to justify the investment.</p>
+<p>Lenovo&#x27;s P7 brings 80 GB of memory into a pocket-sized AI computer</p>
+<p>The M50 is already finding its way into commercial products.</p>
+<p>Chinese manufacturer Great Wall introduced its N90 Pro AI laptop in May 2026, incorporating Houmo&#x27;s processor and advertising support for offline 35-billion-parameter models.</p>
+<p>Perhaps more interesting for compact computing enthusiasts is the Lenovo AI Host P7, which recently became available in China.</p>
+<p>The P7 combines a CIX P1 ARM processor with a Houmo M50 accelerator. Its total memory capacity reaches 80 GB, distributed across two separate components:</p>
+<p>• 32 GB associated with the main processor.</p>
+<p>• 48 GB dedicated to the M50 accelerator.</p>
+<p>Lenovo advertises support for mixture-of-experts models containing up to 125 billion parameters, a 1 TB SSD and a 30 W TDP.</p>
+<p>Notebookcheck reported Chinese pricing of 17,999 yuan on December 17, 2026, equivalent to approximately $2,684 at the time.</p>
+<p>That puts the P7 into the price territory of high-memory AI workstations, despite its remarkably compact dimensions.</p>
+<p>There is an important architectural distinction, however. Its 80 GB of memory is not a single unified memory pool. Only 48 GB is directly attached to the M50 at its native memory bandwidth.</p>
+<p>Houmo&#x27;s own developer documentation lists a 24 GB M50 configuration as sufficient for Qwen3.8-27B, but specifies two 48 GB accelerators for its tested build of Qwen3.8-Flash-Next.</p>
+<p>Lenovo may be using different quantization and model distribution techniques to overcome that limitation. Exactly how those optimizations affect performance requires independent testing.</p>
+<p>The $2,099 Tiiny Pocket reveals what 120B inference actually looks like</p>
+<p>The Tiiny AI Pocket Lab adopts a similar hardware approach, offering 80 GB of total memory in a device weighing approximately 305 grams.</p>
+<p>Its dedicated accelerator delivers 160 INT8 TOPS and has access to 48 GB of memory, with another 32 GB allocated to the host processor. The complete system carries an advertised 30 W TDP.</p>
+<p>Tiiny currently lists the device at $2,099 before sales tax, with orders restricted to eligible addresses in the contiguous United States.</p>
+<p>Unlike many AI hardware announcements, Tiiny publishes detailed performance reports covering both prompt processing and text generation.</p>
+<p>One of its most interesting benchmarks uses OpenAI&#x27;s GPT-OSS 120B, an open-weight mixture-of-experts model containing approximately 117 billion parameters.</p>
+<p>Only 5.1 billion parameters are active for each token, reducing the computational workload considerably. The entire model&#x27;s weights must nevertheless remain accessible.</p>
+<p>Tiiny reports memory utilization of approximately 46.07 GB on the dedicated NPU and 19.4 GB on the host processor during its tests.</p>
+<p>With short coding prompts, the results are surprisingly usable.</p>
+<p>The hidden problem: Waiting nine minutes for the first token</p>
+<p>Tiiny&#x27;s published GPT-OSS 120B coding benchmarks reveal a considerable performance drop as the context grows.</p>
+<p>The difference is substantial. At roughly 1,000 input tokens, the machine begins generating an answer in less than three seconds. At approximately 105,000 input tokens, users wait almost nine minutes before the response begins.</p>
+<p>Even the move from 3,847 to 61,565 input tokens raises the first-token delay from 9.06 seconds to 234.35 seconds (3 minutes 54 seconds), approximately 26 times longer. Generation speed simultaneously falls from 15 to 5.8 tokens per second. At the longest tested prompt, generation speed drops by more than 76% compared with the shortest prompt, to just 3.9 tokens per second.</p>
+<p>This is particularly relevant for developers interested in autonomous coding agents. A large software repository, conversation history, system instructions and repeated tool calls can quickly build up tens of thousands of tokens.</p>
+<p>Manufacturers frequently advertise generation speed, but time to first token can have an even greater impact on productivity when handling large contexts.</p>
+<p>Prompt caching may reduce the cost of repeated context processing, but it cannot eliminate every long-context workload.</p>
+<p>Being capable of loading a 120B model and being capable of running it at productive speeds are two very different things.</p>
+<p>Xiaomi is attacking the memory bandwidth problem from another direction</p>
+<p>Houmo is not the only Chinese company developing alternatives to traditional GPU-based AI computing.</p>
+<p>In August 2026, Xiaomi unveiled its AI Cube, an engineering prototype combining three proprietary processors:</p>
+<p>• XRING O3 main SoC.</p>
+<p>• XRING O100 high-bandwidth AI accelerator.</p>
+<p>• XRING D100 AI processor originally aimed at intelligent driving applications.</p>
+<p>The most impressive specification is the O100&#x27;s advertised memory bandwidth of 1.22 TB/s, confirmed in Xiaomi&#x27;s third-quarter financial report.</p>
+<p>That is nearly eight times the bandwidth of a single Houmo M50 and approximately 21% higher than the RTX 4090&#x27;s published memory bandwidth.</p>
+<p>Xiaomi demonstrated an architecture capable of operating two local language models, one with 3 billion parameters for simpler requests and another with 120 billion parameters for more demanding reasoning tasks.</p>
+<p>The ability to intelligently distribute workloads between smaller and larger models could become a particularly attractive feature for future local AI computers.</p>
+<p>The AI Cube remains a prototype, with commercial pricing, independent performance benchmarks and retail availability still unknown.</p>
+<p>Should NVIDIA be worried?</p>
+<p>Chinese semiconductor companies are demonstrating that dedicated AI inference hardware does not necessarily need to follow the traditional graphics card model.</p>
+<p>But NVIDIA&#x27;s greatest competitive advantage extends well beyond its hardware specifications.</p>
+<p>The CUDA ecosystem, broad model compatibility, developer libraries and established applications such as llama.cpp make NVIDIA GPUs extremely flexible.</p>
+<p>Specialized accelerators generally require additional model conversion, compilation or software optimization. Buyers may have to wait for newly released models to become compatible with their hardware.</p>
+<p>Houmo&#x27;s developer platform and Tiiny&#x27;s model store are steps toward addressing that problem, but their flexibility still needs to be demonstrated against mature GPU software ecosystems.</p>
+<p>For consumers who also want gaming, 3D rendering, model training or unrestricted experimentation with different AI frameworks, a conventional graphics card remains considerably more versatile.</p>
+<p>Could dedicated AI accelerators become standard in mini PCs?</p>
+<p>The most promising market for Houmo&#x27;s technology may be somewhere between desktop computers and home servers.</p>
+<p>Imagine a compact AI appliance running continuously alongside a home NAS, performing document analysis, managing connected devices, monitoring information sources and executing automated workflows without relying on cloud subscriptions.</p>
+<p>For those background workloads, maximum token generation speed may be less important than power consumption, memory capacity and reliable operation.</p>
+<p>A future mini PC could combine an AMD or Intel processor for general computing with a dedicated 24 GB or 48 GB AI accelerator occupying an M.2 expansion slot.</p>
+<p>For manufacturers including GMKtec, MINISFORUM, Beelink and GEEKOM, dedicated AI modules could represent an interesting alternative to increasingly expensive high-capacity unified-memory configurations.</p>
+<p>Houmo&#x27;s M50 has not demonstrated that it can replace NVIDIA&#x27;s flagship graphics cards. What it has demonstrated is that local AI inference can take a radically different hardware form.</p>
+<p>If memory bandwidth improves, prices become more competitive and software support matures, dedicated AI accelerators could become as important to future mini PCs as their CPU and integrated graphics.</p></div>
+<a class="btn" href="https://sff-index.com/en/news/houmo-m50-lq50-local-ai-accelerator" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>

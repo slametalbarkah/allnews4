@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Why Lossy Log Trimmers Failed 9/10 Agent Questions (and How Lossless Context Folding Hit 10/10) — AllNews Portal</title>
+<meta name="description" content="When you look at an AI coding agent&#x27;s API bill over a 30-turn debugging session, most of the cost is not the assistant&#x27;s replies. Roughly 90% of billed tok">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/why-lossy-log-trimmers-failed-9-10-agent-questions-and-how-lossless-context-fold-138d2a23.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Why Lossy Log Trimmers Failed 9/10 Agent Questions (and How Lossless Context Folding Hit 10/10)</h1>
+<div class="meta">DEV Community · 2026-12-30 13:50 UTC</div>
+
+<div class="content"><p>When you look at an AI coding agent&#x27;s API bill over a 30-turn debugging session, most of the cost is not the assistant&#x27;s replies. Roughly 90% of billed tokens are accumulated input history replayed on every turn: logs, diffs, JSON dumps, and test output sitting in context long after the first question.</p>
+<p>A wave of token-saving tools has tried to shrink that input by filtering or trimming it at ingress. They routinely advertise 90% to 99% token cuts. The catch is that a percentage cut without an accuracy score is incomplete: a filter that keeps only</p>
+<p>ERROR</p>
+<p>lines will report a 94% reduction and still fail the moment you ask a follow-up question about a non-error line.</p>
+<p>I built</p>
+<p>Unbloat</p>
+<p>(MIT, Python 3.10+, zero required dependencies) to take the opposite trade: fold bulky payloads into a short, line-indexed digest locally, keep 100% of the original UTF-8 bytes in a local vault, and let the agent pull back any exact line range on demand.</p>
+<p>To test whether lossless folding actually beats lossy trimming when follow-up questions arrive, I wrote a deterministic head-to-head benchmark (Study 7) that anyone can rerun in seconds.</p>
+<p>The Benchmark Setup (Study 7)</p>
+<p>The corpus contains five payloads an agent actually receives during real engineering work:</p>
+<p>service.log</p>
+<p>(420 lines, 10,513 tokens)</p>
+<p>billing_engine.py</p>
+<p>(153 lines, 2,312 tokens)</p>
+<p>cluster_manifest.json</p>
+<p>(300 records, 10,809 tokens)</p>
+<p>pytest_output.txt</p>
+<p>(246 lines, 3,173 tokens)</p>
+<p>auth_verify.patch</p>
+<p>(243 lines, 4,086 tokens)</p>
+<p>Total raw payload:</p>
+<p>30,893 tokens</p>
+<p>.</p>
+<p>Each payload gets two questions (10 total):</p>
+<p>Q1</p>
+<p>: the primary incident or failure question.</p>
+<p>Q2</p>
+<p>: a follow-up question about a different, non-obvious line in the same payload (for example, a cache metric, a</p>
+<p>&quot;replicas&quot;: 5</p>
+<p>outlier in JSON, or a guard line inside a diff hunk).</p>
+<p>Every arm receives the same first pass billed once. Every retrieval round-trip (</p>
+<p>unfold</p>
+<p>or</p>
+<p>search</p>
+<p>) is billed honestly at</p>
+<p>24 tokens plus the exact returned slice</p>
+<p>. An arm&#x27;s retrieval step sees only the question text and its own artifact, never the grader&#x27;s needle.</p>
+<p>The Results</p>
+<p>Arm (models the mechanism below)</p>
+<p>Tokens</p>
+<p>Cut vs Raw</p>
+<p>Questions Answered</p>
+<p>Tokens / Correct Answer</p>
+<p>Raw full payload (control)</p>
+<p>30,893</p>
+<p>0.0%</p>
+<p>10/10 (100%)</p>
+<p>3,089</p>
+<p>caveman_trim</p>
+<p>(keyword-overlap line trimming)</p>
+<p>2,162</p>
+<p>-93.0%</p>
+<p>1/10 (10%)</p>
+<p>2,162</p>
+<p>rtk_filter</p>
+<p>(error/assert lines + head/tail)</p>
+<p>1,738</p>
+<p>-94.4%</p>
+<p>6/10 (60%)</p>
+<p>290</p>
+<p>context_offload</p>
+<p>(local store + query top-k grep)</p>
+<p>844</p>
+<p>-97.3%</p>
+<p>3/10 (30%)</p>
+<p>281</p>
+<p>unbloat_fold</p>
+<p>(lossless digest + unfold/search)</p>
+<p>3,837</p>
+<p>-87.6%</p>
+<p>10/10 (100%)</p>
+<p>384</p>
+<p>Per-Payload Breakdown (tokens / answered)</p>
+<p>service.log</p>
+<p>: Raw</p>
+<p>10,513 (2/2)</p>
+<p>|</p>
+<p>caveman_trim</p>
+<p>1,512 (0/2)</p>
+<p>|</p>
+<p>rtk_filter</p>
+<p>276 (1/2)</p>
+<p>|</p>
+<p>context_offload</p>
+<p>239 (1/2)</p>
+<p>|</p>
+<p>Unbloat</p>
+<p>835 (2/2)</p>
+<p>billing_engine.py</p>
+<p>: Raw</p>
+<p>2,312 (2/2)</p>
+<p>|</p>
+<p>caveman_trim</p>
+<p>130 (1/2)</p>
+<p>|</p>
+<p>rtk_filter</p>
+<p>112 (2/2)</p>
+<p>|</p>
+<p>context_offload</p>
+<p>113 (1/2)</p>
+<p>|</p>
+<p>Unbloat</p>
+<p>393 (2/2)</p>
+<p>cluster_manifest.json</p>
+<p>: Raw</p>
+<p>10,809 (2/2)</p>
+<p>|</p>
+<p>caveman_trim</p>
+<p>90 (0/2)</p>
+<p>|</p>
+<p>rtk_filter</p>
+<p>1,068 (0/2)</p>
+<p>|</p>
+<p>context_offload</p>
+<p>284 (0/2)</p>
+<p>|</p>
+<p>Unbloat</p>
+<p>1,589 (2/2)</p>
+<p>pytest_output.txt</p>
+<p>: Raw</p>
+<p>3,173 (2/2)</p>
+<p>|</p>
+<p>caveman_trim</p>
+<p>187 (0/2)</p>
+<p>|</p>
+<p>rtk_filter</p>
+<p>139 (2/2)</p>
+<p>|</p>
+<p>context_offload</p>
+<p>99 (0/2)</p>
+<p>|</p>
+<p>Unbloat</p>
+<p>179 (2/2)</p>
+<p>auth_verify.patch</p>
+<p>: Raw</p>
+<p>4,086 (2/2)</p>
+<p>|</p>
+<p>caveman_trim</p>
+<p>243 (0/2)</p>
+<p>|</p>
+<p>rtk_filter</p>
+<p>143 (1/2)</p>
+<p>|</p>
+<p>context_offload</p>
+<p>109 (1/2)</p>
+<p>|</p>
+<p>Unbloat</p>
+<p>841 (2/2)</p>
+<p>Reading These Numbers Honestly</p>
+<p>A few important caveats so you can judge the trade-offs fairly:</p>
+<p>Arms 2 to 4 are re-implementations of documented mechanisms, not vendor binaries.</p>
+<p>The full script is in</p>
+<p>benchmarks/study7_ingress_headtohead.py</p>
+<p>so you can inspect or challenge any arm.</p>
+<p>Error filters are genuinely better on single-pass error payloads.</p>
+<p>rtk_filter</p>
+<p>beat Unbloat on</p>
+<p>service.log</p>
+<p>(276 vs 835 tokens) and</p>
+<p>pytest_output.txt</p>
+<p>(139 vs 179 tokens), and spent fewer tokens per answer it did get (290 vs 384). If your workflow is strictly &quot;which test failed?&quot; with no follow-up, an error filter wins outright.</p>
+<p>The gap is the follow-up question.</p>
+<p>Once Q2 asks about a non-error line (a config outlier, a diff guard, a warning before the crash), lossy arms drop to 1/10, 3/10, and 6/10 because the line was deleted or lacked a structural map to locate it. Unbloat trades roughly 2x the tokens of the cheapest filter to keep all 10/10 answers reachable.</p>
+<p>How Lossless Folding Works</p>
+<p>Instead of deleting lines, Unbloat parses the structure of each payload type (logs, stack traces, unified diffs, test reports, JSON/JSONL, CSV/TSV, source code) and emits a compact, line-anchored digest:</p>
+<p>Every original UTF-8 byte stays on disk in your local</p>
+<p>.unbloat/</p>
+<p>vault (no network calls, no telemetry, built-in secret redaction on digests). When the agent needs the exact text around</p>
+<p>[L194]</p>
+<p>, it calls</p>
+<p>unbloat_unfold(slot_id, 190, 200)</p>
+<p>and gets those verbatim lines back.</p>
+<p>Unbloat also includes a</p>
+<p>5-minute prompt-cache scheduler</p>
+<p>(</p>
+<p>unbloat budget</p>
+<p>/</p>
+<p>unbloat checkpoint</p>
+<p>). Compacting early conversation turns while Anthropic&#x27;s or OpenAI&#x27;s 5-minute prompt cache is still hot mutates the cached prefix and throws away a 75% to 90% cached-input discount. The scheduler calculates the break-even turn horizon before recommending a rewrite.</p>
+<p>Try It or Reproduce Study 7 Yourself</p>
+<p>Everything runs locally with zero required dependencies:</p>
+<p>pip install unbloat</p>
+<p># Wire Unbloat MCP into Cursor, Claude Code, Codex, Windsurf, Antigravity, or OpenCode</p>
+<p># (dry-run by default; pass --apply to merge safely with a .bak backup)</p>
+<p>unbloat setup --client cursor --apply</p>
+<p># Verify runtime, vault, and client configs (100% read-only)</p>
+<p>unbloat doctor</p>
+<p># Audit your own local session logs offline to see where tokens went</p>
+<p>unbloat audit</p>
+<p>To reproduce Study 7 byte-for-byte:</p>
+<p>git clone https://github.com/GaryChen21/unbloat.git</p>
+<p>cd</p>
+<p>unbloat</p>
+<p>python benchmarks/study7_ingress_headtohead.py</p>
+<p>git diff --stat benchmarks/results/study7_ingress_headtohead.json</p>
+<p>If you have thoughts on the benchmark design or want to test another ingress strategy against the same 10 questions, PRs and critiques are welcome on GitHub:</p>
+<p>https://github.com/GaryChen21/unbloat</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/garychen21/why-lossy-log-trimmers-failed-910-agent-questions-and-how-lossless-context-folding-hit-1010-96c" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 13:56 UTC · 19,498 articles in database</footer>
+</body>
+</html>
