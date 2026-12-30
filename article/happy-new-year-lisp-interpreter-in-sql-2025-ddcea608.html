@@ -1,0 +1,2782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Happy New Year: Lisp Interpreter in SQL (2025) — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://explainextended.com/2025/12/31/happy-new-year-17/
+Comments URL:
+https://news.ycombinator.com/item?id=51114742
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/happy-new-year-lisp-interpreter-in-sql-2025-ddcea608.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Happy New Year: Lisp Interpreter in SQL (2025)</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 05:17 UTC</div>
+<img class="hero" src="https://explainextended.com/wp-content/uploads/2025/12/brestovets.png" alt="Happy New Year: Lisp Interpreter in SQL (2025)" loading="lazy">
+<div class="content"><p>Happy New Year: Lisp interpreter in SQL</p>
+<p>This year, I&#x27;ll be implementing a Lisp interpreter in SQL.</p>
+<p>Now, what&#x27;s Lisp, and why would I want to do that? Well, let me tell you a little story about that.</p>
+<p>Several decades ago, I got a New Year&#x27;s present from my roommate&#x27;s girlfriend. It was a book. She got it at a used bookstore in the UK. She wasn&#x27;t sure what to get me, so she turned for advice to the store clerk. He asked her what kind of person I was, and she aptly described me as &quot;a guy who loves math and mutters to himself&quot;. The clerk, without batting an eyelash, handed her a book with a yellow bird on its cover and told her I would like it.</p>
+<p>He turned out to be right. I did like the book. It was written by Raymond M. Smullyan, and its title was &quot;To Mock a Mockingbird&quot;.</p>
+<p>By that time, I was already familiar with the author. I had read his books before. They were collections of logic puzzles, set in the now-popular Knights-and-Knaves world of his own invention. &quot;To Mock a Mockingbird&quot;, at first glance, was the same. Its first two chapters were collections of logic puzzles as well. The puzzles weren&#x27;t too easy, nor were they too hard. Each of them would make you flex your brain just the right amount. Back then, I used to commute a lot every day, and these puzzles turned out to be perfect time killers during long commutes. It took me something like two weeks to get through the first two chapters.</p>
+<p>The third chapter, as is typical for the genre, started with a preface explaining the setup. Instead of knights and knaves, this chapter had a forest inhabited by magic birds. The birds are programmed to call out each other&#x27;s names. When, say, a finch hears &quot;parrot&quot;, it would (always) respond with &quot;jay&quot;. When a parrot would hear &quot;jay&quot;, it would say &quot;crane&quot;, and so on, and so forth. All the birds have to say something when they hear another bird&#x27;s name. This chain never stops.</p>
+<p>The very first puzzle introduced a couple of conditions (which didn&#x27;t look like much), and asked to prove some facts about the birds.</p>
+<p>At first, I thought it would be the same old, same old. It wasn&#x27;t. I couldn&#x27;t solve it. Not in five minutes, not in an hour, not in a day.</p>
+<p>I lost sleep for a week.</p>
+<p>I had been reading a lot of math puzzle books, so I sort of knew there were math concepts behind the fantasy setup. It was obviously some kind of logic. I was pretty good with regular, first-order logic. It was easy. There&#x27;s data: numbers and facts. There are functions, or formulas, which operate on the data. The two never mix. You can add two numbers together, or you can combine two theorems to prove a new one. But you can&#x27;t &quot;subtract&quot; the Pythagorean theorem from the law of the excluded middle, or &quot;multiply&quot; Bézout&#x27;s lemma by two; it doesn&#x27;t make sense. You know exactly what&#x27;s what.</p>
+<p>With those damned birds, all the bets were off. If it&#x27;s logic, are the birds data or functions in that logic? Remember the finch. It hears &quot;parrot&quot;, it says &quot;jay&quot;. It maps one to the other. When something maps things to things, it&#x27;s a function, so &quot;parrot&quot; and &quot;jay&quot; must be data. Ok, parrots are data. But at the same time, the parrot maps &quot;jay&quot; to &quot;crane&quot;, so the parrot is a function. So now the birds are functions? And the data? Should we put their name in quotes when they&#x27;re data? Double quotes when they&#x27;re a function again? It never stops. You think you&#x27;ve put your finger on it, and then it eludes you again.</p>
+<p>It wasn&#x27;t just that I couldn&#x27;t find the solution; I didn&#x27;t even know where to start looking. I spent (I believe) two months of my life pondering this problem. And then, in a surge of inspiration, I just saw the solution, clear as day. I still remember where I was at that moment.</p>
+<p>The book had promised that the solution would be &quot;extremely ingenious&quot;. It was. To this day, the fact that I found it without looking it up fills me with pride. I won&#x27;t spoil it for you. I&#x27;ll leave finding the book and going through the same experience as an exercise for the curious reader.</p>
+<p>That exact feeling came back to me several times after that.</p>
+<p>I had that feeling when I started learning programming and came across the concept of first-class functions. Store functions as if they were data? Call a variable as if it were a function? What a weird idea at first! And what a brilliant one, when you start thinking about it.</p>
+<p>I had it again when I came across what turned out to be the theory behind the bird puzzles: the lambda calculus and its evil twin, the combinatory logic. It takes the idea of combining data and functions to the extreme: There&#x27;s no data at all, only functions. There&#x27;s no starting point, nor the stopping one; it&#x27;s the functions all the way down. And yet, if you&#x27;re clever enough, you can build arithmetic, algebra, and programming languages using only these functions that have no beginning and no end.</p>
+<p>And then I had it again, almost as a déjà vu, when I first came across Lisp.</p>
+<p>What is Lisp?</p>
+<p>Lisp is a really old programming language (or, rather, a family of languages). It was invented by John McCarthy in 1958. Some would even say it was &quot;discovered&quot; rather than invented. It wasn&#x27;t even supposed to be a programming language. It was a clever way to describe computations.</p>
+<p>Back then, people would describe computer languages in terms of Turing machines. A Turing machine is a set of rules, telling the computer how to move from one state to another, depending on what&#x27;s in memory and CPU registers. It&#x27;s powerful, but really tedious. McCarthy didn&#x27;t like it, so he invented a notation of his own, called S-expressions. A typical S-expression looks like this:</p>
+<p>((defn factorial [n]</p>
+<p>(reduce * (range 1 (inc n)))) 5)</p>
+<p>This expression is a set of nested lists, each list defined by a pair of parentheses: ( ). All dialects of Lisp look like someone dropped a bucket of parens. Lists and symbols within these lists can denote either data or computations on data. Computations serve to simplify, or shrink, the expressions. E.g. (+ 1 2) can be simplified to 3, and (reduce * (1 2 3 4 5)) could be simplified to 120. How exactly it&#x27;s done is left up to the language designer. Thinking of language design in terms of &quot;how do I go from (+ 1 2) to 3?&quot; was supposed to be much easier than in terms of manipulating, saving, and restoring register states.</p>
+<p>McCarthy wanted to prove that S-expressions were easier than Turing machines. To this end, he wrote an algorithm to &quot;evaluate&quot; every S-expression and simplify it to the bare minimum. Such an algorithm is called a &quot;universal function&quot;. Of course, he described this algorithm in what he thought was the best way to describe any algorithm: using S-expressions. McCarthy called his algorithm &quot;eval&quot;. As expected, it came out very neat and concise. This algorithm was only intended for publication. In McCarthy&#x27;s own words:</p>
+<p>Another way to show that LISP was neater than Turing machines was to write a universal LISP function and show that it is briefer and more comprehensible than the description of a universal Turing machine. This was the LISP function eval[e,a], which computes the value of a LISP expression e - the second argument a being a list of assignments of values to variables. (a is needed to make the recursion work). Writing eval required inventing a notation representing LISP functions as LISP data, and such a notation was devised for the purposes of the paper with no thought that it would be used to express LISP programs in practice.</p>
+<p>To his surprise, one of his students, Steve Russell, offered to implement this &quot;eval&quot; algorithm, and promptly did it. Thus, the first Lisp &quot;evaluator&quot; was born. You could feed it Lisp expressions, and it would compute their values.</p>
+<p>If you fed the evaluator something like (* 10 50), it would simplify it to 500. If you fed it (defun fac (n) (if (= n 1) 1 (* n (fac (- n 1))))), it would simplify it to a function that computes factorials. And if you fed the evaluator the expression for &quot;eval&quot;, it would simplify it to a function capable of processing Lisp expressions — a working evaluator.</p>
+<p>There is no beginning and no end to this endless chain. Lisp expressions turn into data, which turns into expressions, and so on, and so forth, with such ease and grace that few other languages can dream of. Just like Smullyan&#x27;s birds from &quot;To Mock the Mockingbird&quot;. Back in the day, it took me some time to notice the resemblance, but when I did, it hit me hard.</p>
+<p>I was fascinated with Lisp ever since.</p>
+<p>If you&#x27;ve been programming computers for an even remotely extended period of time, chances are you&#x27;ve heard this spiel already. Apparently, Lisp is supposed to make you a better programmer. Lisp can make you rich. It&#x27;s supposed to be the best programming language ever designed.</p>
+<p>You might be thinking that I&#x27;m one of those weird people who are trying to get others on the Lisp bandwagon.</p>
+<p>You&#x27;re right. I think every computer programmer should learn Lisp. In case I wasn&#x27;t clear enough: If you haven&#x27;t written a single Lisp program in your life, go and do it.</p>
+<p>SQL implementation of Lisp</p>
+<p>A quick reminder for the new readers. Every New Year&#x27;s Eve, I publish an article where I do what I think is some cool stuff in SQL. I use SQL to draw ray-traced 3D pictures, play music, and implement working Large Language Models. I do this all in pure SQL, as a single query (usually in PostgreSQL), with no user-defined functions and no use of procedural languages.</p>
+<p>This year will be no exception. I&#x27;m about to write a single SQL query that will take a Lisp expression (as a string parameter), evaluate it, and return the result of the evaluation, also as a string.</p>
+<p>Lisp is a family of languages. To implement it in SQL, I will need to pick a dialect. There are many available, but I&#x27;ve picked a really cool a simple one, called Mal. Mal, which stands for &quot;Make A Lisp&quot;, is a toy Lisp dialect, specifically designed as a learning tool for aspiring compiler hackers. It has a ton of implementations in other languages and comes with a manual that guides you through all the steps of implementing a Lisp interpreter.</p>
+<p>Lisp programs consist of nested expressions, which lend themselves easily to evaluation in recursive functions. Pure SQL, however, doesn&#x27;t have a concept of recursive functions (or any kind of functions, for that matter), so we don&#x27;t have this luxury. We will need to implement our own &quot;virtual machine&quot; of sorts to be able to evaluate Lisp expressions.</p>
+<p>Here&#x27;s how it&#x27;s gonna work.</p>
+<p>SQL doesn&#x27;t have recursive functions, but it does have recursive CTEs. They can be used to emulate a loop. Because loops are all that we have, we&#x27;ll need to do something that John McCarthy loathed so much, and implement a Turing machine.</p>
+<p>Each iteration of the recursive CTE will return exactly one row. This row will contain the whole state of the machine. It will keep the call stack, the heap, and the registers, each in a separate field.</p>
+<p>On every invocation of the recursive part of the CTE, it will look at the state of the stack, heap, and the registers, and &quot;manipulate&quot; them according to some hardcoded rules. Queries don&#x27;t have the concept of memory, so we cannot really &quot;write&quot; anything on the stack or heap. Every invocation will need to copy the full value of the stack and the heap, and apply the rules to make the changes. As is often the case with abusing SQL for the purposes of general programming, it&#x27;s not going to be fast or efficient.</p>
+<p>PostgreSQL has first-class support for JSON values, and a very rich set of functions and operators to manipulate them. It also has a native datatype for efficient storage of JSON data, called JSONB. We&#x27;ll use it to store our virtual machine&#x27;s data.</p>
+<p>For the stack, we&#x27;re going to use a single JSONB array, with nested arrays serving as stack frames. Regular programming languages, of course, use the stack as well. On a CPU, the stack is usually flat, and stack frames are separated with special instructions, if at all. Here, we can explicitly mark frame boundaries with JSONB arrays.</p>
+<p>We will encode Lisp structures in JSONB. It&#x27;s an almost one-to-one mapping. Lisp lists will become JSONB arrays; symbols, numbers, booleans, and nils will become JSONB strings, numbers, booleans, and nulls, respectively; all other datatypes will be stored as JSONB objects with the properties t and v (for &quot;type&quot; and &quot;value&quot;, respectively).</p>
+<p>The heap will be a flat JSONB array. Our implementation doesn&#x27;t have garbage collection, so we never remove anything from the heap, only add.</p>
+<p>Functions and macros will be stored by value and copied between the stack and the heap when accessed. It&#x27;s a little bit wasteful, but easier to implement. Every function has a reference to the parent environment, a list of parameters (as a list of strings), and its body (the AST expression).</p>
+<p>The rules for transforming the stack, the heap, and the registers will be defined according to the value of the last stack frame. Every stack frame is always an array. Its first value will define a special form, a function, or a built-in operator; the rest are the parameters and intermediate variables.</p>
+<p>Functions on the stack frames can return values by appending them to the previous stack frame and removing themselves from the stack. This is not unlike how functions work on a regular CPU, except that we won&#x27;t be doing repeated popping and pushing, and will do all the replacements in a single operation, in one fell swoop.</p>
+<p>Stack frames won&#x27;t have a clear distinction between parameters, variables, and values returned by functions down the stack. This is intended because it will allow some elegant optimizations.</p>
+<p>Here&#x27;s a brief outline of what the virtual machine would do:</p>
+<p>As you can see, on each step, the query mechanically transforms the stack and other fields, according to some internal rules, which we will hardcode in SQL.</p>
+<p>Let&#x27;s start writing our query by implementing print. It&#x27;s a very simple operation: it should put its first argument to the field output, remove itself from the stack, and pass the value null as a result of its operation. (In Lisp, all expressions return some kind of result).</p>
+<p>We&#x27;ll write a simple CTE query that will look at the first value of the last stack frame, and treat it as an &quot;opcode&quot; to our virtual machine.</p>
+<p>To do this, we will add some boilerplate code that will come in handy later:</p>
+<p>- We&#x27;ll implement every opcode as a separate subquery, which we&#x27;ll call in a LEFT JOIN LATERAL, and use the value of the opcode as a join condition.</p>
+<p>- Technically, each subquery only needs the value of the stack. However, there are some pieces of the stack that the opcode processors will need more often. This includes the value of the first item on the last stack frame (the opcode itself), and everything on the last stack frame except the opcode (it would be arguments/variables/return values from subsequent calls). It makes sense to expose them explicitly as fields, so the opcode queries down the line could access them more easily.</p>
+<p>- There are several ways we can manipulate the stack. For now, we can only return values and remove the current frame. This is what most functions do anyway. To make the implementation easier, we will expose the return value as a separate field from every opcode query that does return a value.</p>
+<p>- There will be some improvements to the boilerplate code further down the line</p>
+<p>And here&#x27;s our print processor:</p>
+<p>WITH    RECURSIVE</p>
+<p>loop (stack, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[&quot;print&quot;], [&quot;print&quot;], [&quot;print&quot;, {&quot;t&quot;: &quot;str&quot;, &quot;v&quot;: &quot;Hello world&quot;}]]&#x27;::JSONB, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_stack, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>-- The subquery below exposes the value of the opcode and arguments for easier use</p>
+<p>CROSS JOIN LATERAL (SELECT stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (opcode, args)</p>
+<p>-- This query will only return something if the first value of the last frame on the stack equals to the string &quot;print&quot;.</p>
+<p>-- We can say that it will process the opcode &quot;print&quot;</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>-- For now, we only have one opcode processor, but in the future, there will be many.</p>
+<p>-- They are mutually exclusive (all the join conditions are different).</p>
+<p>-- If any of them returned anything, the COALESCE will take care of that.</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(print.ret),</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (ret, new_output)</p>
+<p>-- If we have a return value, the expression below will append in to the previous stack frame,</p>
+<p>-- and remove the current one from the stack. This is how function returns work in most languages</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE) AS new_stack,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>Here&#x27;s what the processor does on each step:</p>
+<p>- Call the subquery that&#x27;s responsible for the current opcode (we only have one for now, print)</p>
+<p>- Look at the value in its ret field</p>
+<p>- Append this value to the previous stack frame</p>
+<p>- Remove the last stack frame from the stack</p>
+<p>The result is the same as if we called (print(print(print(&quot;Hello world&quot;))) in a regular programming language. The innermost print prints &quot;Hello world&quot;, and the outermost ones print the results returned to them by the &quot;prints&quot; deeper down (that is, NULL values).</p>
+<p>Eval</p>
+<p>Now, we&#x27;ll make a really simple expression evaluator. With some changes (that we&#x27;ll make later), we can use it as a calculator that works in reverse Polish notation.</p>
+<p>The algorithm is as follows:</p>
+<p>The opcode for it will be called #eval. A hash symbol in front of the opcode means its arguments need to be sanitized and can&#x27;t come directly from the user-provided input.</p>
+<p>- If the first argument is not a list, it&#x27;s returned as is.</p>
+<p>- If the first argument is an empty list, and there are no further arguments, it&#x27;s returned as is.</p>
+<p>- If the first argument is a non-empty list, its first member is put for further evaluation (passed into a new #eval down the stack), and removed from the list.</p>
+<p>- If the first argument is an empty list, and there are some further arguments, then it&#x27;s a function call, and needs to be &quot;applied&quot; (that&#x27;s Lisp-speak for executing a function). Put it on the stack as is, replacing the current frame.</p>
+<p>Let&#x27;s make a print-eval stack and run it up until the point where it would need to make the actual calculations (it can&#x27;t do them yet):</p>
+<p>WITH    RECURSIVE</p>
+<p>loop (stack, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [&quot;+&quot;, 1, 2]]]&#x27;::JSONB, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_stack, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN LATERAL (SELECT stack[-1], stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (current_frame, opcode, args)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>-- Our first argument is not a list or an empty list with no follow-up. Return it as is</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret,</p>
+<p>calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;) q_array (ast_is_array)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END, JSONB_ARRAY_LENGTH(eval_ret) = 0) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>-- Our first argument is a non-empty list. Remove the first argument from that list and pass it to a new #eval.</p>
+<p>-- [..., [&quot;#eval&quot;, [&quot;+&quot;, 1, 2]]] -&gt; [..., [&quot;#eval&quot;, [1, 2]], [&quot;eval&quot;, &quot;+&quot;]]</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>-- Our first argument is an empty list, and we have something after it.</p>
+<p>-- It means that whatever was there, has already been evaluated and needs to be applied.</p>
+<p>-- We just take the evaluated list and put it on the stack as a new frame, replacing the current eval</p>
+<p>-- [..., [&quot;#eval&quot;, [], &quot;+&quot;, 1, 2]] -&gt; [..., [&quot;+&quot;, 1, 2]]</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(print.ret, eval.ret),</p>
+<p>COALESCE(eval.calls) AS calls,</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (ret, calls, new_output)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>WHERE   step &lt;= 7</p>
+<p>By that time, our evaluator has run up until the point where it&#x27;s about to execute the addition operator on the arguments 1 and 2. We don&#x27;t have code for it yet. Let&#x27;s add it!</p>
+<p>Addition</p>
+<p>The plus sign will serve as an opcode. We&#x27;ll need to add a hard-coded processor for it in SQL code. It&#x27;s gonna be a one-liner.</p>
+<p>There&#x27;s a trick to that, however. The way we&#x27;re organizing our code, putting each opcode into its own LEFT JOIN subquery, has a downside. PostgreSQL query planner works in such a way that all LEFT JOIN LATERAL queries are evaluated first, and only then is the join condition applied. All the join conditions don&#x27;t depend on the results of the queries at all; it would make sense to evaluate them first, and then, if they come out to be false, not run the query at all. This is, unfortunately, not how PostgreSQL works.</p>
+<p>This behavior has two implications for us.</p>
+<p>First, it&#x27;s a little bit of a waste of resources: all the queries get evaluated regardless of the value of the opcode, and their results are discarded.</p>
+<p>Second, some SQL expressions, like casting non-numeric JSONB values to numbers, will fail at runtime if these values can&#x27;t be safely cast. Since all opcode queries are always executed, the arguments to every stack frame will try to be cast to numbers, even if this stack frame has nothing to do with the numeric addition.</p>
+<p>For this reason, we need to make sure all type casts and other potentially unsafe operations won&#x27;t throw SQL-level exceptions. To this end, we need to wrap them in COALESCE or CASE expressions.</p>
+<p>It&#x27;s not ideal, but all the alternatives I could think of look even uglier, so this solution is the lesser evil.</p>
+<p>The query below will evaluate an AST that comes from the expression (+ 1 2):</p>
+<p>WITH    RECURSIVE</p>
+<p>loop (stack, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [&quot;+&quot;, 1, 2]]]&#x27;::JSONB, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_stack, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN LATERAL (SELECT stack[-1], stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (current_frame, opcode, args)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret, calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;) q_array (ast_is_array)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END, JSONB_ARRAY_LENGTH(eval_ret) = 0) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>-- This part is responsible for calculating addition</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[0]) = &#x27;number&#x27; AND JSONB_TYPEOF(args[1]) = &#x27;number&#x27; THEN</p>
+<p>TO_JSONB(args[0]::DOUBLE PRECISION + args[1]::DOUBLE PRECISION) END AS ret</p>
+<p>) plus ON (opcode = &#x27;+&#x27;)</p>
+<p>--</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(print.ret, eval.ret, plus.ret),</p>
+<p>COALESCE(eval.calls) AS calls,</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (ret, calls, new_output)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>We just built an expression evaluator. For now, it can only do addition, but that&#x27;s already something.</p>
+<p>Let&#x27;s try to feed it a more complex expression, like (+ (+ 1 2) 3):</p>
+<p>WITH    RECURSIVE</p>
+<p>loop (stack, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [&quot;+&quot;, [&quot;+&quot;, 1, 2], 3]]]&#x27;::JSONB, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_stack, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN LATERAL (SELECT stack[-1], stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (current_frame, opcode, args)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret, calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;) q_array (ast_is_array)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END, JSONB_ARRAY_LENGTH(eval_ret) = 0) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[0]) = &#x27;number&#x27; AND JSONB_TYPEOF(args[1]) = &#x27;number&#x27; THEN</p>
+<p>TO_JSONB(args[0]::DOUBLE PRECISION + args[1]::DOUBLE PRECISION) END AS ret</p>
+<p>) plus ON (opcode = &#x27;+&#x27;)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(print.ret, eval.ret, plus.ret),</p>
+<p>COALESCE(eval.calls) AS calls,</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (ret, calls, new_output)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>Not only can it do addition, but it can also nest addition expressions. Nice!</p>
+<p>Variables and environments</p>
+<p>Programming languages need to store data and reference it later. Lisp is no exception. Like most other languages, it has a concept of variables.</p>
+<p>Lisp variables live in a special data structure called an &quot;environment&quot;. It&#x27;s a key-value map, which can store values keyed by (usually) a string. In addition, environments are nested; that is, every environment can have a parent environment.</p>
+<p>When eval comes across a symbol it doesn&#x27;t know about, it assumes it&#x27;s a variable and tries to evaluate it by looking up its value. Every eval is accompanied by a reference to an environment. At first, eval tries to find the value in the key-value map of the current environment, using the symbol as a key. If it can&#x27;t find it in the current environment, it looks it up in the parent of the current environment, then in the grandparent, and so on, until it reaches the topmost environment. If the value still can&#x27;t be found, the virtual machine throws a runtime exception.</p>
+<p>On JavaScript</p>
+<p>As a side note, the notion of environments turned out to be extremely useful to help implement programming languages with lexical scope. Take JavaScript. It was heavily influenced by Lisp (to the point that some people even call it &quot;Lisp in C&#x27;s clothing&quot;).</p>
+<p>In JavaScript, you can create a function within another function. The innermost function will be able to see and even change the variables declared in the outermost function. It works because the names and values of the variables live in a special hidden object called &quot;scope&quot; that is implicitly created when a function runs. The child function saves (&quot;captures&quot;) to its definition when it&#x27;s created, and uses it as a parent for its own scope when it&#x27;s run. When JavaScript looks up a variable, it traverses the chain of scopes all the way up to the topmost scope until it finds the variable.</p>
+<p>If you look closely, you can see that JavaScript scopes are Lisp environments in a very thin disguise.</p>
+<p>Environments in SQL Mal</p>
+<p>To support environments in the SQL implementation, we&#x27;ll make some non-trivial additions to our query.</p>
+<p>- Introduce two more fields: heap and env.</p>
+<p>- heap will be a JSONB array. It will store data that needs to stay around for a long time, regardless of what&#x27;s on the stack.</p>
+<p>- env will be an integer field. It will store the reference to the current environment. The environment itself will live in the heap, and its reference will be just the index to its position in the JSONB array.</p>
+<p>Our toy implementation of Mal doesn&#x27;t use garbage collection, so we never delete anything from the heap.</p>
+<p>- Add a new opcode, #get-env. It will treat its first argument as a symbol, look it its value recursively in the current environment, and return it, if found.</p>
+<p>- To support the perfectly expected situation that a variable is not found in the environment, we&#x27;ll add another opcode, #throw. For now, it will accept one argument, a string. When executed, this opcode will print the string and empty the stack, so that the program terminates right away. This will require some more boilerplate code.</p>
+<p>- Change the eval logic. When it comes across a symbol (that we encode as JSONB strings), and it&#x27;s not a built-in function (like the addition operator +), it will put an instruction on the stack to look this symbol up.</p>
+<p>Since eval (and, potentially, any opcode) now needs a reference to an existing environment, we&#x27;ll need to add at least one environment to the heap on startup. We&#x27;ll do it manually. An environment is just a two-element array: the reference to the parent, and the key-value map (a JSONB object).</p>
+<p>We&#x27;ll set the variable four to the value 4, and will try to evaluate the expression (+ four four):</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>-- These are the symbols that we won&#x27;t be looking up during evaluation, they will always evaluate to themselves</p>
+<p>SELECT  ARRAY[&#x27;+&#x27;] AS builtin_functions</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>-- We add the variable four = 4 to the default environment</p>
+<p>SELECT  &#x27;[[null, {&quot;four&quot;: 4}]]&#x27;::JSONB, &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [&quot;+&quot;, &quot;four&quot;, &quot;four&quot;]]]&#x27;::JSONB, 0, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_heap, new.new_stack, new.new_env, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL (SELECT stack[-1], stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (current_frame, opcode, args)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret, calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END,</p>
+<p>JSONB_ARRAY_LENGTH(eval_ret) = 0</p>
+<p>) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL (SELECT COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)) q_callable (is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>-- If we are evaluating a symbol that is not a built-in function, we need to look it up</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>-- This is a nested recursive subquery (PostgreSQL supports those, which is extremely nice)</p>
+<p>-- It follows the chain of environments and tries to look it the value of its first argument in each of them</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>-- This is the processor for the opcode &quot;#throw&quot;. It rewrites the stack.</p>
+<p>LEFT JOIN LATERAL (SELECT args #&gt;&gt; &#x27;{0}&#x27; AS new_output, &#x27;[]&#x27;::JSONB AS new_stack) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>--</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[0]) = &#x27;number&#x27; AND JSONB_TYPEOF(args[1]) = &#x27;number&#x27; THEN</p>
+<p>TO_JSONB(args[0]::DOUBLE PRECISION + args[1]::DOUBLE PRECISION) END AS ret</p>
+<p>) plus ON (opcode = &#x27;+&#x27;)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(heap),</p>
+<p>COALESCE(env),</p>
+<p>COALESCE(print.new_output, throw.new_output),</p>
+<p>COALESCE(throw.new_stack),</p>
+<p>COALESCE(print.ret, eval.ret, plus.ret, get_env.ret),</p>
+<p>COALESCE(eval.calls) AS calls,</p>
+<p>COALESCE(get_env.throws) AS throws</p>
+<p>) rets (new_heap, new_env, new_output, new_stack, ret, calls, throws)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>-- If an opcode decides to overwrite the stack, it trumps throws, returns, and calls</p>
+<p>rets.new_stack,</p>
+<p>-- We have a new field, throws, that can come from opcodes. It overrides returns and calls</p>
+<p>CASE WHEN rets.throws IS NOT NULL THEN stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, rets.throws)) END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>It came out just right.</p>
+<p>What if we try to evaluate (+ five five)? Remember that the symbol five is undefined:</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>SELECT  ARRAY[&#x27;+&#x27;] AS builtin_functions</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[null, {&quot;four&quot;: 4}]]&#x27;::JSONB, &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [&quot;+&quot;, &quot;five&quot;, &quot;five&quot;]]]&#x27;::JSONB, 0, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_heap, new.new_stack, new.new_env, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL (SELECT stack[-1], stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (current_frame, opcode, args)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret, calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END,</p>
+<p>JSONB_ARRAY_LENGTH(eval_ret) = 0</p>
+<p>) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL (SELECT COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)) q_callable (is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>-- If we are evaluating a symbol that is not a built-in function, we need to look it up</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>-- This is a nested recursive subquery (PostgreSQL supports those, which is extremely nice)</p>
+<p>-- It follows the chain of environments and tries to look it the value of its first argument in each of them</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT args #&gt;&gt; &#x27;{0}&#x27; AS new_output, &#x27;[]&#x27;::JSONB AS new_stack) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[0]) = &#x27;number&#x27; AND JSONB_TYPEOF(args[1]) = &#x27;number&#x27; THEN</p>
+<p>TO_JSONB(args[0]::DOUBLE PRECISION + args[1]::DOUBLE PRECISION) END AS ret</p>
+<p>) plus ON (opcode = &#x27;+&#x27;)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(heap),</p>
+<p>COALESCE(env),</p>
+<p>COALESCE(print.new_output, throw.new_output),</p>
+<p>COALESCE(throw.new_stack),</p>
+<p>COALESCE(print.ret, eval.ret, plus.ret, get_env.ret),</p>
+<p>COALESCE(eval.calls) AS calls,</p>
+<p>COALESCE(get_env.throws) AS throws</p>
+<p>) rets (new_heap, new_env, new_output, new_stack, ret, calls, throws)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>-- If an opcode decides to overwrite the stack, it trumps throws, returns, and calls</p>
+<p>rets.new_stack,</p>
+<p>-- We have a new field, throws, that can come from opcodes. It overrides returns and calls</p>
+<p>CASE WHEN rets.throws IS NOT NULL THEN stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, rets.throws)) END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>We have an exception, which is printed on the program output.</p>
+<p>Special forms</p>
+<p>In Lisp, expressions (pieces of data) that can be fed to eval without an error are called &quot;forms&quot;.</p>
+<p>By default, eval works by recursively evaluating all items in the forms, and then, if it&#x27;s a list, calculate its value by &quot;applying&quot; the first element of the list (as a function) to the rest of them (as its arguments).</p>
+<p>Such evaluations are powerful, but their power is limited. In particular, lazy evaluation of expressions (and, hence, recursion) is impossible in this setup: all arguments to every function need to be evaluated before they can be provided to the function.</p>
+<p>To solve this problem, Lisps introduce the concept of &quot;special forms&quot;.</p>
+<p>Special forms are lists that start with a particular symbol, which can be thought of as a keyword. As the name suggests, they have special evaluation rules. In particular, members of special forms can be evaluated in a different order than they normally are, or not at all. This opens a whole new range of possibilities.</p>
+<p>Here are the special forms that exist in Mal:</p>
+<p>- (def! var value) — set the symbol var (unevaluated) to value (evaluated) in the current environment. Analog of var / let / const in JavaScript.</p>
+<p>- (fn* (arg1 arg2 …) form) — Create a function, capture the current environment. Analog of function in JavaScript.</p>
+<p>- (let (arg1 value1 arg2 value2 …) form)</p>
+<p>- Create a new environment</p>
+<p>-  Evaluate value1, and set it to arg1 in the new environment</p>
+<p>-  Evaluate value2 (with arg1 already defined), and set it to arg2</p>
+<p>-  Repeat until the list is exhausted. Finally, evaluate form in the new environment</p>
+<p>Analog of defining variables within an anonymous block in JavaScript: { let b = 2; }</p>
+<p>- (do form1 form2) — Evaluate all the forms in the list one by one, left to right, and return the value of the last evaluation. Analog of statements in JavaScript.</p>
+<p>- (if cond form-yes form-no) — Evaluate cond. If it evaluates to a truthy value (anything other than false or nil), evaluate and return form-yes; else, evaluate and return form-no. Analog of if / else in JavaScript.</p>
+<p>- (defmacro! var form) — Define a macro. Macro is a special type of function that generates AST (rather than a value) and then evaluates it. No direct analog in JavaScript.</p>
+<p>- (quote ast) — Don&#x27;t evaluate AST; return it as is. No direct analog in JavaScript.</p>
+<p>- (quasiquote ast) — Don&#x27;t evaluate AST; return it as is, unless marked. No direct analog in JavaScript.</p>
+<p>- (unquote form) — Evaluate form, when inside a quasiquote. Normally, forms within quasiquote are not evaluated. (quasiquote a (unquote (+ 1 2)) b) will evaluate to (a 3 b)</p>
+<p>- (splice-unquote form) — Evaluate form, when inside a quasiquote. If it returns a list, splice it into the AST. (quasiquote a (splice-unquote ((+ 1 2) (+ 2 3))) b) will evaluate to (a 3 5 b)</p>
+<p>- (try* form (catch* exception-var handler)) — catch exceptions. Analog of the try/catch construct in JavaScript</p>
+<p>Functions</p>
+<p>Of all the special forms, fn*, the special form that creates functions, is of greatest interest, because, obviously, functions are what make the computers tick.</p>
+<p>We will represent functions as JSONB objects of the following shape:</p>
+<p>{&quot;t&quot;: &quot;fn*&quot;, &quot;v&quot;: [env, [arg1, arg2, …], ast]}</p>
+<p>, where:</p>
+<p>- env is the environment (integer) which was active at the time the function was created</p>
+<p>- [arg1, arg2, …] is a list of symbols that will be set to function arguments when the function gets applied (executed)</p>
+<p>- ast is the code of the function</p>
+<p>In our implementation, functions are value types rather than reference types, and they won&#x27;t be put on the heap when created. It will mean, among other things, that two different functions that happen to be created in the same environment with the same list of parameters and the same AST will be treated as equal. I don&#x27;t think it will be much of a problem.</p>
+<p>The list of arguments and the function body are, in fact, already present on the AST in the same exact shape that they will be in the function value. So, to create a function, we just need to append them to the value of env, and wrap all this into an object.</p>
+<p>As I said before, fn* is a special form. We&#x27;ll need to add support for special forms to our eval code. That is, if we&#x27;re evaluating a list and the first element in this list happens to be a special form symbol, we&#x27;ll put this list on the stack as is and let the opcode processors handle it.</p>
+<p>Of course, we&#x27;ll need to add an opcode handler for fn*. This opcode comes straight from the AST, so we&#x27;ll need to validate it: just make sure that the first argument is a list of symbols. Mal specification says that only two arguments matter for fn*, but it&#x27;s not a problem if there are more: even if they end up on the stack, we&#x27;ll just ignore them.</p>
+<p>Let&#x27;s try to create a function that doubles its argument. We&#x27;ll do it by evaluating the expression (fn* (a) (+ a a))</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>SELECT  ARRAY[&#x27;+&#x27;] AS builtin_functions,</p>
+<p>-- We&#x27;re keeping a list of special forms here</p>
+<p>ARRAY[&#x27;fn*&#x27;] AS special_forms,</p>
+<p>-- We&#x27;ll be using it quite a lot, so we&#x27;ll add a constant for it and save us several dozens of keystrokes.</p>
+<p>&#x27;null&#x27;::JSONB AS c_null</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[null, {}]]&#x27;::JSONB, &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [&quot;fn*&quot;, [&quot;a&quot;], [&quot;+&quot;, &quot;a&quot;, &quot;a&quot;]]]]&#x27;::JSONB, 0, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_heap, new.new_stack, new.new_env, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL (SELECT stack[-1], stack #&gt;&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;)) q_call (current_frame, opcode, args)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret, calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END,</p>
+<p>JSONB_ARRAY_LENGTH(eval_ret) = 0</p>
+<p>) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(eval_ast #&gt;&gt; &#x27;{0}&#x27; = ANY(special_forms), FALSE),</p>
+<p>COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)</p>
+<p>) q_callable (is_special_form, is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>-- This condition handles special forms. We just place the form on the stack as is. It should be handled first</p>
+<p>WHEN ret_empty AND is_special_form THEN JSONB_BUILD_ARRAY(eval_ast)</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT args #&gt;&gt; &#x27;{0}&#x27; AS new_output, &#x27;[]&#x27;::JSONB AS new_stack) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[0]) = &#x27;number&#x27; AND JSONB_TYPEOF(args[1]) = &#x27;number&#x27; THEN</p>
+<p>TO_JSONB(args[0]::DOUBLE PRECISION + args[1]::DOUBLE PRECISION) END AS ret</p>
+<p>) plus ON (opcode = &#x27;+&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;fn*&#x27;, &#x27;v&#x27;, JSONB_BUILD_ARRAY(env, args[0], COALESCE(args[1], c_null))) ret,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(args[0]) &lt;&gt; &#x27;array&#x27; OR EXISTS (SELECT FROM JSONB_ARRAY_ELEMENTS(args[0]) arg WHERE JSONB_TYPEOF(arg) &lt;&gt; &#x27;string&#x27;) THEN</p>
+<p>&#x27;The first argument to fn* should be a list of symbols&#x27;</p>
+<p>END throws</p>
+<p>) fn ON (opcode = &#x27;fn*&#x27;)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(heap),</p>
+<p>COALESCE(env),</p>
+<p>COALESCE(print.new_output, throw.new_output),</p>
+<p>COALESCE(throw.new_stack),</p>
+<p>COALESCE(print.ret, eval.ret, plus.ret, get_env.ret, fn.ret),</p>
+<p>COALESCE(eval.calls) AS calls,</p>
+<p>COALESCE(get_env.throws, fn.throws) AS throws</p>
+<p>) rets (new_heap, new_env, new_output, new_stack, ret, calls, throws)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>rets.new_stack,</p>
+<p>CASE WHEN rets.throws IS NOT NULL THEN stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, rets.throws)) END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>We have successfully created a function value. Now we need a way to apply it.</p>
+<p>Function application</p>
+<p>To apply a function, we need to do some preparation first:</p>
+<p>-</p>
+<p>Create a new environment. To do that, we need to modify our heap, something that we haven&#x27;t done yet. We&#x27;ll add a new opcode, #add-heap, to handle this. Later, it will come in handy for other things. This opcode will return an integer, a reference to the position of the new environment (or any other value passed to #add-heap) in the heap array.</p>
+<p>-</p>
+<p>Set the newly created environment as active. We&#x27;ll need to modify the value of the env field in our loop. That&#x27;s also something we haven&#x27;t done before. To do this, we&#x27;ll create a new opcode, #push-env.</p>
+<p>-</p>
+<p>Populate the now-active environment with argument values. We have a list of argument names in the function definition object, and the list of their values on the call stack. We need to put these names and values into the environment map object.</p>
+<p>To do this, we&#x27;ll create a new opcode #fill-args. In this opcode&#x27;s processor, we&#x27;ll need to zip an array of names with an array of values to create a key-value map object, and then merge this object with the environment.</p>
+<p>PostgreSQL supports object merging natively, but not array zipping. We&#x27;ll have to code it up in SQL. Fortunately, it&#x27;s not that hard.</p>
+<p>-</p>
+<p>Save the reference to the old environment on the stack. Once the function application is over, we will need to restore the old environment. This will be done by the new opcode #pop-env.</p>
+<p>-</p>
+<p>Finally, we just need to replace the current stack frame with an #eval, giving it the AST from the function definition as a parameter.</p>
+<p>After all these preparations, the stack will look like this:</p>
+<p>[&quot;#pop-env&quot;, &lt;ENV&gt;]</p>
+<p>[&quot;#eval&quot;, &lt;FN-AST&gt;]</p>
+<p>[&quot;#fill-args&quot;, &lt;FN-ARGS&gt;, &lt;ARGS&gt;]</p>
+<p>[&quot;#push-env&quot;, &lt;FN-ENV&gt;]</p>
+<p>Tail-call optimization</p>
+<p>In many places of our code, when we need to emit a new opcode, we just replace the current stack frame with it, instead of pushing it on the stack. This is an optimization trick.</p>
+<p>Let&#x27;s imagine we&#x27;re evaluating a form, and we have the values and the opcode ready. We could have coded our #eval the straightforward way: push the opcode on the stack, wait for it to return the value, then, when we have the value, return it to the caller.</p>
+<p>This would require at least three &quot;ticks&quot; of our virtual machine. We would also need to add some kind of a marker for #eval to distinguish between the states when it needs to call the opcode, and when it needs to return the value. That&#x27;s, as a matter of fact, what compilers for many languages actually do when generating machine code.</p>
+<p>But why waste two ticks and stack space, if we know that the only thing we&#x27;ll do is pass the value back? We could (and we did) just replace the #eval frame with the next opcode, and have it return the value straight to the caller.</p>
+<p>This trick is called &quot;tail-call optimization&quot;. If we&#x27;re in a state where we&#x27;re waiting for a result of an operation downstream with the sole intent to pass this result upstream, we can safely remove ourselves from this state. We just need to tell the guy downstream to talk directly to the guy upstream, and cut the middleman.</p>
+<p>Normally, when you watch the execution stack of a language without tail-call optimization, it grows until the very end, and then decreases sharply, when the last operation in the chain needs to pass its result forty layers up the bucket line. All the callers are patiently sitting there, waiting for the result, taking up precious stack space, and wasting CPU cycles on stack unwinding.</p>
+<p>In a language with tail-call optimization, the stack usually stays low. Once everything is done to prepare the work for the next guy, the caller knows that it&#x27;s not needed anymore. It gives the floor to whoever is doing the real job, tells them where to deliver the result, and removes itself from the process. Just the way it works at a well-run company with good management.</p>
+<p>It&#x27;s very satisfactory to watch tail-call optimization done right. It&#x27;s reassuring to see that control flow, through a series of well-orchestrated moves, reaches a measly service function ten levels of indirection deep, calls it, and has it return its result straight to His Majesty the End User. It conveys a very powerful message: &quot;We&#x27;ve done all the preparatory work, and we&#x27;re not babysitting anyone anymore. This guy is right for the job. Whatever he does is what you&#x27;ve asked of us.&quot; It gives off an air of confidence.</p>
+<p>And, of course, it becomes a pain to debug when something inevitable doesn&#x27;t go according to plan.</p>
+<p>But I digress.</p>
+<p>TCO in function calls</p>
+<p>We did the TCO in #eval implementation, but we can&#x27;t do it in function application, not without a bit of hackery.</p>
+<p>The reason is the #pop-env opcode, which goes before #eval. #eval doesn&#x27;t return its result straight to the caller. It needs to go through #pop-env first. #pop-env will forward the result to the caller anyway, but it will also restore the old environment.</p>
+<p>If we have a lot of functions calling each other, even in a tail position, the stack will look like this:</p>
+<p>[&quot;#pop-env&quot;, &lt;ENV1&gt;]</p>
+<p>[&quot;#pop-env&quot;, &lt;ENV2&gt;]</p>
+<p>[&quot;#pop-env&quot;, &lt;ENV3&gt;]</p>
+<p>[&quot;#pop-env&quot;, &lt;ENV4&gt;]</p>
+<p>[&quot;#pop-env&quot;, &lt;ENV5&gt;]</p>
+<p>[&quot;#eval&quot;, &lt;FN-AST&gt;]</p>
+<p>[&quot;#fill-args&quot;, &lt;FN-ARGS&gt;, &lt;ARGS&gt;]</p>
+<p>[&quot;#push-env&quot;, &lt;FN-ENV&gt;]</p>
+<p>The result will have to bubble up through all the #pop-env&#x27;s, which is inefficient. In addition, if our call chain is deep enough, it can lead to a stack overflow.</p>
+<p>Can we fix it?</p>
+<p>The #pop-env&#x27;s are doing exactly two things: restore the environment, and pass the result up the stack. We can see that once control flow reaches the uppermost #pop-env, the execution environment will get set &lt;ENV1&gt; regardless of its previous history.</p>
+<p>It means that all the #pop-env&#x27;s after the first one are, in essence, useless. The environments they restore will change again right on the next step. We might as well not even bother putting them there, except for the very first one.</p>
+<p>That&#x27;s exactly what we&#x27;ll do in our implementation. When applying a function, we&#x27;ll check if the previous frame on the call stack is a #pop-env. If it is, we won&#x27;t put a new one there.</p>
+<p>Let&#x27;s try to apply the number-doubling function to an argument: ((fn* (a) (+ a a)) 5). This expression might be a little bit hard to parse if you&#x27;re not used to Lisp notation, but it&#x27;s very similar to IIFE (Immediately Invoked Function Expressions) in JavaScript. Basically, we&#x27;re defining a function (something we did on the previous step), wrap it with parens, and provide it with an argument, so it&#x27;s immediately applied right after definition.</p>
+<p>Here&#x27;s the SQL:</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>SELECT  ARRAY[&#x27;+&#x27;] AS builtin_functions,</p>
+<p>ARRAY[&#x27;fn*&#x27;] AS special_forms,</p>
+<p>&#x27;null&#x27;::JSONB AS c_null</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[null, {}]]&#x27;::JSONB, &#x27;[[&quot;print&quot;], [&quot;#eval&quot;, [[&quot;fn*&quot;, [&quot;a&quot;], [&quot;+&quot;, &quot;a&quot;, &quot;a&quot;]], 5]]]&#x27;::JSONB, 0, NULL::TEXT, 0</p>
+<p>UNION ALL</p>
+<p>SELECT  new.new_heap, new.new_stack, new.new_env, new.new_output, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  stack[-1], stack #&gt; &#x27;{-1, 0}&#x27; AS callable, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;), stack #&gt;&gt; &#x27;{-2, 0}&#x27; = &#x27;#pop-env&#x27;</p>
+<p>) q_args (current_frame, callable, args, can_tco)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN JSONB_TYPEOF(callable) = &#x27;string&#x27; THEN callable #&gt;&gt; &#x27;{}&#x27;</p>
+<p>-- Function value is not a string, so we can&#x27;t map it straight to the opcode. We&#x27;ll need to make up one.</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN &#x27;#fn-apply&#x27;</p>
+<p>END</p>
+<p>) q_call (opcode)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  &#x27;null&#x27;::JSONB ret,</p>
+<p>CASE WHEN args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27; THEN args #&gt;&gt; &#x27;{0, v}&#x27; ELSE args[0]::TEXT END new_output</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN calls IS NULL THEN eval_ast END AS ret, calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;), current_frame) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END,</p>
+<p>JSONB_ARRAY_LENGTH(eval_ret) = 0</p>
+<p>) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(eval_ast #&gt;&gt; &#x27;{0}&#x27; = ANY(special_forms), FALSE),</p>
+<p>COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)</p>
+<p>) q_callable (is_special_form, is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>-- This condition handles special forms. We just place the form on the stack as is. It should be handled first</p>
+<p>WHEN ret_empty AND is_special_form THEN JSONB_BUILD_ARRAY(eval_ast)</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) eval ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT args #&gt;&gt; &#x27;{0}&#x27; AS new_output, &#x27;[]&#x27;::JSONB AS new_stack) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[0]) = &#x27;number&#x27; AND JSONB_TYPEOF(args[1]) = &#x27;number&#x27; THEN</p>
+<p>TO_JSONB(args[0]::DOUBLE PRECISION + args[1]::DOUBLE PRECISION) END AS ret</p>
+<p>) plus ON (opcode = &#x27;+&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;fn*&#x27;, &#x27;v&#x27;, JSONB_BUILD_ARRAY(env, args[0], COALESCE(args[1], c_null))) ret,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(args[0]) &lt;&gt; &#x27;array&#x27; OR EXISTS (SELECT FROM JSONB_ARRAY_ELEMENTS(args[0]) arg WHERE JSONB_TYPEOF(arg) &lt;&gt; &#x27;string&#x27;) THEN</p>
+<p>&#x27;The first argument to fn* should be a list of symbols&#x27;</p>
+<p>END throws</p>
+<p>) fn ON (opcode = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN can_tco THEN next_frames ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, call_env), FALSE) END AS calls</p>
+<p>FROM    (SELECT CASE WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN (callable #&gt;&gt; &#x27;{v, 0}&#x27;) END::INT) AS q_call_args (call_env)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, callable #&gt; &#x27;{v, 2}&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#fill-args&#x27;, callable #&gt; &#x27;{v, 1}&#x27;, args),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, call_env)</p>
+<p>)</p>
+<p>) AS q_next_frames (next_frames)</p>
+<p>) fn_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::INT END new_env, args[&#x27;1&#x27;] ret) pop_env ON (opcode = &#x27;#pop-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_env,</p>
+<p>CASE</p>
+<p>WHEN new_env IS NULL THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(old_env, JSONB_BUILD_OBJECT()))</p>
+<p>)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::INT END, CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1)::INT END) q_args (old_env, new_env)</p>
+<p>) push_env ON (opcode = &#x27;#push-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT], env_data || new_data) AS new_heap</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27; THEN args[0] END,</p>
+<p>CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;1&#x27;])  = &#x27;array&#x27; THEN args[1] END</p>
+<p>) q_args (keys, values)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[env::TEXT][&#x27;1&#x27;]) q_env_data (env_data)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, COALESCE(value, c_null) ORDER BY index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(keys) WITH ORDINALITY q_keys (key, index)</p>
+<p>LEFT JOIN</p>
+<p>JSONB_ARRAY_ELEMENTS(values) WITH ORDINALITY q_values (value, index)</p>
+<p>USING   (index)</p>
+<p>) q_new_data (new_data)</p>
+<p>) fill_args ON (opcode = &#x27;#fill-args&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_heap, TO_JSONB(JSONB_ARRAY_LENGTH(new_heap) - 1) ret</p>
+<p>FROM    (SELECT JSONB_INSERT(heap, &#x27;{-1}&#x27;, args[0], TRUE)) AS q_heap (new_heap)</p>
+<p>) add_heap ON (opcode = &#x27;#add-heap&#x27;)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(fill_args.new_heap, add_heap.new_heap, heap),</p>
+<p>COALESCE(pop_env.new_env, push_env.new_env, env),</p>
+<p>COALESCE(print.new_output, throw.new_output),</p>
+<p>COALESCE(throw.new_stack),</p>
+<p>COALESCE(print.ret, eval.ret, plus.ret, get_env.ret, fn.ret, pop_env.ret, add_heap.ret),</p>
+<p>COALESCE(eval.calls, fn_apply.calls, push_env.calls) AS calls,</p>
+<p>COALESCE(get_env.throws, fn.throws) AS throws</p>
+<p>) rets (new_heap, new_env, new_output, new_stack, ret, calls, throws)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>rets.new_stack,</p>
+<p>CASE WHEN rets.throws IS NOT NULL THEN stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, rets.throws)) END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  *</p>
+<p>FROM    loop</p>
+<p>It starts to feel like a real language now!</p>
+<p>Try/catch</p>
+<p>In the implementation we&#x27;ve made so far, all exceptions are show-stoppers. Let&#x27;s make a way to handle them.</p>
+<p>In Mal, there&#x27;s a special form for that, which has the following shape: (try* &lt;FORM&gt; (catch* &lt;EXCEPTION-VAR&gt; &lt;HANDLER-FORM&gt;)). It evaluates &lt;FORM&gt;. If it results in an exception, &lt;EXCEPTION-VAR&gt; gets set to the value of that exception in a new environment, and &lt;HANDLER-FORM&gt; is evaluated.</p>
+<p>To add support for handling exceptions, we&#x27;ll do the following:</p>
+<p>- Before evaluating forms that come from a try* block, put the instruction #catch on the stack with four preset parameters:</p>
+<p>- The constant false</p>
+<p>- The environment active at the moment try* was called</p>
+<p>- The name of the variable that will hold the exception value</p>
+<p>- The AST of the catch* block</p>
+<p>- Change the handler of the opcode throw:</p>
+<p>- Go up the stack and find the closest #catch instruction.</p>
+<p>- If it&#x27;s there, change its first parameter to true and put the value of the exception as its last (fifth) parameter.</p>
+<p>- If it&#x27;s not there, invoke the default handler: wipe the stack completely and call the opcode print with the value of the exception.</p>
+<p>- Add a handler for the opcode #catch. This handler will look at the first parameter and, based on its value, decide what to do next:</p>
+<p>- If the parameter is false, just return the last (fifth) argument. This argument will be the result of evaluating the form in the try* block if there was no exception.</p>
+<p>- If the parameter is true, create a new environment, set the value of the exception variable to the exception&#x27;s value (which has been put on the stack by this moment), and evaluate the handler. This is done in a way similar to how fn* and let* handlers work.</p>
+<p>You&#x27;ll be able to see the implementation of try*/catch* in the next chapter.</p>
+<p>Other special forms</p>
+<p>For the sake of brevity, I won&#x27;t dive into the implementation details of other special forms. By this moment, it&#x27;s pretty straightforward.</p>
+<p>One little thing I find interesting: to implement do, I found it handy to implement an additional opcode, #nop. As the name suggests, it just swallows the result and passes control up the stack. It doesn&#x27;t return anything, doesn&#x27;t call new opcodes, doesn&#x27;t change the heap or the current environment, and doesn&#x27;t throw exceptions.</p>
+<p>With all the boilerplate code we&#x27;ve written so far, here&#x27;s what the implementation of this opcode looks like in all its glory:</p>
+<p>LEFT JOIN LATERAL (SELECT) nop ON (opcode = &#x27;#nop&#x27;)</p>
+<p>It doesn&#x27;t really do anything, and we could just as well remove it. But I decided to leave it in. I think it&#x27;s pretty neat and conveys the intent really clearly.</p>
+<p>Parser</p>
+<p>So far, I&#x27;ve been manually converting S-expressions into our JSONB representation and putting them on the stack. It&#x27;s time we automated this. To this end, we&#x27;ll need to implement a reader and a parser.</p>
+<p>The creators of Mal have provided a regular expression that parses a string and returns Mal tokens. We&#x27;ll wrap these tokens into an object called &quot;reader&quot;. It will be a stateful opaque object that will live on the heap: basically, an array of string representations of tokens, and a pointer to the position in this array. This reader will be created by the opcode #tokenize. It will use #add-heap to put the reader on the heap, and then wrap its reference into a reader object that can be safely used on the stack.</p>
+<p>The parser will read the stream of (string) tokens and create the AST out of them.</p>
+<p>The opcode responsible for that will be called #read-form. It will be a &quot;stateful&quot; opcode, which means that it will call itself in a loop and change the values of its arguments. If the first argument to #read-form is an opening token of some sort (paren, regular bracket, or curly bracket), then it will keep accruing tokens and forms (read recursively) until it encounters a closing token. Otherwise, it will return the token as is.</p>
+<p>The opcode responsible for converting a string representation of a token into JSONB representation is called #next-reader. It does a double job: converts the tokens and manages the state of the reader.</p>
+<p>To mark the end of the token stream, we&#x27;ll introduce a new value, the EOF. It will be represented by the JSONB object {&quot;t&quot;: &quot;eof&quot;}</p>
+<p>Because #read-form is stateful, we need its user-callable counterpart, read-form. It serves a double purpose. First, it sanitizes the arguments that it passes to #read-form. Second, #read-form (with the hash), unless it&#x27;s in a list/vector/map evaluation state, passes closing tokens down the line as is. If we have an unbalanced closing paren (that is, one closing paren too many), read-form is the only one able to catch it.</p>
+<p>Let&#x27;s try to evaluate the expression (+ 1 (+ 2 3)). Note that this time, we&#x27;re putting it on the stack as a string, and not as a manually-parsed AST as we did before. Because of that, we&#x27;re not using the opcode #eval directly, but rather its user-facing version eval. Otherwise, we won&#x27;t be able to catch errors like unbalanced closing brackets.</p>
+<p>That&#x27;s how it works:</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>SELECT  ARRAY[</p>
+<p>&#x27;tokenize&#x27;, &#x27;print&#x27;, &#x27;to-json&#x27;, &#x27;read-input&#x27;, &#x27;read-form&#x27;, &#x27;throw&#x27;, &#x27;eval&#x27;, &#x27;list&#x27;, &#x27;cons&#x27;, &#x27;concat&#x27;, &#x27;pr-str&#x27;,</p>
+<p>&#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;=&#x27;] AS builtin_functions,</p>
+<p>ARRAY[&#x27;fn*&#x27;, &#x27;def!&#x27;, &#x27;let*&#x27;, &#x27;if&#x27;, &#x27;do&#x27;, &#x27;quote&#x27;, &#x27;quasiquote&#x27;, &#x27;defmacro!&#x27;] AS special_forms,</p>
+<p>ARRAY[&#x27;(&#x27;, &#x27;)&#x27;, &#x27;[&#x27;, &#x27;]&#x27;, &#x27;{&#x27;, &#x27;}&#x27;, &#x27;&#x27;&#x27;&#x27;, &#x27;`&#x27;, &#x27;~&#x27;, &#x27;~@&#x27;] AS symbols,</p>
+<p>TO_JSONB(&#x27;(&#x27;::TEXT) AS c_open_paren, TO_JSONB(&#x27;)&#x27;::TEXT) AS c_closed_paren,</p>
+<p>TO_JSONB(&#x27;[&#x27;::TEXT) AS c_open_bracket, TO_JSONB(&#x27;]&#x27;::TEXT) AS c_closed_bracket,</p>
+<p>TO_JSONB(&#x27;{&#x27;::TEXT) AS c_open_curly, TO_JSONB(&#x27;}&#x27;::TEXT) AS c_closed_curly,</p>
+<p>TO_JSONB(&#x27;unquote&#x27;::TEXT) AS c_unquote, TO_JSONB(&#x27;splice-unquote&#x27;::TEXT) AS c_splice_unquote,</p>
+<p>&#x27;null&#x27;::JSONB AS c_null, &#x27;{&quot;t&quot;: &quot;eof&quot;}&#x27;::JSONB AS c_eof,</p>
+<p>&#x27;{&quot;&#x27;&#x27;&quot;: &quot;quote&quot;, &quot;`&quot;: &quot;quasiquote&quot;, &quot;~&quot;: &quot;unquote&quot;, &quot;~@&quot;: &quot;splice-unquote&quot;}&#x27;::JSONB AS c_reader_macros</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[null, {&quot;eof&quot;: {&quot;t&quot;: &quot;eof&quot;}}]]&#x27;::JSONB,</p>
+<p>&#x27;[[&quot;print&quot;], [&quot;eval&quot;], [&quot;read-form&quot;], [&quot;tokenize&quot;, {&quot;t&quot;: &quot;str&quot;, &quot;v&quot;: &quot;(+ 1 (+ 2 3))&quot;}]]&#x27;::JSONB,</p>
+<p>0, NULL::TEXT, 1</p>
+<p>FROM    constants</p>
+<p>UNION ALL</p>
+<p>SELECT  new.*, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL (SELECT stack #&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;), stack[&#x27;-1&#x27;], stack #&gt;&gt; &#x27;{-2, 0}&#x27; = &#x27;#pop-env&#x27;) q_call (callable, args, current_frame, can_tco)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN JSONB_TYPEOF(callable) = &#x27;string&#x27; THEN callable #&gt;&gt; &#x27;{}&#x27;</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN &#x27;#fn-apply&#x27;</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;macro&#x27; THEN &#x27;#macro-apply&#x27;</p>
+<p>END</p>
+<p>) q_opcode (opcode)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#tokenize&#x27;, args[0])) AS calls,</p>
+<p>CASE WHEN (args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;) IS DISTINCT FROM TRUE THEN &#x27;Usage: (tokenize string)&#x27; END AS throws</p>
+<p>) tokenize ON (opcode = &#x27;tokenize&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN args[1] IS NOT NULL THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;reader&#x27;, &#x27;v&#x27;, args[1]) END AS ret,</p>
+<p>CASE WHEN args[1] IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(0, tokens))) END AS calls</p>
+<p>FROM    (</p>
+<p>SELECT  COALESCE(JSONB_AGG(TO_JSONB(token) ORDER BY index), &#x27;[]&#x27;::JSONB)</p>
+<p>FROM    REGEXP_MATCHES(args #&gt;&gt; &#x27;{0, v}&#x27;, &#x27;[\s,]*(~@|[\[\]{}()&#x27;&#x27;`~^@]|&quot;(?:\\.|[^\\&quot;])*&quot;?|;.*|[^\s\[\]{}(&#x27;&#x27;&quot;`~^,;)]*)&#x27;, &#x27;gm&#x27;) WITH ORDINALITY AS q (match, index)</p>
+<p>CROSS JOIN LATERAL (SELECT match[1]) q_token (token)</p>
+<p>WHERE   token &gt; &#x27;&#x27; AND NOT token ^@ &#x27;;&#x27;</p>
+<p>) q_tokens (tokens)</p>
+<p>) tokenize2 ON (opcode = &#x27;#tokenize&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT NULL::JSONB AS ret) read_input ON (opcode = &#x27;read-input&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN is_string THEN c_null END AS ret,</p>
+<p>CASE WHEN is_string THEN args #&gt;&gt; &#x27;{0, v}&#x27; END new_output,</p>
+<p>CASE WHEN NOT is_string THEN JSONB_BUILD_ARRAY(JSON_BUILD_ARRAY(opcode), JSONB_BUILD_ARRAY(&#x27;pr-str&#x27;, COALESCE(args[0], c_null))) END AS calls</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT TO_JSONB(args[&#x27;0&#x27;]::TEXT) AS ret) _to_json ON (opcode = &#x27;to-json&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  *,</p>
+<p>CASE</p>
+<p>WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) &gt; 0 THEN NULL</p>
+<p>ELSE JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(</p>
+<p>CASE</p>
+<p>WHEN type IN (&#x27;number&#x27;, &#x27;boolean&#x27;) THEN value::TEXT</p>
+<p>WHEN type = &#x27;string&#x27; THEN value #&gt;&gt; &#x27;{}&#x27;</p>
+<p>WHEN type = &#x27;null&#x27; THEN &#x27;nil&#x27;</p>
+<p>WHEN complex_type = &#x27;str&#x27; THEN (value -&gt; &#x27;v&#x27;)::TEXT</p>
+<p>WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) = 0 THEN</p>
+<p>(</p>
+<p>SELECT  &#x27;(&#x27; || COALESCE(STRING_AGG(element #&gt;&gt; &#x27;{v}&#x27;, &#x27; &#x27; ORDER BY index), &#x27;&#x27;) || &#x27;)&#x27;</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(rest) WITH ORDINALITY q (element, index)</p>
+<p>)</p>
+<p>WHEN complex_type IS NOT NULL THEN FORMAT(&#x27;#&lt;%s&gt;&#x27;, complex_type)</p>
+<p>ELSE &#x27;Unprintable value&#x27;</p>
+<p>END))</p>
+<p>END</p>
+<p>AS ret,</p>
+<p>CASE WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) &gt; 0 THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;pr-str&#x27;, value[&#x27;0&#x27;])) END AS calls</p>
+<p>FROM    (SELECT args[0], JSONB_TYPEOF(args[0]), args[0] -&gt;&gt; &#x27;t&#x27;, JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)) q (value, type, complex_type, rest)</p>
+<p>) pr_str ON (opcode = &#x27;pr-str&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN catch_index IS NOT NULL THEN</p>
+<p>JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[0 to $index - 1]&#x27;, JSONB_BUILD_OBJECT(&#x27;index&#x27;, catch_index)) ||</p>
+<p>JSONB_BUILD_ARRAY(JSONB_SET(stack[catch_index], &#x27;{1}&#x27;, &#x27;true&#x27;::JSONB) || COALESCE(args[0], c_null))</p>
+<p>ELSE JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;print&#x27;, args[0]))</p>
+<p>END</p>
+<p>AS new_stack</p>
+<p>FROM    (SELECT) q</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  index::INT - 1</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(stack) WITH ORDINALITY q_frames (frame, index)</p>
+<p>WHERE   (frame -&gt;&gt; 0) = &#x27;#catch*&#x27;</p>
+<p>ORDER BY</p>
+<p>index DESC</p>
+<p>LIMIT 1</p>
+<p>) q_catch_index (catch_index) ON TRUE</p>
+<p>) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_heap, TO_JSONB(JSONB_ARRAY_LENGTH(new_heap) - 1) ret</p>
+<p>FROM    (SELECT JSONB_INSERT(heap, &#x27;{-1}&#x27;, args[0], TRUE)) AS q_heap (new_heap)</p>
+<p>) add_heap ON (opcode = &#x27;#add-heap&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN value IS NULL THEN c_eof</p>
+<p>WHEN value = &#x27;nil&#x27; THEN c_null</p>
+<p>WHEN value ~ &#x27;^[-+]?\d+&#x27; OR value IN (&#x27;true&#x27;, &#x27;false&#x27;) THEN value::JSONB</p>
+<p>WHEN value ^@ &#x27;&quot;&#x27; THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, value::JSONB)</p>
+<p>ELSE TO_JSONB(value)</p>
+<p>END AS ret,</p>
+<p>CASE WHEN value IS NOT NULL THEN JSONB_SET(heap, ARRAY[reader_ptr, &#x27;0&#x27;], TO_JSONB(position + 1)) END AS new_heap</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;]) AS q_reader_ref (reader_ref)</p>
+<p>CROSS JOIN LATERAL (SELECT reader_ref -&gt;&gt; &#x27;v&#x27;) AS q_reader_ptr (reader_ptr)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[reader_ptr]) q_reader (reader)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(reader[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (reader[&#x27;0&#x27;] #&gt; &#x27;{}&#x27;)::INT END) q_position (position)</p>
+<p>CROSS JOIN LATERAL (SELECT reader[&#x27;1&#x27;] -&gt;&gt; position) AS q_value (value)</p>
+<p>) next_reader ON (opcode = &#x27;#next-reader&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  ret,</p>
+<p>CASE WHEN ret IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref)) END AS calls,</p>
+<p>CASE</p>
+<p>WHEN (reader_ref -&gt;&gt; &#x27;t&#x27;) = &#x27;reader&#x27; IS DISTINCT FROM TRUE THEN &#x27;Invalid reader reference&#x27;</p>
+<p>WHEN ret #&gt;&gt; &#x27;{}&#x27; IN (&#x27;)&#x27;, &#x27;]&#x27;, &#x27;}&#x27;) THEN &#x27;Unbalanced parens&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT  args[0], args[1]) q_args (reader_ref, ret)</p>
+<p>) read_form ON (opcode = &#x27;read-form&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN calls IS NOT NULL THEN NULL</p>
+<p>WHEN is_open_paren AND is_closed_paren THEN chunk</p>
+<p>WHEN is_open_bracket AND is_closed_bracket THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;vec&#x27;, &#x27;v&#x27;, chunk)</p>
+<p>WHEN is_open_curly AND is_closed_curly AND JSONB_ARRAY_LENGTH(chunk) % 2 = 0 THEN</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;map&#x27;, &#x27;v&#x27;, COALESCE(JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, value), &#x27;{}&#x27;::JSONB))</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(chunk) WITH ORDINALITY keys (key, index)</p>
+<p>JOIN    JSONB_ARRAY_ELEMENTS(chunk) WITH ORDINALITY values (value, index)</p>
+<p>ON      values.index = keys.index + 1</p>
+<p>WHERE   keys.index % 2 = 1</p>
+<p>)</p>
+<p>WHEN NOT is_open THEN first_token</p>
+<p>END AS ret,</p>
+<p>calls,</p>
+<p>CASE</p>
+<p>WHEN (is_open AND is_eof) OR</p>
+<p>(is_closed AND (</p>
+<p>(is_open_paren AND NOT is_closed_paren) OR</p>
+<p>(is_open_bracket AND NOT is_closed_bracket) OR</p>
+<p>(is_open_curly AND NOT is_closed_curly)</p>
+<p>)) THEN &#x27;Unbalanced parens&#x27;</p>
+<p>WHEN is_open_curly AND NOT is_closed_curly AND JSONB_ARRAY_LENGTH(chunk) % 2 = 1 AND JSONB_TYPEOF(chunk[-1]) &lt;&gt; &#x27;string&#x27; THEN</p>
+<p>FORMAT(&#x27;Cannot use token &quot;%s&quot; as a map key&#x27;, last_token)</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT  args[0] reader_ref, args[1] first_token, args[-1] last_token, JSONB_PATH_QUERY_ARRAY(args, &#x27;$[2 to last - 1]&#x27;) chunk) q_tokens</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(first_token = c_open_paren, FALSE) is_open_paren,</p>
+<p>COALESCE(last_token = c_closed_paren, FALSE) is_closed_paren,</p>
+<p>COALESCE(first_token = c_open_bracket, FALSE) is_open_bracket,</p>
+<p>COALESCE(last_token = c_closed_bracket, FALSE) is_closed_bracket,</p>
+<p>COALESCE(first_token = c_open_curly, FALSE) is_open_curly,</p>
+<p>COALESCE(last_token = c_closed_curly, FALSE) is_closed_curly,</p>
+<p>COALESCE(last_token = c_eof, FALSE) is_eof,</p>
+<p>c_reader_macros -&gt;&gt; (first_token #&gt;&gt; &#x27;{}&#x27;) reader_macro_form</p>
+<p>) q_state</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  is_open_paren OR is_open_curly OR is_open_bracket AS is_open,</p>
+<p>is_closed_paren OR is_closed_curly OR is_closed_bracket AS is_closed</p>
+<p>) q_state2</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN first_token IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#next-reader&#x27;, reader_ref))</p>
+<p>WHEN is_open AND NOT (is_closed OR is_eof) THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref))</p>
+<p>WHEN reader_macro_form IS NOT NULL THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;list&#x27;, reader_macro_form), JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) read_form2 ON (opcode = &#x27;#read-form&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, COALESCE(args[0], c_null))) AS calls) eval ON (opcode = &#x27;eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN eval_calls IS NULL THEN eval_ast END AS ret,</p>
+<p>eval_calls AS calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END, JSONB_ARRAY_LENGTH(eval_ret) = 0) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(eval_ast #&gt;&gt; &#x27;{0}&#x27; = ANY(special_forms), FALSE),</p>
+<p>COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)</p>
+<p>) q_callable (is_special_form, is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ret_empty AND is_special_form THEN JSONB_BUILD_ARRAY(eval_ast)</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (eval_calls)</p>
+<p>) eval2 ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;fn*&#x27;, &#x27;v&#x27;, JSONB_BUILD_ARRAY(env, args[0], COALESCE(args[1], c_null))) ret,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(args[0]) &lt;&gt; &#x27;array&#x27; OR EXISTS (SELECT FROM JSONB_ARRAY_ELEMENTS(args[0]) arg WHERE JSONB_TYPEOF(arg) &lt;&gt; &#x27;string&#x27;) THEN</p>
+<p>&#x27;The first argument to fn* should be a list of symbols&#x27;</p>
+<p>END throws</p>
+<p>) fn ON (opcode = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  ret,</p>
+<p>CASE WHEN ret IS NULL THEN FORMAT(&#x27;Error applying operator: (%s %s %s)&#x27;, opcode, args -&gt; 0, args -&gt; 1) END AS throws</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0) END::DOUBLE PRECISION,</p>
+<p>CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1) END::DOUBLE PRECISION</p>
+<p>) q_args (arg1, arg2)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(</p>
+<p>CASE opcode</p>
+<p>WHEN &#x27;+&#x27; THEN TO_JSONB(arg1 + arg2)</p>
+<p>WHEN &#x27;-&#x27; THEN TO_JSONB(arg1 - arg2)</p>
+<p>WHEN &#x27;*&#x27; THEN TO_JSONB(arg1 * arg2)</p>
+<p>WHEN &#x27;/&#x27; THEN TO_JSONB(arg1 / arg2)</p>
+<p>END</p>
+<p>)</p>
+<p>) q_ret (ret) ON TRUE</p>
+<p>) math_ops ON (opcode IN (&#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;))</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(COALESCE(args[0] = args[1], FALSE)) AS ret</p>
+<p>) eq ON (opcode = &#x27;=&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN can_tco THEN next_frames ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, env), FALSE) END AS calls</p>
+<p>FROM    (SELECT CASE WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN (callable #&gt;&gt; &#x27;{v, 0}&#x27;) END::INT) AS q_call_args (call_env)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, callable #&gt; &#x27;{v, 2}&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#fill-args&#x27;, callable #&gt; &#x27;{v, 1}&#x27;, args),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, call_env)</p>
+<p>)</p>
+<p>) AS q_next_frames (next_frames)</p>
+<p>) fn_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;), JSONB_SET(current_frame, &#x27;{0, t}&#x27;, TO_JSONB(&#x27;fn*&#x27;::TEXT))) AS calls) macro_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;macro&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT, key], value, TRUE) AS new_heap</p>
+<p>FROM    (SELECT args -&gt;&gt; 0, args[&#x27;1&#x27;]) q (key, value)</p>
+<p>) set_env ON (opcode = &#x27;#set-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_env,</p>
+<p>CASE</p>
+<p>WHEN new_env IS NULL THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(old_env, JSONB_BUILD_OBJECT()))</p>
+<p>)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::INT END, CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1)::INT END) q_args (old_env, new_env)</p>
+<p>) push_env ON (opcode = &#x27;#push-env&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::INT END new_env, args[&#x27;1&#x27;] ret) pop_env ON (opcode = &#x27;#pop-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT], env_data || new_data) AS new_heap</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27; THEN args[0] END,</p>
+<p>CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;1&#x27;])  = &#x27;array&#x27; THEN args[1] END</p>
+<p>) q_args (keys, values)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[env::TEXT][&#x27;1&#x27;]) q_env_data (env_data)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, COALESCE(value, c_null) ORDER BY index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(keys) WITH ORDINALITY q_keys (key, index)</p>
+<p>LEFT JOIN</p>
+<p>JSONB_ARRAY_ELEMENTS(values) WITH ORDINALITY q_values (value, index)</p>
+<p>USING   (index)</p>
+<p>) q_new_data (new_data)</p>
+<p>) fill_args ON (opcode = &#x27;#fill-args&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN can_tco THEN next_frames</p>
+<p>ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, env), FALSE)</p>
+<p>END AS calls,</p>
+<p>CASE</p>
+<p>WHEN NOT vars_is_array THEN &#x27;The first argument to let* should be a list&#x27;</p>
+<p>WHEN body IS NULL THEN &#x27;There should be two arguments to let*&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;] IS NOT NULL AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27;, args[&#x27;0&#x27;], args[&#x27;1&#x27;]) q_vars_array (vars_is_array, vars, body)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#let*&#x27;, vars, body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, env)</p>
+<p>)</p>
+<p>) q_next_frames (next_frames)</p>
+<p>) let ON (opcode = &#x27;let*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN vars_is_array AND JSONB_ARRAY_LENGTH(vars) = 0 THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, body))</p>
+<p>ELSE JSONB_BUILD_ARRAY(</p>
+<p>JSONB_SET(current_frame, &#x27;{1}&#x27;, JSONB_PATH_QUERY_ARRAY(vars, &#x27;$[2 to last]&#x27;)),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key -&gt;&gt; &#x27;v&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)</p>
+<p>)</p>
+<p>END AS calls,</p>
+<p>CASE WHEN JSONB_TYPEOF(key) &lt;&gt; &#x27;string&#x27; THEN &#x27;let*: variable names should be symbols&#x27; END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars_body (vars, body)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(vars) = &#x27;array&#x27;, vars[0], COALESCE(vars[1], c_null)) q_key_value (vars_is_array, key, value)</p>
+<p>) let2 ON (opcode = &#x27;#let*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key), JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)) AS calls,</p>
+<p>CASE</p>
+<p>WHEN (JSONB_TYPEOF(key) = &#x27;string&#x27;) IS DISTINCT FROM TRUE THEN &#x27;def!: variable name should be a symbol&#x27;</p>
+<p>WHEN value IS NULL THEN &#x27;def!: value should be provided&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars (key, value)</p>
+<p>) def ON (opcode = &#x27;def!&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key), JSONB_BUILD_ARRAY(&#x27;#fn-to-macro&#x27;), JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)) AS calls,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(key) = &#x27;string&#x27; IS DISTINCT FROM TRUE THEN &#x27;defmacro!: variable name should be a symbol&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars (key, value)</p>
+<p>) defmacro ON (opcode = &#x27;defmacro!&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE args #&gt;&gt; &#x27;{0, t}&#x27;</p>
+<p>WHEN &#x27;macro&#x27; THEN args[0]</p>
+<p>WHEN &#x27;fn*&#x27; THEN JSONB_SET(args[0], &#x27;{t}&#x27;, TO_JSONB(&#x27;macro&#x27;::TEXT), FALSE)</p>
+<p>END AS ret,</p>
+<p>CASE</p>
+<p>WHEN NOT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; IN (&#x27;fn*&#x27;, &#x27;macro&#x27;), FALSE) THEN &#x27;defmacro!: the second argument should evaluate to a function or a macro&#x27;</p>
+<p>END AS throws</p>
+<p>) macro ON (opcode = &#x27;#fn-to-macro&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#if2&#x27;, yes, COALESCE(no, c_null)),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, condition)</p>
+<p>) AS calls,</p>
+<p>CASE WHEN condition IS NULL OR yes IS NULL THEN &#x27;if should have at least two arguments&#x27; END throws</p>
+<p>FROM    (SELECT args[0], args[1], args[2]) q_args (condition, yes, no)</p>
+<p>) if ON (opcode = &#x27;if&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN result IS NULL OR result IN (c_null, &#x27;false&#x27;::JSONB) THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, no))</p>
+<p>ELSE JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, yes))</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[0], args[1], args[2]) q_args (yes, no, result)</p>
+<p>) if2 ON (opcode = &#x27;#if2&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN total &gt; 1 THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame - 1,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#nop&#x27;),</p>
+<p>eval_frame</p>
+<p>)</p>
+<p>ELSE    JSONB_BUILD_ARRAY(eval_frame)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_ARRAY_LENGTH(args)) AS q_args (next, total)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, COALESCE(next, c_null))) AS q_eval_frame (eval_frame)</p>
+<p>) _do ON (opcode = &#x27;do&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT  COALESCE(args[0], c_null) AS ret) quote ON (opcode = &#x27;quote&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN NOT is_array THEN COALESCE(value, &#x27;[]&#x27;::JSONB)</p>
+<p>WHEN is_array AND JSONB_ARRAY_LENGTH(value) = 0 THEN JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)</p>
+<p>END ret,</p>
+<p>CASE</p>
+<p>WHEN maybe_special = c_unquote THEN JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(&#x27;eval&#x27;, form[1]))</p>
+<p>WHEN maybe_special = c_splice_unquote THEN JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(&#x27;#splice&#x27;), JSONB_BUILD_ARRAY(&#x27;eval&#x27;, form[1]))</p>
+<p>ELSE JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(opcode, form))</p>
+<p>END calls</p>
+<p>FROM    (SELECT args[0], args[0][0], args[0][0][0], COALESCE(JSONB_TYPEOF(args[0]) = &#x27;array&#x27;, FALSE)) q_args (value, form, maybe_special, is_array)</p>
+<p>CROSS JOIN LATERAL (SELECT current_frame #- &#x27;{1, 0}&#x27;) q_patched_frame (patched_frame)</p>
+<p>) quasiquote ON (opcode = &#x27;quasiquote&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_SET(stack - (-1), &#x27;{-1}&#x27;, stack[&#x27;-2&#x27;] || args[&#x27;0&#x27;]) AS new_stack) splice ON (opcode = &#x27;#splice&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT args AS ret) list ON (opcode = &#x27;list&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(head) || list AS ret,</p>
+<p>CASE WHEN is_list IS DISTINCT FROM TRUE THEN &#x27;Second argument to cons should be a list&#x27; END AS throws</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], args[&#x27;1&#x27;], JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;array&#x27;) AS q_args (head, list, is_list)</p>
+<p>) cons ON (opcode = &#x27;cons&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN NOT has_non_arrays THEN</p>
+<p>(</p>
+<p>SELECT  JSONB_AGG(element ORDER BY arg_index, element_index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) WITH ORDINALITY q_args (arg, arg_index)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>JSONB_ARRAY_ELEMENTS(arg) WITH ORDINALITY q_element (element, element_index)</p>
+<p>)</p>
+<p>END AS ret,</p>
+<p>CASE WHEN has_non_arrays THEN &#x27;All arguments to concat should be lists&#x27; END AS throws</p>
+<p>FROM    (</p>
+<p>SELECT  COALESCE(BOOL_OR(JSONB_TYPEOF(arg) &lt;&gt; &#x27;array&#x27;), FALSE)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) arg</p>
+<p>) q (has_non_arrays)</p>
+<p>) _concat ON (opcode = &#x27;concat&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#catch*&#x27;, FALSE, env, exception_symbol, handler_body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, args[0])</p>
+<p>) AS calls,</p>
+<p>CASE WHEN NOT COALESCE(catch_symbol #&gt;&gt; &#x27;{}&#x27; = &#x27;catch*&#x27;, FALSE) OR NOT COALESCE(JSONB_TYPEOF(exception_symbol) = &#x27;string&#x27;, FALSE) THEN</p>
+<p>&#x27;Usage: (try* form (catch* exception handler_form))&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[1][0] AS catch_symbol, args[1][1] AS exception_symbol, args[1][2] AS handler_body) q_args</p>
+<p>) try ON (opcode = &#x27;try*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE caught WHEN &#x27;false&#x27;::JSONB THEN args[4] END ret,</p>
+<p>CASE</p>
+<p>WHEN caught = &#x27;false&#x27;::JSONB THEN NULL</p>
+<p>WHEN can_tco THEN next_frames</p>
+<p>ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, catch_env), FALSE)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[0] caught, args[1] catch_env, args[2] exception_symbol, args[3] handler_body, args[4] value) q_args</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, handler_body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#nop&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, exception_symbol, value),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, catch_env)</p>
+<p>)</p>
+<p>) q (next_frames)</p>
+<p>) catch ON (opcode = &#x27;#catch*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT) nop ON (opcode = &#x27;#nop&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT FORMAT(&#x27;Invalid opcode: %s&#x27;, callable) AS throws) invalid_opcode ON (opcode IS NULL)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(add_heap.new_heap, next_reader.new_heap, fill_args.new_heap, set_env.new_heap, heap),</p>
+<p>COALESCE(throw.new_stack, splice.new_stack),</p>
+<p>COALESCE(push_env.new_env, pop_env.new_env, env),</p>
+<p>COALESCE(</p>
+<p>print.ret, _to_json.ret, read_input.ret,</p>
+<p>pr_str.ret, read_form.ret, read_form2.ret, tokenize2.ret, add_heap.ret, next_reader.ret,</p>
+<p>eval2.ret, fn.ret, macro.ret,</p>
+<p>get_env.ret, math_ops.ret, eq.ret, pop_env.ret, set_env.ret,</p>
+<p>quote.ret, cons.ret, list.ret, _concat.ret, quasiquote.ret, catch.ret</p>
+<p>),</p>
+<p>COALESCE(</p>
+<p>print.calls, tokenize.calls, tokenize2.calls, pr_str.calls, read_form.calls, read_form2.calls,</p>
+<p>eval.calls, eval2.calls, fn_apply.calls, macro_apply.calls,</p>
+<p>push_env.calls, let.calls, let2.calls, def.calls, defmacro.calls, if.calls, if2.calls, _do.calls,</p>
+<p>quasiquote.calls, try.calls, catch.calls),</p>
+<p>COALESCE(</p>
+<p>tokenize.throws, get_env.throws, read_form.throws, read_form2.throws, fn.throws, math_ops.throws, let2.throws,</p>
+<p>let.throws, def.throws, defmacro.throws, macro.throws, if.throws, cons.throws, _concat.throws, try.throws,</p>
+<p>invalid_opcode.throws),</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (new_heap, new_stack, new_env, ret, calls, throws, new_output)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>rets.new_stack,</p>
+<p>CASE</p>
+<p>WHEN rets.throws IS NOT NULL THEN</p>
+<p>stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, rets.throws)))</p>
+<p>END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)</p>
+<p>) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT * FROM loop</p>
+<p>REPL</p>
+<p>Traditionally, Lisp programs run in a Read-Print-Eval loop, or REPL for short. So far, we have covered the read, print, and eval parts. What about the loop part?</p>
+<p>We could easily slap another opcode into the query, but that would be unsportmanlike and against the spirit of Lisp. We have to code the REPL loop in Mal itself.</p>
+<p>To run Mal programs in our interpreter, we need to get Mal programs in there, and we can&#x27;t get Mal programs in there before we can write a REPL loop in Mal to run them. We&#x27;re having a sort of chicken-and-egg problem here.</p>
+<p>This is, of course, not new, so we need to put some bootstrap code on the stack manually. (As a side remark, that&#x27;s exactly how &quot;bootstrapping&quot; came to mean &quot;self-initialization&quot;: the program needs to lift itself by pulling by its own bootstraps, so to speak). But it has to be the bare minimum.</p>
+<p>For this purpose, we&#x27;ll create just one new opcode called #read-input. It will read a string from the initialization part of the query. We&#x27;ll also put bootstrap code right on the stack, as a string with a Mal program. There will be only three opcodes on the stack: [[&quot;eval&quot;], [&quot;read-form&quot;], [&quot;tokenize&quot;]], plus the query will dynamically add the arguments for tokenize.</p>
+<p>How do we implement a REPL loop in Mal?</p>
+<p>Normally, we would read forms in a loop, call eval, and print results. Mal, however, doesn&#x27;t have loops out of the box. We could use recursion instead of loops, but there&#x27;s a problem: we want all our evals to run in the same environment, so that later evals could see variables introduced by the previous evals that ran in the loop. Each recursion invocation creates its own environment, though. If we do it this way, eval environments get isolated, and further evals won&#x27;t see the side effects of the previous ones.</p>
+<p>Here&#x27;s where macros get really useful.</p>
+<p>On macros</p>
+<p>In Lisps, macros are a way to generate Lisp programs dynamically, on the fly, and evaluate them right there and then. Other languages sometimes support this (to an extent), but usually don&#x27;t treat this functionality as a first-class citizen.</p>
+<p>What are some examples of that?</p>
+<p>- In procedural extensions to database languages (PL/SQL, pl/pgsql, TSQL and others), you can compose a string with SQL or procedural code in it, and call it. This is called &quot;dynamic SQL&quot;. Everyone does it, and everyone is embarrassed to admit it, because it feels kludgy.</p>
+<p>- In non-procedural SQL, there&#x27;s no concept of the sort.</p>
+<p>-</p>
+<p>In JavaScript, there&#x27;s eval. When you take into account the, how do I put it, lispness on JavaScript, it&#x27;s not surprising at all. eval, though, is the pariah of the JavaScript world. It&#x27;s there, but it&#x27;s shunned, not allowed in the clean part of the house, and is not to be mentioned at the dinner table.</p>
+<p>-</p>
+<p>In C#, you can create instances of the Expression class, which stores the AST of C# programs, by writing C# code right inside your source files, without converting it to a string first. You can then compile the expressions, which will turn them into executable delegates. Or you can use them in a pattern known as &quot;fluent builders&quot;, which means using pieces of C# AST to build expressions in another language, such as SQL, MongoDB, Elasticsearch, and such like. Unlike other popular languages, building, evaluating, and using AST at runtime is not stigmatized in C#. That&#x27;s in no small way due to the ability to generate language AST right in the language itself, at runtime, without an intermediate string representation. It&#x27;s a very lispy thing to do.</p>
+<p>It is sometimes said that as languages evolve, they inevitably converge to Lisp. This is, apparently, because their creators keep adding features that existed in Lisp for decades. C# is a shiny example of that.</p>
+<p>The integrated ability to generate and use ASP at runtime was added in C# 3.0 (2007).</p>
+<p>What about design time? There&#x27;s an ability to have your editor run C# code every time you press a key in the editor. This code evaluates the AST of your program as you type it, and annotates it with squiggly lines: hints, warnings, and errors. It&#x27;s called &quot;Roslyn analyzers&quot;, and it made it to production in 2015.</p>
+<p>How about build time? There&#x27;s another feature of C# compilers, called &quot;source generators&quot;. They, too, analyze the AST of the program you build, and create new ASTs, which they add into the build source tree. They were added in C# 9.0 (2020).</p>
+<p>Even now, writing Roslyn analyzers and source code generators, and integrating them with your project, is not for the faint of heart. They require quite a lot of boilerplate.</p>
+<p>JavaScript has Babel, and writing Babel code is not a pleasant experience at all. But at least it&#x27;s there (since 2014).</p>
+<p>Lisp had it all for decades, built right inside the language, as part of its core functionality. The reason for that is that Lisp programs are not strings (as they are in other languages), but lists, just like Lisp data. Lisp makes it really easy to have no distinction between code and data, and it&#x27;s up to the programmer to draw the line.</p>
+<p>Let me get on my soapbox again, just for a little while.</p>
+<p>In the lambda calculus, all you have is an endless sea of functions pointlessly flowing into one another. To make them useful, you need to take one function by the tail and say: &quot;From now on, you&#x27;re special, and you mean something&quot;. (Usually, it&#x27;s the identity function.) Only then, and not before, do they get a purpose in their life and start making sense.</p>
+<p>Lisp is the same. Thank you for coming to my TED talk.</p>
+<p>REPL in Mal</p>
+<p>Here&#x27;s the REPL code which we&#x27;ll be using to bootstrap our interpreter:</p>
+<p>((let* ()</p>
+<p>(do</p>
+<p>(def! reader (tokenize (read-input)))</p>
+<p>(def! read</p>
+<p>(fn* () (read-form reader)))</p>
+<p>(defmacro! repl</p>
+<p>(fn* ()</p>
+<p>(do</p>
+<p>(def! form (read))</p>
+<p>(if (= eof form)</p>
+<p>eof</p>
+<p>`(do</p>
+<p>(print (try* ~form (catch* exception exception)))</p>
+<p>(~repl)))))))))</p>
+<p>Let&#x27;s go through it piece by piece:</p>
+<p>(def! reader (tokenize (read-input)))</p>
+<p>(tokenize (read-input)) returns an instance of Reader, and we&#x27;re assigning it to the variable reader.</p>
+<p>(def! read</p>
+<p>(fn* () (read-form reader)))</p>
+<p>Calling (read-form reader) returns the next form from this reader (and updates its internal state). We don&#x27;t want to expose the reader to the outside. So we expose a generator: a function that closes over reader. The generator is called without parameters, and yet produces a new value each time.</p>
+<p>We&#x27;re saving the generator in the variable read. We can now call it like this: (read), which will evaluate to the next form from the input string.</p>
+<p>(fn* ()</p>
+<p>(do</p>
+<p>(def! form (read))</p>
+<p>(if (= eof form)</p>
+<p>eof</p>
+<p>`(do</p>
+<p>(print (try* ~form (catch* exception exception)))</p>
+<p>(~repl)))))</p>
+<p>This is a function that evaluates to an unparsed form (AST). The backtick ` on line 6 is a shorthand syntax for the special form quasiquote. It tells the evaluator that it should avoid evaluating the AST, unless specially instructed to do so. It is instructed to do so on lines 7 and 8, with the special form unquote (for which the tilde ~ is shorthand).</p>
+<p>This function doesn&#x27;t have any parameters, but closes over the variables repl and read, which come from the environment where the function was defined.</p>
+<p>(defmacro! repl</p>
+<p>(fn* ()</p>
+<p>(do</p>
+<p>(def! form (read))</p>
+<p>(if (= eof form)</p>
+<p>eof</p>
+<p>`(do</p>
+<p>(print (try* ~form (catch* exception exception)))</p>
+<p>(~repl))))))</p>
+<p>Here&#x27;s where the magic is happening. Macro transforms a regular function into something called a &quot;macro function&quot;. Calling a macro function is a two-stage process.</p>
+<p>First, the evaluator calls the function that was provided as a source for the macro. The arguments to this function are pieces of unparsed AST that go after the macro call.</p>
+<p>Instead of producing a value, the macro-backing function produces an AST. But, unlike the AST that comes from read-form, it can contain already evaluated functions, macros, and other objects: something that read-form can&#x27;t produce. These values usually come from the environment that the function had closed over when it was created.</p>
+<p>Second, the evaluator evaluates the new AST as it normally would. The evaluation happens in the same environment the macro function was called.</p>
+<p>There&#x27;s no way in Mal to define a macro object without putting it into the environment. It means that if we want our default REPL environment to be free from pollution, we should come up with something.</p>
+<p>Here&#x27;s how we do it:</p>
+<p>((let* ()</p>
+<p>(do</p>
+<p>(def! reader …)</p>
+<p>(def! read …)</p>
+<p>(defmacro! repl …)))</p>
+<p>We are wrapping the code that creates the variables read and repl into a let* form. This form creates a new environment, which repl closes over at the time of its creation.</p>
+<p>Now, here&#x27;s the trick. We can&#x27;t create a macro without putting it into an environment. But defmacro!, besides creating a macro, also returns it. So the output of the chain (let* () (do … (defmacro! (…)))) will be a macro.</p>
+<p>All that&#x27;s left to do is immediately apply this parameterless macro. It can be just by wrapping the let* form into an additional pair of parentheses.</p>
+<p>This way, all the forms that come from the input will be evaluated in the default environments. At the same time, it will be free from pollution. No variables will get created on the default environment except those that come from the evaluations of the user code.</p>
+<p>Running the REPL</p>
+<p>Let&#x27;s try evaluate multiple expressions that come from the input:</p>
+<p>(def! plus1 (fn* (x) (+ 1 x)))</p>
+<p>(def! times2 (fn* (x) (* x 2)))</p>
+<p>(def! result (plus1 (times2 3))</p>
+<p>We&#x27;ll only show the lines that do have output. In addition, we&#x27;ll dump the list of symbols set in the default environment.</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>SELECT  ARRAY[</p>
+<p>&#x27;tokenize&#x27;, &#x27;print&#x27;, &#x27;to-json&#x27;, &#x27;read-input&#x27;, &#x27;read-form&#x27;, &#x27;throw&#x27;, &#x27;eval&#x27;, &#x27;list&#x27;, &#x27;cons&#x27;, &#x27;concat&#x27;, &#x27;pr-str&#x27;,</p>
+<p>&#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;=&#x27;] AS builtin_functions,</p>
+<p>ARRAY[&#x27;fn*&#x27;, &#x27;def!&#x27;, &#x27;let*&#x27;, &#x27;if&#x27;, &#x27;do&#x27;, &#x27;quote&#x27;, &#x27;quasiquote&#x27;, &#x27;defmacro!&#x27;, &#x27;try*&#x27;] AS special_forms,</p>
+<p>ARRAY[&#x27;(&#x27;, &#x27;)&#x27;, &#x27;[&#x27;, &#x27;]&#x27;, &#x27;{&#x27;, &#x27;}&#x27;, &#x27;&#x27;&#x27;&#x27;, &#x27;`&#x27;, &#x27;~&#x27;, &#x27;~@&#x27;] AS symbols,</p>
+<p>TO_JSONB(&#x27;(&#x27;::TEXT) AS c_open_paren, TO_JSONB(&#x27;)&#x27;::TEXT) AS c_closed_paren,</p>
+<p>TO_JSONB(&#x27;[&#x27;::TEXT) AS c_open_bracket, TO_JSONB(&#x27;]&#x27;::TEXT) AS c_closed_bracket,</p>
+<p>TO_JSONB(&#x27;{&#x27;::TEXT) AS c_open_curly, TO_JSONB(&#x27;}&#x27;::TEXT) AS c_closed_curly,</p>
+<p>TO_JSONB(&#x27;unquote&#x27;::TEXT) AS c_unquote, TO_JSONB(&#x27;splice-unquote&#x27;::TEXT) AS c_splice_unquote,</p>
+<p>&#x27;null&#x27;::JSONB AS c_null, &#x27;{&quot;t&quot;: &quot;eof&quot;}&#x27;::JSONB AS c_eof,</p>
+<p>&#x27;{&quot;&#x27;&#x27;&quot;: &quot;quote&quot;, &quot;`&quot;: &quot;quasiquote&quot;, &quot;~&quot;: &quot;unquote&quot;, &quot;~@&quot;: &quot;splice-unquote&quot;}&#x27;::JSONB AS c_reader_macros</p>
+<p>),</p>
+<p>bootstrap (code, input) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;</p>
+<p>((let* ()</p>
+<p>(do</p>
+<p>(def! reader (tokenize (read-input)))</p>
+<p>(def! read</p>
+<p>(fn* () (read-form reader)))</p>
+<p>(defmacro! repl</p>
+<p>(fn* ()</p>
+<p>(do</p>
+<p>(def! form (read))</p>
+<p>(if (= eof form)</p>
+<p>eof</p>
+<p>`(do</p>
+<p>(print (try* ~form (catch* exception exception)))</p>
+<p>(~repl)))))))))</p>
+<p>&#x27;,</p>
+<p>&#x27;</p>
+<p>(def! plus1 (fn* (x) (+ 1 x)))</p>
+<p>(def! times2 (fn* (x) (* x 2)))</p>
+<p>undefined-variable</p>
+<p>(def! result (plus1 (times2 3)))</p>
+<p>&#x27;</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[null, {&quot;eof&quot;: {&quot;t&quot;: &quot;eof&quot;}}]]&#x27;::JSONB,</p>
+<p>JSONB_INSERT(&#x27;[[&quot;eval&quot;], [&quot;read-form&quot;], [&quot;tokenize&quot;]]&#x27;::JSONB, &#x27;{-1, -1}&#x27;, (SELECT JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(code)) FROM bootstrap), TRUE),</p>
+<p>0, NULL::TEXT, 1</p>
+<p>FROM    constants</p>
+<p>UNION ALL</p>
+<p>SELECT  new.*, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL (SELECT stack #&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;), stack[&#x27;-1&#x27;], stack #&gt;&gt; &#x27;{-2, 0}&#x27; = &#x27;#pop-env&#x27;) q_call (callable, args, current_frame, can_tco)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN JSONB_TYPEOF(callable) = &#x27;string&#x27; THEN callable #&gt;&gt; &#x27;{}&#x27;</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN &#x27;#fn-apply&#x27;</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;macro&#x27; THEN &#x27;#macro-apply&#x27;</p>
+<p>END</p>
+<p>) q_opcode (opcode)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#tokenize&#x27;, args[0])) AS calls,</p>
+<p>CASE WHEN (args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;) IS DISTINCT FROM TRUE THEN &#x27;Usage: (tokenize string)&#x27; END AS throws</p>
+<p>) tokenize ON (opcode = &#x27;tokenize&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN args[1] IS NOT NULL THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;reader&#x27;, &#x27;v&#x27;, args[1]) END AS ret,</p>
+<p>CASE WHEN args[1] IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(0, tokens))) END AS calls</p>
+<p>FROM    (</p>
+<p>SELECT  COALESCE(JSONB_AGG(TO_JSONB(token) ORDER BY index), &#x27;[]&#x27;::JSONB)</p>
+<p>FROM    REGEXP_MATCHES(args #&gt;&gt; &#x27;{0, v}&#x27;, &#x27;[\s,]*(~@|[\[\]{}()&#x27;&#x27;`~^@]|&quot;(?:\\.|[^\\&quot;])*&quot;?|;.*|[^\s\[\]{}(&#x27;&#x27;&quot;`~^,;)]*)&#x27;, &#x27;gm&#x27;) WITH ORDINALITY AS q (match, index)</p>
+<p>CROSS JOIN LATERAL (SELECT match[1]) q_token (token)</p>
+<p>WHERE   token &gt; &#x27;&#x27; AND NOT token ^@ &#x27;;&#x27;</p>
+<p>) q_tokens (tokens)</p>
+<p>) tokenize2 ON (opcode = &#x27;#tokenize&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(input)) AS ret FROM bootstrap) read_input ON (opcode = &#x27;read-input&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN is_string THEN c_null END AS ret,</p>
+<p>CASE WHEN is_string THEN args #&gt;&gt; &#x27;{0, v}&#x27; END new_output,</p>
+<p>CASE WHEN NOT is_string THEN JSONB_BUILD_ARRAY(JSON_BUILD_ARRAY(opcode), JSONB_BUILD_ARRAY(&#x27;pr-str&#x27;, COALESCE(args[0], c_null))) END AS calls</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT TO_JSONB(args[&#x27;0&#x27;]::TEXT) AS ret) _to_json ON (opcode = &#x27;to-json&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  *,</p>
+<p>CASE</p>
+<p>WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) &gt; 0 THEN NULL</p>
+<p>ELSE JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(</p>
+<p>CASE</p>
+<p>WHEN type IN (&#x27;number&#x27;, &#x27;boolean&#x27;) THEN value::TEXT</p>
+<p>WHEN type = &#x27;string&#x27; THEN value #&gt;&gt; &#x27;{}&#x27;</p>
+<p>WHEN type = &#x27;null&#x27; THEN &#x27;nil&#x27;</p>
+<p>WHEN complex_type = &#x27;str&#x27; THEN (value -&gt; &#x27;v&#x27;)::TEXT</p>
+<p>WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) = 0 THEN</p>
+<p>(</p>
+<p>SELECT  &#x27;(&#x27; || COALESCE(STRING_AGG(element #&gt;&gt; &#x27;{v}&#x27;, &#x27; &#x27; ORDER BY index), &#x27;&#x27;) || &#x27;)&#x27;</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(rest) WITH ORDINALITY q (element, index)</p>
+<p>)</p>
+<p>WHEN complex_type IS NOT NULL THEN FORMAT(&#x27;#&lt;%s&gt;&#x27;, complex_type)</p>
+<p>ELSE &#x27;Unprintable value&#x27;</p>
+<p>END))</p>
+<p>END</p>
+<p>AS ret,</p>
+<p>CASE WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) &gt; 0 THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;pr-str&#x27;, value[&#x27;0&#x27;])) END AS calls</p>
+<p>FROM    (SELECT args[0], JSONB_TYPEOF(args[0]), args[0] -&gt;&gt; &#x27;t&#x27;, JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)) q (value, type, complex_type, rest)</p>
+<p>) pr_str ON (opcode = &#x27;pr-str&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN catch_index IS NOT NULL THEN</p>
+<p>JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[0 to $index - 1]&#x27;, JSONB_BUILD_OBJECT(&#x27;index&#x27;, catch_index)) ||</p>
+<p>JSONB_BUILD_ARRAY(JSONB_SET(stack[catch_index], &#x27;{1}&#x27;, &#x27;true&#x27;::JSONB) || COALESCE(args[0], c_null))</p>
+<p>ELSE JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;print&#x27;, args[0]))</p>
+<p>END</p>
+<p>AS new_stack</p>
+<p>FROM    (SELECT) q</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  index::INT - 1</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(stack) WITH ORDINALITY q_frames (frame, index)</p>
+<p>WHERE   (frame -&gt;&gt; 0) = &#x27;#catch*&#x27;</p>
+<p>ORDER BY</p>
+<p>index DESC</p>
+<p>LIMIT 1</p>
+<p>) q_catch_index (catch_index) ON TRUE</p>
+<p>) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_heap, TO_JSONB(JSONB_ARRAY_LENGTH(new_heap) - 1) ret</p>
+<p>FROM    (SELECT JSONB_INSERT(heap, &#x27;{-1}&#x27;, args[0], TRUE)) AS q_heap (new_heap)</p>
+<p>) add_heap ON (opcode = &#x27;#add-heap&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN value IS NULL THEN c_eof</p>
+<p>WHEN value = &#x27;nil&#x27; THEN c_null</p>
+<p>WHEN value ~ &#x27;^[-+]?\d+&#x27; OR value IN (&#x27;true&#x27;, &#x27;false&#x27;) THEN value::JSONB</p>
+<p>WHEN value ^@ &#x27;&quot;&#x27; THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, value::JSONB)</p>
+<p>ELSE TO_JSONB(value)</p>
+<p>END AS ret,</p>
+<p>CASE WHEN value IS NOT NULL THEN JSONB_SET(heap, ARRAY[reader_ptr, &#x27;0&#x27;], TO_JSONB(position + 1)) END AS new_heap</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;]) AS q_reader_ref (reader_ref)</p>
+<p>CROSS JOIN LATERAL (SELECT reader_ref -&gt;&gt; &#x27;v&#x27;) AS q_reader_ptr (reader_ptr)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[reader_ptr]) q_reader (reader)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(reader[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (reader[&#x27;0&#x27;] #&gt; &#x27;{}&#x27;)::INT END) q_position (position)</p>
+<p>CROSS JOIN LATERAL (SELECT reader[&#x27;1&#x27;] -&gt;&gt; position) AS q_value (value)</p>
+<p>) next_reader ON (opcode = &#x27;#next-reader&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  ret,</p>
+<p>CASE WHEN ret IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref)) END AS calls,</p>
+<p>CASE</p>
+<p>WHEN (reader_ref -&gt;&gt; &#x27;t&#x27;) = &#x27;reader&#x27; IS DISTINCT FROM TRUE THEN &#x27;Invalid reader reference&#x27;</p>
+<p>WHEN ret #&gt;&gt; &#x27;{}&#x27; IN (&#x27;)&#x27;, &#x27;]&#x27;, &#x27;}&#x27;) THEN &#x27;Unbalanced parens&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT  args[0], args[1]) q_args (reader_ref, ret)</p>
+<p>) read_form ON (opcode = &#x27;read-form&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN calls IS NOT NULL THEN NULL</p>
+<p>WHEN is_open_paren AND is_closed_paren THEN chunk</p>
+<p>WHEN is_open_bracket AND is_closed_bracket THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;vec&#x27;, &#x27;v&#x27;, chunk)</p>
+<p>WHEN is_open_curly AND is_closed_curly AND JSONB_ARRAY_LENGTH(chunk) % 2 = 0 THEN</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;map&#x27;, &#x27;v&#x27;, COALESCE(JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, value), &#x27;{}&#x27;::JSONB))</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(chunk) WITH ORDINALITY keys (key, index)</p>
+<p>JOIN    JSONB_ARRAY_ELEMENTS(chunk) WITH ORDINALITY values (value, index)</p>
+<p>ON      values.index = keys.index + 1</p>
+<p>WHERE   keys.index % 2 = 1</p>
+<p>)</p>
+<p>WHEN NOT is_open THEN first_token</p>
+<p>END AS ret,</p>
+<p>calls,</p>
+<p>CASE</p>
+<p>WHEN (is_open AND is_eof) OR</p>
+<p>(is_closed AND (</p>
+<p>(is_open_paren AND NOT is_closed_paren) OR</p>
+<p>(is_open_bracket AND NOT is_closed_bracket) OR</p>
+<p>(is_open_curly AND NOT is_closed_curly)</p>
+<p>)) THEN &#x27;Unbalanced parens&#x27;</p>
+<p>WHEN is_open_curly AND NOT is_closed_curly AND JSONB_ARRAY_LENGTH(chunk) % 2 = 1 AND JSONB_TYPEOF(chunk[-1]) &lt;&gt; &#x27;string&#x27; THEN</p>
+<p>FORMAT(&#x27;Cannot use token &quot;%s&quot; as a map key&#x27;, last_token)</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT  args[0] reader_ref, args[1] first_token, args[-1] last_token, JSONB_PATH_QUERY_ARRAY(args, &#x27;$[2 to last - 1]&#x27;) chunk) q_tokens</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(first_token = c_open_paren, FALSE) is_open_paren,</p>
+<p>COALESCE(last_token = c_closed_paren, FALSE) is_closed_paren,</p>
+<p>COALESCE(first_token = c_open_bracket, FALSE) is_open_bracket,</p>
+<p>COALESCE(last_token = c_closed_bracket, FALSE) is_closed_bracket,</p>
+<p>COALESCE(first_token = c_open_curly, FALSE) is_open_curly,</p>
+<p>COALESCE(last_token = c_closed_curly, FALSE) is_closed_curly,</p>
+<p>COALESCE(last_token = c_eof, FALSE) is_eof,</p>
+<p>c_reader_macros -&gt;&gt; (first_token #&gt;&gt; &#x27;{}&#x27;) reader_macro_form</p>
+<p>) q_state</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  is_open_paren OR is_open_curly OR is_open_bracket AS is_open,</p>
+<p>is_closed_paren OR is_closed_curly OR is_closed_bracket AS is_closed</p>
+<p>) q_state2</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN first_token IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#next-reader&#x27;, reader_ref))</p>
+<p>WHEN is_open AND NOT (is_closed OR is_eof) THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref))</p>
+<p>WHEN reader_macro_form IS NOT NULL THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;list&#x27;, reader_macro_form), JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) read_form2 ON (opcode = &#x27;#read-form&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, COALESCE(args[0], c_null))) AS calls) eval ON (opcode = &#x27;eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN eval_calls IS NULL THEN eval_ast END AS ret,</p>
+<p>eval_calls AS calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END, JSONB_ARRAY_LENGTH(eval_ret) = 0) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(eval_ast #&gt;&gt; &#x27;{0}&#x27; = ANY(special_forms), FALSE),</p>
+<p>COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)</p>
+<p>) q_callable (is_special_form, is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ret_empty AND is_special_form THEN JSONB_BUILD_ARRAY(eval_ast)</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (eval_calls)</p>
+<p>) eval2 ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;fn*&#x27;, &#x27;v&#x27;, JSONB_BUILD_ARRAY(env, args[0], COALESCE(args[1], c_null))) ret,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(args[0]) &lt;&gt; &#x27;array&#x27; OR EXISTS (SELECT FROM JSONB_ARRAY_ELEMENTS(args[0]) arg WHERE JSONB_TYPEOF(arg) &lt;&gt; &#x27;string&#x27;) THEN</p>
+<p>&#x27;The first argument to fn* should be a list of symbols&#x27;</p>
+<p>END throws</p>
+<p>) fn ON (opcode = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  ret,</p>
+<p>CASE WHEN ret IS NULL THEN FORMAT(&#x27;Error applying operator: (%s %s %s)&#x27;, opcode, args -&gt; 0, args -&gt; 1) END AS throws</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0) END::DOUBLE PRECISION,</p>
+<p>CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1) END::DOUBLE PRECISION</p>
+<p>) q_args (arg1, arg2)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(</p>
+<p>CASE opcode</p>
+<p>WHEN &#x27;+&#x27; THEN TO_JSONB(arg1 + arg2)</p>
+<p>WHEN &#x27;-&#x27; THEN TO_JSONB(arg1 - arg2)</p>
+<p>WHEN &#x27;*&#x27; THEN TO_JSONB(arg1 * arg2)</p>
+<p>WHEN &#x27;/&#x27; THEN TO_JSONB(arg1 / arg2)</p>
+<p>END</p>
+<p>)</p>
+<p>) q_ret (ret) ON TRUE</p>
+<p>) math_ops ON (opcode IN (&#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;))</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(COALESCE(args[0] = args[1], FALSE)) AS ret</p>
+<p>) eq ON (opcode = &#x27;=&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN can_tco THEN next_frames ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, env), FALSE) END AS calls</p>
+<p>FROM    (SELECT CASE WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN (callable #&gt;&gt; &#x27;{v, 0}&#x27;) END::INT) AS q_call_args (call_env)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, callable #&gt; &#x27;{v, 2}&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#fill-args&#x27;, callable #&gt; &#x27;{v, 1}&#x27;, args),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, call_env)</p>
+<p>)</p>
+<p>) AS q_next_frames (next_frames)</p>
+<p>) fn_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;), JSONB_SET(current_frame, &#x27;{0, t}&#x27;, TO_JSONB(&#x27;fn*&#x27;::TEXT))) AS calls) macro_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;macro&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT, key], value, TRUE) AS new_heap</p>
+<p>FROM    (SELECT args -&gt;&gt; 0, args[&#x27;1&#x27;]) q (key, value)</p>
+<p>) set_env ON (opcode = &#x27;#set-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_env,</p>
+<p>CASE</p>
+<p>WHEN new_env IS NULL THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(old_env, JSONB_BUILD_OBJECT()))</p>
+<p>)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::INT END, CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1)::INT END) q_args (old_env, new_env)</p>
+<p>) push_env ON (opcode = &#x27;#push-env&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::INT END new_env, args[&#x27;1&#x27;] ret) pop_env ON (opcode = &#x27;#pop-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT], env_data || new_data) AS new_heap</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27; THEN args[0] END,</p>
+<p>CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;1&#x27;])  = &#x27;array&#x27; THEN args[1] END</p>
+<p>) q_args (keys, values)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[env::TEXT][&#x27;1&#x27;]) q_env_data (env_data)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, COALESCE(value, c_null) ORDER BY index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(keys) WITH ORDINALITY q_keys (key, index)</p>
+<p>LEFT JOIN</p>
+<p>JSONB_ARRAY_ELEMENTS(values) WITH ORDINALITY q_values (value, index)</p>
+<p>USING   (index)</p>
+<p>) q_new_data (new_data)</p>
+<p>) fill_args ON (opcode = &#x27;#fill-args&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN can_tco THEN next_frames</p>
+<p>ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, env), FALSE)</p>
+<p>END AS calls,</p>
+<p>CASE</p>
+<p>WHEN NOT vars_is_array THEN &#x27;The first argument to let* should be a list&#x27;</p>
+<p>WHEN body IS NULL THEN &#x27;There should be two arguments to let*&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;] IS NOT NULL AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27;, args[&#x27;0&#x27;], args[&#x27;1&#x27;]) q_vars_array (vars_is_array, vars, body)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#let*&#x27;, vars, body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, env)</p>
+<p>)</p>
+<p>) q_next_frames (next_frames)</p>
+<p>) let ON (opcode = &#x27;let*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN vars_is_array AND JSONB_ARRAY_LENGTH(vars) = 0 THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, body))</p>
+<p>ELSE JSONB_BUILD_ARRAY(</p>
+<p>JSONB_SET(current_frame, &#x27;{1}&#x27;, JSONB_PATH_QUERY_ARRAY(vars, &#x27;$[2 to last]&#x27;)),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key -&gt;&gt; &#x27;v&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)</p>
+<p>)</p>
+<p>END AS calls,</p>
+<p>CASE WHEN JSONB_TYPEOF(key) &lt;&gt; &#x27;string&#x27; THEN &#x27;let*: variable names should be symbols&#x27; END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars_body (vars, body)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(vars) = &#x27;array&#x27;, vars[0], COALESCE(vars[1], c_null)) q_key_value (vars_is_array, key, value)</p>
+<p>) let2 ON (opcode = &#x27;#let*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key), JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)) AS calls,</p>
+<p>CASE</p>
+<p>WHEN (JSONB_TYPEOF(key) = &#x27;string&#x27;) IS DISTINCT FROM TRUE THEN &#x27;def!: variable name should be a symbol&#x27;</p>
+<p>WHEN value IS NULL THEN &#x27;def!: value should be provided&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars (key, value)</p>
+<p>) def ON (opcode = &#x27;def!&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key), JSONB_BUILD_ARRAY(&#x27;#fn-to-macro&#x27;), JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)) AS calls,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(key) = &#x27;string&#x27; IS DISTINCT FROM TRUE THEN &#x27;defmacro!: variable name should be a symbol&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars (key, value)</p>
+<p>) defmacro ON (opcode = &#x27;defmacro!&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE args #&gt;&gt; &#x27;{0, t}&#x27;</p>
+<p>WHEN &#x27;macro&#x27; THEN args[0]</p>
+<p>WHEN &#x27;fn*&#x27; THEN JSONB_SET(args[0], &#x27;{t}&#x27;, TO_JSONB(&#x27;macro&#x27;::TEXT), FALSE)</p>
+<p>END AS ret,</p>
+<p>CASE</p>
+<p>WHEN NOT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; IN (&#x27;fn*&#x27;, &#x27;macro&#x27;), FALSE) THEN &#x27;defmacro!: the second argument should evaluate to a function or a macro&#x27;</p>
+<p>END AS throws</p>
+<p>) macro ON (opcode = &#x27;#fn-to-macro&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#if2&#x27;, yes, COALESCE(no, c_null)),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, condition)</p>
+<p>) AS calls,</p>
+<p>CASE WHEN condition IS NULL OR yes IS NULL THEN &#x27;if should have at least two arguments&#x27; END throws</p>
+<p>FROM    (SELECT args[0], args[1], args[2]) q_args (condition, yes, no)</p>
+<p>) if ON (opcode = &#x27;if&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN result IS NULL OR result IN (c_null, &#x27;false&#x27;::JSONB) THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, no))</p>
+<p>ELSE JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, yes))</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[0], args[1], args[2]) q_args (yes, no, result)</p>
+<p>) if2 ON (opcode = &#x27;#if2&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN total &gt; 1 THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame - 1,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#nop&#x27;),</p>
+<p>eval_frame</p>
+<p>)</p>
+<p>ELSE    JSONB_BUILD_ARRAY(eval_frame)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_ARRAY_LENGTH(args)) AS q_args (next, total)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, COALESCE(next, c_null))) AS q_eval_frame (eval_frame)</p>
+<p>) _do ON (opcode = &#x27;do&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT  COALESCE(args[0], c_null) AS ret) quote ON (opcode = &#x27;quote&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN NOT is_array THEN COALESCE(value, &#x27;[]&#x27;::JSONB)</p>
+<p>WHEN is_array AND JSONB_ARRAY_LENGTH(value) = 0 THEN JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)</p>
+<p>END ret,</p>
+<p>CASE</p>
+<p>WHEN maybe_special = c_unquote THEN JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(&#x27;eval&#x27;, form[1]))</p>
+<p>WHEN maybe_special = c_splice_unquote THEN JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(&#x27;#splice&#x27;), JSONB_BUILD_ARRAY(&#x27;eval&#x27;, form[1]))</p>
+<p>ELSE JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(opcode, form))</p>
+<p>END calls</p>
+<p>FROM    (SELECT args[0], args[0][0], args[0][0][0], COALESCE(JSONB_TYPEOF(args[0]) = &#x27;array&#x27;, FALSE)) q_args (value, form, maybe_special, is_array)</p>
+<p>CROSS JOIN LATERAL (SELECT current_frame #- &#x27;{1, 0}&#x27;) q_patched_frame (patched_frame)</p>
+<p>) quasiquote ON (opcode = &#x27;quasiquote&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_SET(stack - (-1), &#x27;{-1}&#x27;, stack[&#x27;-2&#x27;] || args[&#x27;0&#x27;]) AS new_stack) splice ON (opcode = &#x27;#splice&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT args AS ret) list ON (opcode = &#x27;list&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(head) || list AS ret,</p>
+<p>CASE WHEN is_list IS DISTINCT FROM TRUE THEN &#x27;Second argument to cons should be a list&#x27; END AS throws</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], args[&#x27;1&#x27;], JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;array&#x27;) AS q_args (head, list, is_list)</p>
+<p>) cons ON (opcode = &#x27;cons&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN NOT has_non_arrays THEN</p>
+<p>(</p>
+<p>SELECT  JSONB_AGG(element ORDER BY arg_index, element_index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) WITH ORDINALITY q_args (arg, arg_index)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>JSONB_ARRAY_ELEMENTS(arg) WITH ORDINALITY q_element (element, element_index)</p>
+<p>)</p>
+<p>END AS ret,</p>
+<p>CASE WHEN has_non_arrays THEN &#x27;All arguments to concat should be lists&#x27; END AS throws</p>
+<p>FROM    (</p>
+<p>SELECT  COALESCE(BOOL_OR(JSONB_TYPEOF(arg) &lt;&gt; &#x27;array&#x27;), FALSE)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) arg</p>
+<p>) q (has_non_arrays)</p>
+<p>) _concat ON (opcode = &#x27;concat&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#catch*&#x27;, FALSE, env, exception_symbol, handler_body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, args[0])</p>
+<p>) AS calls,</p>
+<p>CASE WHEN NOT COALESCE(catch_symbol #&gt;&gt; &#x27;{}&#x27; = &#x27;catch*&#x27;, FALSE) OR NOT COALESCE(JSONB_TYPEOF(exception_symbol) = &#x27;string&#x27;, FALSE) THEN</p>
+<p>&#x27;Usage: (try* form (catch* exception handler_form))&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[1][0] AS catch_symbol, args[1][1] AS exception_symbol, args[1][2] AS handler_body) q_args</p>
+<p>) try ON (opcode = &#x27;try*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE caught WHEN &#x27;false&#x27;::JSONB THEN args[4] END ret,</p>
+<p>CASE</p>
+<p>WHEN caught = &#x27;false&#x27;::JSONB THEN NULL</p>
+<p>WHEN can_tco THEN next_frames</p>
+<p>ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, catch_env), FALSE)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[0] caught, args[1] catch_env, args[2] exception_symbol, args[3] handler_body, args[4] value) q_args</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, handler_body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#nop&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, exception_symbol, value),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, catch_env)</p>
+<p>)</p>
+<p>) q (next_frames)</p>
+<p>) catch ON (opcode = &#x27;#catch*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT) nop ON (opcode = &#x27;#nop&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT FORMAT(&#x27;Invalid opcode: %s&#x27;, callable) AS throws) invalid_opcode ON (opcode IS NULL)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(add_heap.new_heap, next_reader.new_heap, fill_args.new_heap, set_env.new_heap, heap),</p>
+<p>COALESCE(throw.new_stack, splice.new_stack),</p>
+<p>COALESCE(push_env.new_env, pop_env.new_env, env),</p>
+<p>COALESCE(</p>
+<p>print.ret, _to_json.ret, read_input.ret,</p>
+<p>pr_str.ret, read_form.ret, read_form2.ret, tokenize2.ret, add_heap.ret, next_reader.ret,</p>
+<p>eval2.ret, fn.ret, macro.ret,</p>
+<p>get_env.ret, math_ops.ret, eq.ret, pop_env.ret, set_env.ret,</p>
+<p>quote.ret, cons.ret, list.ret, _concat.ret, quasiquote.ret, catch.ret</p>
+<p>),</p>
+<p>COALESCE(</p>
+<p>print.calls, tokenize.calls, tokenize2.calls, pr_str.calls, read_form.calls, read_form2.calls,</p>
+<p>eval.calls, eval2.calls, fn_apply.calls, macro_apply.calls,</p>
+<p>push_env.calls, let.calls, let2.calls, def.calls, defmacro.calls, if.calls, if2.calls, _do.calls,</p>
+<p>quasiquote.calls, try.calls, catch.calls),</p>
+<p>COALESCE(</p>
+<p>tokenize.throws, get_env.throws, read_form.throws, read_form2.throws, fn.throws, math_ops.throws, let2.throws,</p>
+<p>let.throws, def.throws, defmacro.throws, macro.throws, if.throws, cons.throws, _concat.throws, try.throws,</p>
+<p>invalid_opcode.throws),</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (new_heap, new_stack, new_env, ret, calls, throws, new_output)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>rets.new_stack,</p>
+<p>CASE</p>
+<p>WHEN rets.throws IS NOT NULL THEN</p>
+<p>stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, rets.throws)))</p>
+<p>END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)</p>
+<p>) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  output, variables</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN LATERAL (SELECT STRING_AGG(key, &#x27;, &#x27;) FROM JSONB_OBJECT_KEYS(heap[0][1]) key) q (variables)</p>
+<p>WHERE   output IS NOT NULL</p>
+<p>The read-print-eval sequence runs in a loop defined in Mal itself. In addition, the default environment is free from runtime pollution. All the side effects from the bootstrapping code have been swept under the rug, and the default environment remains nice and pristine.</p>
+<p>New Year code</p>
+<p>This implementation of Mal is, of course, far from being complete. Its default environment lacks library functions, and it&#x27;s far from being able to self-host. However, we can still use it for pretty powerful computations.</p>
+<p>As it turns out, 2026 is a happy number. It means that if we take all its digits, sum their squares, and repeat this procedure, eventually we will arrive at the number 1.</p>
+<p>Let&#x27;s write a Mal program that proves this fact. Before that, we&#x27;ll need to add the definitions of the functions map and any into the REPL environment. Fortunately, by this moment, it&#x27;s easy to do in Mal itself.</p>
+<p>Here are the definitions of map and any:</p>
+<p>(def! map</p>
+<p>(let* ()</p>
+<p>(do</p>
+<p>(def! _map</p>
+<p>(fn* (fn source result)</p>
+<p>(if (empty? source)</p>
+<p>result</p>
+<p>(_map fn (rest source) (concat result (list (fn (first source))))))))</p>
+<p>(fn* (fn source) (_map fn source ())))))</p>
+<p>(def! any</p>
+<p>(fn* (predicate source)</p>
+<p>(if (empty? source)</p>
+<p>false</p>
+<p>(if (predicate (first source))</p>
+<p>true</p>
+<p>(any predicate (rest source))))))</p>
+<p>And here&#x27;s the code of the program that takes a number and tells if it&#x27;s happy or not:</p>
+<p>(do</p>
+<p>(def! square (fn* (x) (* x x)))</p>
+<p>(def! sum-square-digits</p>
+<p>(fn* (x)</p>
+<p>(+</p>
+<p>(square (% x 10))</p>
+<p>(if (&gt; x 9)</p>
+<p>(sum-square-digits (floor (/ x 10)))</p>
+<p>0))))</p>
+<p>(def! is-happy-number</p>
+<p>(let* ()</p>
+<p>(do</p>
+<p>(def! _is-happy-number</p>
+<p>(fn* (x chain)</p>
+<p>(let* (next (sum-square-digits x) next-chain (concat chain (list next)))</p>
+<p>(if (= 1 next)</p>
+<p>(list true next-chain)</p>
+<p>(if (any (fn* (x) (= next x)) chain)</p>
+<p>(list false next-chain)</p>
+<p>(_is-happy-number next next-chain))))))</p>
+<p>(fn* (x) (_is-happy-number x (list x))))))</p>
+<p>(let* (number 2026</p>
+<p>result</p>
+<p>(is-happy-number number)</p>
+<p>happy</p>
+<p>(first result)</p>
+<p>chain</p>
+<p>(first (rest result)))</p>
+<p>(|| (pr-str number) &quot; is &quot; (if happy &quot;a happy&quot; &quot;an unhappy&quot;) &quot; number: &quot; (pr-str chain))))</p>
+<p>Let&#x27;s run the program in our SQL implemenation of Mal:</p>
+<p>WITH    RECURSIVE</p>
+<p>constants AS</p>
+<p>(</p>
+<p>SELECT  ARRAY[</p>
+<p>&#x27;tokenize&#x27;, &#x27;print&#x27;, &#x27;to-json&#x27;, &#x27;read-input&#x27;, &#x27;read-form&#x27;, &#x27;throw&#x27;, &#x27;eval&#x27;, &#x27;list&#x27;, &#x27;cons&#x27;, &#x27;concat&#x27;, &#x27;pr-str&#x27;, &#x27;||&#x27;,</p>
+<p>&#x27;first&#x27;, &#x27;rest&#x27;,</p>
+<p>&#x27;empty?&#x27;,</p>
+<p>&#x27;=&#x27;, &#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;%&#x27;, &#x27;&gt;&#x27;, &#x27;&lt;&#x27;, &#x27;floor&#x27;, &#x27;ceiling&#x27;] AS builtin_functions,</p>
+<p>ARRAY[&#x27;fn*&#x27;, &#x27;def!&#x27;, &#x27;let*&#x27;, &#x27;if&#x27;, &#x27;do&#x27;, &#x27;quote&#x27;, &#x27;quasiquote&#x27;, &#x27;defmacro!&#x27;, &#x27;try*&#x27;] AS special_forms,</p>
+<p>ARRAY[&#x27;(&#x27;, &#x27;)&#x27;, &#x27;[&#x27;, &#x27;]&#x27;, &#x27;{&#x27;, &#x27;}&#x27;, &#x27;&#x27;&#x27;&#x27;, &#x27;`&#x27;, &#x27;~&#x27;, &#x27;~@&#x27;] AS symbols,</p>
+<p>TO_JSONB(&#x27;(&#x27;::TEXT) AS c_open_paren, TO_JSONB(&#x27;)&#x27;::TEXT) AS c_closed_paren,</p>
+<p>TO_JSONB(&#x27;[&#x27;::TEXT) AS c_open_bracket, TO_JSONB(&#x27;]&#x27;::TEXT) AS c_closed_bracket,</p>
+<p>TO_JSONB(&#x27;{&#x27;::TEXT) AS c_open_curly, TO_JSONB(&#x27;}&#x27;::TEXT) AS c_closed_curly,</p>
+<p>TO_JSONB(&#x27;unquote&#x27;::TEXT) AS c_unquote, TO_JSONB(&#x27;splice-unquote&#x27;::TEXT) AS c_splice_unquote,</p>
+<p>&#x27;null&#x27;::JSONB AS c_null, &#x27;{&quot;t&quot;: &quot;eof&quot;}&#x27;::JSONB AS c_eof,</p>
+<p>&#x27;{&quot;&#x27;&#x27;&quot;: &quot;quote&quot;, &quot;`&quot;: &quot;quasiquote&quot;, &quot;~&quot;: &quot;unquote&quot;, &quot;~@&quot;: &quot;splice-unquote&quot;}&#x27;::JSONB AS c_reader_macros</p>
+<p>),</p>
+<p>bootstrap (code, input) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;</p>
+<p>(do</p>
+<p>(def! map</p>
+<p>(let* ()</p>
+<p>(do</p>
+<p>(def! _map</p>
+<p>(fn* (fn source result)</p>
+<p>(if (empty? source)</p>
+<p>result</p>
+<p>(_map fn (rest source) (concat result (list (fn (first source))))))))</p>
+<p>(fn* (fn source) (_map fn source ())))))</p>
+<p>(def! any</p>
+<p>(fn* (predicate source)</p>
+<p>(if (empty? source)</p>
+<p>false</p>
+<p>(if (predicate (first source))</p>
+<p>true</p>
+<p>(any predicate (rest source))))))</p>
+<p>((let* ()</p>
+<p>(do</p>
+<p>(def! reader (tokenize (read-input)))</p>
+<p>(def! read</p>
+<p>(fn* () (read-form reader)))</p>
+<p>(defmacro! repl</p>
+<p>(fn* ()</p>
+<p>(do</p>
+<p>(def! form (read))</p>
+<p>(if (= eof form)</p>
+<p>eof</p>
+<p>`(do</p>
+<p>(print(try* ~form (catch* exception exception)))</p>
+<p>(~repl))))))))))</p>
+<p>&#x27;,</p>
+<p>&#x27;</p>
+<p>(do</p>
+<p>(def! square (fn* (x) (* x x)))</p>
+<p>(def! sum-square-digits</p>
+<p>(fn* (x)</p>
+<p>(+</p>
+<p>(square (% x 10))</p>
+<p>(if (&gt; x 9)</p>
+<p>(sum-square-digits (floor (/ x 10)))</p>
+<p>0))))</p>
+<p>(def! is-happy-number</p>
+<p>(let* ()</p>
+<p>(do</p>
+<p>(def! _is-happy-number</p>
+<p>(fn* (x chain)</p>
+<p>(let* (next (sum-square-digits x) next-chain (concat chain (list next)))</p>
+<p>(if (= 1 next)</p>
+<p>(list true next-chain)</p>
+<p>(if (any (fn* (x) (= next x)) chain)</p>
+<p>(list false next-chain)</p>
+<p>(_is-happy-number next next-chain))))))</p>
+<p>(fn* (x) (_is-happy-number x (list x))))))</p>
+<p>(let* (number 2026</p>
+<p>result</p>
+<p>(is-happy-number number)</p>
+<p>happy</p>
+<p>(first result)</p>
+<p>chain</p>
+<p>(first (rest result)))</p>
+<p>(|| (pr-str number) &quot; is &quot; (if happy &quot;a happy&quot; &quot;an unhappy&quot;) &quot; number: &quot; (pr-str chain))))</p>
+<p>&#x27;</p>
+<p>),</p>
+<p>loop (heap, stack, env, output, step) AS</p>
+<p>(</p>
+<p>SELECT  &#x27;[[null, {&quot;eof&quot;: {&quot;t&quot;: &quot;eof&quot;}}]]&#x27;::JSONB,</p>
+<p>JSONB_INSERT(&#x27;[[&quot;eval&quot;], [&quot;read-form&quot;], [&quot;tokenize&quot;]]&#x27;::JSONB, &#x27;{-1, -1}&#x27;, (SELECT JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(code)) FROM bootstrap), TRUE),</p>
+<p>0, NULL::TEXT, 1</p>
+<p>FROM    constants</p>
+<p>UNION ALL</p>
+<p>SELECT  new.*, step + 1</p>
+<p>FROM    loop</p>
+<p>CROSS JOIN constants</p>
+<p>CROSS JOIN LATERAL (SELECT stack #&gt; &#x27;{-1, 0}&#x27;, JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[last][1 to last]&#x27;), stack[&#x27;-1&#x27;], stack #&gt;&gt; &#x27;{-2, 0}&#x27; = &#x27;#pop-env&#x27;) q_call (callable, args, current_frame, can_tco)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN JSONB_TYPEOF(callable) = &#x27;string&#x27; THEN callable #&gt;&gt; &#x27;{}&#x27;</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN &#x27;#fn-apply&#x27;</p>
+<p>WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;macro&#x27; THEN &#x27;#macro-apply&#x27;</p>
+<p>END</p>
+<p>) q_opcode (opcode)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#tokenize&#x27;, args[0])) AS calls,</p>
+<p>CASE WHEN (args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;) IS DISTINCT FROM TRUE THEN &#x27;Usage: (tokenize string)&#x27; END AS throws</p>
+<p>) tokenize ON (opcode = &#x27;tokenize&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN args[1] IS NOT NULL THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;reader&#x27;, &#x27;v&#x27;, args[1]) END AS ret,</p>
+<p>CASE WHEN args[1] IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(0, tokens))) END AS calls</p>
+<p>FROM    (</p>
+<p>SELECT  COALESCE(JSONB_AGG(TO_JSONB(token) ORDER BY index), &#x27;[]&#x27;::JSONB)</p>
+<p>FROM    REGEXP_MATCHES(args #&gt;&gt; &#x27;{0, v}&#x27;, &#x27;[\s,]*(~@|[\[\]{}()&#x27;&#x27;`~^@]|&quot;(?:\\.|[^\\&quot;])*&quot;?|;.*|[^\s\[\]{}(&#x27;&#x27;&quot;`~^,;)]*)&#x27;, &#x27;gm&#x27;) WITH ORDINALITY AS q (match, index)</p>
+<p>CROSS JOIN LATERAL (SELECT match[1]) q_token (token)</p>
+<p>WHERE   token &gt; &#x27;&#x27; AND NOT token ^@ &#x27;;&#x27;</p>
+<p>) q_tokens (tokens)</p>
+<p>) tokenize2 ON (opcode = &#x27;#tokenize&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(input)) AS ret FROM bootstrap) read_input ON (opcode = &#x27;read-input&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN is_string THEN c_null END AS ret,</p>
+<p>CASE WHEN is_string THEN args #&gt;&gt; &#x27;{0, v}&#x27; END new_output,</p>
+<p>CASE WHEN NOT is_string THEN JSONB_BUILD_ARRAY(JSON_BUILD_ARRAY(opcode), JSONB_BUILD_ARRAY(&#x27;#pr-str&#x27;, COALESCE(args[0], c_null))) END AS calls</p>
+<p>FROM    (SELECT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; = &#x27;str&#x27;, FALSE)) q (is_string)</p>
+<p>) print ON (opcode = &#x27;print&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT TO_JSONB(args[&#x27;0&#x27;]::TEXT) AS ret) _to_json ON (opcode = &#x27;to-json&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, COALESCE(STRING_AGG(arg -&gt;&gt; &#x27;v&#x27;, &#x27;&#x27; ORDER BY index), &#x27;&#x27;)) AS ret</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) WITH ORDINALITY q_args (arg, index)</p>
+<p>) str_concat ON (opcode = &#x27;||&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#pr-str&#x27;, args[0])) calls</p>
+<p>) pr_str ON (opcode = &#x27;pr-str&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  *,</p>
+<p>CASE</p>
+<p>WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) &gt; 0 THEN NULL</p>
+<p>ELSE JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, TO_JSONB(</p>
+<p>CASE</p>
+<p>WHEN type IN (&#x27;number&#x27;, &#x27;boolean&#x27;) THEN value::TEXT</p>
+<p>WHEN type = &#x27;string&#x27; THEN value #&gt;&gt; &#x27;{}&#x27;</p>
+<p>WHEN type = &#x27;null&#x27; THEN &#x27;nil&#x27;</p>
+<p>WHEN complex_type = &#x27;str&#x27; THEN (value -&gt; &#x27;v&#x27;)::TEXT</p>
+<p>WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) = 0 THEN</p>
+<p>(</p>
+<p>SELECT  &#x27;(&#x27; || COALESCE(STRING_AGG(element #&gt;&gt; &#x27;{v}&#x27;, &#x27; &#x27; ORDER BY index), &#x27;&#x27;) || &#x27;)&#x27;</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(rest) WITH ORDINALITY q (element, index)</p>
+<p>)</p>
+<p>WHEN complex_type IS NOT NULL THEN FORMAT(&#x27;#&lt;%s&gt;&#x27;, complex_type)</p>
+<p>ELSE &#x27;Unprintable value&#x27;</p>
+<p>END))</p>
+<p>END</p>
+<p>AS ret,</p>
+<p>CASE WHEN type = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(value) &gt; 0 THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pr-str&#x27;, value[&#x27;0&#x27;])) END AS calls</p>
+<p>FROM    (SELECT args[0], JSONB_TYPEOF(args[0]), args[0] -&gt;&gt; &#x27;t&#x27;, JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)) q (value, type, complex_type, rest)</p>
+<p>) pr_str2 ON (opcode = &#x27;#pr-str&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN catch_index IS NOT NULL THEN</p>
+<p>JSONB_PATH_QUERY_ARRAY(stack, &#x27;$[0 to $index - 1]&#x27;, JSONB_BUILD_OBJECT(&#x27;index&#x27;, catch_index)) ||</p>
+<p>JSONB_BUILD_ARRAY(JSONB_SET(stack[catch_index], &#x27;{1}&#x27;, &#x27;true&#x27;::JSONB) || COALESCE(args[0], c_null))</p>
+<p>ELSE JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;print&#x27;, args[0]))</p>
+<p>END</p>
+<p>AS new_stack</p>
+<p>FROM    (SELECT) q</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  index::INT - 1</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(stack) WITH ORDINALITY q_frames (frame, index)</p>
+<p>WHERE   (frame -&gt;&gt; 0) = &#x27;#catch*&#x27;</p>
+<p>ORDER BY</p>
+<p>index DESC</p>
+<p>LIMIT 1</p>
+<p>) q_catch_index (catch_index) ON TRUE</p>
+<p>) throw ON (opcode = &#x27;throw&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_heap, TO_JSONB(JSONB_ARRAY_LENGTH(new_heap) - 1) ret</p>
+<p>FROM    (SELECT JSONB_INSERT(heap, &#x27;{-1}&#x27;, args[0], TRUE)) AS q_heap (new_heap)</p>
+<p>) add_heap ON (opcode = &#x27;#add-heap&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN value IS NULL THEN c_eof</p>
+<p>WHEN value = &#x27;nil&#x27; THEN c_null</p>
+<p>WHEN value ~ &#x27;^[-+]?\d+&#x27; OR value IN (&#x27;true&#x27;, &#x27;false&#x27;) THEN value::JSONB</p>
+<p>WHEN value ^@ &#x27;&quot;&#x27; THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, value::JSONB)</p>
+<p>ELSE TO_JSONB(value)</p>
+<p>END AS ret,</p>
+<p>CASE WHEN value IS NOT NULL THEN JSONB_SET(heap, ARRAY[reader_ptr, &#x27;0&#x27;], TO_JSONB(position + 1)) END AS new_heap</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;]) AS q_reader_ref (reader_ref)</p>
+<p>CROSS JOIN LATERAL (SELECT reader_ref -&gt;&gt; &#x27;v&#x27;) AS q_reader_ptr (reader_ptr)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[reader_ptr]) q_reader (reader)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(reader[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (reader[&#x27;0&#x27;] #&gt; &#x27;{}&#x27;)::INT END) q_position (position)</p>
+<p>CROSS JOIN LATERAL (SELECT reader[&#x27;1&#x27;] -&gt;&gt; position) AS q_value (value)</p>
+<p>) next_reader ON (opcode = &#x27;#next-reader&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  ret,</p>
+<p>CASE WHEN ret IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref)) END AS calls,</p>
+<p>CASE</p>
+<p>WHEN (reader_ref -&gt;&gt; &#x27;t&#x27;) = &#x27;reader&#x27; IS DISTINCT FROM TRUE THEN &#x27;Invalid reader reference&#x27;</p>
+<p>WHEN ret #&gt;&gt; &#x27;{}&#x27; IN (&#x27;)&#x27;, &#x27;]&#x27;, &#x27;}&#x27;) THEN &#x27;Unbalanced parens&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT  args[0], args[1]) q_args (reader_ref, ret)</p>
+<p>) read_form ON (opcode = &#x27;read-form&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN calls IS NOT NULL THEN NULL</p>
+<p>WHEN is_open_paren AND is_closed_paren THEN chunk</p>
+<p>WHEN is_open_bracket AND is_closed_bracket THEN JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;vec&#x27;, &#x27;v&#x27;, chunk)</p>
+<p>WHEN is_open_curly AND is_closed_curly AND JSONB_ARRAY_LENGTH(chunk) % 2 = 0 THEN</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;map&#x27;, &#x27;v&#x27;, COALESCE(JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, value), &#x27;{}&#x27;::JSONB))</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(chunk) WITH ORDINALITY keys (key, index)</p>
+<p>JOIN    JSONB_ARRAY_ELEMENTS(chunk) WITH ORDINALITY values (value, index)</p>
+<p>ON      values.index = keys.index + 1</p>
+<p>WHERE   keys.index % 2 = 1</p>
+<p>)</p>
+<p>WHEN NOT is_open THEN first_token</p>
+<p>END AS ret,</p>
+<p>calls,</p>
+<p>CASE</p>
+<p>WHEN (is_open AND is_eof) OR</p>
+<p>(is_closed AND (</p>
+<p>(is_open_paren AND NOT is_closed_paren) OR</p>
+<p>(is_open_bracket AND NOT is_closed_bracket) OR</p>
+<p>(is_open_curly AND NOT is_closed_curly)</p>
+<p>)) THEN &#x27;Unbalanced parens&#x27;</p>
+<p>WHEN is_open_curly AND NOT is_closed_curly AND JSONB_ARRAY_LENGTH(chunk) % 2 = 1 AND JSONB_TYPEOF(chunk[-1]) &lt;&gt; &#x27;string&#x27; THEN</p>
+<p>FORMAT(&#x27;Cannot use token &quot;%s&quot; as a map key&#x27;, last_token)</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT  args[0] reader_ref, args[1] first_token, args[-1] last_token, JSONB_PATH_QUERY_ARRAY(args, &#x27;$[2 to last - 1]&#x27;) chunk) q_tokens</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(first_token = c_open_paren, FALSE) is_open_paren,</p>
+<p>COALESCE(last_token = c_closed_paren, FALSE) is_closed_paren,</p>
+<p>COALESCE(first_token = c_open_bracket, FALSE) is_open_bracket,</p>
+<p>COALESCE(last_token = c_closed_bracket, FALSE) is_closed_bracket,</p>
+<p>COALESCE(first_token = c_open_curly, FALSE) is_open_curly,</p>
+<p>COALESCE(last_token = c_closed_curly, FALSE) is_closed_curly,</p>
+<p>COALESCE(last_token = c_eof, FALSE) is_eof,</p>
+<p>c_reader_macros -&gt;&gt; (first_token #&gt;&gt; &#x27;{}&#x27;) reader_macro_form</p>
+<p>) q_state</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  is_open_paren OR is_open_curly OR is_open_bracket AS is_open,</p>
+<p>is_closed_paren OR is_closed_curly OR is_closed_bracket AS is_closed</p>
+<p>) q_state2</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN first_token IS NULL THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#next-reader&#x27;, reader_ref))</p>
+<p>WHEN is_open AND NOT (is_closed OR is_eof) THEN JSONB_BUILD_ARRAY(current_frame, JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref))</p>
+<p>WHEN reader_macro_form IS NOT NULL THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;list&#x27;, reader_macro_form), JSONB_BUILD_ARRAY(&#x27;#read-form&#x27;, reader_ref))</p>
+<p>END</p>
+<p>) q_calls (calls)</p>
+<p>) read_form2 ON (opcode = &#x27;#read-form&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, COALESCE(args[0], c_null))) AS calls) eval ON (opcode = &#x27;eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN eval_calls IS NULL THEN eval_ast END AS ret,</p>
+<p>eval_calls AS calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)) q (eval_ast, eval_ret)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(eval_ast) = &#x27;array&#x27;, JSONB_TYPEOF(eval_ast) = &#x27;string&#x27;) q_array (ast_is_array, ast_is_symbol)</p>
+<p>CROSS JOIN LATERAL (SELECT CASE WHEN ast_is_array THEN JSONB_ARRAY_LENGTH(eval_ast) = 0 ELSE FALSE END, JSONB_ARRAY_LENGTH(eval_ret) = 0) q_empty (ast_array_empty, ret_empty)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(eval_ast #&gt;&gt; &#x27;{0}&#x27; = ANY(special_forms), FALSE),</p>
+<p>COALESCE(eval_ast #&gt;&gt; &#x27;{}&#x27; = ANY(builtin_functions), FALSE)</p>
+<p>) q_callable (is_special_form, is_builtin_function)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN ret_empty AND is_special_form THEN JSONB_BUILD_ARRAY(eval_ast)</p>
+<p>WHEN ast_is_array AND NOT ast_array_empty THEN JSONB_BUILD_ARRAY(current_frame #- &#x27;{1, 0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, eval_ast[0]))</p>
+<p>WHEN ast_array_empty AND NOT ret_empty THEN JSONB_BUILD_ARRAY(eval_ret)</p>
+<p>WHEN ast_is_symbol AND NOT is_builtin_function THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#get-env&#x27;, eval_ast))</p>
+<p>END</p>
+<p>) q_calls (eval_calls)</p>
+<p>) eval2 ON (opcode = &#x27;#eval&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;fn*&#x27;, &#x27;v&#x27;, JSONB_BUILD_ARRAY(env, args[0], COALESCE(args[1], c_null))) ret,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(args[0]) &lt;&gt; &#x27;array&#x27; OR EXISTS (SELECT FROM JSONB_ARRAY_ELEMENTS(args[0]) arg WHERE JSONB_TYPEOF(arg) &lt;&gt; &#x27;string&#x27;) THEN</p>
+<p>&#x27;The first argument to fn* should be a list of symbols&#x27;</p>
+<p>END throws</p>
+<p>) fn ON (opcode = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  ret,</p>
+<p>CASE WHEN ret IS NULL THEN FORMAT(&#x27;Error applying operator: (%s %s %s)&#x27;, opcode, args -&gt; 0, args -&gt; 1) END AS throws</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0) END::DOUBLE PRECISION,</p>
+<p>CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1) END::DOUBLE PRECISION</p>
+<p>) q_args (arg1, arg2)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(</p>
+<p>CASE opcode</p>
+<p>WHEN &#x27;+&#x27; THEN TO_JSONB(arg1 + arg2)</p>
+<p>WHEN &#x27;-&#x27; THEN TO_JSONB(arg1 - arg2)</p>
+<p>WHEN &#x27;*&#x27; THEN TO_JSONB(arg1 * arg2)</p>
+<p>WHEN &#x27;/&#x27; THEN TO_JSONB(arg1 / arg2)</p>
+<p>WHEN &#x27;&gt;&#x27; THEN TO_JSONB(arg1 &gt; arg2)</p>
+<p>WHEN &#x27;&lt;&#x27; THEN TO_JSONB(arg1 &lt; arg2)</p>
+<p>WHEN &#x27;%&#x27; THEN TO_JSONB(arg1::INT % arg2::INT)</p>
+<p>WHEN &#x27;floor&#x27; THEN TO_JSONB(FLOOR(arg1))</p>
+<p>WHEN &#x27;ceiling&#x27; THEN TO_JSONB(CEILING(arg1))</p>
+<p>END</p>
+<p>)</p>
+<p>) q_ret (ret) ON TRUE</p>
+<p>) math_ops ON (opcode IN (&#x27;+&#x27;, &#x27;-&#x27;, &#x27;*&#x27;, &#x27;/&#x27;, &#x27;%&#x27;, &#x27;&gt;&#x27;, &#x27;&lt;&#x27;, &#x27;floor&#x27;, &#x27;ceiling&#x27;))</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(COALESCE(args[0] = args[1], FALSE)) AS ret</p>
+<p>) eq ON (opcode = &#x27;=&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE WHEN can_tco THEN next_frames ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, env), FALSE) END AS calls</p>
+<p>FROM    (SELECT CASE WHEN callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27; THEN (callable #&gt;&gt; &#x27;{v, 0}&#x27;) END::INT) AS q_call_args (call_env)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, callable #&gt; &#x27;{v, 2}&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#fill-args&#x27;, callable #&gt; &#x27;{v, 1}&#x27;, args),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, call_env)</p>
+<p>)</p>
+<p>) AS q_next_frames (next_frames)</p>
+<p>) fn_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;fn*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;), JSONB_SET(current_frame, &#x27;{0, t}&#x27;, TO_JSONB(&#x27;fn*&#x27;::TEXT))) AS calls) macro_apply ON (callable -&gt;&gt; &#x27;t&#x27; = &#x27;macro&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>CASE WHEN value IS NULL THEN FORMAT(&#x27;Variable %s not found&#x27;, key) END AS throws</p>
+<p>FROM    (SELECT args -&gt;&gt; 0) AS q_key (key)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>WITH    RECURSIVE get (current_env) AS</p>
+<p>(</p>
+<p>SELECT  heap -&gt; env</p>
+<p>UNION ALL</p>
+<p>SELECT  heap -&gt; (current_env -&gt;&gt; 0)::INT</p>
+<p>FROM    get</p>
+<p>WHERE   current_env IS NOT NULL</p>
+<p>)</p>
+<p>SELECT  vals -&gt; key</p>
+<p>FROM    get</p>
+<p>CROSS JOIN LATERAL (SELECT current_env -&gt; 1) q (vals)</p>
+<p>WHERE   vals ? key</p>
+<p>LIMIT   1</p>
+<p>) AS env_value (value) ON TRUE</p>
+<p>) get_env ON (opcode = &#x27;#get-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  value AS ret,</p>
+<p>JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT, key], value, TRUE) AS new_heap</p>
+<p>FROM    (SELECT args -&gt;&gt; 0, args[&#x27;1&#x27;]) q (key, value)</p>
+<p>) set_env ON (opcode = &#x27;#set-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  new_env,</p>
+<p>CASE</p>
+<p>WHEN new_env IS NULL THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#add-heap&#x27;, JSONB_BUILD_ARRAY(old_env, JSONB_BUILD_OBJECT()))</p>
+<p>)</p>
+<p>END AS calls</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::DECIMAL::INT END,</p>
+<p>CASE WHEN JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 1)::DECIMAL::INT END</p>
+<p>) q_args (old_env, new_env)</p>
+<p>) push_env ON (opcode = &#x27;#push-env&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT CASE WHEN JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;number&#x27; THEN (args -&gt;&gt; 0)::DECIMAL::INT END new_env, args[&#x27;1&#x27;] ret) pop_env ON (opcode = &#x27;#pop-env&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_SET(heap, ARRAY[env::TEXT, 1::TEXT], env_data || new_data) AS new_heap</p>
+<p>FROM    (</p>
+<p>SELECT  CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27; THEN args[0] END,</p>
+<p>CASE WHEN opcode = &#x27;#fill-args&#x27; AND JSONB_TYPEOF(args[&#x27;1&#x27;])  = &#x27;array&#x27; THEN args[1] END</p>
+<p>) q_args (keys, values)</p>
+<p>CROSS JOIN LATERAL (SELECT heap[env::TEXT][&#x27;1&#x27;]) q_env_data (env_data)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_OBJECT_AGG(key #&gt;&gt; &#x27;{}&#x27;, COALESCE(value, c_null) ORDER BY index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(keys) WITH ORDINALITY q_keys (key, index)</p>
+<p>LEFT JOIN</p>
+<p>JSONB_ARRAY_ELEMENTS(values) WITH ORDINALITY q_values (value, index)</p>
+<p>USING   (index)</p>
+<p>) q_new_data (new_data)</p>
+<p>) fill_args ON (opcode = &#x27;#fill-args&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN can_tco THEN next_frames</p>
+<p>ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, env), FALSE)</p>
+<p>END AS calls,</p>
+<p>CASE</p>
+<p>WHEN NOT vars_is_array THEN &#x27;The first argument to let* should be a list&#x27;</p>
+<p>WHEN body IS NULL THEN &#x27;There should be two arguments to let*&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;] IS NOT NULL AND JSONB_TYPEOF(args[&#x27;0&#x27;]) = &#x27;array&#x27;, args[&#x27;0&#x27;], args[&#x27;1&#x27;]) q_vars_array (vars_is_array, vars, body)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#let*&#x27;, vars, body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, env)</p>
+<p>)</p>
+<p>) q_next_frames (next_frames)</p>
+<p>) let ON (opcode = &#x27;let*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN vars_is_array AND JSONB_ARRAY_LENGTH(vars) = 0 THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, body))</p>
+<p>ELSE JSONB_BUILD_ARRAY(</p>
+<p>JSONB_SET(current_frame, &#x27;{1}&#x27;, JSONB_PATH_QUERY_ARRAY(vars, &#x27;$[2 to last]&#x27;)),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)</p>
+<p>)</p>
+<p>END AS calls,</p>
+<p>CASE WHEN JSONB_TYPEOF(key) &lt;&gt; &#x27;string&#x27; THEN &#x27;let*: variable names should be symbols&#x27; END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars_body (vars, body)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_TYPEOF(vars) = &#x27;array&#x27;, vars[0], COALESCE(vars[1], c_null)) q_key_value (vars_is_array, key, value)</p>
+<p>) let2 ON (opcode = &#x27;#let*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key), JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)) AS calls,</p>
+<p>CASE</p>
+<p>WHEN (JSONB_TYPEOF(key) = &#x27;string&#x27;) IS DISTINCT FROM TRUE THEN &#x27;def!: variable name should be a symbol&#x27;</p>
+<p>WHEN value IS NULL THEN &#x27;def!: value should be provided&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars (key, value)</p>
+<p>) def ON (opcode = &#x27;def!&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, key), JSONB_BUILD_ARRAY(&#x27;#fn-to-macro&#x27;), JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, value)) AS calls,</p>
+<p>CASE</p>
+<p>WHEN JSONB_TYPEOF(key) = &#x27;string&#x27; IS DISTINCT FROM TRUE THEN &#x27;defmacro!: variable name should be a symbol&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[0], args[1]) q_vars (key, value)</p>
+<p>) defmacro ON (opcode = &#x27;defmacro!&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE args #&gt;&gt; &#x27;{0, t}&#x27;</p>
+<p>WHEN &#x27;macro&#x27; THEN args[0]</p>
+<p>WHEN &#x27;fn*&#x27; THEN JSONB_SET(args[0], &#x27;{t}&#x27;, TO_JSONB(&#x27;macro&#x27;::TEXT), FALSE)</p>
+<p>END AS ret,</p>
+<p>CASE</p>
+<p>WHEN NOT COALESCE(args #&gt;&gt; &#x27;{0, t}&#x27; IN (&#x27;fn*&#x27;, &#x27;macro&#x27;), FALSE) THEN &#x27;defmacro!: the second argument should evaluate to a function or a macro&#x27;</p>
+<p>END AS throws</p>
+<p>) macro ON (opcode = &#x27;#fn-to-macro&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#if2&#x27;, yes, COALESCE(no, c_null)),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, condition)</p>
+<p>) AS calls,</p>
+<p>CASE WHEN condition IS NULL OR yes IS NULL THEN &#x27;if should have at least two arguments&#x27; END throws</p>
+<p>FROM    (SELECT args[0], args[1], args[2]) q_args (condition, yes, no)</p>
+<p>) if ON (opcode = &#x27;if&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN result IS NULL OR result IN (c_null, &#x27;false&#x27;::JSONB) THEN JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, no))</p>
+<p>ELSE JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, yes))</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[0], args[1], args[2]) q_args (yes, no, result)</p>
+<p>) if2 ON (opcode = &#x27;#if2&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN total &gt; 1 THEN</p>
+<p>JSONB_BUILD_ARRAY(</p>
+<p>current_frame - 1,</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#nop&#x27;),</p>
+<p>eval_frame</p>
+<p>)</p>
+<p>ELSE    JSONB_BUILD_ARRAY(eval_frame)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], JSONB_ARRAY_LENGTH(args)) AS q_args (next, total)</p>
+<p>CROSS JOIN LATERAL (SELECT JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, COALESCE(next, c_null))) AS q_eval_frame (eval_frame)</p>
+<p>) _do ON (opcode = &#x27;do&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT  COALESCE(args[0], c_null) AS ret) quote ON (opcode = &#x27;quote&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN NOT is_array THEN COALESCE(value, &#x27;[]&#x27;::JSONB)</p>
+<p>WHEN is_array AND JSONB_ARRAY_LENGTH(value) = 0 THEN JSONB_PATH_QUERY_ARRAY(args, &#x27;$[1 to last]&#x27;)</p>
+<p>END ret,</p>
+<p>CASE</p>
+<p>WHEN maybe_special = c_unquote THEN JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(&#x27;eval&#x27;, form[1]))</p>
+<p>WHEN maybe_special = c_splice_unquote THEN JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(&#x27;#splice&#x27;), JSONB_BUILD_ARRAY(&#x27;eval&#x27;, form[1]))</p>
+<p>ELSE JSONB_BUILD_ARRAY(patched_frame, JSONB_BUILD_ARRAY(opcode, form))</p>
+<p>END calls</p>
+<p>FROM    (SELECT args[0], args[0][0], args[0][0][0], COALESCE(JSONB_TYPEOF(args[0]) = &#x27;array&#x27;, FALSE)) q_args (value, form, maybe_special, is_array)</p>
+<p>CROSS JOIN LATERAL (SELECT current_frame #- &#x27;{1, 0}&#x27;) q_patched_frame (patched_frame)</p>
+<p>) quasiquote ON (opcode = &#x27;quasiquote&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_SET(stack - (-1), &#x27;{-1}&#x27;, stack[&#x27;-2&#x27;] || args[&#x27;0&#x27;]) AS new_stack) splice ON (opcode = &#x27;#splice&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT args AS ret) list ON (opcode = &#x27;list&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(head) || list AS ret,</p>
+<p>CASE WHEN is_list IS DISTINCT FROM TRUE THEN &#x27;Second argument to cons should be a list&#x27; END AS throws</p>
+<p>FROM    (SELECT args[&#x27;0&#x27;], args[&#x27;1&#x27;], JSONB_TYPEOF(args[&#x27;1&#x27;]) = &#x27;array&#x27;) AS q_args (head, list, is_list)</p>
+<p>) cons ON (opcode = &#x27;cons&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE</p>
+<p>WHEN NOT has_non_arrays THEN</p>
+<p>(</p>
+<p>SELECT  JSONB_AGG(element ORDER BY arg_index, element_index)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) WITH ORDINALITY q_args (arg, arg_index)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>JSONB_ARRAY_ELEMENTS(arg) WITH ORDINALITY q_element (element, element_index)</p>
+<p>)</p>
+<p>END AS ret,</p>
+<p>CASE WHEN has_non_arrays THEN &#x27;All arguments to concat should be lists&#x27; END AS throws</p>
+<p>FROM    (</p>
+<p>SELECT  COALESCE(BOOL_OR(JSONB_TYPEOF(arg) &lt;&gt; &#x27;array&#x27;), FALSE)</p>
+<p>FROM    JSONB_ARRAY_ELEMENTS(args) arg</p>
+<p>) q (has_non_arrays)</p>
+<p>) _concat ON (opcode = &#x27;concat&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#catch*&#x27;, FALSE, env, exception_symbol, handler_body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, args[0])</p>
+<p>) AS calls,</p>
+<p>CASE WHEN NOT COALESCE(catch_symbol #&gt;&gt; &#x27;{}&#x27; = &#x27;catch*&#x27;, FALSE) OR NOT COALESCE(JSONB_TYPEOF(exception_symbol) = &#x27;string&#x27;, FALSE) THEN</p>
+<p>&#x27;Usage: (try* form (catch* exception handler_form))&#x27;</p>
+<p>END AS throws</p>
+<p>FROM    (SELECT args[1][0] AS catch_symbol, args[1][1] AS exception_symbol, args[1][2] AS handler_body) q_args</p>
+<p>) try ON (opcode = &#x27;try*&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  CASE caught WHEN &#x27;false&#x27;::JSONB THEN args[4] END ret,</p>
+<p>CASE</p>
+<p>WHEN caught = &#x27;false&#x27;::JSONB THEN NULL</p>
+<p>WHEN can_tco THEN next_frames</p>
+<p>ELSE JSONB_INSERT(next_frames, &#x27;{0}&#x27;, JSONB_BUILD_ARRAY(&#x27;#pop-env&#x27;, catch_env), FALSE)</p>
+<p>END AS calls</p>
+<p>FROM    (SELECT args[0] caught, args[1] catch_env, args[2] exception_symbol, args[3] handler_body, args[4] value) q_args</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  JSONB_BUILD_ARRAY(</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#eval&#x27;, handler_body),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#nop&#x27;),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#set-env&#x27;, exception_symbol, value),</p>
+<p>JSONB_BUILD_ARRAY(&#x27;#push-env&#x27;, catch_env)</p>
+<p>)</p>
+<p>) q (next_frames)</p>
+<p>) catch ON (opcode = &#x27;#catch*&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT COALESCE(args[0][0], c_null) AS ret) first ON (opcode = &#x27;first&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT JSONB_PATH_QUERY_ARRAY(args[0], &#x27;$[1 to last]&#x27;) AS ret) rest ON (opcode = &#x27;rest&#x27;)</p>
+<p>LEFT JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  TO_JSONB(</p>
+<p>CASE opcode</p>
+<p>WHEN &#x27;empty?&#x27; THEN NOT COALESCE(JSONB_TYPEOF(args[0]) = &#x27;array&#x27; AND JSONB_ARRAY_LENGTH(args[0]) &gt; 0, FALSE)</p>
+<p>END</p>
+<p>) AS ret</p>
+<p>) checks ON (opcode IN (&#x27;empty?&#x27;))</p>
+<p>LEFT JOIN LATERAL (SELECT) nop ON (opcode = &#x27;#nop&#x27;)</p>
+<p>LEFT JOIN LATERAL (SELECT FORMAT(&#x27;Invalid opcode: %s&#x27;, callable) AS throws) invalid_opcode ON (opcode IS NULL)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  COALESCE(add_heap.new_heap, next_reader.new_heap, fill_args.new_heap, set_env.new_heap, heap),</p>
+<p>COALESCE(throw.new_stack, splice.new_stack),</p>
+<p>COALESCE(push_env.new_env, pop_env.new_env, env),</p>
+<p>COALESCE(</p>
+<p>print.ret, _to_json.ret, read_input.ret,</p>
+<p>str_concat.ret, pr_str2.ret, read_form.ret, read_form2.ret, tokenize2.ret, add_heap.ret, next_reader.ret,</p>
+<p>eval2.ret, fn.ret, macro.ret,</p>
+<p>get_env.ret, math_ops.ret, eq.ret, pop_env.ret, set_env.ret,</p>
+<p>quote.ret, cons.ret, list.ret, _concat.ret, quasiquote.ret, catch.ret,</p>
+<p>first.ret, rest.ret, checks.ret</p>
+<p>),</p>
+<p>COALESCE(</p>
+<p>print.calls, tokenize.calls, tokenize2.calls, pr_str.calls, pr_str2.calls, read_form.calls, read_form2.calls,</p>
+<p>eval.calls, eval2.calls, fn_apply.calls, macro_apply.calls,</p>
+<p>push_env.calls, let.calls, let2.calls, def.calls, defmacro.calls, if.calls, if2.calls, _do.calls,</p>
+<p>quasiquote.calls, try.calls, catch.calls),</p>
+<p>COALESCE(</p>
+<p>tokenize.throws, get_env.throws, read_form.throws, read_form2.throws, fn.throws, math_ops.throws, let2.throws,</p>
+<p>let.throws, def.throws, defmacro.throws, macro.throws, if.throws, cons.throws, _concat.throws, try.throws,</p>
+<p>invalid_opcode.throws),</p>
+<p>COALESCE(print.new_output)</p>
+<p>) rets (new_heap, new_stack, new_env, ret, calls, throws, new_output)</p>
+<p>CROSS JOIN LATERAL</p>
+<p>(</p>
+<p>SELECT  rets.new_heap,</p>
+<p>COALESCE(</p>
+<p>rets.new_stack,</p>
+<p>CASE</p>
+<p>WHEN rets.throws IS NOT NULL THEN</p>
+<p>stack || JSONB_BUILD_ARRAY(JSONB_BUILD_ARRAY(&#x27;throw&#x27;, JSONB_BUILD_OBJECT(&#x27;t&#x27;, &#x27;str&#x27;, &#x27;v&#x27;, rets.throws)))</p>
+<p>END,</p>
+<p>JSONB_INSERT(stack - (-1), &#x27;{-1, -1}&#x27;, rets.ret, TRUE),</p>
+<p>(stack - (-1)) || COALESCE(rets.calls, &#x27;[]&#x27;::JSONB)</p>
+<p>) AS new_stack,</p>
+<p>rets.new_env,</p>
+<p>rets.new_output</p>
+<p>) new</p>
+<p>WHERE   JSONB_ARRAY_LENGTH(stack) &gt; 0</p>
+<p>)</p>
+<p>SELECT  output, step</p>
+<p>FROM    loop</p>
+<p>WHERE   output IS NOT NULL</p>
+<p>The program completes in 3685 cycles of our interpreter loop. And yes, 2026 is a happy number indeed!</p>
+<p>I wish that your 2026 be as happy as this number!</p>
+<p>You can find the queries in the GitHub repository: quassnoi/explain-extended-2026</p>
+<p>Previous New Year posts:</p></div>
+<a class="btn" href="https://explainextended.com/2025/12/31/happy-new-year-17" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

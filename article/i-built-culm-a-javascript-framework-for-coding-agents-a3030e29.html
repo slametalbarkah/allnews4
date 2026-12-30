@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>I built Culm, a JavaScript framework for coding agents — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://culm.dev/
+Comments URL:
+https://news.ycombinator.com/item?id=51114697
+Points: 1
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/i-built-culm-a-javascript-framework-for-coding-agents-a3030e29.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>I built Culm, a JavaScript framework for coding agents</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 05:13 UTC</div>
+<img class="hero" src="https://culm.dev/assets/social/home.jpg" alt="I built Culm, a JavaScript framework for coding agents" loading="lazy">
+<div class="content"><p>Open source · MIT · Node.js 22.18+ · beta on npm</p>
+<p>The modern JS framework for the AI era.</p>
+<p>Your agent edits one JSON document. Culm checks every change and compiles static HTML and CSS. No runtime, no hydration.</p>
+<p>$ npx culmjs init my-site$ cd my-site &amp;&amp; npm install$ npm run dev</p>
+<p>The same briefs as Astro, passing the same functional checks.</p>
+<p>52.1 s</p>
+<p>median agent session, against 119.8 s for Astro 7.4.13</p>
+<p>Forms and buttons declared as tools for a visiting agent. Experimental.</p>
+<p>0 B</p>
+<p>changed on any built page while tools are off</p>
+<p>A product&#x27;s model streams a page, checked line by line.</p>
+<p>72.4</p>
+<p>code tokens per page, against 241.6 for A2UI · verdict and ruling below</p>
+<p>Moving on this page: the headline, the three doors, the pillar headings, the figures and both tab panels, each a motion field on its node; choosing a tab plays its panel, and no single animation runs longer than 350 ms. The page&#x27;s inline script, motion host included, is 12,473 bytes in this build. With JavaScript off or reduced motion on, nothing moves and everything is in place.</p>
+<p>64 examples, from a sleeper train to a radio telescope</p>
+<p>Open them →</p>
+<p>01 · For the agent that builds your site</p>
+<p>Faster builds. Fewer output tokens. The same functional checks.</p>
+<p>Median agent session per site, 4 briefs</p>
+<p>Static sites</p>
+<p>Culm</p>
+<p>52.1 s</p>
+<p>Astro 7.4.13</p>
+<p>119.8 s</p>
+<p>2.3×</p>
+<p>shorter</p>
+<p>Median of 4 briefs</p>
+<p>Motion sites</p>
+<p>Culm</p>
+<p>90.9 s</p>
+<p>Astro + GSAP</p>
+<p>114.8 s</p>
+<p>1.3×</p>
+<p>shorter</p>
+<p>Median of 4 briefs</p>
+<p>Output tokens the agent wrote, total for 4 sites</p>
+<p>Static sites</p>
+<p>Culm</p>
+<p>9,982</p>
+<p>Astro 7.4.13</p>
+<p>21,224</p>
+<p>2.1×</p>
+<p>fewer output tokens</p>
+<p>What the agent wrote, not what it read</p>
+<p>Motion sites</p>
+<p>Culm</p>
+<p>18,425</p>
+<p>Astro + GSAP</p>
+<p>22,585</p>
+<p>1.2×</p>
+<p>fewer output tokens</p>
+<p>What the agent wrote, not what it read</p>
+<p>Model cost for 4 sites, cache-aware rates</p>
+<p>Static sites</p>
+<p>Culm</p>
+<p>$0.1111</p>
+<p>Astro 7.4.13</p>
+<p>$0.2098</p>
+<p>1.9×</p>
+<p>lower on these briefs</p>
+<p>$1.00 fresh input, $0.05 cached, $5.00 output per 1M tokens</p>
+<p>Motion sites</p>
+<p>Culm</p>
+<p>$0.1532</p>
+<p>Astro + GSAP</p>
+<p>$0.1588</p>
+<p>3.5%</p>
+<p>inside the run-to-run noise</p>
+<p>Not a difference to read anything into</p>
+<p>Largest contentful paint, 390×844, 4× CPU, 150 ms RTT</p>
+<p>Static sites</p>
+<p>Culm</p>
+<p>210 ms</p>
+<p>Astro 7.4.13</p>
+<p>426 ms</p>
+<p>2×</p>
+<p>faster LCP</p>
+<p>390×844, 4× CPU, 150 ms RTT</p>
+<p>Motion sites</p>
+<p>Culm</p>
+<p>214 ms</p>
+<p>Astro + GSAP</p>
+<p>442 ms</p>
+<p>2.1×</p>
+<p>faster LCP</p>
+<p>390×844, 4× CPU, 150 ms RTT</p>
+<p>JavaScript the built site ships, raw bytes, median</p>
+<p>Static sites</p>
+<p>Culm</p>
+<p>581 B</p>
+<p>Astro 7.4.13</p>
+<p>0 B</p>
+<p>Astro</p>
+<p>ships none: Astro leads</p>
+<p>A static Astro site needs no script</p>
+<p>Motion sites</p>
+<p>Culm</p>
+<p>7,796 B</p>
+<p>Astro + GSAP</p>
+<p>113,762 B</p>
+<p>14.6×</p>
+<p>less JavaScript</p>
+<p>Raw bytes, median</p>
+<p>What both arms passed, and how the designs were judged</p>
+<p>Functional checks</p>
+<p>Culm</p>
+<p>8 of 8</p>
+<p>Astro</p>
+<p>8 of 8</p>
+<p>Equal</p>
+<p>functional checks</p>
+<p>Every site, desktop and phone, none repaired by hand</p>
+<p>Design score</p>
+<p>Culm</p>
+<p>17.875</p>
+<p>Astro</p>
+<p>19.375</p>
+<p>Astro</p>
+<p>leads on design</p>
+<p>Blind-judged, out of 20 · 0 wins, 2 ties, 6 losses · not rerun</p>
+<p>Four static and four motion briefs, built by gpt-6.1-terra at low reasoning. Culm rerun on main, one session per brief; the Astro and Astro + GSAP figures come from an earlier trial and were not rerun. The design scores were not rerun and favour Astro. Lab results on short briefs, not a framework ranking.</p>
+<p>02 · WebMCP · experimental</p>
+<p>Your forms and buttons, as tools.</p>
+<p>0 B</p>
+<p>changed on any built page while tools are off: pages and scripts are byte-identical with and without declarations</p>
+<p>3</p>
+<p>tool classes: read, send and page. A form, a live load, a click, a link or an island act can be one</p>
+<p>1 person</p>
+<p>turns tools on, typing the site&#x27;s name at culm agents on. A remote caller never can</p>
+<p>Chromium</p>
+<p>only, launched with the WebMCP testing flags (HeadlessChrome 156, Chrome 158). Safari and Firefox not run</p>
+<p>Experimental, and it needs the @culmjs/webmcp plug-in. A browser without document.modelContext gets an ordinary page. Nothing measures whether the tools help a visiting agent.</p>
+<p>03 · Generative UI</p>
+<p>A page a model writes, checked line by line.</p>
+<p>72.4</p>
+<p>code tokens per page, against 241.6 for A2UI and 614.2 for json-render</p>
+<p>0 of 90</p>
+<p>pages with a defect, against 14 of 90 for A2UI, all on one brief. json-render: also 0</p>
+<p>4,315 B</p>
+<p>renderer, Brotli, against 233,049 B for A2UI and 242,238 B for json-render</p>
+<p>1 line</p>
+<p>one operation per line. Every applied line leaves a valid surface; a refused one changes nothing</p>
+<p>Render comparison: 270 runs, gpt-6.1-terra. The protocol&#x27;s verdict is &quot;advantage not shown&quot;, because the defect half could not be measured; the project owner counts the result as favourable, a ruling made after the results were known.</p>
+<p>New in 0.0.1-beta.11.</p>
+<p>What a site can do now that it could not before. The changelog has every change, and what to look at before you upgrade.</p>
+<p>Lists a visitor can work</p>
+<p>Filter, search and sort the rows of a list, a table or a grid, with a count of what shows, and a menu or a dialog in each row.</p>
+<p>A page for each row</p>
+<p>One page file builds an article, a product or a person for every row of your data.</p>
+<p>Forms that follow the answers</p>
+<p>Questions that depend on others, steps that check themselves, hints and errors on the field, and dates that know today.</p>
+<p>One folder, several languages</p>
+<p>Each page in its language and direction, with a sitemap, share cards and structured data for search engines.</p>
+<p>Tools that answer</p>
+<p>A declared tool brings back what the server said, asks a list its own questions, follows links and works in a list&#x27;s row.</p>
+<p>Surfaces that live on</p>
+<p>Replace a whole tree in one operation, refuse answers that came too late, and let people move rows.</p>
+<p>Every feature, in facts.</p>
+<p>A count, a limit, a file or a command for each area. Choose an area.</p>
+<p>An agent edits the site over MCP, and every write is checked before it is saved.</p>
+<p>6</p>
+<p>MCP tools: describe, write, find, measure, render, build</p>
+<p>32</p>
+<p>edits in one write, saved whole or not at all</p>
+<p>42</p>
+<p>checks of the rendered layout at 1280, 834 and 390 px, light and dark</p>
+<p>11 to 96 px</p>
+<p>a text range the site enforces; a broken rule saves nothing</p>
+<p>required</p>
+<p>content cannot be removed, hidden or emptied</p>
+<p>restore</p>
+<p>any revision as a new one, and diff two</p>
+<p>--full</p>
+<p>imports HTML and CSS, literal JSX or JSONC</p>
+<p>One JSON document, compiled to static HTML and CSS, the same bytes every time.</p>
+<p>layers</p>
+<p>for tablet, phone, print, dark mode, hover, focus and declared states on every node</p>
+<p>each</p>
+<p>one page for every row of a data source</p>
+<p>filter, sort</p>
+<p>the rows of a list, a table or a grid, with no server</p>
+<p>live data</p>
+<p>lists, saving forms and sign-in, in the visitor&#x27;s browser</p>
+<p>languages</p>
+<p>in one folder, each page naming its translations</p>
+<p>40,000 B</p>
+<p>of CSS a page by default, 2,000 elements, 12 levels</p>
+<p>Serve Culm&#x27;s MCP server over your own transport and sign-in, with its guards.</p>
+<p>401</p>
+<p>before any tool runs, with your own sign-in</p>
+<p>8</p>
+<p>person-only changes refused for every remote caller</p>
+<p>agents</p>
+<p>no remote caller can turn tools on</p>
+<p>Forms, loads, clicks, links and island acts declared as tools for a visiting agent. Experimental.</p>
+<p>9</p>
+<p>origins, from a form to a link and a button in a list&#x27;s row</p>
+<p>culm agents on</p>
+<p>a person, typing the site&#x27;s name</p>
+<p>3,456 B</p>
+<p>ceiling of the tool script</p>
+<p>experimental</p>
+<p>Chromium with the testing flag only</p>
+<p>A product&#x27;s model streams a page, and each line is checked before it reaches the screen.</p>
+<p>500</p>
+<p>lines a stream; a refused line changes nothing and the stream goes on</p>
+<p>1,500</p>
+<p>elements a surface may hold</p>
+<p>6,000</p>
+<p>characters of surface description for the model</p>
+<p>1</p>
+<p>tool, culm_surface_event, all an MCP Apps view calls</p>
+<p>A reader with no browser fetches Markdown, not HTML.</p>
+<p>index.html.md</p>
+<p>a Markdown twin beside every page</p>
+<p>llms.txt</p>
+<p>one link per page</p>
+<p>llms-full.txt</p>
+<p>every page in one file</p>
+<p>features.llms</p>
+<p>one setting, on for new projects</p>
+<p>Motion is a field on the node; GPU regions and graphics are opt-in nodes too.</p>
+<p>7</p>
+<p>triggers: load, enter-view, hover, press, scroll, pointer-x and a state</p>
+<p>1 to 4</p>
+<p>motions on one node, each with its own trigger</p>
+<p>0 B</p>
+<p>of motion script for a native scroll effect</p>
+<p>4,096 B</p>
+<p>of checked GLSL a shader</p>
+<p>512 B</p>
+<p>at most for a WebAssembly field, no imports</p>
+<p>PNG, WebP, SVG</p>
+<p>from any node, with render</p>
+<p>Safe output by construction, and the limits written down beside it.</p>
+<p>1</p>
+<p>writer and one escape for every byte of HTML</p>
+<p>1</p>
+<p>policy: scripts allowed by hash only</p>
+<p>3</p>
+<p>kinds of island: declarative, in-page, framed</p>
+<p>culm approve</p>
+<p>a person types the package name; the lock file holds it</p>
+<p>Start a site.</p>
+<p>init writes a blank one-page site. dev previews it and reloads on save.</p>
+<p>$ npx culmjs init my-site</p>
+<p>$ cd my-site &amp;&amp; npm install</p>
+<p>$ npm run dev</p></div>
+<a class="btn" href="https://culm.dev/" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

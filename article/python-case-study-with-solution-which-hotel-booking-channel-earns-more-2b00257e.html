@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Python Case Study with Solution: Which Hotel Booking Channel Earns More? — AllNews Portal</title>
+<meta name="description" content="The hotel website looked like the best channel. When I counted only completed stays, MakeMyTrip moved ahead. Neither lead was big enough to act on.
+The bus">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/python-case-study-with-solution-which-hotel-booking-channel-earns-more-2b00257e.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Python Case Study with Solution: Which Hotel Booking Channel Earns More?</h1>
+<div class="meta">DEV Community · 2026-12-30 05:21 UTC</div>
+
+<div class="content"><p>The hotel website looked like the best channel. When I counted only completed stays, MakeMyTrip moved ahead. Neither lead was big enough to act on.</p>
+<p>The business question</p>
+<p>A hotel group takes bookings through six channels. Should it spend more on sending guests to its own website?</p>
+<p>This is a practice dataset. The company name, ITC Hotels, describes the scenario only.</p>
+<p>The data</p>
+<p>300,000 synthetic bookings across 15 hotels in 10 cities, with 28 columns. I needed three of them:</p>
+<p>Booking_Channel</p>
+<p>,</p>
+<p>Occupancy_Status</p>
+<p>and</p>
+<p>Net_Revenue</p>
+<p>.</p>
+<p>The trap: cancelled bookings have revenue too</p>
+<p>Every row has a value in</p>
+<p>Net_Revenue</p>
+<p>, including bookings that never became a stay.</p>
+<p>Status</p>
+<p>Bookings</p>
+<p>Checked-In</p>
+<p>150,160</p>
+<p>Checked-Out</p>
+<p>105,215</p>
+<p>Cancelled</p>
+<p>29,698</p>
+<p>No Show</p>
+<p>14,927</p>
+<p>In this dataset,</p>
+<p>Net_Revenue</p>
+<p>is the gross booking amount less the discount. It doesn’t tell you what the hotel collected. If you average the whole column, 44,625 cancellations and no-shows are counted as if the guests had paid.</p>
+<p>The solution in pandas</p>
+<p>import</p>
+<p>pandas</p>
+<p>as</p>
+<p>pd</p>
+<p>bookings</p>
+<p>=</p>
+<p>pd</p>
+<p>.</p>
+<p>read_csv</p>
+<p>(</p>
+<p>&quot;ITC_Hotels.csv&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>col</p>
+<p>in</p>
+<p>[</p>
+<p>&quot;Booking_Channel&quot;</p>
+<p>,</p>
+<p>&quot;Occupancy_Status&quot;</p>
+<p>]</p>
+<p>:</p>
+<p>bookings</p>
+<p>[</p>
+<p>col</p>
+<p>]</p>
+<p>=</p>
+<p>bookings</p>
+<p>[</p>
+<p>col</p>
+<p>]</p>
+<p>.</p>
+<p>str</p>
+<p>.</p>
+<p>strip</p>
+<p>(</p>
+<p>)</p>
+<p>def</p>
+<p>compare_channels</p>
+<p>(</p>
+<p>frame</p>
+<p>)</p>
+<p>:</p>
+<p>stats</p>
+<p>=</p>
+<p>frame</p>
+<p>.</p>
+<p>groupby</p>
+<p>(</p>
+<p>&quot;Booking_Channel&quot;</p>
+<p>)</p>
+<p>[</p>
+<p>&quot;Net_Revenue&quot;</p>
+<p>]</p>
+<p>.</p>
+<p>agg</p>
+<p>(</p>
+<p>[</p>
+<p>&quot;size&quot;</p>
+<p>,</p>
+<p>&quot;mean&quot;</p>
+<p>,</p>
+<p>&quot;sem&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>return</p>
+<p>stats</p>
+<p>.</p>
+<p>loc</p>
+<p>[</p>
+<p>[</p>
+<p>&quot;Website&quot;</p>
+<p>,</p>
+<p>&quot;MakeMyTrip&quot;</p>
+<p>]</p>
+<p>]</p>
+<p>.</p>
+<p>round</p>
+<p>(</p>
+<p>2</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>compare_channels</p>
+<p>(</p>
+<p>bookings</p>
+<p>)</p>
+<p>)</p>
+<p>completed</p>
+<p>=</p>
+<p>bookings</p>
+<p>[</p>
+<p>bookings</p>
+<p>[</p>
+<p>&quot;Occupancy_Status&quot;</p>
+<p>]</p>
+<p>==</p>
+<p>&quot;Checked-Out&quot;</p>
+<p>]</p>
+<p>print</p>
+<p>(</p>
+<p>compare_channels</p>
+<p>(</p>
+<p>completed</p>
+<p>)</p>
+<p>)</p>
+<p>The result</p>
+<p>Bookings counted</p>
+<p>Website average</p>
+<p>MakeMyTrip average</p>
+<p>Leader</p>
+<p>All 300,000</p>
+<p>₹49,908.15</p>
+<p>₹49,811.89</p>
+<p>Website by ₹96.26</p>
+<p>105,215 checked-out stays</p>
+<p>₹49,768.47</p>
+<p>₹50,052.90</p>
+<p>MakeMyTrip by ₹284.43</p>
+<p>One filter changed the winner.</p>
+<p>Is either lead real?</p>
+<p>The</p>
+<p>sem</p>
+<p>column is the standard error, which shows how much an average could move by chance. Combining the two channels gives a standard error of about ₹204 for the first gap and ₹346 for the second. Both gaps are smaller than that, so this data doesn’t show a real difference between the channels.</p>
+<p>What I’d check before moving the budget</p>
+<p>Compare the same room types and stay lengths on both channels.</p>
+<p>Subtract refunds, commissions and the cost of winning each booking.</p>
+<p>Ask what the hotel collected, because a booking value isn’t a payment.</p>
+<p>Skills used</p>
+<p>pandas groupby and filtering, data cleaning, standard error, and checking what a column means before averaging it.</p>
+<p>I’m Arjun Gupta (Arjun Analyst), a data analyst in New Delhi. Full case study with charts:</p>
+<p>ITC Hotels booking analysis in Python</p>
+<p>. The code and data are on</p>
+<p>GitHub</p>
+<p>, and my other projects are on</p>
+<p>my portfolio</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/arjunguptadataanalyst/python-case-study-with-solution-which-hotel-booking-channel-earns-more-14l2" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

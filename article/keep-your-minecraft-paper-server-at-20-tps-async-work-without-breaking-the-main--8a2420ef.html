@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Keep Your Minecraft Paper Server at 20 TPS: Async Work Without Breaking the Main Thread — AllNews Portal</title>
+<meta name="description" content="By Pawan Kumar (Its2Pawan) — Vibe Coder from Delhi, India. I build Discord bots, Minecraft plugins, and small web tools. GitHub:
+https://github.com/Its2Paw">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/keep-your-minecraft-paper-server-at-20-tps-async-work-without-breaking-the-main--8a2420ef.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Keep Your Minecraft Paper Server at 20 TPS: Async Work Without Breaking the Main Thread</h1>
+<div class="meta">DEV Community · 2026-12-30 05:24 UTC</div>
+
+<div class="content"><p>By Pawan Kumar (Its2Pawan) — Vibe Coder from Delhi, India. I build Discord bots, Minecraft plugins, and small web tools. GitHub:</p>
+<p>https://github.com/Its2Pawan</p>
+<p>| Portfolio:</p>
+<p>https://its2pawan.us.ci/</p>
+<p>AI disclosure: This post was drafted with AI assistance and reviewed before publishing.</p>
+<p>Every Minecraft server admin knows the number: 20 TPS. Twenty ticks per second, fifty milliseconds per tick. The moment your plugin spends more than its share of those fifty milliseconds, players feel it as rubber-banding, delayed block breaks, and mobs moving like a slideshow.</p>
+<p>The main thread is where the game lives. Almost everything in the Bukkit/Paper API — blocks, entities, inventories, player state — is only safe to touch from that thread. So plugin developers face a constant tension: the work that is slow (database queries, HTTP calls, file reads, heavy maths) cannot run on the main thread, but the results usually have to be applied on it.</p>
+<p>Here is the pattern I use in my Paper plugins to keep both sides happy.</p>
+<p>1. Know what is actually slow</p>
+<p>Before optimising anything, measure. A timings report (Paper ships with spark built in on modern versions) tells you which plugin and which task is eating the tick. Guessing wastes hours; I have &quot;optimised&quot; the wrong method more than once before learning this.</p>
+<p>The usual suspects in small plugins:</p>
+<p>Database queries inside event handlers (a join event that waits on MySQL).</p>
+<p>HTTP requests — checking a licence, fetching a profile, posting to a webhook.</p>
+<p>Reading or writing files on every player action.</p>
+<p>Loops over every block in a large region, or every entity in every world.</p>
+<p>None of these belong on the main thread.</p>
+<p>2. The async pattern: fetch off-thread, apply on-thread</p>
+<p>Paper&#x27;s scheduler gives you both halves. Do the slow part asynchronously, then hop back to the main thread to touch the game:</p>
+<p>Bukkit</p>
+<p>.</p>
+<p>getScheduler</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>runTaskAsynchronously</p>
+<p>(</p>
+<p>plugin</p>
+<p>,</p>
+<p>(</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>{</p>
+<p>// Slow work here: database, HTTP, file IO.</p>
+<p>// Do NOT touch blocks, entities, or inventories in this block.</p>
+<p>PlayerData</p>
+<p>data</p>
+<p>=</p>
+<p>database</p>
+<p>.</p>
+<p>load</p>
+<p>(</p>
+<p>playerUuid</p>
+<p>)</p>
+<p>;</p>
+<p>Bukkit</p>
+<p>.</p>
+<p>getScheduler</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>runTask</p>
+<p>(</p>
+<p>plugin</p>
+<p>,</p>
+<p>(</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>{</p>
+<p>// Back on the main thread: safe to use the API.</p>
+<p>Player</p>
+<p>player</p>
+<p>=</p>
+<p>Bukkit</p>
+<p>.</p>
+<p>getPlayer</p>
+<p>(</p>
+<p>playerUuid</p>
+<p>)</p>
+<p>;</p>
+<p>if</p>
+<p>(</p>
+<p>player</p>
+<p>!=</p>
+<p>null</p>
+<p>&amp;&amp;</p>
+<p>player</p>
+<p>.</p>
+<p>isOnline</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>{</p>
+<p>applyData</p>
+<p>(</p>
+<p>player</p>
+<p>,</p>
+<p>data</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>Two details in that snippet matter more than they look:</p>
+<p>Re-fetch the player.</p>
+<p>Between the async load and the main-thread callback, the player may have logged out. Holding a stale</p>
+<p>Player</p>
+<p>object and using it anyway is how you get weird bugs and memory leaks. Store the UUID, look the player up again, check</p>
+<p>isOnline()</p>
+<p>.</p>
+<p>Keep the async block API-free.</p>
+<p>It is tempting to grab one block or send one message from the async thread &quot;just quickly&quot;. That is exactly how rare, impossible-to-reproduce corruption bugs are born. If it touches the world, it goes in the callback.</p>
+<p>3. Cache reads, batch writes</p>
+<p>Async helps, but the cheapest query is the one you never make. For data you read constantly — player balances, ranks, settings — load it once on join into a concurrent map, serve reads from memory, and write back on change or on quit:</p>
+<p>private</p>
+<p>final</p>
+<p>Map</p>
+<p>&lt;</p>
+<p>UUID</p>
+<p>,</p>
+<p>PlayerData</p>
+<p>&gt;</p>
+<p>cache</p>
+<p>=</p>
+<p>new</p>
+<p>ConcurrentHashMap</p>
+<p>&lt;&gt;</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>Use a</p>
+<p>ConcurrentHashMap</p>
+<p>, not a plain</p>
+<p>HashMap</p>
+<p>, because async tasks and the main thread will touch it at the same time. And when you do write, batch: saving one row per coin pickup is wasteful; saving dirty entries every few minutes and on shutdown is plenty for most plugins.</p>
+<p>4. Spread heavy work across ticks</p>
+<p>Some work genuinely has to happen on the main thread — placing blocks, spawning entities, updating inventories. If it is a lot of work, do not do it all in one tick. Split it into slices and process a slice per tick:</p>
+<p>// Process e.g. 200 block changes per tick instead of 20,000 at once</p>
+<p>Bukkit</p>
+<p>.</p>
+<p>getScheduler</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>runTaskTimer</p>
+<p>(</p>
+<p>plugin</p>
+<p>,</p>
+<p>task</p>
+<p>-&gt;</p>
+<p>{</p>
+<p>int</p>
+<p>budget</p>
+<p>=</p>
+<p>200</p>
+<p>;</p>
+<p>while</p>
+<p>(</p>
+<p>budget</p>
+<p>--</p>
+<p>&gt;</p>
+<p>0</p>
+<p>&amp;&amp;</p>
+<p>!</p>
+<p>queue</p>
+<p>.</p>
+<p>isEmpty</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>{</p>
+<p>applyChange</p>
+<p>(</p>
+<p>queue</p>
+<p>.</p>
+<p>poll</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>if</p>
+<p>(</p>
+<p>queue</p>
+<p>.</p>
+<p>isEmpty</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>task</p>
+<p>.</p>
+<p>cancel</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>,</p>
+<p>0L</p>
+<p>,</p>
+<p>1L</p>
+<p>)</p>
+<p>;</p>
+<p>The job takes a few seconds instead of one frozen moment, and players never notice. This one trick fixes most &quot;my plugin lags the server when someone runs the command&quot; reports.</p>
+<p>5. A quick checklist before you ship</p>
+<p>No database, HTTP, or file IO in event handlers or commands on the main thread.</p>
+<p>Async blocks never touch the Bukkit API; results are applied in a main-thread callback.</p>
+<p>Players are re-fetched by UUID in callbacks, with an online check.</p>
+<p>Hot data is cached in a</p>
+<p>ConcurrentHashMap</p>
+<p>; writes are batched.</p>
+<p>Bulk world changes are sliced across ticks with a per-tick budget.</p>
+<p>You checked a timings/spark report instead of guessing.</p>
+<p>Follow that, and your plugin can be feature-rich without being the reason an admin&#x27;s TPS graph looks like a mountain range.</p>
+<p>I publish my plugins and other tools on GitHub:</p>
+<p>https://github.com/Its2Pawan</p>
+<p>— more about my work at</p>
+<p>https://its2pawan.us.ci/</p></div>
+<a class="btn" href="https://dev.to/its2pawan/keep-your-minecraft-paper-server-at-20-tps-async-work-without-breaking-the-main-thread-hg1" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

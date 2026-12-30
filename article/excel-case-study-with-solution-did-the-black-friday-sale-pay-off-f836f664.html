@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Excel Case Study with Solution: Did the Black Friday Sale Pay Off? — AllNews Portal</title>
+<meta name="description" content="Black Friday sold more than any other promotion. It kept ₹31.04 of every ₹100 as profit, compared with ₹47.03 on regular sales.
+The business question
+A clo">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/excel-case-study-with-solution-did-the-black-friday-sale-pay-off-f836f664.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Excel Case Study with Solution: Did the Black Friday Sale Pay Off?</h1>
+<div class="meta">DEV Community · 2026-12-30 05:22 UTC</div>
+
+<div class="content"><p>Black Friday sold more than any other promotion. It kept ₹31.04 of every ₹100 as profit, compared with ₹47.03 on regular sales.</p>
+<p>The business question</p>
+<p>A clothing brand ran seven promotions in two years. Black Friday brought in the most money. Did it also earn well?</p>
+<p>This is a practice dataset with simulated sales. The company name, Bonkers Corner, describes the scenario only.</p>
+<p>The data</p>
+<p>74,625 simulated transactions from 2024 and 2025. I used four columns: Campaign, Net Sales, Profit and Transaction Status.</p>
+<p>The trap: averaging percentages</p>
+<p>Suppose one product earns 30% on ₹900 of sales and another earns 50% on ₹100. The average of the two rates is 40%. But the profit is ₹270 plus ₹50, which is ₹320 on ₹1,000. The real margin is 32%.</p>
+<p>A PivotTable makes the same mistake if you drop a margin column into Values and choose Average.</p>
+<p>The solution in Excel</p>
+<p>Total the profit, total the sales, then divide:</p>
+<p>=SUMIFS(&#x27;Raw Data&#x27;!V2:V74626, &#x27;Raw Data&#x27;!R2:R74626, &quot;Black Friday&quot;)</p>
+<p>/SUMIFS(&#x27;Raw Data&#x27;!T2:T74626, &#x27;Raw Data&#x27;!R2:R74626, &quot;Black Friday&quot;)</p>
+<p>Column R is Campaign, T is Net Sales and V is Profit. Column AA is Transaction Status, so this counts the sales that lost money:</p>
+<p>=COUNTIFS(&#x27;Raw Data&#x27;!R2:R74626, &quot;Black Friday&quot;, &#x27;Raw Data&#x27;!AA2:AA74626, &quot;Loss-Making&quot;)</p>
+<p>In a PivotTable, a calculated field of Profit divided by Net Sales gives the same margin, because Excel adds up both fields before dividing.</p>
+<p>The result</p>
+<p>Campaign</p>
+<p>Transactions</p>
+<p>Net sales</p>
+<p>Profit margin</p>
+<p>Sales at a loss</p>
+<p>Regular</p>
+<p>45,449</p>
+<p>₹9.85 crore</p>
+<p>47.03%</p>
+<p>42</p>
+<p>Weekend Offer</p>
+<p>2,049</p>
+<p>₹0.38 crore</p>
+<p>37.98%</p>
+<p>6</p>
+<p>Flash Sale</p>
+<p>4,187</p>
+<p>₹0.76 crore</p>
+<p>37.59%</p>
+<p>15</p>
+<p>Independence Sale</p>
+<p>2,546</p>
+<p>₹0.42 crore</p>
+<p>31.65%</p>
+<p>56</p>
+<p>Festive Sale</p>
+<p>6,640</p>
+<p>₹1.13 crore</p>
+<p>31.51%</p>
+<p>125</p>
+<p>Black Friday</p>
+<p>8,290</p>
+<p>₹1.49 crore</p>
+<p>31.04%</p>
+<p>180</p>
+<p>New Year Sale</p>
+<p>2,527</p>
+<p>₹0.44 crore</p>
+<p>30.95%</p>
+<p>56</p>
+<p>Year End Sale</p>
+<p>2,937</p>
+<p>₹0.53 crore</p>
+<p>30.83%</p>
+<p>49</p>
+<p>Black Friday isn’t unusual. Five of the seven promotions kept between 30% and 32%. Only the Weekend Offer and the Flash Sale held close to 38%.</p>
+<p>What I’d check before repeating it</p>
+<p>Compare the discount on the 180 sales that lost money with the rest of Black Friday.</p>
+<p>Check which products sold, because a different mix can lower the margin without a bigger discount.</p>
+<p>Ask how many of those buyers would have paid the regular price anyway. This data can’t answer that.</p>
+<p>Skills used</p>
+<p>SUMIFS, COUNTIFS, PivotTable calculated fields, and weighted margins.</p>
+<p>I’m Arjun Gupta (Arjun Analyst), a data analyst in New Delhi. Full case study with the dashboard:</p>
+<p>Bonkers Corner retail analysis in Excel</p>
+<p>. The workbook is on</p>
+<p>GitHub</p>
+<p>, and my other projects are on</p>
+<p>my portfolio</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/arjunguptadataanalyst/excel-case-study-with-solution-did-the-black-friday-sale-pay-off-38da" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

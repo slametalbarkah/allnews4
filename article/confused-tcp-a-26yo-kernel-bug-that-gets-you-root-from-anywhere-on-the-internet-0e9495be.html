@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Confused TCP: A 26yo kernel bug that gets you root from anywhere on the internet — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://agus.red/ConfusedTCP
+Comments URL:
+https://news.ycombinator.com/item?id=51114706
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/confused-tcp-a-26yo-kernel-bug-that-gets-you-root-from-anywhere-on-the-internet-0e9495be.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Confused TCP: A 26yo kernel bug that gets you root from anywhere on the internet</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 05:14 UTC</div>
+<img class="hero" src="https://agus.red/writeups/confused-tcp/card.png" alt="Confused TCP: A 26yo kernel bug that gets you root from anywhere on the internet" loading="lazy">
+<div class="content"><p>← Vulnerabilities</p>
+<p>Linux · net/ipv4 · TCP/IP</p>
+<p>ConfusedTCP</p>
+<p>A type confusion bug in the Linux TCP/IP stack that lets a remote attacker corrupt kernel memory with no race condition and on default configuration.</p>
+<p>Impact</p>
+<p>A remote attacker guesses a value and then causes deterministic memory corruption. The kernel reads a value out-of-bounds and uses it as a pointer of a per-CPU statistics increment. The minimum an attacker can achieve is a kernel panic, and the maximum is code execution. The kernel panic is trivial to cause and took 48 minutes on a default nginx server running on default Ubuntu 24.04.</p>
+<p>Who is affected</p>
+<p>Pretty much everyone running an unpatched kernel released in the last 14 years is affected in some form. To be vulnerable to the remote attack one must support both IPv4 and IPv6 and have a TCP port open, which is very common and often the default hosting conditions.</p>
+<p>The defect my patch fixed was introduced in 2.6.12-rc2 or earlier (2005-04-16) with commit 1da177e4c3f4. Memory corruption became possible in v3.6 (2012-09-30) via a hash collision.</p>
+<p>The bug was fixed in v7.4 (2026-12-20) with commit 10d1066aa67c.</p>
+<p>Mitigation</p>
+<p>The two default configuration attack methods involve an ICMPv4 error that quotes a packet sent from 127.0.0.6 to 127.0.0.6. While such packet is valid, a legitimate client will never send it. Block it:</p>
+<p>sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable -m u32 --u32 &quot;0&gt;&gt;22&amp;0x3C@20=0x7f000006&quot; -j DROP</p>
+<p>This does not protect L2TP tunnels over UDP/IPv6 that were created without a peer port. If using those, run:</p>
+<p>sudo sysctl -w net.ipv4.ip_no_pmtu_disc=2</p>
+<p>It blocks all three attacks but it turns off IPv4 path MTU discovery, which can reduce performance or hang connections on some network paths.</p>
+<p>Note that both commands apply only to the network namespace where they are run, so containers with their own reachable IPv4 address need them too. Neither survives a reboot.</p>
+<p>The bug</p>
+<p>In Linux a socket is the endpoint a program uses to communicate over the network. Linux implements them in C code as a struct sock, and they hold multiple fields. One of those fields is sk_family, which stores the address family the socket was created with, but not the one it currently speaks. An IPv6 socket can also speak to IPv4 peers, but not the other way around. This was made this way in many operating systems to facilitate the move from IPv4 to IPv6.</p>
+<p>This quirk is what allowed Linux to introduce a design flaw: an IPv6 socket can speak to IPv4 peers, but no single field in the struct sock says which family it is speaking at a given moment, so the code guesses it from different clues. If the code ever guesses it wrong, it can treat a socket that speaks one family as one that speaks the other, which can cause a memory safety bug called type confusion. This is the root cause of the bug. The bug is one of many cases where the guess is wrong but what makes it special is that the factors that lead to it happen to be under the control of a remote attacker.</p>
+<p>The bug involves one extra quirk. TCP sockets have fields that say what IPv4 addresses the socket has, these are sk_daddr, sk_rcv_saddr, and inet_saddr; the quirk is that whenever a server accepts an IPv6 connection, the new socket has no IPv4 addresses to store, so those three fields are filled with the IPv4 address 127.0.0.6 as a placeholder and it is stored in the same field as a real address, nothing marks it as fake.</p>
+<p>That address matters because of ICMP. ICMP is a protocol that lets computers report problems and test the network, it is part of the IP suite. There are multiple kinds of ICMP messages. One of those is &quot;fragmentation needed&quot;, which tells the other computer to send smaller packets. See an example of a &quot;fragmentation needed&quot; packet below:</p>
+<p>Rows 3 and 4 are supposed to be a copy of the start of the packet that was too big, and the kernel uses their addresses and ports to find the socket that sent it. But whoever sends the error writes those rows, so an attacker can put 127.0.0.6 there and make the kernel try to find the corresponding socket.</p>
+<p>This is where the main defect is: before the fix, the kernel did not check whether the socket it found speaks IPv4. It handled the error as if the socket did speak IPv4, and stored an IPv4 route (struct rtable) in sk_dst_cache, which is a field in the socket that points to its route. A route is where the networking stack saves how to reach a destination, and it is also where Linux keeps the maximum packet size, hence why ICMP needs to touch it. There are two kinds of routes, struct rtable for sockets that are speaking IPv4, and struct rt6_info for sockets that are speaking IPv6. struct rtable is smaller in memory size than struct rt6_info, and that is what makes storing the wrong route dangerous. The socket the attacker is speaking to uses IPv6 but the server just stored an IPv4 route.</p>
+<p>The next time the server sends something on that connection, the IPv6 code treats that route as an IPv6 one, which is a larger structure, and it finds an IPv4 one instead. This is a type confusion, the kernel reads past the end of the rtable and uses whatever it finds there as a pointer.</p>
+<p>There is one obstacle though, which is likely what kept the bug hidden from fuzzers for years. The kernel keeps its connections in a hash table, and an IPv6 connection is normally placed there by the hash of its IPv6 addresses, so when the kernel searches for 127.0.0.6, it misses it unless the two hashes happen to collide. A second defect removes that obstacle: when the server is using SYN cookies, an attacker can create a connection that speaks IPv6 but is stored as an IPv4 one.</p>
+<p>Exploiting it</p>
+<p>Now we walk through how a remote attacker triggers the bug. The sequence of events is this:</p>
+<p>- An IPv6 socket carries a placeholder IPv4 address, 127.0.0.6.</p>
+<p>- A forged ICMP error makes the kernel look up that address.</p>
+<p>- The kernel doesn&#x27;t check that the socket it found is really speaking IPv4, so it stores the wrong kind of route.</p>
+<p>- The IPv6 code reads that route as a larger structure and runs past its end, reading a pointer out of bounds.</p>
+<p>The key is event number 3. An attacker needs to make the kernel find an IPv6 socket when looking for the IPv4 address 127.0.0.6, and the obstacle is that addresses are hashed. We can overcome this three different ways, the first one works on any configuration, the second on default configuration, and the third one on special cases:</p>
+<p>- Find a hash collision. The odds of one happening are 1 in 2^32, which is within reach. On top of that, a remote oracle makes the collisions detectable and also removes the need for full connections for each guess.</p>
+<p>- Brute force a SYN cookie for a v4-mapped address, which is an IPv4 address written as an IPv6 one, for example: ::ffff:1.2.3.4. Any IPv4 address works, because the kernel only checks that the address is mapped and then hashes the placeholder, 127.0.0.6. This takes 2^29 guesses.</p>
+<p>- Find an L2TP tunnel that runs over UDP/IPv6 with its socket bound to ::. L2TP is a tunneling protocol, and the kernel finds UDP sockets by address and port, without comparing a full hash like it does for TCP. This takes no guesses, only knowing the tunnel&#x27;s ports, but it is not a default configuration.</p>
+<p>I explain the first two in detail below.</p>
+<p>Hash collision route</p>
+<p>The kernel stores a connection under a hash of its addresses, its ports and secret keys that are chosen at random on every boot. The attacker needs a combination of address and port (a tuple) whose IPv6 hash is equal to the IPv4 hash of 127.0.0.6 to 127.0.0.6 with the same ports. Without the keys they can&#x27;t calculate it, so they have to try tuples until one collides. A normal IPv6 network gives them more than enough addresses to try from.</p>
+<p>The server never says what the hash is, but it can be made to reveal whether two hashes are equal. This is the oracle, and it takes four packets per guess:</p>
+<p>- The attacker sends a SYN, the first packet of a TCP connection. The server stores a half-open connection, which also carries the 127.0.0.6 placeholder, and answers with a SYN-ACK that has a sequence number.</p>
+<p>- The attacker sends a forged ICMP &quot;host unreachable&quot; error that quotes 127.0.0.6, the ports, and that sequence number. If the hashes are equal, the kernel finds the half-open connection and drops it. If they are not, it finds nothing and ignores the error.</p>
+<p>- The attacker sends the same SYN again. If the half-open connection is still there, the server repeats the same sequence number. If it was dropped, the server creates a new one with a different sequence number, and that means the tuple collides.</p>
+<p>- The attacker sends a RST to clean up, and moves on to the next tuple.</p>
+<p>No connection is ever completed and no memory is corrupted during the search. It takes 2^32 guesses on average. In my tests, it took an average of 16.1 hours per server to find a collision remotely (n=6).</p>
+<p>The hash depends only on the addresses, the ports and the keys, so a full connection from that tuple collides too. The attacker opens a normal connection from it and sends the &quot;fragmentation needed&quot; error from before, quoting 127.0.0.6. The kernel finds the IPv6 socket and stores an IPv4 route in it, and the next packet the server sends on that connection reads out of bounds.</p>
+<p>The keys don&#x27;t change until the server reboots, so the attacker can reuse the same tuple as many times as they want.</p>
+<p>Use the arrows to play through the following animation showing the attack through a hash collision, from the first guess to the memory corruption.</p>
+<p>SYN cookie for v4mapped address</p>
+<p>This is the most effective route for a crash. Each guess is a single packet, where the hash collision route needs four, and it takes 2^29 guesses instead of 2^32.</p>
+<p>When a server has too many half-open TCP connections, it stops storing them. Instead, it puts a checksum called a SYN cookie in the sequence number of its SYN-ACK, and only creates the connection when an ACK brings a valid cookie back. An attacker can put the server in this mode by flooding it with SYN packets.</p>
+<p>The kernel drops a SYN that comes from a v4-mapped address, but it does not drop an ACK that comes from one. So the attacker skips the SYN and sends ACKs from v4-mapped addresses, each with a guessed cookie. At any moment 8 of the 2^32 possible values are valid, hence the 2^29 guesses. When a guess is right, the server creates a connection that speaks IPv6, because the ACK was an IPv6 packet, and fills its IPv4 fields with the 127.0.0.6 placeholder. But when the kernel stores the connection in its hash table, it sees a v4-mapped address, assumes the connection speaks IPv4, and computes the hash from those IPv4 fields, two different parts of the kernel treat v4mapped addresses differently. A forged ICMP error that quotes 127.0.0.6 produces the same IPv4 hash, so the kernel finds the connection and no collision is needed.</p>
+<p>The attacker never sees which guess was right, because the server&#x27;s replies go to the v4-mapped address and not to them. For a crash they don&#x27;t need to know. The cookie is also the server&#x27;s sequence number, so they already know what to quote, and they can keep sending the &quot;fragmentation needed&quot; error for the ports they are using while they guess. As soon as a guess is right, the error finds the connection, and the next packet the server sends on it reads out of bounds.</p>
+<p>I tested this from one cloud VM to another that was running default nginx on default Ubuntu 24.04. The kernel panicked after 48 minutes. The attacker&#x27;s network must allow spoofed addresses.</p>
+<p>For code execution this route is unrealistic, because the only oracle is the crash itself. Code execution takes many connections and many precise writes, and here every connection needs a new cookie. The attacker gets no clean signal that a guess was right or that a write landed: either nothing visible happens, or the server goes down and they have to start over. With the hash collision route the attacker uses their own addresses, sees the server&#x27;s replies, and needs to find only one tuple, which they can use as many times as they want until reboot.</p>
+<p>Remote code execution</p>
+<p>RCE was achieved under these conditions:</p>
+<p>- Kernel: 6.12.118+deb13-cloud-amd64</p>
+<p>- Configuration: default except for KASLR, which was disabled.</p>
+<p>- Server: a Go server.</p>
+<p>The remote attacker was another machine on the same datacenter. It took 80 minutes to exploit the primitive to overwrite core_pattern with an attacker chosen command. core_pattern sets where core dumps go. If it starts with a pipe, the kernel runs the rest as a command, as root, the next time a program crashes and dumps core.</p>
+<p>The exploit was given a hash collision for free, before the attack started. The guessing oracle was tested separately, and took an average of 16.1 hours per server (see above).</p>
+<p>Proof of Concept</p>
+<p>A proof of concept is not yet provided and the RCE technique is not yet described because a patch is not available for the stable branches 6.12, 6.6 and 6.1 as of 2026-12-29.</p>
+<p>Discovery</p>
+<p>On December 4, I was doing LLM-based variant analysis of patches that had been submitted to netdev (the linux networking mailing lists) that had KASAN reports (a special kernel build that flags runtime issues). One of the patches I analyzed was from Hyunwoo Kim. It was describing the SYN cookie route from above and it had a KASAN report for an out-of-bounds read. Remote reach was not discussed and the patch was not applied. I noticed none of the factors needed were out of control from a remote attacker, they needed to send a spoofed v4-mapped address and they needed a SYN cookie, which would take 2^29 guesses but is within reach. I confirmed it was remotely reachable, traced the root cause, and found the two other ways to reach it remotely, which would have survived the patch. I submitted a patch that covered all of them and was later accepted.</p>
+<p>The fix</p>
+<p>The code that handles IPv4 ICMP errors now checks what the socket it found really speaks, and ignores the error if it speaks IPv6. sk_family alone can&#x27;t tell, because an IPv6 socket that speaks to an IPv4 peer also has AF_INET6 there. So TCP looks at the functions the socket sends with, and UDP looks at its local address:</p>
+<p>diff --git a/net/ipv4/route.c b/net/ipv4/route.c</p>
+<p>index cd69242afab0..e59096cc0310 100644</p>
+<p>--- a/net/ipv4/route.c</p>
+<p>+++ b/net/ipv4/route.c</p>
+<p>@@ -1175,7 +1175,8 @@ void ipv4_sk_update_pmtu(struct sk_buff *skb, struct sock *sk, u32 mtu)</p>
+<p>odst = sk_dst_get(sk);</p>
+<p>-	if (sock_owned_by_user(sk) || !odst) {</p>
+<p>+	if (sock_owned_by_user(sk) || !odst ||</p>
+<p>+	    odst-&gt;ops-&gt;family != AF_INET) {</p>
+<p>__ipv4_sk_update_pmtu(skb, sk, mtu);</p>
+<p>goto out;</p>
+<p>}</p>
+<p>diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c</p>
+<p>index c817120aa148..216339cea9bc 100644</p>
+<p>--- a/net/ipv4/tcp_ipv4.c</p>
+<p>+++ b/net/ipv4/tcp_ipv4.c</p>
+<p>@@ -490,6 +490,23 @@ void tcp_ld_RTO_revert(struct sock *sk, u32 seq)</p>
+<p>*</p>
+<p>*/</p>
+<p>+/* Checks the ops, not sk_family, because v4-mapped sockets and requests</p>
+<p>+ * made from an IPv4 SYN are AF_INET6 too but send IPv4.</p>
+<p>+ */</p>
+<p>+static bool tcp_sk_sends_ipv6(const struct sock *sk)</p>
+<p>+{</p>
+<p>+#if IS_ENABLED(CONFIG_IPV6)</p>
+<p>+	if (sk-&gt;sk_family != AF_INET6)</p>
+<p>+		return false;</p>
+<p>+	if (sk-&gt;sk_state == TCP_NEW_SYN_RECV)</p>
+<p>+		return inet_reqsk(sk)-&gt;rsk_ops-&gt;family == AF_INET6;</p>
+<p>+	return READ_ONCE(inet_csk(sk)-&gt;icsk_af_ops)-&gt;net_header_len ==</p>
+<p>+	       sizeof(struct ipv6hdr);</p>
+<p>+#else</p>
+<p>+	return false;</p>
+<p>+#endif</p>
+<p>+}</p>
+<p>+</p>
+<p>int tcp_v4_err(struct sk_buff *skb, u32 info)</p>
+<p>{</p>
+<p>const struct iphdr *iph = (const struct iphdr *)skb-&gt;data;</p>
+<p>@@ -529,6 +546,11 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)</p>
+<p>seq = ntohl(th-&gt;seq);</p>
+<p>if (sk-&gt;sk_state == TCP_NEW_SYN_RECV) {</p>
+<p>+		if (unlikely(tcp_sk_sends_ipv6(sk))) {</p>
+<p>+			sock_gen_put(sk);</p>
+<p>+			__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);</p>
+<p>+			return -ENOENT;</p>
+<p>+		}</p>
+<p>tcp_req_err(sk, seq, type == ICMP_PARAMETERPROB ||</p>
+<p>type == ICMP_TIME_EXCEEDED ||</p>
+<p>(type == ICMP_DEST_UNREACH &amp;&amp;</p>
+<p>@@ -542,6 +564,12 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)</p>
+<p>}</p>
+<p>bh_lock_sock(sk);</p>
+<p>+	if (unlikely(tcp_sk_sends_ipv6(sk))) {</p>
+<p>+		bh_unlock_sock(sk);</p>
+<p>+		sock_put(sk);</p>
+<p>+		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);</p>
+<p>+		return -ENOENT;</p>
+<p>+	}</p>
+<p>/* If too many ICMPs get dropped on busy</p>
+<p>* servers this needs to be solved differently.</p>
+<p>* We do take care of PMTU discovery (RFC1191) special case :</p>
+<p>diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c</p>
+<p>index a736f0483f22..10fb54148d74 100644</p>
+<p>--- a/net/ipv4/udp.c</p>
+<p>+++ b/net/ipv4/udp.c</p>
+<p>@@ -859,6 +859,17 @@ static int __udp4_lib_err_encap_no_sk(struct sk_buff *skb, u32 info)</p>
+<p>return -ENOENT;</p>
+<p>}</p>
+<p>+static bool inet6_sk_no_ipv4_addr(const struct sock *sk)</p>
+<p>+{</p>
+<p>+#if IS_ENABLED(CONFIG_IPV6)</p>
+<p>+	return sk-&gt;sk_family == AF_INET6 &amp;&amp;</p>
+<p>+	       !ipv6_addr_any(&amp;sk-&gt;sk_v6_rcv_saddr) &amp;&amp;</p>
+<p>+	       !ipv6_addr_v4mapped(&amp;sk-&gt;sk_v6_rcv_saddr);</p>
+<p>+#else</p>
+<p>+	return false;</p>
+<p>+#endif</p>
+<p>+}</p>
+<p>+</p>
+<p>/* Try to match ICMP errors to UDP tunnels by looking up a socket without</p>
+<p>* reversing source and destination port: this will match tunnels that force the</p>
+<p>* same destination port on both endpoints (e.g. VXLAN, GENEVE). Note that</p>
+<p>@@ -911,7 +922,7 @@ static struct sock *__udp4_lib_err_encap(struct net *net,</p>
+<p>up = udp_sk(sk);</p>
+<p>lookup = READ_ONCE(up-&gt;encap_err_lookup);</p>
+<p>-		if (!lookup || lookup(sk, skb))</p>
+<p>+		if (!lookup || inet6_sk_no_ipv4_addr(sk) || lookup(sk, skb))</p>
+<p>sk = NULL;</p>
+<p>}</p>
+<p>@@ -964,6 +975,8 @@ int udp_err(struct sk_buff *skb, u32 info)</p>
+<p>iph-&gt;saddr, uh-&gt;source, skb-&gt;dev-&gt;ifindex,</p>
+<p>inet_sdif(skb), NULL);</p>
+<p>+	if (sk &amp;&amp; unlikely(inet6_sk_no_ipv4_addr(sk)))</p>
+<p>+		sk = NULL;</p>
+<p>if (!sk || READ_ONCE(udp_sk(sk)-&gt;encap_type)) {</p>
+<p>/* No socket for error: try tunnels before discarding */</p>
+<p>if (static_branch_unlikely(&amp;udp_encap_needed_key)) {</p>
+<p>diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h</p>
+<p>index 550aed4f2c59..2047e17a20e9 100644</p>
+<p>--- a/net/mptcp/protocol.h</p>
+<p>+++ b/net/mptcp/protocol.h</p>
+<p>@@ -946,7 +946,7 @@ static inline void mptcp_subflow_tcp_fallback(struct sock *sk,</p>
+<p>sk-&gt;sk_write_space = sk_stream_write_space;</p>
+<p>sk-&gt;sk_error_report = ctx-&gt;tcp_error_report;</p>
+<p>-	inet_csk(sk)-&gt;icsk_af_ops = ctx-&gt;icsk_af_ops;</p>
+<p>+	WRITE_ONCE(inet_csk(sk)-&gt;icsk_af_ops, ctx-&gt;icsk_af_ops);</p>
+<p>}</p>
+<p>void __init mptcp_proto_init(void);</p>
+<p>diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c</p>
+<p>index 856bebda076b..233229f2b147 100644</p>
+<p>--- a/net/mptcp/subflow.c</p>
+<p>+++ b/net/mptcp/subflow.c</p>
+<p>@@ -1664,7 +1664,7 @@ void mptcpv6_handle_mapped(struct sock *sk, bool mapped)</p>
+<p>return;</p>
+<p>subflow-&gt;icsk_af_ops = icsk-&gt;icsk_af_ops;</p>
+<p>-	icsk-&gt;icsk_af_ops = target;</p>
+<p>+	WRITE_ONCE(icsk-&gt;icsk_af_ops, target);</p>
+<p>}</p>
+<p>#endif</p>
+<p>The change in route.c covers L2TP tunnels created without a peer port, which the address check misses. The two MPTCP lines don&#x27;t change what the code does: they mark the writes to a field that the new TCP check can read at the same time.</p>
+<p>This closes the three routes, and sockets that speak IPv4 still get their ICMP errors. It does not fix the design flaw: there is still no single field that says which family a socket is speaking.</p>
+<p>Introduced by 1da177e4c3f4 (v2.6.12-rc2 or earlier). Fixed by 10d1066aa67c (v7.4).</p>
+<p>Timeline</p>
+<p>- 1996-11: Linux 2.1.8 adds TCP over IPv6. IPv4 ICMP errors can already find IPv6 sockets through the 127.0.0.6 placeholder.</p>
+<p>- 2012-09-30: Linux v3.6 is released. The bug can now corrupt memory, through a hash collision.</p>
+<p>- 2013-02-18: Linux v3.8 is released. The L2TP route becomes possible.</p>
+<p>- 2021-04-25: Linux v5.12 is released. The SYN cookie route becomes possible.</p>
+<p>- 2026-11-09: Hyunwoo Kim submits a patch for the SYN cookie case.</p>
+<p>- 2026-12-04: Juan Agustin Niccolini analyzes Kim&#x27;s patch, notices it is remotely reachable and finds two more routes that would survive it.</p>
+<p>- 2026-12-06: Niccolini submits a patch to netdev that stops all three routes.</p>
+<p>- 2026-12-17: Niccolini&#x27;s patch is accepted by Willem de Bruijn and reaches mainline the same day.</p>
+<p>- 2026-12-20: Linux v7.4 is released with the fix.</p>
+<p>- 2026-12-23: Stable versions 7.3.11 and 6.18.71 are released with the fix.</p>
+<p>Credit</p>
+<p>Discovered by: Hyunwoo Kim (syncookie route) and Juan Agustin Niccolini (hash collision route and L2TP route)</p>
+<p>Fixed by: Juan Agustin Niccolini</p>
+<p>Thanks to Willem de Bruijn for reviewing the patch.</p>
+<p>I&#x27;m looking for a junior cybersecurity role. About me.</p>
+<p>References</p>
+<p>- The fix, 10d1066aa67c: git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=10d1066aa67c856816581a4c474dc57db092078e</p>
+<p>- The commit that made memory corruption possible, 80d0a69fc577: git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=80d0a69fc57715dc9080c0567df1ed911b78abea</p>
+<p>- CVE announcement on linux-cve-announce: lore.kernel.org/linux-cve-announce/2026122913-CVE-2026-157840-a1f1@gregkh/</p>
+<p>- CVE record on cve.org: www.cve.org/CVERecord?id=CVE-2026-157840</p>
+<p>- Hyunwoo Kim&#x27;s patch for the SYN cookie route: lore.kernel.org/netdev/avFvW7nn7GIZmZ-a@v4bel/</p></div>
+<a class="btn" href="https://agus.red/ConfusedTCP" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

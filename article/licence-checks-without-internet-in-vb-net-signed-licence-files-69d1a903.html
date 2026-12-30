@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Licence Checks Without Internet in VB.NET: Signed Licence Files — AllNews Portal</title>
+<meta name="description" content="Many shops run billing software on PCs with patchy or no internet. Licence checks that call a server on every start will fail them. A signed licence file, ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/licence-checks-without-internet-in-vb-net-signed-licence-files-69d1a903.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Licence Checks Without Internet in VB.NET: Signed Licence Files</h1>
+<div class="meta">DEV Community · 2026-12-30 05:26 UTC</div>
+
+<div class="content"><p>Many shops run billing software on PCs with patchy or no internet. Licence checks that call a server on every start will fail them. A signed licence file, checked offline with a public key, works without internet and is hard to forge.</p>
+<p>The idea</p>
+<p>You (the vendor) hold an RSA</p>
+<p>private key</p>
+<p>. Never ship it.</p>
+<p>The app ships only the</p>
+<p>public key</p>
+<p>.</p>
+<p>A licence is a small JSON file (customer, machine ID, expiry, edition) plus a signature made with the private key.</p>
+<p>The app verifies the signature with the public key. Change one character and verification fails.</p>
+<p>Licence format</p>
+<p>{</p>
+<p>&quot;customer&quot;</p>
+<p>:</p>
+<p>&quot;Sharma Traders&quot;</p>
+<p>,</p>
+<p>&quot;machine&quot;</p>
+<p>:</p>
+<p>&quot;5F2A-91C0-7D44&quot;</p>
+<p>,</p>
+<p>&quot;edition&quot;</p>
+<p>:</p>
+<p>&quot;Pro&quot;</p>
+<p>,</p>
+<p>&quot;expires&quot;</p>
+<p>:</p>
+<p>&quot;2027-12-31&quot;</p>
+<p>}</p>
+<p>The file stores this JSON and a Base64 signature on two lines.</p>
+<p>Signing (vendor tool only)</p>
+<p>Imports</p>
+<p>System</p>
+<p>.</p>
+<p>Security</p>
+<p>.</p>
+<p>Cryptography</p>
+<p>Imports</p>
+<p>System</p>
+<p>.</p>
+<p>Text</p>
+<p>Public</p>
+<p>Function</p>
+<p>SignLicence</p>
+<p>(</p>
+<p>json</p>
+<p>As</p>
+<p>String</p>
+<p>,</p>
+<p>privateKeyXml</p>
+<p>As</p>
+<p>String</p>
+<p>)</p>
+<p>As</p>
+<p>String</p>
+<p>Using</p>
+<p>rsa</p>
+<p>As</p>
+<p>RSA</p>
+<p>=</p>
+<p>RSA</p>
+<p>.</p>
+<p>Create</p>
+<p>(</p>
+<p>)</p>
+<p>rsa</p>
+<p>.</p>
+<p>FromXmlString</p>
+<p>(</p>
+<p>privateKeyXml</p>
+<p>)</p>
+<p>Dim</p>
+<p>sig</p>
+<p>=</p>
+<p>rsa</p>
+<p>.</p>
+<p>SignData</p>
+<p>(</p>
+<p>Encoding</p>
+<p>.</p>
+<p>UTF8</p>
+<p>.</p>
+<p>GetBytes</p>
+<p>(</p>
+<p>json</p>
+<p>)</p>
+<p>,</p>
+<p>HashAlgorithmName</p>
+<p>.</p>
+<p>SHA256</p>
+<p>,</p>
+<p>RSASignaturePadding</p>
+<p>.</p>
+<p>Pkcs1</p>
+<p>)</p>
+<p>Return</p>
+<p>json</p>
+<p>&amp;</p>
+<p>Environment</p>
+<p>.</p>
+<p>NewLine</p>
+<p>&amp;</p>
+<p>Convert</p>
+<p>.</p>
+<p>ToBase64String</p>
+<p>(</p>
+<p>sig</p>
+<p>)</p>
+<p>End</p>
+<p>Using</p>
+<p>End</p>
+<p>Function</p>
+<p>Verifying (inside the app)</p>
+<p>Public</p>
+<p>Function</p>
+<p>VerifyLicence</p>
+<p>(</p>
+<p>fileText</p>
+<p>As</p>
+<p>String</p>
+<p>,</p>
+<p>publicKeyXml</p>
+<p>As</p>
+<p>String</p>
+<p>)</p>
+<p>As</p>
+<p>Boolean</p>
+<p>Dim</p>
+<p>lines</p>
+<p>=</p>
+<p>fileText</p>
+<p>.</p>
+<p>Replace</p>
+<p>(</p>
+<p>vbCr</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>Split</p>
+<p>(</p>
+<p>{</p>
+<p>vbLf</p>
+<p>}</p>
+<p>,</p>
+<p>StringSplitOptions</p>
+<p>.</p>
+<p>RemoveEmptyEntries</p>
+<p>)</p>
+<p>If</p>
+<p>lines</p>
+<p>.</p>
+<p>Length</p>
+<p>&lt;&gt;</p>
+<p>2</p>
+<p>Then</p>
+<p>Return</p>
+<p>False</p>
+<p>Try</p>
+<p>Dim</p>
+<p>sig</p>
+<p>=</p>
+<p>Convert</p>
+<p>.</p>
+<p>FromBase64String</p>
+<p>(</p>
+<p>lines</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>)</p>
+<p>Using</p>
+<p>rsa</p>
+<p>As</p>
+<p>RSA</p>
+<p>=</p>
+<p>RSA</p>
+<p>.</p>
+<p>Create</p>
+<p>(</p>
+<p>)</p>
+<p>rsa</p>
+<p>.</p>
+<p>FromXmlString</p>
+<p>(</p>
+<p>publicKeyXml</p>
+<p>)</p>
+<p>Return</p>
+<p>rsa</p>
+<p>.</p>
+<p>VerifyData</p>
+<p>(</p>
+<p>Encoding</p>
+<p>.</p>
+<p>UTF8</p>
+<p>.</p>
+<p>GetBytes</p>
+<p>(</p>
+<p>lines</p>
+<p>(</p>
+<p>0</p>
+<p>)</p>
+<p>)</p>
+<p>,</p>
+<p>sig</p>
+<p>,</p>
+<p>HashAlgorithmName</p>
+<p>.</p>
+<p>SHA256</p>
+<p>,</p>
+<p>RSASignaturePadding</p>
+<p>.</p>
+<p>Pkcs1</p>
+<p>)</p>
+<p>End</p>
+<p>Using</p>
+<p>Catch</p>
+<p>ex</p>
+<p>As</p>
+<p>FormatException</p>
+<p>Return</p>
+<p>False</p>
+<p>End</p>
+<p>Try</p>
+<p>End</p>
+<p>Function</p>
+<p>After the signature passes, parse the JSON and check the machine ID and expiry date.</p>
+<p>Machine ID</p>
+<p>Combine stable values (for example, the Windows MachineGuid from the registry and the system drive volume serial), hash them with SHA-256, and show the first 12 characters to the customer. Avoid the MAC address alone: USB Wi-Fi adapters and VPNs change it.</p>
+<p>Clock rollback</p>
+<p>Offline checks can be fooled by setting the PC clock back. Store the latest date the app has seen (for example, the newest bill date in the database) and refuse to run if today is earlier than that by more than a day or two. Be gentle: show a clear message, not a crash.</p>
+<p>Practical points</p>
+<p>Give a grace period (say 15 days) after expiry with a visible warning, so a shop is never blocked mid-sale.</p>
+<p>Keep the public key in code, but obfuscate the assembly if you worry about patching. No offline scheme stops a determined cracker; it stops casual copying.</p>
+<p>Make renewal easy: the customer sends the machine ID on WhatsApp, you send back a new file.</p>
+<p>Author note: I work on Speed Plus 9, a GST billing and ERP product (solversolutions.in/speed).</p></div>
+<a class="btn" href="https://dev.to/solverteam_2bfcd15809a73c/licence-checks-without-internet-in-vbnet-signed-licence-files-57gg" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

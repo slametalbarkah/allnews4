@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Singapore company data: how to look up any company by name or UEN — AllNews Portal</title>
+<meta name="description" content="Every Singapore company, sole proprietorship, partnership and LLP is in one free government dataset. Two million of them. If you need to check whether a co">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/singapore-company-data-how-to-look-up-any-company-by-name-or-uen-3618f420.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Singapore company data: how to look up any company by name or UEN</h1>
+<div class="meta">DEV Community · 2026-12-30 05:21 UTC</div>
+
+<div class="content"><p>Every Singapore company, sole proprietorship, partnership and LLP is in one free government dataset. Two million of them. If you need to check whether a company is real, still registered, or registered at a given address, you do not need a paid API or a scraper.</p>
+<p>I built a lookup tool on this data this week. Here is what the register actually gives you, and the three things that go wrong when you query it directly.</p>
+<p>What is in the register</p>
+<p>ACRA publishes</p>
+<p>Entities Registered with ACRA</p>
+<p>on data.gov.sg. About</p>
+<p>2.14 million rows</p>
+<p>, refreshed monthly. One row per entity:</p>
+<p>{</p>
+<p>&quot;uen&quot;</p>
+<p>:</p>
+<p>&quot;201829927H&quot;</p>
+<p>,</p>
+<p>&quot;entity_name&quot;</p>
+<p>:</p>
+<p>&quot;GRAB THAI PTE. LTD.&quot;</p>
+<p>,</p>
+<p>&quot;entity_type_desc&quot;</p>
+<p>:</p>
+<p>&quot;Local Company&quot;</p>
+<p>,</p>
+<p>&quot;uen_status_desc&quot;</p>
+<p>:</p>
+<p>&quot;Deregistered&quot;</p>
+<p>,</p>
+<p>&quot;uen_issue_date&quot;</p>
+<p>:</p>
+<p>&quot;2018-08-31&quot;</p>
+<p>,</p>
+<p>&quot;reg_street_name&quot;</p>
+<p>:</p>
+<p>&quot;PECK HAY ROAD&quot;</p>
+<p>,</p>
+<p>&quot;reg_postal_code&quot;</p>
+<p>:</p>
+<p>&quot;228307&quot;</p>
+<p>,</p>
+<p>&quot;issuance_agency_desc&quot;</p>
+<p>:</p>
+<p>&quot;ACRA&quot;</p>
+<p>}</p>
+<p>The UEN is the key. It is stable, it is what other Singapore systems use to identify a business, and it is what you should store instead of the name. Names change; UENs do not.</p>
+<p>What the register does</p>
+<p>not</p>
+<p>contain: shareholders, directors, financials, paid-up capital, or contact details. Those live behind ACRA&#x27;s paid search and Bizfile. If someone offers you &quot;full company profiles&quot; from open data, they are selling you something else.</p>
+<p>Querying it directly</p>
+<p>The datastore endpoint takes an exact-match filter or a free-text query:</p>
+<p># exact UEN</p>
+<p>curl -s</p>
+<p>&#x27;https://data.gov.sg/api/action/datastore_search?resource_id=d_3f960c10fed6145404ca7b821f263b87&amp;filters=%7B%22uen%22%3A%22201829927H%22%7D&#x27;</p>
+<p># name search</p>
+<p>curl -s</p>
+<p>&#x27;https://data.gov.sg/api/action/datastore_search?resource_id=d_3f960c10fed6145404ca7b821f263b87&amp;q=GRAB&amp;limit=100&#x27;</p>
+<p>The three things that go wrong</p>
+<p>1.</p>
+<p>q</p>
+<p>and</p>
+<p>filters</p>
+<p>do not combine.</p>
+<p>This is the one that wasted my afternoon. Ask for</p>
+<p>q=GRAB</p>
+<p>with</p>
+<p>filters={&quot;uen_status_desc&quot;:&quot;Registered&quot;}</p>
+<p>and you get every GRAB, registered or not. The filter is silently ignored. You have to filter the results yourself after the call, or run the filter-only path and search inside the page.</p>
+<p>2. Free-text search is word-based and literal.</p>
+<p>q=GRAB</p>
+<p>matches</p>
+<p>GRAB-A-BAG</p>
+<p>and</p>
+<p>SYAHRI UBER&amp;GRAB</p>
+<p>as readily as</p>
+<p>GRAB HOLDINGS PTE. LTD.</p>
+<p>. There is no relevance ranking and no prefix matching, so &quot;search for a company called X&quot; means scanning pages and checking each name.</p>
+<p>3. The pages are 1,000 rows and there is no useful sort.</p>
+<p>2.14 million rows is 2,141 requests if you want everything. Nobody wants everything. You want the twelve rows that match, and the API will not tell you which page they are on.</p>
+<p>What I built instead</p>
+<p>An Apify actor that does the boring parts: it takes a name fragment, a UEN, an entity type, a status or a list of postal codes, walks the pages, filters locally, dedupes by UEN, and returns clean records with the types fixed:</p>
+<p>curl -s -X POST \</p>
+<p>&quot;https://api.apify.com/v2/acts/kAucbsXx21uvEVyyV/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot;</p>
+<p>\</p>
+<p>-H</p>
+<p>&#x27;Content-Type: application/json&#x27;</p>
+<p>\</p>
+<p>-d</p>
+<p>&#x27;{&quot;entityName&quot;:&quot;LOGISTICS PTE&quot;,&quot;status&quot;:&quot;Registered&quot;,&quot;maxResults&quot;:200}&#x27;</p>
+<p>Output:</p>
+<p>{</p>
+<p>&quot;uen&quot;</p>
+<p>:</p>
+<p>&quot;202611719W&quot;</p>
+<p>,</p>
+<p>&quot;entityName&quot;</p>
+<p>:</p>
+<p>&quot;GRAB ACADEMY PTE. LTD.&quot;</p>
+<p>,</p>
+<p>&quot;entityType&quot;</p>
+<p>:</p>
+<p>&quot;Local Company&quot;</p>
+<p>,</p>
+<p>&quot;status&quot;</p>
+<p>:</p>
+<p>&quot;Registered&quot;</p>
+<p>,</p>
+<p>&quot;issueDate&quot;</p>
+<p>:</p>
+<p>&quot;2026-03-17&quot;</p>
+<p>,</p>
+<p>&quot;issueYear&quot;</p>
+<p>:</p>
+<p>2026</p>
+<p>,</p>
+<p>&quot;isActive&quot;</p>
+<p>:</p>
+<p>true</p>
+<p>,</p>
+<p>&quot;streetName&quot;</p>
+<p>:</p>
+<p>&quot;MEDIA CLOSE&quot;</p>
+<p>,</p>
+<p>&quot;postalCode&quot;</p>
+<p>:</p>
+<p>&quot;138498&quot;</p>
+<p>}</p>
+<p>Actor:</p>
+<p>https://apify.com/navy_loosestrife/singapore-company-registry-lookup</p>
+<p>Three things it is good for</p>
+<p>Target lists.</p>
+<p>Every registered company of a given type, or every entity registered at one address. Shared office buildings are a surprisingly good proxy for &quot;companies that are actually operating&quot;.</p>
+<p>Vendor and KYC checks.</p>
+<p>Is this supplier still registered, and since when? A deregistered UEN on an invoice is worth catching before you pay it.</p>
+<p>Recruiting.</p>
+<p>Verify that the entity making the offer exists and is active.</p>
+<p>The rule I would keep</p>
+<p>Store the UEN, not the name. Then the day someone renames the company, your records still resolve.</p>
+<p>Data: ACRA via data.gov.sg, Singapore Open Data Licence.</p></div>
+<a class="btn" href="https://dev.to/ben_instinct/singapore-company-data-how-to-look-up-any-company-by-name-or-uen-b9j" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Ixway – Open-Source AI Gateway for Coding Agents, Apps and Teams in Elixir — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/Ixway-Labs/ixway
+Comments URL:
+https://news.ycombinator.com/item?id=51114814
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/ixway-open-source-ai-gateway-for-coding-agents-apps-and-teams-in-elixir-06477681.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Ixway – Open-Source AI Gateway for Coding Agents, Apps and Teams in Elixir</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 05:27 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/70a73cadf0c2d08879eb79d54db49f7f2358dc2c6fb012d819970cdce3633e1c/Ixway-Labs/ixway" alt="Ixway – Open-Source AI Gateway for Coding Agents, Apps and Teams in Elixir" loading="lazy">
+<div class="content"><p>Ixway is an open-source AI gateway for your coding agents, apps and teams.</p>
+<p>See, govern and optimize every AI token your organization sends through it.</p>
+<p>Website · Documentation · Quickstart · Discussions</p>
+<p>Open a session and watch it back: which agent was working, which tool it called, which model answered, and what it had cost by then. Costs are estimates, worked out from the usage each provider reports and the prices stored in Ixway. When there is no price for a request, Ixway says so instead of showing $0.</p>
+<p>Guide: Review a session</p>
+<p>Some of what you pay for does no work: context sent again above the cache rate, tool definitions a turn never used, output nobody received. Ixway prices each kind and lists the requests behind the context it saw twice and the output that was cut off. It also flags patterns, such as a large tool result sent again turn after turn, or a tool call that keeps failing.</p>
+<p>Guide: Find waste</p>
+<p>Put your models in a routing profile, in the order you want them tried, and set the lowest quality you will accept. Cloud models and your own hardware can share a profile: Ixway works with vLLM, SGLang, llama.cpp and Ollama. If a model is rate limited or down, the next one takes over. You can also let a strategy pick for you, and try it in Shadow mode first: it records what it would have picked while your own order stays in charge.</p>
+<p>Guide: Routing</p>
+<p>Point a tool at Ixway by changing its base URL and key. Ixway Connect can do it for you: it shows each change first and can undo it. Claude Code and Codex can keep signing in with your own subscription. Cursor sends requests from its own servers, so it needs an Ixway address the internet can reach.</p>
+<p>Guide: Connect your tools</p>
+<p>A session&#x27;s replay, with made-up data. Pick any point on the track to see what each agent was doing.</p>
+<p>Anyone can host Ixway, on a laptop, a machine at home or a server for a team. It is free software under the AGPL-3.0: run it, change it and use it at work.</p>
+<p>- Get the newest release, fill in the settings files and start its image with Docker Compose.</p>
+<p>- Create your owner account and sign in.</p>
+<p>- Add a provider, then create an Ixway key.</p>
+<p>- Send a request with that key and watch it arrive on the Live page.</p>
+<p>Two quickstarts give every command:</p>
+<p>- Homelab quickstart: just you, on one machine.</p>
+<p>- Small-team quickstart: one shared host, behind HTTPS.</p>
+<p>You need Docker with Compose, git, and a provider API key or a model running</p>
+<p>locally. The published image</p>
+<p>runs on amd64 and arm64. You can also</p>
+<p>build from source. For</p>
+<p>running it long term, see the deployment guide.</p>
+<p>Use one of these or mix them. Each is added in Ixway under Providers &amp; Models.</p>
+<p>Ixway supporting a subscription or a login does not mean the provider permits that use. Check your plan, and read the provider terms note.</p>
+<p>An app needs two things: Ixway&#x27;s address as its base URL, and an Ixway key. The OpenAI, Anthropic and Google SDKs then work as they are. Call the gateway covers the requests. Ixway Connect sets up coding tools for you, and the client SDKs add checks and tracing to your own code.</p>
+<p>Questions are welcome in Discussions.</p>
+<p>Install details · Documentation · Development · Using the gateway · Tests · Clustering · Agent tooling · License</p>
+<p>Ixway is built with Elixir on the BEAM. It routes requests and traces usage and spend across models, people and projects. One installation serves one organization and can run on a single host or a cluster. Advanced commercial analysis is optional.</p>
+<p>The quickstarts run the published image of the release you check out, and stop</p>
+<p>with diagnostics if Ixway does not become ready within three minutes. The</p>
+<p>Compose installation and the</p>
+<p>single-host team guide explain each setting. To build the</p>
+<p>image yourself, add deploy/compose.build.yaml as in</p>
+<p>building an image.</p>
+<p>After migration, create the first owner from the Compose directory:</p>
+<p>docker compose exec ixway /opt/ixway/bin/ixway rpc &#x27;Ixway.Release.bootstrap_owner(&quot;you@example.com&quot;)&#x27;</p>
+<p>Open Ixway, choose Send magic link, then expand I operate this instance to retrieve it. Set a password in Account settings for protected changes. We recommend adding an authenticator there too.</p>
+<p>- Documentation map</p>
+<p>- Implementation roadmap — unfinished work only</p>
+<p>- Architecture — current engineering contracts</p>
+<p>- Decision registry — decision summaries by ADR number</p>
+<p>- API and harness integration, small-team self-hosting, deployment reference, operability, and application execution observability</p>
+<p>- Python, TypeScript, and Elixir client SDKs</p>
+<p>MIX_ENV=test mix docs --warnings-as-errors builds the maintained guides and</p>
+<p>module reference as grouped ExDoc pages. Open doc/overview.html locally.</p>
+<p>MIX_ENV=test mix docs.site builds the public documentation site into</p>
+<p>doc/site/: user and operator guides, the configuration guide and generated</p>
+<p>settings reference, with no module reference. Only the roadmap tracks</p>
+<p>unfinished work.</p>
+<p>- Erlang and Elixir as pinned in</p>
+<p>.tool-versions (mise install or asdf install)</p>
+<p>- PostgreSQL 19 for the bundled Compose stack and CI. PostgreSQL 18 is available for external databases and retained-volume rollback. See upgrading the bundled PostgreSQL.</p>
+<p>- EPMD running locally (epmd -daemon). The test suite boots peer nodes, and</p>
+<p>without EPMD it fails at startup with :nodistribution.</p>
+<p>mix setup          # deps, database, assets</p>
+<p>mix phx.server     # or: iex -S mix phx.server</p>
+<p>Development and test databases default to port 5432; set PGPORT when your</p>
+<p>local PostgreSQL uses another port. Put machine-specific development backends</p>
+<p>and listener overrides in the optional, gitignored config/dev.local.exs.</p>
+<p>Then create the first owner. Registering does not: public registration needs an invitation and never grants ownership. Install the owner once from this checkout:</p>
+<p>mix ixway.accounts.bootstrap you@example.com</p>
+<p>Visit localhost:4000 and request a login link at</p>
+<p>/users/log-in for that address; it lands in the local mailbox at</p>
+<p>/dev/mailbox. Invite everyone else from Settings › Access.</p>
+<p>Three steps take a fresh install to its first request. The dashboard&#x27;s Overview and Live tail link them in this order while no traffic has arrived.</p>
+<p>1. Add a provider. Sign in and open Gateway › Providers &amp; Models, then</p>
+<p>Add provider: a cloud provider with its API key, a local engine such as</p>
+<p>Ollama, or a provider whose harness sends its own login. config/dev.exs</p>
+<p>carries a worked example (Anthropic cloud plus a local Ollama) that a fresh</p>
+<p>install starts from, but it is bootstrap only: after the first save in</p>
+<p>Settings, the topology saved in the dashboard is what the gateway uses, and</p>
+<p>backend changes in config/*.exs are no longer read. Prices come from</p>
+<p>Settings › Instance › Operations → Refresh provider pricing (or</p>
+<p>mix ixway.pricing.seed).</p>
+<p>2. Get a key. There is one recommended path for each situation:</p>
+<p>- In the browser, open /me/keys/connect (Connect a harness). It mints a key, plus a separate telemetry key, with</p>
+<p>configuration ready to paste for Claude Code, Codex, or an Anthropic or</p>
+<p>OpenAI SDK. Choose who signs in to the provider: this gateway, with a</p>
+<p>provider key stored on the backend, or the harness, with its own login — a</p>
+<p>Claude subscription, Codex signed in with ChatGPT, or the SDK&#x27;s own API</p>
+<p>key.</p>
+<p>- For a plain key with a budget or rate limit, use Settings › Access › Credentials → Mint a key. The result shows the same ready-to-paste configuration.</p>
+<p>- For scripts and CI, mix ixway.gen.key --name ci-bot prints a key once.</p>
+<p>The dashboard&#x27;s generated snippets read the key from IXWAY_API_KEY and send it</p>
+<p>in the x-ixway-key header (or as a Bearer token). The interactive setup below</p>
+<p>can instead collect the key through a hidden prompt.</p>
+<p>3. Point a harness at the gateway and watch requests arrive at Requests in Live mode.</p>
+<p>Interactive setup — Ixway Connect (Python 3.11+). From this checkout:</p>
+<p>python3 -m venv .venv-connect</p>
+<p>.venv-connect/bin/python -m pip install ./sdk/connect</p>
+<p>source .venv-connect/bin/activate</p>
+<p>ixway connect</p>
+<p>Choose any combination of Codex, Claude Code, Cursor, OpenCode, Pi and Lemieux in one setup. Enter your instance URL and the inference key from step 2; setup checks discovery, previews changes, and installs companion skills alongside the configuration. Cursor&#x27;s endpoint step still uses its Models settings UI. Restart the selected harnesses afterward.</p>
+<p>Use ixway doctor to check discovery and ixway disconnect --harnesses all</p>
+<p>to restore unchanged configuration. Discovery does not submit a model request.</p>
+<p>See the setup guide for authentication modes, private</p>
+<p>credential storage, configuration precedence and recovery. The manual examples</p>
+<p>below remain available.</p>
+<p>The developer footer also links the version-matched</p>
+<p>/api-docs; machine clients start at</p>
+<p>GET /.well-known/ixway or download GET /openapi.json.</p>
+<p>GET /v1/models is authenticated and deterministic. Clients use an explicit</p>
+<p>model or an entry whose ixway_default_for contains their ingress dialect;</p>
+<p>they must not treat the first array entry or a provider-looking name as an</p>
+<p>implicit default. It lists only models the presented credentials can use, so</p>
+<p>a key on its own does not list the models of a backend that takes the</p>
+<p>harness&#x27;s own login.</p>
+<p>export IXWAY_API_KEY=&#x27;ixk_…&#x27;                                  # the key from step 2</p>
+<p>export ANTHROPIC_BASE_URL=http://localhost:4000                # no /v1 — the SDK appends it</p>
+<p>export ANTHROPIC_CUSTOM_HEADERS=&quot;x-ixway-key: $IXWAY_API_KEY&quot;</p>
+<p>unset ANTHROPIC_API_KEY                                        # keeps Claude Code on its own login</p>
+<p>claude</p>
+<p>With a backend that takes the harness&#x27;s own login, Claude Code keeps its subscription login and the gateway holds no Anthropic credential. With a backend whose Anthropic key is stored in the gateway, the gateway sends that key upstream instead.</p>
+<p>OpenAI-dialect clients point at the same gateway and get their own wire back —</p>
+<p>POST /v1/chat/completions, OpenAI-shaped errors, and prompt_tokens</p>
+<p>accounted with its own cache semantics:</p>
+<p>export IXWAY_API_KEY=&#x27;ixk_…&#x27;</p>
+<p>export OPENAI_BASE_URL=http://localhost:4000/v1</p>
+<p>export OPENAI_API_KEY=&quot;$IXWAY_API_KEY&quot;            # when the gateway holds the provider key</p>
+<p>To send your own OpenAI key instead, keep OPENAI_API_KEY as your provider</p>
+<p>key and send the Ixway key as an extra x-ixway-key header.</p>
+<p>The same base URL serves POST /v1/embeddings for embedding models listed on</p>
+<p>an OpenAI-dialect backend. The request is relayed unchanged and is never</p>
+<p>translated, so codebase indexers and RAG tools can use the gateway too.</p>
+<p>Gemini clients speak the Gemini API (/v1beta/models/{model}:generateContent).</p>
+<p>Point them at the gateway origin and use the Ixway key as the Gemini API key:</p>
+<p>export GOOGLE_GEMINI_BASE_URL=http://localhost:4000   # no /v1beta</p>
+<p>export GEMINI_API_KEY=&quot;$IXWAY_API_KEY&quot;</p>
+<p>A Google backend gets the bytes unchanged; any other backend serves the request translated into Gemini&#x27;s response shape. Only API-key mode is supported: Gemini CLI&#x27;s Google login is never routed through Ixway, per Google&#x27;s terms.</p>
+<p>Codex CLI speaks only the Responses API, and is pointed at a gateway through</p>
+<p>~/.codex/config.toml. There are two ways to run it; choose one per ChatGPT</p>
+<p>login:</p>
+<p>- Codex keeps your own ChatGPT login (client passthrough). Use this for</p>
+<p>one person on their own machine: Codex signs in as you, and the gateway</p>
+<p>forwards that login upstream and holds none, so you keep using the Codex</p>
+<p>CLI as normal. It needs a Codex backend in Gateway › Providers &amp; Models</p>
+<p>that takes the harness&#x27;s own login (config/dev.exs declares one).</p>
+<p>model_provider = &quot;ixway&quot; [model_providers.ixway] name = &quot;Ixway&quot; base_url = &quot;http://localhost:4000/v1&quot; # Responses clients do send /v1 wire_api = &quot;responses&quot; requires_openai_auth = true # forwards your ChatGPT login env_http_headers = { &quot;x-ixway-key&quot; = &quot;IXWAY_API_KEY&quot; }</p>
+<p>- A gateway-managed, pooled Codex subscription account. Use this to run</p>
+<p>your own ChatGPT subscription across several of your keys or harnesses, or</p>
+<p>to balance several accounts you hold. OpenAI&#x27;s terms govern who may use each</p>
+<p>account; see Managed Codex pooling. In Gateway › Providers &amp; Models →</p>
+<p>ChatGPT Connections, use Sign in with ChatGPT (the existing device-code</p>
+<p>flow). A fresh login-file upload from a dedicated CODEX_HOME is the fallback.</p>
+<p>Choose which keys and models may use it, then add it to the gateway from its</p>
+<p>card. Ixway takes refresh ownership of that dedicated login: do not use its</p>
+<p>login file elsewhere. A separately created CLI/IDE login can remain in use.</p>
+<p>Codex then sends only its Ixway key:</p>
+<p>model_provider = &quot;ixway&quot; [model_providers.ixway] name = &quot;Ixway&quot; base_url = &quot;http://localhost:4000/v1&quot; env_key = &quot;IXWAY_API_KEY&quot; wire_api = &quot;responses&quot; requires_openai_auth = false The account&#x27;s card shows this configuration once it is added. See Managed Codex pooling.</p>
+<p>Codex routes across dialects like any other client: codex exec -m gemma4:12b</p>
+<p>against a gateway whose Ollama backend serves that model runs the turn locally,</p>
+<p>translated in both directions, and the ledger records what it would have cost</p>
+<p>on the declared baseline.</p>
+<p>Any Anthropic-dialect SDK works the same way (base_url without /v1).</p>
+<p>Dialect-matched passthrough preserves provider content and extensions. Explicit</p>
+<p>routing, shaping and cache policies can change forwarded requests; stream</p>
+<p>keepalives add client-side comments. Off-path settlement extracts available</p>
+<p>provider usage, applies effective-dated pricing and records the declared-baseline</p>
+<p>counterfactual. Readable capture requires both the global switch (on for new installations)</p>
+<p>and the key&#x27;s permission. Missing usage or prices remain unknown, and pipeline</p>
+<p>overload/failure can leave gaps. Watch recorded requests</p>
+<p>live at Requests in Live mode (requires a logged-in account).</p>
+<p>Budgets are enforced per key (daily, weekly or monthly, set when the key is</p>
+<p>minted), and the Credentials tab of Settings → Access (/configure/access) shows each budgeted key&#x27;s spend and</p>
+<p>what is left this window. mix bench.overhead measures the gateway&#x27;s own</p>
+<p>added latency against a local stub — direct-vs-proxied in the same run.</p>
+<p>See the changelog and versions and verified builds for the version scheme and how to check a container build.</p>
+<p>mix test                 # all ordinary tests</p>
+<p>mix test.property        # generated inputs and invariants</p>
+<p>mix test.regression      # known defects and their controls</p>
+<p>mix test.harness_timing  # real launch timing against a local HTTP stub</p>
+<p>mix test.distributed     # multi-node tests</p>
+<p>Multi-node tests are tagged @tag :distributed. Because LocalCluster has to</p>
+<p>rename the node before the application tree boots, the whole suite runs with</p>
+<p>--no-start and test/test_helper.exs starts :ixway itself.</p>
+<p>mix precommit</p>
+<p>That alias runs audits, compilation with warnings as errors, formatting, Credo, architecture and dependency rules, xref, Sobelow, ExDoc, JavaScript contracts and the full ordinary ExUnit suite. The harness timing check then runs on its own. SDK checks, populated upgrades, peer tests, Dialyzer, gateway overhead and container qualification have separate lanes. Run the additional checks required by the changed contract; testing and agent guidelines define them.</p>
+<p>Background work is Oban, backed by Postgres, which</p>
+<p>also means it coordinates across the cluster without any extra machinery. Tests</p>
+<p>run with testing: :manual, so they assert jobs were enqueued rather than</p>
+<p>executing them.</p>
+<p>Node discovery is libcluster, configured via</p>
+<p>config :libcluster, :topologies. It defaults to [] — a single node — and</p>
+<p>priv/runtime.exs, loaded by config/runtime.exs, carries Kubernetes and</p>
+<p>Gossip examples.</p>
+<p>Clustered releases also need a shared Erlang cookie, a unique routable</p>
+<p>RELEASE_NODE and RELEASE_DISTRIBUTION=name. Set them in deployment;</p>
+<p>a single-node release runs local sname distribution (used by bin/ixway rpc); keep epmd and distribution ports unpublished.</p>
+<p>The repo ships Tidewave MCP, which lets a coding agent talk to the running app rather than guess about it — evaluate code in the live application, read its logs, query the dev database, and read docs pinned to the exact locked versions.</p>
+<p>Two things to know, or it will look broken:</p>
+<p>- It only answers while the app is running. Start mix phx.server first.</p>
+<p>- .mcp.json is project-scoped and therefore pending approval until you</p>
+<p>approve it in an interactive claude session. Check with /mcp.</p>
+<p>- The tracked .claude/settings.json does not approve project servers. To</p>
+<p>approve them automatically, put &quot;enableAllProjectMcpServers&quot;: true in your</p>
+<p>untracked .claude/settings.local.json (gitignored) or in your user settings.</p>
+<p>- A headless run (claude -p, the Agent SDK) loads project servers without</p>
+<p>asking. An unattended session or review should pass --strict-mcp-config --mcp-config &lt;file&gt; naming only the servers it needs.</p>
+<p>Tidewave binds to localhost only and ships no authentication.</p>
+<p>AGENTS.md is the guidance file for coding agents. The block between the</p>
+<p>usage-rules markers at the bottom is generated from the installed</p>
+<p>dependencies — run mix usage_rules.sync --yes after changing deps and commit</p>
+<p>the result; CI fails when it drifts.</p>
+<p>The gateway is licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). You can self-host it, customize it, and run it commercially. If you modify the gateway, offer users who interact with your version over a network access to its corresponding source, as described in section 13.</p>
+<p>The client SDKs, Ixway Connect, and conformance files under sdk/ use</p>
+<p>Apache-2.0.</p>
+<p>Third-party components retain their own terms and notices. See</p>
+<p>NOTICE.</p>
+<p>Provider terms. Ixway connects to AI providers with accounts and credentials you supply. Each provider&#x27;s terms, usage policies and plan conditions govern that use, including rules on sharing accounts or credentials and on using subscriptions through a gateway. Whoever operates an Ixway installation is responsible for complying with them. Support for a provider, subscription or configuration, including subscription pools and credential passthrough, does not mean the provider permits it.</p>
+<p>Ask questions in GitHub Discussions. Report a suspected vulnerability privately, as the security policy describes, not in a public issue.</p>
+<p>Bug reports, documentation fixes, and code contributions are welcome. Contributing to Ixway explains the limited permission for Ixway Cloud and how to sign off a commit.</p></div>
+<a class="btn" href="https://github.com/Ixway-Labs/ixway" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 05:40 UTC · 16,671 articles in database</footer>
+</body>
+</html>
