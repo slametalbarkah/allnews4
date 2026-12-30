@@ -77,6 +77,13 @@ SITE_TITLE = os.environ.get("SITE_TITLE", "AllNews Portal").strip()
 SITE_URL = os.environ.get("SITE_URL", "https://slametalbarkah.github.io/allnews4").strip().rstrip("/")
 FORCE_REBUILD_HTML = os.environ.get("FORCE_REBUILD_HTML", "0").strip() == "1"
 
+# Export XML import-ready untuk WordPress (WXR 1.2) & Blogger/Blogspot (Atom 1.0)
+EXPORT_WP_XML = os.environ.get("EXPORT_WP_XML", "1").strip() != "0"
+EXPORT_BLOGSPOT_XML = os.environ.get("EXPORT_BLOGSPOT_XML", "1").strip() != "0"
+WP_XML_FILE = os.environ.get("WP_XML_FILE", "wordpress_export.xml").strip()
+BLOGSPOT_XML_FILE = os.environ.get("BLOGSPOT_XML_FILE", "blogspot_export.xml").strip()
+CMS_EXPORT_LIMIT = int(os.environ.get("CMS_EXPORT_LIMIT", "500"))
+
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; Portal1MBot/1.0; +https://github.com)"
 }
@@ -532,6 +539,152 @@ def export_static_site():
         f.write(sitemap_xml)
 
     print(f"[EXPORT] GitHub Pages OK: {total_pages} halaman daftar, {built_articles} HTML artikel baru, rss.xml & sitemap.xml.")
+
+    cms_rows = rows[:CMS_EXPORT_LIMIT]
+    if EXPORT_WP_XML:
+        export_wordpress_xml(cms_rows)
+    if EXPORT_BLOGSPOT_XML:
+        export_blogspot_xml(cms_rows)
+
+
+def _cdata(text: str) -> str:
+    return "<![CDATA[" + (text or "").replace("]]>", "]]]]><![CDATA[>") + "]]>"
+
+
+def _build_cms_html(art: dict) -> str:
+    parts = []
+    img = _safe_img(art.get("image_url", ""))
+    t = html.escape(art.get("title") or "Untitled")
+    if img:
+        parts.append(f'<p><img src="{html.escape(img)}" alt="{t}" style="max-width:100%;height:auto;" /></p>')
+    for p in re.split(r"\n{1,}", art.get("content") or ""):
+        s = p.strip()
+        if s:
+            parts.append(f"<p>{html.escape(s)}</p>")
+    orig = (art.get("link") or "").strip()
+    if orig.startswith(("http://", "https://")):
+        src_name = html.escape(art.get("source_name") or urlparse(orig).netloc)
+        parts.append(f'<p><small>Source: <a href="{html.escape(orig)}" rel="nofollow noopener" target="_blank">{src_name}</a></small></p>')
+    return "\n".join(parts)
+
+
+def export_wordpress_xml(rows: list[dict], out_path: str = None):
+    """Export artikel ke format resmi WordPress eXtended RSS (WXR 1.2) siap Tools -> Import -> WordPress."""
+    out_path = out_path or WP_XML_FILE
+    now_dt = datetime.now(timezone.utc)
+    site_t = html.escape(SITE_TITLE)
+    items = []
+    for idx, art in enumerate(rows, start=1):
+        dt = art["published_at"] if isinstance(art["published_at"], datetime) else parse_pub_date(str(art["published_at"] or ""))
+        dt = dt.astimezone(timezone.utc)
+        title = art.get("title") or "Untitled"
+        slug = art.get("slug") or make_slug(title, art.get("link", str(idx)))
+        cat = (art.get("category") or "News").strip()[:60]
+        cat_slug = re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-") or "news"
+        body_html = _build_cms_html(art)
+        excerpt = (art.get("summary") or "")[:300]
+        item_url = f"{SITE_URL}/article/{slug}.html"
+        items.append(
+            "<item>"
+            f"<title>{html.escape(title)}</title>"
+            f"<link>{html.escape(item_url)}</link>"
+            f"<pubDate>{format_datetime(dt)}</pubDate>"
+            "<dc:creator><![CDATA[admin]]></dc:creator>"
+            f'<guid isPermaLink="false">{html.escape(item_url)}</guid>'
+            "<description></description>"
+            f"<content:encoded>{_cdata(body_html)}</content:encoded>"
+            f"<excerpt:encoded>{_cdata(excerpt)}</excerpt:encoded>"
+            f"<wp:post_id>{idx}</wp:post_id>"
+            f"<wp:post_date>{dt.strftime('%Y-%m-%d %H:%M:%S')}</wp:post_date>"
+            f"<wp:post_date_gmt>{dt.strftime('%Y-%m-%d %H:%M:%S')}</wp:post_date_gmt>"
+            "<wp:comment_status>open</wp:comment_status>"
+            "<wp:ping_status>open</wp:ping_status>"
+            f"<wp:post_name>{_cdata(slug)}</wp:post_name>"
+            "<wp:status>publish</wp:status>"
+            "<wp:post_parent>0</wp:post_parent>"
+            "<wp:menu_order>0</wp:menu_order>"
+            "<wp:post_type>post</wp:post_type>"
+            "<wp:post_password></wp:post_password>"
+            "<wp:is_sticky>0</wp:is_sticky>"
+            f'<category domain="category" nicename="{html.escape(cat_slug)}">{_cdata(cat)}</category>'
+            "</item>"
+        )
+
+    wxr = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" '
+        'xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" '
+        'xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+        'xmlns:wfw="http://wellformedweb.org/CommentAPI/" '
+        'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+        'xmlns:wp="http://wordpress.org/export/1.2/">\n'
+        "<channel>\n"
+        f"<title>{site_t}</title>\n"
+        f"<link>{html.escape(SITE_URL)}/</link>\n"
+        f"<description>{site_t} — WordPress WXR 1.2 export</description>\n"
+        f"<pubDate>{format_datetime(now_dt)}</pubDate>\n"
+        "<language>en</language>\n"
+        "<wp:wxr_version>1.2</wp:wxr_version>\n"
+        f"<wp:base_site_url>{html.escape(SITE_URL)}/</wp:base_site_url>\n"
+        f"<wp:base_blog_url>{html.escape(SITE_URL)}/</wp:base_blog_url>\n"
+        "<wp:author><wp:author_id>1</wp:author_id><wp:author_login><![CDATA[admin]]></wp:author_login>"
+        "<wp:author_email><![CDATA[admin@example.com]]></wp:author_email>"
+        "<wp:author_display_name><![CDATA[admin]]></wp:author_display_name></wp:author>\n"
+        + "\n".join(items)
+        + "\n</channel>\n</rss>\n"
+    )
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(wxr)
+    print(f"[EXPORT] WordPress XML OK: {len(rows)} post -> {out_path}")
+
+
+def export_blogspot_xml(rows: list[dict], out_path: str = None):
+    """Export artikel ke format Blogger/Blogspot Atom XML siap Settings -> Manage blog -> Import content."""
+    out_path = out_path or BLOGSPOT_XML_FILE
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    site_t = html.escape(SITE_TITLE)
+    entries = []
+    for idx, art in enumerate(rows, start=1):
+        dt = art["published_at"] if isinstance(art["published_at"], datetime) else parse_pub_date(str(art["published_at"] or ""))
+        dt_iso = dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        title = art.get("title") or "Untitled"
+        slug = art.get("slug") or make_slug(title, art.get("link", str(idx)))
+        cat = (art.get("category") or "News").strip()[:60]
+        body_html = _build_cms_html(art)
+        src_name = art.get("source_name") or "AllNews"
+        item_url = f"{SITE_URL}/article/{slug}.html"
+        entries.append(
+            "<entry>"
+            f"<id>tag:blogger.com,1999:blog-0.post-{idx}</id>"
+            f"<published>{dt_iso}</published>"
+            f"<updated>{dt_iso}</updated>"
+            '<category scheme="http://schemas.google.com/g/2005#kind" term="http://schemas.google.com/blogger/2008/kind#post"/>'
+            f'<category scheme="http://www.blogger.com/atom/ns#" term="{html.escape(cat)}"/>'
+            f'<title type="text">{html.escape(title)}</title>'
+            f'<content type="html">{html.escape(body_html)}</content>'
+            f'<link rel="alternate" type="text/html" href="{html.escape(item_url)}" title="{html.escape(title)}"/>'
+            f"<author><name>{html.escape(src_name)}</name></author>"
+            "</entry>"
+        )
+
+    atom = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<feed xmlns="http://www.w3.org/2005/Atom" '
+        'xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" '
+        'xmlns:blogger="http://schemas.google.com/blogger/2008" '
+        'xmlns:gd="http://schemas.google.com/g/2005" '
+        'xmlns:thr="http://purl.org/syndication/thread/1.0">\n'
+        "<id>tag:blogger.com,1999:blog-0</id>\n"
+        f"<updated>{now_iso}</updated>\n"
+        f'<title type="text">{site_t}</title>\n'
+        f'<link rel="alternate" type="text/html" href="{html.escape(SITE_URL)}/"/>\n'
+        f"<author><name>{site_t}</name></author>\n"
+        + "\n".join(entries)
+        + "\n</feed>\n"
+    )
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write(atom)
+    print(f"[EXPORT] Blogspot Atom XML OK: {len(rows)} post -> {out_path}")
 
 
 # ===================== EKSTRAKSI ARTIKEL (TRAFILATURA + BS4) =====================
