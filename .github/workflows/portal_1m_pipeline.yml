@@ -39,38 +39,50 @@ jobs:
 
       - name: Run scraper_1m.py
         env:
-          # Isi secret DATABASE_URL di Settings -> Secrets -> Actions untuk mode PostgreSQL 1M+.
-          # Jika masih kosong, artikel otomatis disimpan ke articles_1m.sqlite dan di-commit ke repo agar tidak hilang.
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           BATCH_SIZE: "500"
           MAX_WORKERS: "12"
           MAX_RUNTIME_MINUTES: "20"
           RSS_LIST_FILE: "rss_list.txt"
           NON_RSS_FILE: "non_rss_sites.txt"
+          EXPORT_STATIC_HTML: "1"
+          STATIC_MAX_ARTICLES: "600"
+          STATIC_PER_PAGE: "30"
+          SITE_TITLE: "AllNews Portal"
+          SITE_URL: "https://slametalbarkah.github.io/allnews4"
+          EXPORT_WP_XML: "1"
+          EXPORT_BLOGSPOT_XML: "1"
+          CMS_EXPORT_LIMIT: "500"
         run: python scraper_1m.py
 
-      - name: Commit SQLite fallback (hanya jika DATABASE_URL kosong)
-        if: env.DATABASE_URL == ''
+      - name: Commit GitHub Pages HTML & SQLite fallback
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f articles_1m.sqlite ]; then
+
+          # Commit file statis untuk GitHub Pages
+          [ -f index.html ] && git add index.html
+          ls page*.html >/dev/null 2>&1 && git add page*.html || true
+          [ -d article ] && git add article/
+          [ -f rss.xml ] && git add rss.xml
+          [ -f sitemap.xml ] && git add sitemap.xml
+          [ -f wordpress_export.xml ] && git add wordpress_export.xml
+          [ -f blogspot_export.xml ] && git add blogspot_export.xml
+
+          # Commit SQLite fallback hanya jika DATABASE_URL kosong & ukuran < 95 MB
+          if [ -z "$DATABASE_URL" ] && [ -f articles_1m.sqlite ]; then
             DB_BYTES=$(stat -c%s articles_1m.sqlite 2>/dev/null || echo 0)
-            # Guard aman agar tidak gagal push melewati batas 100 MB GitHub (stop di 95 MB)
             if [ "$DB_BYTES" -lt 99614720 ]; then
               git add articles_1m.sqlite
             else
               echo "[WARN] articles_1m.sqlite >= 95 MB! Segera isi secret DATABASE_URL (PostgreSQL/Supabase)."
             fi
           fi
+
           [ -f checkpoint_1m.json ] && git add checkpoint_1m.json
           [ -f feed_cache.json ] && git add feed_cache.json
           [ -f dead_feeds.log ] && git add dead_feeds.log
-          if git diff --cached --quiet; then
-            echo "Tidak ada perubahan SQLite baru."
-          else
-            git commit -m "chore: save scraped articles (SQLite fallback)"
-            git push
-          fi
+
+          git diff --cached --quiet && echo "Tidak ada perubahan baru." || (git commit -m "chore: update GitHub Pages & scraped articles" && git push)
