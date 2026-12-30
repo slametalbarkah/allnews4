@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Automated SAM.gov Davis-Bacon Wage Determination Drift Monitoring in Python (12 Metro Counties &amp; CSV Integrity) — AllNews Portal</title>
+<meta name="description" content="Static prevailing-wage tables go stale quietly whenever SAM.gov publishes a new modification (
+mod
+). When a contractor estimates a federal bid against an ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/automated-sam-gov-davis-bacon-wage-determination-drift-monitoring-in-python-12-m-d4e652cc.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Automated SAM.gov Davis-Bacon Wage Determination Drift Monitoring in Python (12 Metro Counties &amp; CSV Integrity)</h1>
+<div class="meta">DEV Community · 2026-12-30 02:23 UTC</div>
+
+<div class="content"><p>Static prevailing-wage tables go stale quietly whenever SAM.gov publishes a new modification (</p>
+<p>mod</p>
+<p>). When a contractor estimates a federal bid against an outdated</p>
+<p>mod</p>
+<p>, the gap turns into real payroll liability on certified payroll.</p>
+<p>Here is the lightweight drift-check pattern we run over our</p>
+<p>12-county Davis-Bacon wage rate summary</p>
+<p>and pair with our</p>
+<p>WH-347 certified payroll row checker</p>
+<p>— zero database, 100% reproducible.</p>
+<p>1. Track Exact</p>
+<p>(wd_number, mod_number, publish_date)</p>
+<p>Tuples</p>
+<p>Store a canonical JSON snapshot of each watched county (</p>
+<p>TX20260253</p>
+<p>,</p>
+<p>CA20260022</p>
+<p>,</p>
+<p>WA20260108</p>
+<p>,</p>
+<p>NY20260003</p>
+<p>, etc.) and compare the live SAM.gov response against both the snapshot and the published static HTML page:</p>
+<p>def</p>
+<p>check_drift</p>
+<p>(</p>
+<p>sam_live</p>
+<p>:</p>
+<p>dict</p>
+<p>,</p>
+<p>snapshot</p>
+<p>:</p>
+<p>dict</p>
+<p>,</p>
+<p>live_html</p>
+<p>:</p>
+<p>str</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>dict</p>
+<p>:</p>
+<p>expected_mod</p>
+<p>=</p>
+<p>f</p>
+<p>&quot;mod {sam_live[&#x27;mod&#x27;]}&quot;</p>
+<p>return</p>
+<p>{</p>
+<p>&quot;wd&quot;</p>
+<p>:</p>
+<p>sam_live</p>
+<p>[</p>
+<p>&quot;wd_number&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;sam_mod_changed&quot;</p>
+<p>:</p>
+<p>sam_live</p>
+<p>[</p>
+<p>&quot;mod&quot;</p>
+<p>]</p>
+<p>!=</p>
+<p>snapshot</p>
+<p>[</p>
+<p>&quot;mod&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;live_url_ok&quot;</p>
+<p>:</p>
+<p>sam_live</p>
+<p>[</p>
+<p>&quot;wd_number&quot;</p>
+<p>]</p>
+<p>in</p>
+<p>live_html</p>
+<p>,</p>
+<p>&quot;live_mod_ok&quot;</p>
+<p>:</p>
+<p>expected_mod</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>in</p>
+<p>live_html</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>2. Publish Clean Open CSVs Alongside Footnote Integrity</p>
+<p>Each county page ships a standalone CSV (</p>
+<p>/data/WA20260108-mod4.csv</p>
+<p>,</p>
+<p>/data/NJ20260031-mod3.csv</p>
+<p>, etc.) so estimators can import rows straight into Excel or Python while preserving original modification footnotes.</p>
+<p>3. Always Link Directly to Primary Source Records</p>
+<p>Treat third-party summaries as reference tools only: every rate table should point straight back to the official SAM.gov determination number and remind estimators to verify final bid rates prior to submission.</p></div>
+<a class="btn" href="https://dev.to/ricardo_decastro_0ccd6b8/automated-samgov-davis-bacon-wage-determination-drift-monitoring-in-python-12-metro-counties--2g78" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 02:36 UTC · 15,496 articles in database</footer>
+</body>
+</html>

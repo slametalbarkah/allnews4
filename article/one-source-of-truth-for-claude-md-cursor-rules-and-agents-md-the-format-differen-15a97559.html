@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>One source of truth for CLAUDE.md, Cursor rules and AGENTS.md: the format differences that cause drift — AllNews Portal</title>
+<meta name="description" content="If you use Claude Code, Cursor and Codex on the same repository, you probably keep three instruction files:
+CLAUDE.md
+,
+.cursor/rules/*.mdc
+and
+AGENTS.md
+.">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/one-source-of-truth-for-claude-md-cursor-rules-and-agents-md-the-format-differen-15a97559.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>One source of truth for CLAUDE.md, Cursor rules and AGENTS.md: the format differences that cause drift</h1>
+<div class="meta">DEV Community · 2026-12-30 02:25 UTC</div>
+
+<div class="content"><p>If you use Claude Code, Cursor and Codex on the same repository, you probably keep three instruction files:</p>
+<p>CLAUDE.md</p>
+<p>,</p>
+<p>.cursor/rules/*.mdc</p>
+<p>and</p>
+<p>AGENTS.md</p>
+<p>. They usually start as copies of each other. A few weeks later, one of them still says to run a test command you renamed.</p>
+<p>The fix is to keep the rules in one place and generate the other files from it. The hard part is that the three files are not the same format, and each tool decides in its own way which files to read. This post covers those differences, checked against the official docs on December 29, 2026, and shows a small free script that handles them.</p>
+<p>What each tool reads, and the catch</p>
+<p>Tool</p>
+<p>Files it reads</p>
+<p>The catch</p>
+<p>Claude Code</p>
+<p>CLAUDE.md</p>
+<p>, plus</p>
+<p>.claude/rules/</p>
+<p>It reads</p>
+<p>AGENTS.md</p>
+<p>directly only when there is no</p>
+<p>CLAUDE.md</p>
+<p>or</p>
+<p>CLAUDE.local.md</p>
+<p>in the working directory or above it (v2.1.277 and later).</p>
+<p>Codex</p>
+<p>AGENTS.md</p>
+<p>(or</p>
+<p>AGENTS.override.md</p>
+<p>) from the project root down to your current folder</p>
+<p>At most one file per folder. It stops adding files at 32 KiB combined by default.</p>
+<p>Cursor</p>
+<p>.cursor/rules/*.mdc</p>
+<p>, plus</p>
+<p>AGENTS.md</p>
+<p>Project rules must be</p>
+<p>.mdc</p>
+<p>. A plain</p>
+<p>.md</p>
+<p>file in</p>
+<p>.cursor/rules/</p>
+<p>is ignored.</p>
+<p>Sources:</p>
+<p>Claude Code memory</p>
+<p>,</p>
+<p>Codex AGENTS.md</p>
+<p>,</p>
+<p>Cursor rules</p>
+<p>. The Cursor rules URL now redirects to the Grok Build docs, which still describe</p>
+<p>.cursor/rules/*.mdc</p>
+<p>.</p>
+<p>Difference 1: a</p>
+<p>CLAUDE.md</p>
+<p>hides</p>
+<p>AGENTS.md</p>
+<p>from Claude Code</p>
+<p>This is the one that causes silent drift. Claude Code&#x27;s docs give this table:</p>
+<p>Your repository has</p>
+<p>Claude reads</p>
+<p>AGENTS.md</p>
+<p>, and no</p>
+<p>CLAUDE.md</p>
+<p>or</p>
+<p>CLAUDE.local.md</p>
+<p>AGENTS.md</p>
+<p>AGENTS.md</p>
+<p>and a</p>
+<p>CLAUDE.md</p>
+<p>or</p>
+<p>CLAUDE.local.md</p>
+<p>The</p>
+<p>CLAUDE.md</p>
+<p>files only</p>
+<p>A</p>
+<p>CLAUDE.md</p>
+<p>that imports</p>
+<p>AGENTS.md</p>
+<p>CLAUDE.md</p>
+<p>, with</p>
+<p>AGENTS.md</p>
+<p>pulled in</p>
+<p>So if you keep a full copy of your rules in both files, Claude follows</p>
+<p>CLAUDE.md</p>
+<p>and Codex follows</p>
+<p>AGENTS.md</p>
+<p>. When the copies drift, the two agents follow different rules, and nothing warns you.</p>
+<p>The documented fix is to make</p>
+<p>CLAUDE.md</p>
+<p>import the shared file:</p>
+<p>@AGENTS.md</p>
+<p>Add any Claude-only instructions below that line. A symlink also works, but the docs advise against it if anyone on the team uses Windows, because Git can check a committed symlink out as a plain text file. In that case the clone gets a one-line</p>
+<p>CLAUDE.md</p>
+<p>instead of your instructions.</p>
+<p>One more trap: a personal</p>
+<p>CLAUDE.local.md</p>
+<p>counts as a</p>
+<p>CLAUDE.md</p>
+<p>. Adding one to a project that relies on</p>
+<p>AGENTS.md</p>
+<p>stops Claude from reading</p>
+<p>AGENTS.md</p>
+<p>, unless you change the Project instructions setting in</p>
+<p>/config</p>
+<p>.</p>
+<p>Difference 2: Cursor rules carry frontmatter that changes when they load</p>
+<p>AGENTS.md</p>
+<p>is plain Markdown. A Cursor project rule is Markdown with frontmatter, and the frontmatter decides when the rule is added to the context:</p>
+<p>alwaysApply</p>
+<p>description</p>
+<p>globs</p>
+<p>When the rule loads</p>
+<p>true</p>
+<p>ignored</p>
+<p>ignored</p>
+<p>Every session</p>
+<p>false</p>
+<p>any</p>
+<p>set</p>
+<p>When a matching file is in context</p>
+<p>false</p>
+<p>set</p>
+<p>not set</p>
+<p>When the agent decides it is relevant</p>
+<p>false</p>
+<p>not set</p>
+<p>not set</p>
+<p>Only when you mention it with</p>
+<p>@</p>
+<p>Two details are easy to get wrong when you generate these files:</p>
+<p>The extension matters.</p>
+<p>Cursor says a plain</p>
+<p>.md</p>
+<p>file in</p>
+<p>.cursor/rules/</p>
+<p>is ignored, because it has no frontmatter.</p>
+<p>Quote globs that start with</p>
+<p>*</p>
+<p>.</p>
+<p>Multiple patterns are separated by commas, for example</p>
+<p>globs: &quot;**/*.ts,**/*.tsx&quot;</p>
+<p>. Without quotes, a value that starts with</p>
+<p>*</p>
+<p>is not valid YAML, because</p>
+<p>*</p>
+<p>starts an alias. A strict YAML parser rejects it.</p>
+<p>Because</p>
+<p>alwaysApply: true</p>
+<p>makes Cursor ignore</p>
+<p>globs</p>
+<p>, a generated always-on rule does not need a</p>
+<p>globs</p>
+<p>line at all.</p>
+<p>Difference 3: skills live in different folders</p>
+<p>Rules say how to work. Skills are step-by-step workflows that load when a task matches. They use the same</p>
+<p>SKILL.md</p>
+<p>format, but each tool looks in its own folder:</p>
+<p>Tool</p>
+<p>Project skill folder</p>
+<p>Claude Code</p>
+<p>.claude/skills/&lt;name&gt;/SKILL.md</p>
+<p>Codex</p>
+<p>.agents/skills/&lt;name&gt;/SKILL.md</p>
+<p>Cursor</p>
+<p>.agents/skills/</p>
+<p>and</p>
+<p>.cursor/skills/</p>
+<p>, and also</p>
+<p>.claude/skills/</p>
+<p>for compatibility</p>
+<p>So putting each skill in both</p>
+<p>.claude/skills/</p>
+<p>and</p>
+<p>.agents/skills/</p>
+<p>covers all three. Sources:</p>
+<p>Claude Code skills</p>
+<p>,</p>
+<p>Codex skills</p>
+<p>,</p>
+<p>Cursor skills</p>
+<p>.</p>
+<p>A source layout that works</p>
+<p>Keep one folder as the source:</p>
+<p>agent-rules/</p>
+<p>rules/</p>
+<p>01-architecture-boundaries.md</p>
+<p>02-typescript-strict-safety.md</p>
+<p>skills/</p>
+<p>seven-phase-bug-hunter/SKILL.md</p>
+<p>Each rule file holds the Cursor frontmatter plus the rule text:</p>
+<p>---</p>
+<p>title: TypeScript Strict Safety &amp; Runtime Narrowing</p>
+<p>description: Eliminate unsafe casts, implicit any, and unchecked external data in TypeScript.</p>
+<p>globs: [&quot;</p>
+<p>**/*.ts&quot;, &quot;**</p>
+<p>/*.tsx&quot;]</p>
+<p>alwaysApply: false</p>
+<p>---</p>
+<p>-</p>
+<p>Require</p>
+<p>`strict: true`</p>
+<p>,</p>
+<p>`noUncheckedIndexedAccess: true`</p>
+<p>, and</p>
+<p>`exactOptionalPropertyTypes`</p>
+<p>where supported.</p>
+<p>-</p>
+<p>Never silence type errors with</p>
+<p>`as any`</p>
+<p>,</p>
+<p>`@ts-ignore`</p>
+<p>, or non-null assertions (</p>
+<p>`!`</p>
+<p>) on external values.</p>
+<p>From that one file, a generator can write:</p>
+<p>a section in</p>
+<p>AGENTS.md</p>
+<p>,</p>
+<p>a</p>
+<p>.cursor/rules/02-typescript-strict-safety.mdc</p>
+<p>with the frontmatter translated,</p>
+<p>and nothing extra in</p>
+<p>CLAUDE.md</p>
+<p>, because</p>
+<p>CLAUDE.md</p>
+<p>only imports</p>
+<p>AGENTS.md</p>
+<p>.</p>
+<p>A free script that does it</p>
+<p>I put this into a small open-source tool,</p>
+<p>agent-rules-lite</p>
+<p>. It has no dependencies and runs on Node.js 18 or newer. It comes with 3 rules and 2 skills.</p>
+<p>git clone https://github.com/tidybytetools/agent-rules-lite.git</p>
+<p>cd</p>
+<p>agent-rules-lite</p>
+<p>node test/run-tests.mjs</p>
+<p>node bin/agent-rules-lite.mjs init --project /path/to/your-repo</p>
+<p>node bin/agent-rules-lite.mjs sync --project /path/to/your-repo</p>
+<p>On a project that already had its own</p>
+<p>AGENTS.md</p>
+<p>,</p>
+<p>sync</p>
+<p>prints:</p>
+<p>agent-rules-lite 1.0.0 sync: 3 rules, 2 skills from agent-rules/</p>
+<p>[adopt    ] AGENTS.md  (your existing text is kept below the generated block)</p>
+<p>[create   ] CLAUDE.md</p>
+<p>[create   ] .cursor/rules/01-architecture-boundaries.mdc</p>
+<p>[create   ] .cursor/rules/02-typescript-strict-safety.mdc</p>
+<p>[create   ] .cursor/rules/07-testing-and-regression-gates.mdc</p>
+<p>[create   ] .claude/skills/seven-phase-bug-hunter/SKILL.md</p>
+<p>[create   ] .agents/skills/seven-phase-bug-hunter/SKILL.md</p>
+<p>[create   ] .claude/skills/test-first-feature-builder/SKILL.md</p>
+<p>[create   ] .agents/skills/test-first-feature-builder/SKILL.md</p>
+<p>It handles the three differences above:</p>
+<p>CLAUDE.md</p>
+<p>gets a managed block with</p>
+<p>@AGENTS.md</p>
+<p>.</p>
+<p>Each Cursor rule is written as</p>
+<p>.mdc</p>
+<p>, with quoted globs, and with</p>
+<p>globs</p>
+<p>left out when</p>
+<p>alwaysApply</p>
+<p>is</p>
+<p>true</p>
+<p>.</p>
+<p>Each skill is copied to both</p>
+<p>.claude/skills/</p>
+<p>and</p>
+<p>.agents/skills/</p>
+<p>.</p>
+<p>It also protects what you already wrote. Text outside the managed block in</p>
+<p>AGENTS.md</p>
+<p>or</p>
+<p>CLAUDE.md</p>
+<p>stays in place. A</p>
+<p>.mdc</p>
+<p>file the tool did not create is not overwritten unless you pass</p>
+<p>--force</p>
+<p>.</p>
+<p>Catch drift in CI</p>
+<p>Generating the files once is not enough, because someone will edit a generated file directly.</p>
+<p>check</p>
+<p>compares every generated file with the source and exits with 1 if anything differs:</p>
+<p>node bin/agent-rules-lite.mjs check --project /path/to/your-repo</p>
+<p>-</p>
+<p>run</p>
+<p>:</p>
+<p>npx --yes github:tidybytetools/agent-rules-lite check</p>
+<p>If someone edits</p>
+<p>.cursor/rules/02-typescript-strict-safety.mdc</p>
+<p>by hand, the check reports</p>
+<p>drift</p>
+<p>for that file. Running</p>
+<p>sync</p>
+<p>puts it back in line with the source.</p>
+<p>Limits</p>
+<p>Rules are guidance for a model, not enforced settings. Keep tests, linters and hooks for anything that must never happen.</p>
+<p>The script writes files at the project root. Nested</p>
+<p>AGENTS.md</p>
+<p>files in subfolders are left alone.</p>
+<p>Codex stops reading project instructions at 32 KiB by default, so keep</p>
+<p>AGENTS.md</p>
+<p>short and specific.</p>
+<p>Going further</p>
+<p>The free tool covers Claude Code, Cursor and Codex. If you also use Windsurf or Aider, or want stack-specific rules, the</p>
+<p>Multi-Agent AI Coding Kit</p>
+<p>($39, also</p>
+<p>on Whop</p>
+<p>) adds 16 rules, 12 skills, 5 stack profiles, Windsurf and Aider output, and MCP client configs.</p>
+<p>For a shorter overview of which file to write when you only use one tool, see</p>
+<p>CLAUDE.md, AGENTS.md or Cursor rules: which file should you write?</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/tidybytetools/one-source-of-truth-for-claudemd-cursor-rules-and-agentsmd-the-format-differences-that-cause-3cf7" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 02:36 UTC · 15,496 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>dbapi v2.0.0: Write SQL &amp; Scripts in the Browser, Publish HTTP APIs &amp; MCP Tools (Spring Boot 4 + Java 21) — AllNews Portal</title>
+<meta name="description" content="If you&#x27;ve ever spent an hour writing repetitive Controller -&gt; Service -&gt; Mapper -&gt; DTO boilerplate just to expose a parameterized SQL report or internal da">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/dbapi-v2-0-0-write-sql-scripts-in-the-browser-publish-http-apis-mcp-tools-spring-f17265e9.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>dbapi v2.0.0: Write SQL &amp; Scripts in the Browser, Publish HTTP APIs &amp; MCP Tools (Spring Boot 4 + Java 21)</h1>
+<div class="meta">DEV Community · 2026-12-30 02:22 UTC</div>
+
+<div class="content"><p>If you&#x27;ve ever spent an hour writing repetitive Controller -&gt; Service -&gt; Mapper -&gt; DTO boilerplate just to expose a parameterized SQL report or internal data endpoint,</p>
+<p>dbapi v2.0.0</p>
+<p>is built to eliminate that loop.</p>
+<p>Built on</p>
+<p>Java 21</p>
+<p>,</p>
+<p>Spring Boot 4</p>
+<p>,</p>
+<p>Vue 3</p>
+<p>, and</p>
+<p>magic-script</p>
+<p>(evolved from</p>
+<p>magic-api</p>
+<p>, MIT licensed),</p>
+<p>dbapi</p>
+<p>lets you write SQL and lightweight scripts directly in a browser workbench and publish them immediately as production HTTP APIs, per-project OpenAPI 3 docs, and</p>
+<p>MCP tools</p>
+<p>for AI agents.</p>
+<p>Live Read-Only Demo</p>
+<p>:</p>
+<p>https://dbapi.yitoolbox.com</p>
+<p>Workbench UI (no login required in demo)</p>
+<p>:</p>
+<p>https://dbapi.yitoolbox.com/dbapi/web/index.html</p>
+<p>Per-Project OpenAPI / Swagger UI</p>
+<p>:</p>
+<p>https://dbapi.yitoolbox.com/swagger-ui/index.html</p>
+<p>GitHub Repository &amp; v2.0.0 Release</p>
+<p>:</p>
+<p>https://github.com/Crayon-hua/dbapi/releases/tag/v2.0.0</p>
+<p>What&#x27;s New in v2.0.0</p>
+<p>Multi-Project Isolation &amp; Independent Routing</p>
+<p>Organize groups, scripts, and datasources by project (</p>
+<p>dbapi_project</p>
+<p>separated from API resource storage) with isolated base paths like</p>
+<p>/api/v1/p/{projectCode}/...</p>
+<p>.</p>
+<p>Per-Project OpenAPI 3 Documentation</p>
+<p>Every project gets its own clean Swagger/OpenAPI definition automatically—no more dumping 200 endpoints from 5 teams into one giant doc.</p>
+<p>Built-in MCP Server (Enabled by Default)</p>
+<p>Expose published SQL APIs directly as Model Context Protocol (MCP) tools so AI agents can query structured business data safely without raw database credentials.</p>
+<p>Dynamic JDBC Drivers, Audit Logs &amp; Data Scope</p>
+<p>Supports MySQL, PostgreSQL, Oracle, SQL Server, plus driver templates for Dameng, Kingbase, OceanBase, and openGauss, along with SQL audit trails and row/column data masking plugins.</p>
+<p>One-Command Docker Compose + Prebuilt JAR Releases</p>
+<p>Run via Docker Compose (MySQL 8.4 included) or download the standalone</p>
+<p>dbapi-app.jar</p>
+<p>directly from GitHub Releases.</p>
+<p>Try the Live Demo Right Now (curl)</p>
+<p>We deployed a live demo on MySQL 8 with two projects (</p>
+<p>default</p>
+<p>and an isolated</p>
+<p>shop</p>
+<p>project). You can hit the live endpoints right from your terminal:</p>
+<p># 1. Basic SQL health check (default project)</p>
+<p>curl -s</p>
+<p>&quot;https://dbapi.yitoolbox.com/api/v1/hello&quot;</p>
+<p># 2. Paginated query with SQL-level phone masking</p>
+<p>curl -s</p>
+<p>&quot;https://dbapi.yitoolbox.com/api/v1/demo/users?pageNo=1&amp;pageSize=3&quot;</p>
+<p># 3. Multi-project isolated route with dynamic SQL filtering</p>
+<p>curl -s</p>
+<p>&quot;https://dbapi.yitoolbox.com/api/v1/p/shop/products?category=Developer&quot;</p>
+<p># 4. Aggregation report across orders</p>
+<p>curl -s</p>
+<p>&quot;https://dbapi.yitoolbox.com/api/v1/p/shop/orders/stats&quot;</p>
+<p>And the script behind</p>
+<p>/api/v1/p/shop/products</p>
+<p>is literally just:</p>
+<p>return</p>
+<p>db</p>
+<p>.</p>
+<p>select</p>
+<p>(</p>
+<p>&quot;&quot;&quot;</p>
+<p>SELECT id, sku, name, category, price, stock, status, updated_at</p>
+<p>FROM demo_products</p>
+<p>WHERE 1 = 1</p>
+<p>?{category, AND category = #{category}}</p>
+<p>?{keyword, AND name LIKE CONCAT(&#x27;%&#x27;, #{keyword}, &#x27;%&#x27;)}</p>
+<p>ORDER BY price DESC</p>
+<p>&quot;&quot;&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>How We Hardened the Public Online Demo</p>
+<p>Hosting a live script/SQL workbench on the open internet requires real guardrails. Taking inspiration from</p>
+<p>magic-api</p>
+<p>&#x27;s read-only demo pattern,</p>
+<p>dbapi.yitoolbox.com</p>
+<p>runs with</p>
+<p>4 defense-in-depth layers</p>
+<p>:</p>
+<p>Application Read-Only Mode</p>
+<p>:</p>
+<p>dbapi.resource.readonly: true</p>
+<p>,</p>
+<p>driver.allow-upload: false</p>
+<p>,</p>
+<p>driver.allow-download: false</p>
+<p>,</p>
+<p>project.enable-preview: false</p>
+<p>, and</p>
+<p>page.max-page-size: 50</p>
+<p>.</p>
+<p>Reverse-Proxy Write Guard (Caddy)</p>
+<p>: Intercepts all save, delete, move, upload, remote-push, JDBC connection test (SSRF prevention), driver/plugin install, backup rollback, and task execution endpoints, returning a clean native JSON notice to the UI.</p>
+<p>Least-Privilege MySQL User</p>
+<p>: The runtime database user only has</p>
+<p>SELECT</p>
+<p>on</p>
+<p>dbapi.*</p>
+<p>(plus</p>
+<p>INSERT</p>
+<p>solely on</p>
+<p>dbapi_audit_log</p>
+<p>so visitors can inspect real audit trails).</p>
+<p>UPDATE</p>
+<p>,</p>
+<p>DELETE</p>
+<p>,</p>
+<p>DROP</p>
+<p>, and</p>
+<p>ALTER</p>
+<p>are denied at the database engine level.</p>
+<p>Systemd Process Isolation</p>
+<p>: Runs under a dedicated unprivileged</p>
+<p>dbapi</p>
+<p>system user with</p>
+<p>ProtectHome=true</p>
+<p>,</p>
+<p>ProtectSystem=strict</p>
+<p>,</p>
+<p>PrivateTmp=true</p>
+<p>, and</p>
+<p>NoNewPrivileges=true</p>
+<p>.</p>
+<p>Run Your Own Full Writable Instance in 30 Seconds</p>
+<p>git clone https://github.com/Crayon-hua/dbapi.git</p>
+<p>cd</p>
+<p>dbapi/deploy</p>
+<p>cp .env.example .env</p>
+<p># Edit .env to set MYSQL_PASSWORD and DBAPI_ADMIN_PASSWORD</p>
+<p>docker compose up -d --build</p>
+<p>Then open</p>
+<p>http://localhost:8888/dbapi/web</p>
+<p>.</p>
+<p>Feedback, issues, and PRs are very welcome:</p>
+<p>https://github.com/Crayon-hua/dbapi</p></div>
+<a class="btn" href="https://dev.to/crayonhua/dbapi-v200-write-sql-scripts-in-the-browser-publish-http-apis-mcp-tools-spring-boot-4--3mc5" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 02:36 UTC · 15,496 articles in database</footer>
+</body>
+</html>

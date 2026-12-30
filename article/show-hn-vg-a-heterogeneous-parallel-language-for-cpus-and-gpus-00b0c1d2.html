@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Show HN: VG – A heterogeneous parallel language for CPUs and GPUs — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/Kaiyao-Ge/vg-api
+Comments URL:
+https://news.ycombinator.com/item?id=51113247
+Points: 1
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/show-hn-vg-a-heterogeneous-parallel-language-for-cpus-and-gpus-00b0c1d2.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Show HN: VG – A heterogeneous parallel language for CPUs and GPUs</h1>
+<div class="meta">Hacker News: Newest · 2026-12-30 02:00 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/a0b7980a93f30de13de9650cc86071b6ad85e87c8f0612d3ddd7f83082084282/Kaiyao-Ge/vg-api" alt="Show HN: VG – A heterogeneous parallel language for CPUs and GPUs" loading="lazy">
+<div class="content"><p>vg-promo-v5.mp4</p>
+<p>中文 · Quick start · Examples · Tutorial · VS Code · Online docs</p>
+<p>VG is an experimental language for heterogeneous parallel programming on CPUs and GPUs. Use cpu functions to coordinate work and gpu functions to iterate over matrix elements, grid cells or fragments with the same parallel for syntax. The compiler builds an execution plan from each function’s reads and writes, and the runtime manages storage, transfers and synchronization.</p>
+<p>GPT-2 validation loss over 1,000 steps · 5.55 → 2.13 nats per byte</p>
+<p>Full-size chart · CSV · Comparison with PyTorch and llm.c</p>
+<p>We trained the main configuration on Tiny Shakespeare from fixed initial weights in one local run (VG 149ac7f, Vulkan, RTX 5070). We measured validation loss every 100 steps, including step 0. The first and last of the 11 readings were 5.54889 and 2.13136 nats per byte. This small model still repeats words when generating text.</p>
+<p>To reproduce this run, build VG at revision 149ac7f with Vulkan support. The input preparation script is in the source repository. From the repository root, use PowerShell and Python with NumPy and PyTorch to download Tiny Shakespeare and llm.c sources and generate the fixed weights. Skip this step if you already have the same inputs.</p>
+<p>python -B tests/ports/gpt/prepare.py --fetch</p>
+<p>Once the inputs are ready, start training. To keep an existing checkpoint, change the output path build/stage27/chart.f32 first.</p>
+<p>.\vg run examples/compute/gpt/main.vg --target vulkan --out build/stage27/bin/chart -- `</p>
+<p>train main 1000 build/stage27/upstream/input.txt `</p>
+<p>build/stage27/chart.f32 build/stage27/main/init.f32</p>
+<p>- Windows or Linux x86-64 — Download v0.3.0, unpack it and open a terminal in vg.</p>
+<p>- Apple silicon with macOS 26 or later — Install the prerequisites. From the repository root on main, run sh cmake/macos.sh and then cd build/macos/vg.</p>
+<p>On Linux and macOS, use ./vg in place of .\vg.</p>
+<p>.\vg run examples/compute/arrays.vg --target native</p>
+<p>This prints 84 without a GPU. Omit --target native to run the same calculation on a Vulkan 1.3 device. With Vulkan, you can also try these interactive examples. Press Esc to quit.</p>
+<p>.\vg run examples/simulation/fluid/viewer.vg</p>
+<p>.\vg run examples/simulation/flow/main.vg</p>
+<p>.\vg run examples/graphics/tide/main.vg</p>
+<p>To try GPT-2 on the CPU, train for one step on the included performance guide. The command prints validation loss before and after the update and replaces any existing gpt-demo.f32 in the current folder.</p>
+<p>.\vg run examples/compute/gpt/main.vg --target native -- train main 1 docs/performance.md gpt-demo.f32</p>
+<p>Save this program as twice.vg. Run .\vg run twice.vg for Vulkan or .\vg run twice.vg --target native for the CPU.</p>
+<p>gpu void twice(Array&lt;int&gt;&amp; a) {</p>
+<p>parallel for (int i : range(a.length())) a[i] *= 2;</p>
+<p>}</p>
+<p>cpu void main() {</p>
+<p>Array&lt;int&gt; a(100);</p>
+<p>a[42] = 42;</p>
+<p>twice(&amp;a);</p>
+<p>print(a[42]);</p>
+<p>}84</p>
+<p>&amp;a lets twice modify the array. On Vulkan, twice can return while the GPU is still working. Reading a[42] makes the CPU wait if needed. VG handles transfers and barriers.</p>
+<p>These three loops come from the examples above. What changes is the set of items each loop visits.</p>
+<p>GPT-2 linear layer. w stores weights and biases for multiple layers, and l selects the layer. Each iteration calculates one output channel o at one position n. It starts with the bias and adds a dot product.</p>
+<p>parallel for (int n, int o : range(y.length(1),y.length(2))) {</p>
+<p>int O = y.length(2);</p>
+<p>int I = x.length(2);</p>
+<p>float s = w[at+(y.length(0)*I+l)*O+o];</p>
+<p>for (int i=0; i&lt;I; ++i) s += x[l,n,i]*w[at+(l*O+o)*I+i];</p>
+<p>y[l,n,o] = s;</p>
+<p>}</p>
+<p>Fluid pressure. Each cell reads the pressures its neighbors had at the start of the loop. VG keeps the new values separate even though the source uses just one pressure array.</p>
+<p>parallel for (int y, int x : range(p.length(0),p.length(1))) {</p>
+<p>Cell n = grid[y,x];</p>
+<p>p[y,x] = 0.25*(p[y,n.l]+p[y,n.r]+p[n.b,x]+p[n.t,x]-rhs[y,x]);</p>
+<p>}</p>
+<p>Particle rendering. The simulation calls drift(&amp;motes) and passes the updated array to drawMotes without reading it back to the CPU. The GPU rasterizes one quad per particle. Each fragment adds light to the scene.</p>
+<p>parallel for (auto f : instances(quad, motes, facing, shine, target(scene, in z))) {</p>
+<p>float w = max(1.0 - dot(f.at,f.at), 0);</p>
+<p>f.add(f.light*w*w);</p>
+<p>}</p>
+<p>vg check checks each entry point without running it. Add --plan to see the compiler’s decisions as JSON.</p>
+<p>.\vg check examples/simulation/thermal</p>
+<p>.\vg check examples/compute/pressure.vg --plan</p>
+<p>The first command checks main.vg and viewer.vg separately. In the second report, find relax. Look for these optimizations in the example plans.</p>
+<p>How programs are compiled connects plan entries to source lines. The native scheduler can split rows across CPU threads. See the historical CUDA and C++ Vulkan comparisons for the tested builds and hardware, or benchmark your own build.</p>
+<p>- Install vg-language.vsix for VS Code and set vg.executable to the compiler&#x27;s absolute path in a trusted workspace. The extension starts vg lsp for diagnostics, completion and navigation.</p>
+<p>- Follow the installation guide and tutorial, explore compute and graphics, or look up a library function or diagnostic.</p>
+<p>- Use vg build to create a standalone program. To call VG from C++, vg_add_module generates a C++ interface. VG can also call C and C++ functions.</p>
+<p>- See the programming model, platform limits, release notes, language specification, internals and build and test instructions.</p>
+<p>VG’s syntax and rules may change. Windows and Linux builds require x86-64. The macOS developer preview requires Apple silicon and macOS 26 or later.</p>
+<p>The native target supports compute only. Its gpu functions cannot use vectors or matrices. The vulkan target supports compute and raster graphics. VG has 32-bit int and float, float vectors and 4×4 float matrices. There is no debugger or package manager yet.</p>
+<p>VG uses the MIT License. The following components retain their own licenses.</p>
+<p>- examples/compute/cuda-samples is adapted from the NVIDIA CUDA Samples.</p>
+<p>- examples/compute/micrograd is adapted from micrograd by Andrej Karpathy.</p>
+<p>- examples/compute/gpt follows llm.c by Andrej Karpathy.</p>
+<p>- examples/simulation/fluid is ported from WebGL Fluid Simulation by Pavel Dobryakov.</p>
+<p>- Windows and Linux builds use LLVM 22.1.8 for CPU code. Windows links with LLD and Linux with mold. Their licenses are in llvm/licenses/.</p>
+<p>- The compiler archives also contain libpng, zlib and Vulkan-Hpp, and the Windows archive also contains the MinGW-w64 runtime. Their licenses are in the folder licenses/ of the package.</p>
+<p>- assets/coffee.png is a photograph by Rachel Michetti, taken from scikit-image and released under CC0.</p></div>
+<a class="btn" href="https://github.com/Kaiyao-Ge/vg-api" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 02:36 UTC · 15,496 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Webpage to PDF in Python: a list of URLs into clean PDFs and one file with bookmarks — AllNews Portal</title>
+<meta name="description" content="Documentation for a trip, a contract page for the archive, twenty articles for one reader: the list of links is ready, and each of them has to become a PDF">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/webpage-to-pdf-in-python-a-list-of-urls-into-clean-pdfs-and-one-file-with-bookma-a9c0dbb7.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Webpage to PDF in Python: a list of URLs into clean PDFs and one file with bookmarks</h1>
+<div class="meta">DEV Community · 2026-12-30 02:24 UTC</div>
+
+<div class="content"><p>Documentation for a trip, a contract page for the archive, twenty articles for one reader: the list of links is ready, and each of them has to become a PDF. By hand it is Ctrl+P for every tab. Here is a script that takes the whole list, returns a PDF for each page and one file with bookmarks, and then checks that no section is missing.</p>
+<p>I compared it with plain browser printing on 39 real pages.</p>
+<p>With the tool every page was whole: no cut lines of code, and no cookie window on every sheet.</p>
+<p>Plain printing cut code on 7 of them and printed a window or a bar over every sheet on 9.</p>
+<p>Disclosure: I built the tool used here,</p>
+<p>Website Screenshot &amp; PDF</p>
+<p>on Apify. Its source code is open:</p>
+<p>AndriyVK/-apify-document-tools</p>
+<p>.</p>
+<p>The same pages on the same day. On the right a cookie window covers the list, and the line with</p>
+<p>&quot;toy.heic&quot;</p>
+<p>is cut at the edge.</p>
+<p>The script</p>
+<p>import</p>
+<p>html</p>
+<p>,</p>
+<p>io</p>
+<p>,</p>
+<p>re</p>
+<p>,</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>from</p>
+<p>apify_client</p>
+<p>import</p>
+<p>ApifyClient</p>
+<p>from</p>
+<p>pypdf</p>
+<p>import</p>
+<p>PdfReader</p>
+<p>PAGES</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;https://docs.python.org/3/library/asyncio-task.html&quot;</p>
+<p>,</p>
+<p>&quot;https://nginx.org/en/docs/beginners_guide.html&quot;</p>
+<p>,</p>
+<p>&quot;https://andriyvk.github.io/heic-to-jpg-python-bulk/&quot;</p>
+<p>,</p>
+<p>]</p>
+<p>client</p>
+<p>=</p>
+<p>ApifyClient</p>
+<p>(</p>
+<p>&quot;&lt;YOUR_APIFY_TOKEN&gt;&quot;</p>
+<p>)</p>
+<p>run</p>
+<p>=</p>
+<p>client</p>
+<p>.</p>
+<p>actor</p>
+<p>(</p>
+<p>&quot;ai_admin/website-screenshot&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>call</p>
+<p>(</p>
+<p>run_input</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;urls&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;url&quot;</p>
+<p>:</p>
+<p>url</p>
+<p>}</p>
+<p>for</p>
+<p>url</p>
+<p>in</p>
+<p>PAGES</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;format&quot;</p>
+<p>:</p>
+<p>&quot;pdf&quot;</p>
+<p>,</p>
+<p>&quot;pdfPageNumbers&quot;</p>
+<p>:</p>
+<p>True</p>
+<p>,</p>
+<p># &quot;2 / 7&quot; at the bottom</p>
+<p>&quot;mergePdf&quot;</p>
+<p>:</p>
+<p>True</p>
+<p>,</p>
+<p># also one file with a bookmark for each page, free</p>
+<p>}</p>
+<p>)</p>
+<p>items</p>
+<p>=</p>
+<p>list</p>
+<p>(</p>
+<p>client</p>
+<p>.</p>
+<p>dataset</p>
+<p>(</p>
+<p>run</p>
+<p>.</p>
+<p>default_dataset_id</p>
+<p>)</p>
+<p>.</p>
+<p>iterate_items</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>for</p>
+<p>item</p>
+<p>in</p>
+<p>items</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>item</p>
+<p>[</p>
+<p>&quot;key&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>item</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;status&quot;</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>item</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;pages&quot;</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>item</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;warnings&quot;</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>Install the library with</p>
+<p>pip install apify-client pypdf</p>
+<p>. Nothing else is needed: no browser and no driver on your machine. Your token is in the Apify Console, in the settings, under API &amp; Integrations. The output of a real run:</p>
+<p>0001-docs.python.org-3-library-asyncio-task.html.pdf 200</p>
+<p>0002-nginx.org-en-docs-beginners-guide.html.pdf 200</p>
+<p>0003-andriyvk.github.io-heic-to-jpg-python-bulk.pdf 200</p>
+<p>merged.pdf  39</p>
+<p>merged.pdf</p>
+<p>has all 39 sheets in the order of the list and a bookmark with the title of each page. The links inside still work, and the text can be searched and copied.</p>
+<p>Is anything missing?</p>
+<p>You do not have to leaf through 39 sheets to be sure. The second part takes the headings of each page and looks for them in its PDF:</p>
+<p>def</p>
+<p>load</p>
+<p>(</p>
+<p>url</p>
+<p>)</p>
+<p>:</p>
+<p>request</p>
+<p>=</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>.</p>
+<p>Request</p>
+<p>(</p>
+<p>url</p>
+<p>,</p>
+<p>headers</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;User-Agent&quot;</p>
+<p>:</p>
+<p>&quot;Mozilla/5.0&quot;</p>
+<p>}</p>
+<p>)</p>
+<p>return</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>.</p>
+<p>urlopen</p>
+<p>(</p>
+<p>request</p>
+<p>)</p>
+<p>.</p>
+<p>read</p>
+<p>(</p>
+<p>)</p>
+<p>def</p>
+<p>letters</p>
+<p>(</p>
+<p>text</p>
+<p>)</p>
+<p>:</p>
+<p>return</p>
+<p>re</p>
+<p>.</p>
+<p>sub</p>
+<p>(</p>
+<p>r</p>
+<p>&quot;\W+&quot;</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>,</p>
+<p>text</p>
+<p>)</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>item</p>
+<p>in</p>
+<p>items</p>
+<p>:</p>
+<p>if</p>
+<p>item</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;merged&quot;</p>
+<p>)</p>
+<p>:</p>
+<p>continue</p>
+<p>page</p>
+<p>=</p>
+<p>load</p>
+<p>(</p>
+<p>item</p>
+<p>[</p>
+<p>&quot;url&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>.</p>
+<p>decode</p>
+<p>(</p>
+<p>)</p>
+<p>headings</p>
+<p>=</p>
+<p>[</p>
+<p>html</p>
+<p>.</p>
+<p>unescape</p>
+<p>(</p>
+<p>re</p>
+<p>.</p>
+<p>sub</p>
+<p>(</p>
+<p>r</p>
+<p>&quot;&lt;[^&gt;]+&gt;&quot;</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>,</p>
+<p>h</p>
+<p>)</p>
+<p>)</p>
+<p>for</p>
+<p>h</p>
+<p>in</p>
+<p>re</p>
+<p>.</p>
+<p>findall</p>
+<p>(</p>
+<p>r</p>
+<p>&quot;&lt;h[12][^&gt;]*&gt;(.*?)&lt;/h[12]&gt;&quot;</p>
+<p>,</p>
+<p>page</p>
+<p>,</p>
+<p>re</p>
+<p>.</p>
+<p>S</p>
+<p>)</p>
+<p>]</p>
+<p>pdf</p>
+<p>=</p>
+<p>PdfReader</p>
+<p>(</p>
+<p>io</p>
+<p>.</p>
+<p>BytesIO</p>
+<p>(</p>
+<p>load</p>
+<p>(</p>
+<p>item</p>
+<p>[</p>
+<p>&quot;fileUrl&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>text</p>
+<p>=</p>
+<p>letters</p>
+<p>(</p>
+<p>&quot; &quot;</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>sheet</p>
+<p>.</p>
+<p>extract_text</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>sheet</p>
+<p>in</p>
+<p>pdf</p>
+<p>.</p>
+<p>pages</p>
+<p>)</p>
+<p>)</p>
+<p>lost</p>
+<p>=</p>
+<p>[</p>
+<p>h</p>
+<p>.</p>
+<p>strip</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>h</p>
+<p>in</p>
+<p>headings</p>
+<p>if</p>
+<p>letters</p>
+<p>(</p>
+<p>h</p>
+<p>)</p>
+<p>not</p>
+<p>in</p>
+<p>text</p>
+<p>]</p>
+<p>print</p>
+<p>(</p>
+<p>item</p>
+<p>[</p>
+<p>&quot;title&quot;</p>
+<p>]</p>
+<p>[</p>
+<p>:</p>
+<p>40</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;- sheets:&quot;</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>pdf</p>
+<p>.</p>
+<p>pages</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;headings:&quot;</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>headings</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;lost:&quot;</p>
+<p>,</p>
+<p>lost</p>
+<p>)</p>
+<p>Coroutines and tasks - Python 3.15.3 doc - sheets: 26 headings: 16 lost: []</p>
+<p>Beginner&#x27;s Guide - sheets: 8 headings: 2 lost: []</p>
+<p>Convert HEIC to JPG in Python in bulk: t - sheets: 5 headings: 8 lost: []</p>
+<p>An empty list means that every section is there.</p>
+<p>39 real pages</p>
+<p>I took 39 pages, documentation, articles and references, from MDN and GitHub to NASA and the NHS, and printed each one twice: with this tool and with the browser itself, on the same paper with the same margins. Then I looked for the words of every page in both PDFs, and on 28 pages also for each of 2,208 paragraphs, table cells and blocks of code.</p>
+<p>Check</p>
+<p>This tool</p>
+<p>Plain printing</p>
+<p>Pages with lines of code cut at the edge</p>
+<p>0</p>
+<p>7</p>
+<p>Pages with a window or a bar over every sheet</p>
+<p>0</p>
+<p>9</p>
+<p>Pages that stop before their end</p>
+<p>0</p>
+<p>1</p>
+<p>What makes the difference:</p>
+<p>Floating blocks are printed once or not at all.</p>
+<p>A browser repeats a chat button or a cookie window on every sheet. Here the bar at the top stays where the page has it, and the rest is left out.</p>
+<p>Long lines are wrapped.</p>
+<p>On the screen you scroll them sideways, on paper there is nowhere to scroll.</p>
+<p>The page is printed to its end,</p>
+<p>also when a site locks it to the height of the window and scrolls inside.</p>
+<p>Pictures are there,</p>
+<p>because the page is scrolled to the end before it is saved.</p>
+<p>A block page is named.</p>
+<p>When a site answers &quot;Just a moment...&quot; or an error,</p>
+<p>warnings</p>
+<p>says so, so an empty sheet does not get into your archive.</p>
+<p>What else it takes</p>
+<p>Paper:</p>
+<p>A4, Letter, Legal, A3 or A5, portrait or landscape, your own margins.</p>
+<p>Your own HTML:</p>
+<p>put an invoice or a report into</p>
+<p>html</p>
+<p>, and it is printed exactly as you wrote it.</p>
+<p>As on the screen:</p>
+<p>&quot;pdfScreenMedia&quot;: True</p>
+<p>keeps the colours and menus of the site instead of its print style.</p>
+<p>Pictures instead of PDF:</p>
+<p>set</p>
+<p>format</p>
+<p>to</p>
+<p>png</p>
+<p>,</p>
+<p>jpeg</p>
+<p>or</p>
+<p>webp</p>
+<p>, on a desktop, a tablet or a phone.</p>
+<p>Need to keep Word files next to the pages? See</p>
+<p>Convert Word to PDF in Python without Word</p>
+<p>.</p>
+<p>Price</p>
+<p>One page costs $0.005 on Apify&#x27;s free plan and from $0.004 on paid ones, whatever the number of sheets, plus $0.005 for a run. The three pages above cost $0.02 on the free plan, and the merged PDF is free. A page that does not load is free too. A fair price, with no hidden extras.</p>
+<p>Try it in two minutes</p>
+<p>No code needed for the first try:</p>
+<p>Open</p>
+<p>Website Screenshot &amp; PDF</p>
+<p>and press</p>
+<p>Try for free</p>
+<p>.</p>
+<p>Put in your links and choose</p>
+<p>pdf</p>
+<p>as the format.</p>
+<p>Press</p>
+<p>Start</p>
+<p>and open the link in</p>
+<p>fileUrl</p>
+<p>. Apify&#x27;s free plan includes $5 of usage every month.</p>
+<p>Which page would you like to see as a clean PDF? Leave the link in the comments, and I will show the result.</p>
+<p>About the author.</p>
+<p>I am a developer from Ukraine, and I build this tool myself. I also run</p>
+<p>LadomSoft</p>
+<p>, my own app store:</p>
+<p>Website Screenshot &amp; PDF</p>
+<p>has a page there, in Ukrainian.</p>
+<p>Originally published at</p>
+<p>andriyvk.github.io</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/andriyvk/webpage-to-pdf-in-python-a-list-of-urls-into-clean-pdfs-and-one-file-with-bookmarks-3ppd" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 02:36 UTC · 15,496 articles in database</footer>
+</body>
+</html>

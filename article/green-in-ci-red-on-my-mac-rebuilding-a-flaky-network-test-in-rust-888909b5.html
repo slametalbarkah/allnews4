@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Green in CI, red on my Mac: rebuilding a flaky network test in Rust — AllNews Portal</title>
+<meta name="description" content="My tests were red. The project&#x27;s CI was green. Same commit.
+I was working on a few small pull requests for
+near-cli-rs
+, the command line tool for the NEAR">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/green-in-ci-red-on-my-mac-rebuilding-a-flaky-network-test-in-rust-888909b5.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Green in CI, red on my Mac: rebuilding a flaky network test in Rust</h1>
+<div class="meta">DEV Community · 2026-12-30 02:23 UTC</div>
+
+<div class="content"><p>My tests were red. The project&#x27;s CI was green. Same commit.</p>
+<p>I was working on a few small pull requests for</p>
+<p>near-cli-rs</p>
+<p>, the command line tool for the NEAR blockchain. On every branch, the same test file failed. I hadn&#x27;t touched it.</p>
+<p>So I ran that file ten times on the untouched main branch. Two runs passed. Eight failed, and not always with the same tests.</p>
+<p>The fix turned out to be</p>
+<p>one line of code</p>
+<p>(the PR is still open while I write this). The reason behind it is a small difference between macOS and Linux that is easy to miss.</p>
+<p>In this post we&#x27;ll rebuild the bug from zero, watch it fail, and fix it. It&#x27;s about 130 lines of Rust with no dependencies. You need a Mac to see it fail.</p>
+<p>A little background</p>
+<p>Many tests need a server to talk to. You don&#x27;t want to call a real one, so the test starts a tiny fake server on your own machine.</p>
+<p>A server does two kinds of waiting:</p>
+<p>It waits for someone to connect. That is</p>
+<p>accept</p>
+<p>.</p>
+<p>It waits for that person to say something. That is</p>
+<p>read</p>
+<p>.</p>
+<p>Each socket can wait in one of two modes:</p>
+<p>Mode</p>
+<p>Nothing there yet?</p>
+<p>blocking</p>
+<p>wait until something arrives</p>
+<p>non-blocking</p>
+<p>return at once with the error</p>
+<p>WouldBlock</p>
+<p>Our fake server puts its</p>
+<p>listener</p>
+<p>in non-blocking mode, for a good reason. Between two checks for new connections, it looks if the test is over and it should stop. A blocking</p>
+<p>accept</p>
+<p>would sit there forever.</p>
+<p>The</p>
+<p>connection</p>
+<p>should be blocking, because we want to wait for the request.</p>
+<p>So here&#x27;s the question this whole post is about. The listener is non-blocking. When it accepts a connection, which mode does the new connection get?</p>
+<p>Step 1: ask the operating system</p>
+<p>cargo new --lib mac-flaky-socket</p>
+<p>cd</p>
+<p>mac-flaky-socket</p>
+<p>mkdir -p src/bin tests</p>
+<p>Put this in</p>
+<p>src/bin/peek.rs</p>
+<p>. A client connects and says nothing. We read with a timeout of 500 ms and measure how long the read really takes.</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>io</p>
+<p>::</p>
+<p>Read</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>net</p>
+<p>::</p>
+<p>{</p>
+<p>TcpListener</p>
+<p>,</p>
+<p>TcpStream</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>thread</p>
+<p>::</p>
+<p>sleep</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>time</p>
+<p>::</p>
+<p>{</p>
+<p>Duration</p>
+<p>,</p>
+<p>Instant</p>
+<p>}</p>
+<p>;</p>
+<p>fn</p>
+<p>main</p>
+<p>(</p>
+<p>)</p>
+<p>{</p>
+<p>let</p>
+<p>listener</p>
+<p>=</p>
+<p>TcpListener</p>
+<p>::</p>
+<p>bind</p>
+<p>(</p>
+<p>&quot;127.0.0.1:0&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>listener</p>
+<p>.</p>
+<p>set_nonblocking</p>
+<p>(</p>
+<p>true</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>_client</p>
+<p>=</p>
+<p>TcpStream</p>
+<p>::</p>
+<p>connect</p>
+<p>(</p>
+<p>listener</p>
+<p>.</p>
+<p>local_addr</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>sleep</p>
+<p>(</p>
+<p>Duration</p>
+<p>::</p>
+<p>from_millis</p>
+<p>(</p>
+<p>50</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>(</p>
+<p>mut</p>
+<p>stream</p>
+<p>,</p>
+<p>_</p>
+<p>)</p>
+<p>=</p>
+<p>listener</p>
+<p>.</p>
+<p>accept</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>stream</p>
+<p>.</p>
+<p>set_read_timeout</p>
+<p>(</p>
+<p>Some</p>
+<p>(</p>
+<p>Duration</p>
+<p>::</p>
+<p>from_millis</p>
+<p>(</p>
+<p>500</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>for</p>
+<p>fixed</p>
+<p>in</p>
+<p>[</p>
+<p>false</p>
+<p>,</p>
+<p>true</p>
+<p>]</p>
+<p>{</p>
+<p>if</p>
+<p>fixed</p>
+<p>{</p>
+<p>stream</p>
+<p>.</p>
+<p>set_nonblocking</p>
+<p>(</p>
+<p>false</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>let</p>
+<p>start</p>
+<p>=</p>
+<p>Instant</p>
+<p>::</p>
+<p>now</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>result</p>
+<p>=</p>
+<p>stream</p>
+<p>.</p>
+<p>read</p>
+<p>(</p>
+<p>&amp;</p>
+<p>mut</p>
+<p>[</p>
+<p>0</p>
+<p>;</p>
+<p>16</p>
+<p>]</p>
+<p>)</p>
+<p>.</p>
+<p>map_err</p>
+<p>(</p>
+<p>|</p>
+<p>e</p>
+<p>|</p>
+<p>e</p>
+<p>.</p>
+<p>kind</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>println!</p>
+<p>(</p>
+<p>&quot;fixed={fixed}: {result:?} after {} ms&quot;</p>
+<p>,</p>
+<p>start</p>
+<p>.</p>
+<p>elapsed</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>as_millis</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>$ cargo run -q --bin peek</p>
+<p>fixed</p>
+<p>=</p>
+<p>false: Err</p>
+<p>(</p>
+<p>WouldBlock</p>
+<p>)</p>
+<p>after 0 ms</p>
+<p>fixed</p>
+<p>=</p>
+<p>true: Err</p>
+<p>(</p>
+<p>WouldBlock</p>
+<p>)</p>
+<p>after 501 ms</p>
+<p>Look at the times, not at the error. The first read gave up after 0 ms. It ignored our timeout, because a non-blocking socket never waits. After</p>
+<p>set_nonblocking(false)</p>
+<p>, the read waited for the full half second.</p>
+<p>(Yes, the error has the same name both times. On macOS and Linux, Rust reports a read timeout as</p>
+<p>WouldBlock</p>
+<p>too. So the error alone tells you nothing here.)</p>
+<p>So on my Mac, the new connection copies the mode of the listener.</p>
+<p>Step 2: build the fake server</p>
+<p>This goes in</p>
+<p>src/lib.rs</p>
+<p>. The server gets a line and answers &quot;pong&quot;. The</p>
+<p>fixed</p>
+<p>flag lets us switch between the buggy and the fixed version.</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>io</p>
+<p>::</p>
+<p>{</p>
+<p>BufRead</p>
+<p>,</p>
+<p>BufReader</p>
+<p>,</p>
+<p>ErrorKind</p>
+<p>,</p>
+<p>Read</p>
+<p>,</p>
+<p>Write</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>net</p>
+<p>::</p>
+<p>{</p>
+<p>SocketAddr</p>
+<p>,</p>
+<p>TcpListener</p>
+<p>,</p>
+<p>TcpStream</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>sync</p>
+<p>::</p>
+<p>mpsc</p>
+<p>::</p>
+<p>{</p>
+<p>Sender</p>
+<p>,</p>
+<p>channel</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>thread</p>
+<p>::</p>
+<p>{</p>
+<p>JoinHandle</p>
+<p>,</p>
+<p>sleep</p>
+<p>,</p>
+<p>spawn</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>time</p>
+<p>::</p>
+<p>Duration</p>
+<p>;</p>
+<p>/// A fake server for tests. It answers every request with &quot;pong&quot;.</p>
+<p>pub</p>
+<p>struct</p>
+<p>MockServer</p>
+<p>{</p>
+<p>pub</p>
+<p>address</p>
+<p>:</p>
+<p>SocketAddr</p>
+<p>,</p>
+<p>stop</p>
+<p>:</p>
+<p>Sender</p>
+<p>&lt;</p>
+<p>(</p>
+<p>)</p>
+<p>&gt;</p>
+<p>,</p>
+<p>thread</p>
+<p>:</p>
+<p>Option</p>
+<p>&lt;</p>
+<p>JoinHandle</p>
+<p>&lt;</p>
+<p>(</p>
+<p>)</p>
+<p>&gt;&gt;</p>
+<p>,</p>
+<p>}</p>
+<p>impl</p>
+<p>MockServer</p>
+<p>{</p>
+<p>/// `fixed` picks the version with the one-line fix.</p>
+<p>pub</p>
+<p>fn</p>
+<p>start</p>
+<p>(</p>
+<p>fixed</p>
+<p>:</p>
+<p>bool</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>Self</p>
+<p>{</p>
+<p>let</p>
+<p>listener</p>
+<p>=</p>
+<p>TcpListener</p>
+<p>::</p>
+<p>bind</p>
+<p>(</p>
+<p>&quot;127.0.0.1:0&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>listener</p>
+<p>.</p>
+<p>set_nonblocking</p>
+<p>(</p>
+<p>true</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>address</p>
+<p>=</p>
+<p>listener</p>
+<p>.</p>
+<p>local_addr</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>(</p>
+<p>stop</p>
+<p>,</p>
+<p>stopped</p>
+<p>)</p>
+<p>=</p>
+<p>channel</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>thread</p>
+<p>=</p>
+<p>spawn</p>
+<p>(</p>
+<p>move</p>
+<p>||</p>
+<p>{</p>
+<p>loop</p>
+<p>{</p>
+<p>if</p>
+<p>stopped</p>
+<p>.</p>
+<p>try_recv</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>is_ok</p>
+<p>(</p>
+<p>)</p>
+<p>{</p>
+<p>break</p>
+<p>;</p>
+<p>}</p>
+<p>let</p>
+<p>stream</p>
+<p>=</p>
+<p>match</p>
+<p>listener</p>
+<p>.</p>
+<p>accept</p>
+<p>(</p>
+<p>)</p>
+<p>{</p>
+<p>Ok</p>
+<p>(</p>
+<p>(</p>
+<p>stream</p>
+<p>,</p>
+<p>_</p>
+<p>)</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>stream</p>
+<p>,</p>
+<p>Err</p>
+<p>(</p>
+<p>e</p>
+<p>)</p>
+<p>if</p>
+<p>e</p>
+<p>.</p>
+<p>kind</p>
+<p>(</p>
+<p>)</p>
+<p>==</p>
+<p>ErrorKind</p>
+<p>::</p>
+<p>WouldBlock</p>
+<p>=&gt;</p>
+<p>{</p>
+<p>sleep</p>
+<p>(</p>
+<p>Duration</p>
+<p>::</p>
+<p>from_millis</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>continue</p>
+<p>;</p>
+<p>}</p>
+<p>Err</p>
+<p>(</p>
+<p>e</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>panic!</p>
+<p>(</p>
+<p>&quot;accept failed: {e}&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>;</p>
+<p>if</p>
+<p>fixed</p>
+<p>{</p>
+<p>stream</p>
+<p>.</p>
+<p>set_nonblocking</p>
+<p>(</p>
+<p>false</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>stream</p>
+<p>.</p>
+<p>set_read_timeout</p>
+<p>(</p>
+<p>Some</p>
+<p>(</p>
+<p>Duration</p>
+<p>::</p>
+<p>from_secs</p>
+<p>(</p>
+<p>5</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>// No request? Drop the connection and wait for the next one.</p>
+<p>let</p>
+<p>_</p>
+<p>=</p>
+<p>answer</p>
+<p>(</p>
+<p>stream</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>Self</p>
+<p>{</p>
+<p>address</p>
+<p>,</p>
+<p>stop</p>
+<p>,</p>
+<p>thread</p>
+<p>:</p>
+<p>Some</p>
+<p>(</p>
+<p>thread</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>impl</p>
+<p>Drop</p>
+<p>for</p>
+<p>MockServer</p>
+<p>{</p>
+<p>fn</p>
+<p>drop</p>
+<p>(</p>
+<p>&amp;</p>
+<p>mut</p>
+<p>self</p>
+<p>)</p>
+<p>{</p>
+<p>let</p>
+<p>_</p>
+<p>=</p>
+<p>self</p>
+<p>.</p>
+<p>stop</p>
+<p>.</p>
+<p>send</p>
+<p>(</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>_</p>
+<p>=</p>
+<p>self</p>
+<p>.</p>
+<p>thread</p>
+<p>.</p>
+<p>take</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>And below it, the part that answers, plus a small client. The client connects, waits a moment, and only then sends its request.</p>
+<p>fn</p>
+<p>answer</p>
+<p>(</p>
+<p>mut</p>
+<p>stream</p>
+<p>:</p>
+<p>TcpStream</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>std</p>
+<p>::</p>
+<p>io</p>
+<p>::</p>
+<p>Result</p>
+<p>&lt;</p>
+<p>(</p>
+<p>)</p>
+<p>&gt;</p>
+<p>{</p>
+<p>let</p>
+<p>mut</p>
+<p>line</p>
+<p>=</p>
+<p>String</p>
+<p>::</p>
+<p>new</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>BufReader</p>
+<p>::</p>
+<p>new</p>
+<p>(</p>
+<p>&amp;</p>
+<p>stream</p>
+<p>)</p>
+<p>.</p>
+<p>read_line</p>
+<p>(</p>
+<p>&amp;</p>
+<p>mut</p>
+<p>line</p>
+<p>)</p>
+<p>?</p>
+<p>;</p>
+<p>write!</p>
+<p>(</p>
+<p>stream</p>
+<p>,</p>
+<p>&quot;pong\n&quot;</p>
+<p>)</p>
+<p>}</p>
+<p>/// Connects, waits `delay`, sends &quot;ping&quot; and returns the answer.</p>
+<p>pub</p>
+<p>fn</p>
+<p>ping</p>
+<p>(</p>
+<p>address</p>
+<p>:</p>
+<p>SocketAddr</p>
+<p>,</p>
+<p>delay</p>
+<p>:</p>
+<p>Duration</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>std</p>
+<p>::</p>
+<p>io</p>
+<p>::</p>
+<p>Result</p>
+<p>&lt;</p>
+<p>String</p>
+<p>&gt;</p>
+<p>{</p>
+<p>let</p>
+<p>mut</p>
+<p>stream</p>
+<p>=</p>
+<p>TcpStream</p>
+<p>::</p>
+<p>connect</p>
+<p>(</p>
+<p>address</p>
+<p>)</p>
+<p>?</p>
+<p>;</p>
+<p>sleep</p>
+<p>(</p>
+<p>delay</p>
+<p>)</p>
+<p>;</p>
+<p>stream</p>
+<p>.</p>
+<p>write_all</p>
+<p>(</p>
+<p>b</p>
+<p>&quot;ping\n&quot;</p>
+<p>)</p>
+<p>?</p>
+<p>;</p>
+<p>let</p>
+<p>mut</p>
+<p>reply</p>
+<p>=</p>
+<p>String</p>
+<p>::</p>
+<p>new</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>stream</p>
+<p>.</p>
+<p>read_to_string</p>
+<p>(</p>
+<p>&amp;</p>
+<p>mut</p>
+<p>reply</p>
+<p>)</p>
+<p>?</p>
+<p>;</p>
+<p>Ok</p>
+<p>(</p>
+<p>reply</p>
+<p>)</p>
+<p>}</p>
+<p>Look at</p>
+<p>let _ = answer(stream);</p>
+<p>. If reading fails, the server drops the connection and moves on. That&#x27;s reasonable for a fake server, but it also hides our bug. The server never complains. Only the client notices.</p>
+<p>Step 3: find out why it&#x27;s only sometimes</p>
+<p>A bug that always fails is easy. Mine failed in 8 of 10 runs, and I wanted to know what decides it. My guess was timing, so</p>
+<p>src/bin/stress.rs</p>
+<p>tries different delays, 100 times each:</p>
+<p>use</p>
+<p>mac_flaky_socket</p>
+<p>::</p>
+<p>{</p>
+<p>MockServer</p>
+<p>,</p>
+<p>ping</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>time</p>
+<p>::</p>
+<p>Duration</p>
+<p>;</p>
+<p>fn</p>
+<p>main</p>
+<p>(</p>
+<p>)</p>
+<p>{</p>
+<p>for</p>
+<p>fixed</p>
+<p>in</p>
+<p>[</p>
+<p>false</p>
+<p>,</p>
+<p>true</p>
+<p>]</p>
+<p>{</p>
+<p>let</p>
+<p>server</p>
+<p>=</p>
+<p>MockServer</p>
+<p>::</p>
+<p>start</p>
+<p>(</p>
+<p>fixed</p>
+<p>)</p>
+<p>;</p>
+<p>for</p>
+<p>delay</p>
+<p>in</p>
+<p>[</p>
+<p>0</p>
+<p>,</p>
+<p>100</p>
+<p>,</p>
+<p>300</p>
+<p>,</p>
+<p>1000</p>
+<p>,</p>
+<p>5000</p>
+<p>]</p>
+<p>{</p>
+<p>let</p>
+<p>ok</p>
+<p>=</p>
+<p>(</p>
+<p>0</p>
+<p>.</p>
+<p>.</p>
+<p>100</p>
+<p>)</p>
+<p>.</p>
+<p>filter</p>
+<p>(</p>
+<p>|</p>
+<p>_</p>
+<p>|</p>
+<p>{</p>
+<p>ping</p>
+<p>(</p>
+<p>server</p>
+<p>.</p>
+<p>address</p>
+<p>,</p>
+<p>Duration</p>
+<p>::</p>
+<p>from_micros</p>
+<p>(</p>
+<p>delay</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>is_ok_and</p>
+<p>(</p>
+<p>|</p>
+<p>r</p>
+<p>|</p>
+<p>r</p>
+<p>==</p>
+<p>&quot;pong\n&quot;</p>
+<p>)</p>
+<p>}</p>
+<p>)</p>
+<p>.</p>
+<p>count</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>println!</p>
+<p>(</p>
+<p>&quot;fixed={fixed} client waits {delay:&gt;4} µs: {ok}/100 ok&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>$ cargo run -q --bin stress</p>
+<p>fixed</p>
+<p>=</p>
+<p>false</p>
+<p>client waits    0 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>false</p>
+<p>client waits  100 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>false</p>
+<p>client waits  300 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>false</p>
+<p>client waits 1000 µs: 3/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>false</p>
+<p>client waits 5000 µs: 0/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>true</p>
+<p>client waits    0 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>true</p>
+<p>client waits  100 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>true</p>
+<p>client waits  300 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>true</p>
+<p>client waits 1000 µs: 100/100 ok</p>
+<p>fixed</p>
+<p>=</p>
+<p>true</p>
+<p>client waits 5000 µs: 100/100 ok</p>
+<p>That&#x27;s the whole mystery in one table. A client that sends within 0.3 ms always works. A client that takes 1 ms almost never does. (I ran this three times. The 1000 µs row gave 1, 3 and 0.)</p>
+<p>Here is what happens:</p>
+<p>fast client                      slow client</p>
+<p>connect ----&gt;                    connect ----&gt;</p>
+<p>send -------&gt;  (data waits)      (still thinking)</p>
+<p>accept                           accept</p>
+<p>read -&gt; &quot;ping&quot;                   read -&gt; WouldBlock</p>
+<p>&quot;pong&quot;                           drop connection</p>
+<p>send -------&gt;  nobody there</p>
+<p>The server sleeps for about 1 ms between two checks. If the request arrives during that nap, the data is already there and the bug is invisible. If it arrives later, the read finds nothing and gives up.</p>
+<p>A real HTTP client isn&#x27;t always that fast. My best explanation for &quot;8 of 10&quot; is that the real tests make several requests per run, and each one is a small bet on timing.</p>
+<p>Step 4: write a test that fails</p>
+<p>A test for this must not depend on luck. We make the client slow on purpose. This is</p>
+<p>tests/ping.rs</p>
+<p>:</p>
+<p>use</p>
+<p>mac_flaky_socket</p>
+<p>::</p>
+<p>{</p>
+<p>MockServer</p>
+<p>,</p>
+<p>ping</p>
+<p>}</p>
+<p>;</p>
+<p>use</p>
+<p>std</p>
+<p>::</p>
+<p>time</p>
+<p>::</p>
+<p>Duration</p>
+<p>;</p>
+<p>#[test]</p>
+<p>fn</p>
+<p>answers_a_slow_client</p>
+<p>(</p>
+<p>)</p>
+<p>{</p>
+<p>let</p>
+<p>fixed</p>
+<p>=</p>
+<p>std</p>
+<p>::</p>
+<p>env</p>
+<p>::</p>
+<p>var</p>
+<p>(</p>
+<p>&quot;BUGGY&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>is_err</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>server</p>
+<p>=</p>
+<p>MockServer</p>
+<p>::</p>
+<p>start</p>
+<p>(</p>
+<p>fixed</p>
+<p>)</p>
+<p>;</p>
+<p>let</p>
+<p>reply</p>
+<p>=</p>
+<p>ping</p>
+<p>(</p>
+<p>server</p>
+<p>.</p>
+<p>address</p>
+<p>,</p>
+<p>Duration</p>
+<p>::</p>
+<p>from_millis</p>
+<p>(</p>
+<p>20</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>assert_eq!</p>
+<p>(</p>
+<p>reply</p>
+<p>,</p>
+<p>&quot;pong\n&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>With the buggy server:</p>
+<p>$</p>
+<p>BUGGY</p>
+<p>=</p>
+<p>1 cargo</p>
+<p>test</p>
+<p>-q --test ping</p>
+<p>assertion</p>
+<p>`left == right`</p>
+<p>failed</p>
+<p>left:</p>
+<p>&quot;&quot;</p>
+<p>right:</p>
+<p>&quot;pong\n&quot;</p>
+<p>test</p>
+<p>result: FAILED. 0 passed</p>
+<p>;</p>
+<p>1 failed</p>
+<p>(I trimmed the output.) An empty answer. The server hung up without a word.</p>
+<p>Step 5: the fix</p>
+<p>It&#x27;s the line behind the</p>
+<p>fixed</p>
+<p>flag:</p>
+<p>stream</p>
+<p>.</p>
+<p>set_nonblocking</p>
+<p>(</p>
+<p>false</p>
+<p>)</p>
+<p>.</p>
+<p>unwrap</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>$ cargo</p>
+<p>test</p>
+<p>-q --test ping</p>
+<p>test</p>
+<p>result: ok. 1 passed</p>
+<p>;</p>
+<p>0 failed</p>
+<p>In the real project, that line took the test file from 2 good runs out of 10 to 10 out of 10.</p>
+<p>Why was CI green?</p>
+<p>Because the project&#x27;s CI runs its tests on Ubuntu, and Linux made a different choice. The</p>
+<p>Linux manual for accept</p>
+<p>says it openly:</p>
+<p>On Linux, the new socket returned by accept() does not inherit file status flags such as O_NONBLOCK and O_ASYNC from the listening socket. This behavior differs from the canonical BSD sockets implementation.</p>
+<p>macOS follows the BSD side. Its manual (</p>
+<p>man 2 accept</p>
+<p>) says that</p>
+<p>accept</p>
+<p>&quot;creates a new socket with the same properties&quot; as the listening one.</p>
+<p>listener</p>
+<p>accepted connection</p>
+<p>Linux</p>
+<p>non-blocking</p>
+<p>blocking</p>
+<p>macOS</p>
+<p>non-blocking</p>
+<p>non-blocking</p>
+<p>I ran everything in this post on macOS only. For Linux I&#x27;m relying on that manual page and on the project&#x27;s green CI.</p>
+<p>The next sentence in the Linux manual is the real lesson. Portable programs should not rely on either behavior, and should &quot;always explicitly set all required flags on the socket returned from accept()&quot;.</p>
+<p>Step 6: look for siblings</p>
+<p>When you find a bug like this, search for the same pattern elsewhere:</p>
+<p>grep -rn</p>
+<p>&quot;set_nonblocking(true)&quot;</p>
+<p>src tests</p>
+<p>In near-cli-rs I found four other places that make a listener non-blocking. All four already set the accepted connection back to blocking. Somebody had met this before. That made the pull request easy to explain: this one file was missing a line that its neighbors have.</p>
+<p>What I&#x27;m taking away</p>
+<p>&quot;Flaky&quot; is a description, not a cause.</p>
+<p>There&#x27;s usually a variable you haven&#x27;t found yet. Mine was one millisecond.</p>
+<p>Run it ten times on main first.</p>
+<p>That told me it wasn&#x27;t my change, and it gave me a number to compare with after the fix.</p>
+<p>Turn the luck into a parameter.</p>
+<p>A delay you control turns &quot;fails sometimes&quot; into &quot;fails always&quot;.</p>
+<p>Green CI means green on that machine.</p>
+<p>If CI only runs Linux, the Mac users on your team are your macOS CI.</p>
+<p>Don&#x27;t rely on defaults that differ between systems.</p>
+<p>Set the mode yourself, even if it looks unnecessary.</p>
+<p>What&#x27;s the smallest difference between your machine and CI that ever broke your tests?</p></div>
+<a class="btn" href="https://dev.to/0x_yasshhh_/green-in-ci-red-on-my-mac-rebuilding-a-flaky-network-test-in-rust-5h3k" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-30 02:36 UTC · 15,496 articles in database</footer>
+</body>
+</html>
