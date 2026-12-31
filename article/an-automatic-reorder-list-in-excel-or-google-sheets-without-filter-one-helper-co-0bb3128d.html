@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>An automatic reorder list in Excel or Google Sheets without FILTER: one helper column and INDEX + SMALL — AllNews Portal</title>
+<meta name="description" content="You have a product sheet with stock levels and reorder points. What you actually want on Monday morning is a short list:
+which items do I need to order, ho">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/an-automatic-reorder-list-in-excel-or-google-sheets-without-filter-one-helper-co-0bb3128d.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>An automatic reorder list in Excel or Google Sheets without FILTER: one helper column and INDEX + SMALL</h1>
+<div class="meta">DEV Community · 2026-12-31 01:31 UTC</div>
+
+<div class="content"><p>You have a product sheet with stock levels and reorder points. What you actually want on Monday morning is a short list:</p>
+<p>which items do I need to order, how many, and what will it cost?</p>
+<p>In Google Sheets or Excel 365 you could use</p>
+<p>FILTER</p>
+<p>. But if the file also has to work in older Excel versions, LibreOffice or on a client&#x27;s laptop, there is an old trick that works everywhere: a helper column plus</p>
+<p>INDEX</p>
+<p>and</p>
+<p>SMALL</p>
+<p>.</p>
+<p>These are the exact formulas from the inventory workbook I sell. You can rebuild them in ten minutes.</p>
+<p>Step 1: stock and status per product</p>
+<p>The Products sheet has one row per SKU (data starts in row 11). Stock is opening stock plus the In, Out and Adjust movements (those come from a movements log via</p>
+<p>SUMIFS</p>
+<p>):</p>
+<p>Stock (N11):  =IF(B11=&quot;&quot;,&quot;&quot;,N(H11)+K11-L11+M11)</p>
+<p>Status (Q11): =IF(B11=&quot;&quot;,&quot;&quot;,IF(N11&lt;=0,&quot;Out&quot;,IF(N11&lt;=N(I11),&quot;Reorder&quot;,&quot;OK&quot;)))</p>
+<p>Column I is the reorder point. A product is</p>
+<p>Out</p>
+<p>at zero or below,</p>
+<p>Reorder</p>
+<p>at or below its reorder point, otherwise</p>
+<p>OK</p>
+<p>.</p>
+<p>N()</p>
+<p>turns an empty cell into 0, so a missing reorder point does not cause an error.</p>
+<p>Step 2: the helper column</p>
+<p>This is the whole trick. Column S gives every row that needs ordering a number, and leaves the others empty:</p>
+<p>List key (S11): =IF(OR(Q11=&quot;Out&quot;,Q11=&quot;Reorder&quot;),ROW()-10,&quot;&quot;)</p>
+<p>ROW()-10</p>
+<p>turns sheet row 11 into position 1, row 12 into 2, and so on, which is exactly the position</p>
+<p>INDEX</p>
+<p>needs inside the range</p>
+<p>B11:B210</p>
+<p>. Rows with status OK get</p>
+<p>&quot;&quot;</p>
+<p>, and</p>
+<p>SMALL</p>
+<p>ignores text.</p>
+<p>Step 3: pull the list onto the dashboard</p>
+<p>On the dashboard, row 13 is the first line of the reorder list, row 14 the second, and so on. The only difference between rows is the last argument of</p>
+<p>SMALL</p>
+<p>(1, 2, 3, ...):</p>
+<p>SKU:        =IFERROR(INDEX(Products!$B$11:$B$210,SMALL(Products!$S$11:$S$210,1)),&quot;&quot;)</p>
+<p>Product:    =IFERROR(INDEX(Products!$C$11:$C$210,SMALL(Products!$S$11:$S$210,1)),&quot;&quot;)</p>
+<p>Stock:      =IFERROR(INDEX(Products!$N$11:$N$210,SMALL(Products!$S$11:$S$210,1)),&quot;&quot;)</p>
+<p>Order qty:  =IFERROR(INDEX(Products!$J$11:$J$210,SMALL(Products!$S$11:$S$210,1)),&quot;&quot;)</p>
+<p>Order cost: =IFERROR(INDEX(Products!$J$11:$J$210,SMALL(Products!$S$11:$S$210,1))</p>
+<p>*INDEX(Products!$F$11:$F$210,SMALL(Products!$S$11:$S$210,1)),&quot;&quot;)</p>
+<p>(The order cost formula is one line in the file; I wrapped it here.)</p>
+<p>SMALL(range, 1)</p>
+<p>returns the smallest key, i.e. the first product that needs ordering;</p>
+<p>SMALL(range, 2)</p>
+<p>the second, and so on. When there is no 4th item,</p>
+<p>SMALL</p>
+<p>returns an error and</p>
+<p>IFERROR</p>
+<p>shows an empty cell, so the list simply ends. Column J is the reorder quantity, column F the unit cost.</p>
+<p>Two counters above the list round it off:</p>
+<p>To reorder:   =COUNTIF(Products!$Q$11:$Q$210,&quot;Reorder&quot;)</p>
+<p>Out of stock: =COUNTIF(Products!$Q$11:$Q$210,&quot;Out&quot;)</p>
+<p>A worked example</p>
+<p>Five products (made-up numbers):</p>
+<p>Row</p>
+<p>SKU</p>
+<p>Stock</p>
+<p>Reorder point</p>
+<p>Status</p>
+<p>Key</p>
+<p>Order qty</p>
+<p>Unit cost</p>
+<p>Order cost</p>
+<p>11</p>
+<p>CN-001 Vanilla candle</p>
+<p>12</p>
+<p>15</p>
+<p>Reorder</p>
+<p>1</p>
+<p>30</p>
+<p>4.20</p>
+<p>126.00</p>
+<p>12</p>
+<p>CN-002 Cedar candle</p>
+<p>22</p>
+<p>15</p>
+<p>OK</p>
+<p>13</p>
+<p>SP-001 Oat soap</p>
+<p>0</p>
+<p>25</p>
+<p>Out</p>
+<p>3</p>
+<p>60</p>
+<p>1.60</p>
+<p>96.00</p>
+<p>14</p>
+<p>GF-001 Gift box</p>
+<p>10</p>
+<p>10</p>
+<p>Reorder</p>
+<p>4</p>
+<p>20</p>
+<p>3.50</p>
+<p>70.00</p>
+<p>15</p>
+<p>AC-001 Wick trimmer</p>
+<p>9</p>
+<p>5</p>
+<p>OK</p>
+<p>The dashboard list shows CN-001, SP-001 and GF-001 in that order (keys 1, 3, 4), with a total order cost of 292.00. The 4th line stays empty. Note that the gift box is on the list at exactly 10 units: &quot;at or below the reorder point&quot; is deliberate, because by the time you notice you are below it, you are usually out.</p>
+<p>Why not just FILTER?</p>
+<p>If everyone who opens the file has Excel 365 or Google Sheets,</p>
+<p>FILTER</p>
+<p>is shorter. The helper-column version has three advantages: it works in any Excel since 2007 (that is when</p>
+<p>IFERROR</p>
+<p>arrived), in LibreOffice and in Google Sheets, each cell is a simple formula you can inspect, and the helper column doubles as a visible &quot;needs ordering&quot; marker on the product sheet. The cost is a fixed number of list rows (17 in my sheet) that you prepare once.</p>
+<p>Disclosure: these formulas are from my</p>
+<p>Inventory &amp; Stock Manager</p>
+<p>spreadsheet (7 USD, Excel file that also opens in Google Sheets): products with margin, a movements log with In / Out / Adjust, the reorder list with order cost, stock value by category and duplicate-SKU warnings. Everything above works on its own if you build it yourself.</p>
+<p>Written with AI assistance; all formulas were checked in the actual workbook. Originally published on</p>
+<p>Hashnode</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/hero_brian_e87c52f044251e/an-automatic-reorder-list-in-excel-or-google-sheets-without-filter-one-helper-column-and-index--p0k" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

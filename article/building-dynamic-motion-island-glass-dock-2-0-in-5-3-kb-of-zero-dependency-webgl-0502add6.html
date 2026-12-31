@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Building Dynamic Motion Island &amp; Glass Dock 2.0 in 5.3 KB of Zero-Dependency WebGL2 (No Three.js) — AllNews Portal</title>
+<meta name="description" content="Standard CSS
+backdrop-filter: blur(18px)
+can frost a card, but it cannot bend light around a curved pill rim, produce chromatic edge dispersion, or respond">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/building-dynamic-motion-island-glass-dock-2-0-in-5-3-kb-of-zero-dependency-webgl-0502add6.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Building Dynamic Motion Island &amp; Glass Dock 2.0 in 5.3 KB of Zero-Dependency WebGL2 (No Three.js)</h1>
+<div class="meta">DEV Community · 2026-12-31 01:32 UTC</div>
+
+<div class="content"><p>Standard CSS</p>
+<p>backdrop-filter: blur(18px)</p>
+<p>can frost a card, but it cannot bend light around a curved pill rim, produce chromatic edge dispersion, or respond physically as a cursor glides across a floating dock.</p>
+<p>On the other hand, pulling in Three.js (~150+ KB gzipped) just to render a</p>
+<p>Dynamic Motion Island</p>
+<p>or a</p>
+<p>Magnetic Glass Dock (Glass Dock 2.0)</p>
+<p>is overkill for most production web apps and AI-generated interfaces.</p>
+<p>While building the</p>
+<p>88-component Micro-Motions Lab in ScreenBench</p>
+<p>, we stripped 14 Liquid Glass optical shaders down to raw, zero-dependency WebGL2 + spring physics. Here is the architecture, measured Chromium telemetry, and production guardrails you should keep in mind.</p>
+<p>1. The 3 Engineering Tricks That Keep Shaders Under 6 KB Gzipped</p>
+<p>Single pooled offscreen</p>
+<p>WebGL2RenderingContext</p>
+<p>: Browsers enforce strict active WebGL context limits (typically 8–16 per page). All 14 Liquid Glass widgets share</p>
+<p>1 pooled offscreen context</p>
+<p>and composite onto lightweight 2D canvases or masked elements, preventing context-loss crashes when multiple widgets appear together.</p>
+<p>Signed Distance Field (SDF) rounded-pill geometry in the fragment shader</p>
+<p>: Instead of shipping 3D meshes, a curved capsule or dock bar is ~10 lines of GLSL SDF math computing surface normal</p>
+<p>N</p>
+<p>, Snell refraction offset, Fresnel rim boost, and RGB micro-dispersion along the edge.</p>
+<p>Clamped</p>
+<p>devicePixelRatio &lt;= 2</p>
+<p>+ spring state machine</p>
+<p>: High-DPI 3x displays burn 2.25x fragment fill rate with virtually zero visual gain on blurred refractive surfaces. Clamping DPR to</p>
+<p>&lt;= 2</p>
+<p>and driving pill morphs with critically damped springs keeps frames flat.</p>
+<p>2. Live Playable Reference Demos (Zero Login)</p>
+<p>If you want to test the actual shaders and spring transitions in your browser before inspecting the GLSL:</p>
+<p>#02 Dynamic Island Morph</p>
+<p>(idle pill → timer → audio waveform → notification expansion):</p>
+<p>Live demo &amp; specs</p>
+<p>#79 Magnetic Glass Dock / Glass Dock 2.0</p>
+<p>(WebGL2 refractive lens bar + proximity magnification):</p>
+<p>Live demo &amp; specs</p>
+<p>#85 Optical Glass Audio Dock</p>
+<p>(curved refractive playback bar):</p>
+<p>Live demo &amp; specs</p>
+<p>#04 Magnetic Dock (Pure CSS Fallback)</p>
+<p>(zero-WebGL spring baseline for reduced-motion):</p>
+<p>Live demo &amp; specs</p>
+<p>Full architecture notes and copyable setup:</p>
+<p>Dynamic Motion Island &amp; Glass Dock 2.0 in Zero-Dependency WebGL2</p>
+<p>.</p>
+<p>3. Measured Chromium Telemetry (Reproducible on GitHub)</p>
+<p>We audited all 14 standalone Liquid Glass components in our open-source benchmark suite (</p>
+<p>benchmarks/6-screen-finance-app on GitHub</p>
+<p>) on Apple M1 Pro · ANGLE Metal · Chrome 160 (120Hz), hooking</p>
+<p>gl.drawArrays</p>
+<p>to confirm real GPU rendering with zero shader errors:</p>
+<p>Scenario</p>
+<p>Active Shaders</p>
+<p>Pooled GL Contexts</p>
+<p>Verified</p>
+<p>gl.drawArrays</p>
+<p>(180 frames)</p>
+<p>Median Frame</p>
+<p>p95 Frame</p>
+<p>Median FPS</p>
+<p>Dropped (&gt;25ms)</p>
+<p>Single Liquid Glass widget</p>
+<p>1</p>
+<p>1</p>
+<p>180</p>
+<p>8.3 ms</p>
+<p>8.6 ms</p>
+<p>120.5</p>
+<p>0 / 180</p>
+<p>6 Concurrent · Interactive Drag</p>
+<p>6</p>
+<p>1</p>
+<p>1,086</p>
+<p>8.3 ms</p>
+<p>9.3 ms</p>
+<p>120.5</p>
+<p>0 / 180</p>
+<p>6 Concurrent + 4x CPU Throttle</p>
+<p>6</p>
+<p>1</p>
+<p>1,086</p>
+<p>8.3 ms</p>
+<p>16.5 ms</p>
+<p>120.5 (avg 111.3)</p>
+<p>1 / 180</p>
+<p>Bundle footprint across all 14 standalone components</p>
+<p>:</p>
+<p>11.4–14.4 KB</p>
+<p>raw HTML+CSS+GLSL+JS (</p>
+<p>4.7–5.7 KB</p>
+<p>gzip-9, median</p>
+<p>5.3 KB</p>
+<p>), zero npm or Three.js dependencies.</p>
+<p>4. Honest Production Caveats (Don&#x27;t Ship Without These)</p>
+<p>Zero external dependencies does not automatically mean safe on every mobile GPU. Two things our telemetry explicitly flags:</p>
+<p>Desktop GPU measurements only so far</p>
+<p>: The 120.5 FPS run above was captured on Apple M1 Pro desktop silicon, not mid-range Android or physical iPhone Safari. In mobile production views, limit simultaneous live WebGL2 surfaces to</p>
+<p>1–2 above the fold</p>
+<p>and pause offscreen canvases via</p>
+<p>IntersectionObserver</p>
+<p>.</p>
+<p>Wrap with</p>
+<p>prefers-reduced-motion</p>
+<p>+ CSS fallback</p>
+<p>: Our raw lab snippets do not auto-wrap</p>
+<p>prefers-reduced-motion</p>
+<p>(</p>
+<p>0/14</p>
+<p>). In production, check</p>
+<p>window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches</p>
+<p>and fall back cleanly to static</p>
+<p>backdrop-filter: blur(18px)</p>
+<p>when WebGL2 is unavailable or reduced motion is enabled.</p>
+<p>5. Using These Tokens &amp; Motions Inside Claude Code / Cursor</p>
+<p>If you want AI coding agents to pull consistent multi-screen CSS tokens and micro-motions instead of guessing hex colors from static screenshots, the MIT local MCP server (</p>
+<p>21 tools</p>
+<p>, requires Node.js 20+) installs in one command:</p>
+<p>npx -y screenbench@latest setup --dir ./design</p>
+<p>Full 21-tool MCP reference:</p>
+<p>screenbench.dev/en/mcp-tools/</p>
+<p>Open-source repo (458+ stars, MIT core):</p>
+<p>github.com/xintu1314/screenbench</p>
+<p>Workflow comparison (Mobbin vs. Figma vs. ScreenBench):</p>
+<p>screenbench.dev/en/alternatives/mobbin-vs-figma.html</p></div>
+<a class="btn" href="https://dev.to/dan_zhao/building-dynamic-motion-island-glass-dock-20-in-53-kb-of-zero-dependency-webgl2-no-threejs-3jpi" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

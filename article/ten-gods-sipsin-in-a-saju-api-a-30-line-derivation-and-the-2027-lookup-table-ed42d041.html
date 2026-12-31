@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Ten Gods (sipsin) in a saju API: a 30-line derivation and the 2027 丁未 lookup table — AllNews Portal</title>
+<meta name="description" content="Our Four Pillars (saju) API returns a
+sipsin
+field on every pillar and a
+sipsin_dist
+distribution across the ten Ten Gods. The most common question from de">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/ten-gods-sipsin-in-a-saju-api-a-30-line-derivation-and-the-2027-lookup-table-ed42d041.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Ten Gods (sipsin) in a saju API: a 30-line derivation and the 2027 丁未 lookup table</h1>
+<div class="meta">DEV Community · 2026-12-31 01:32 UTC</div>
+
+<div class="content"><p>Our Four Pillars (saju) API returns a</p>
+<p>sipsin</p>
+<p>field on every pillar and a</p>
+<p>sipsin_dist</p>
+<p>distribution across the ten Ten Gods. The most common question from developers integrating it is:</p>
+<p>what are these ten labels, and why does the same year give different labels to different people?</p>
+<p>The answer is smaller than it looks. Every Ten God is one of five relations between two elements, split by polarity. Here is the whole derivation, a 10-row lookup for the 2027 year pillar, and the two places where a naive implementation gets it wrong.</p>
+<p>The five relations</p>
+<p>Take the day stem (日干,</p>
+<p>day_master</p>
+<p>) as &quot;me&quot;. For any other stem, look at how its element relates to mine and whether the yin/yang polarity matches:</p>
+<p>Same element → 比肩 (same polarity) / 劫財 (different polarity)</p>
+<p>I generate it (我生) → 食神 (same) / 傷官 (different)</p>
+<p>I control it (我剋) → 偏財 (same) / 正財 (different)</p>
+<p>It controls me (剋我) → 偏官 (same) / 正官 (different)</p>
+<p>It generates me (生我) → 偏印 (same) / 正印 (different)</p>
+<p>So &quot;money&quot; is the element my day stem controls, and &quot;work / role&quot; is the element that controls my day stem. Good or bad does not enter the definition — the names are roles, not scores.</p>
+<p>That is the entire rule set. In Python:</p>
+<p>STEMS</p>
+<p>=</p>
+<p>[</p>
+<p>&#x27;甲&#x27;</p>
+<p>,</p>
+<p>&#x27;乙&#x27;</p>
+<p>,</p>
+<p>&#x27;丙&#x27;</p>
+<p>,</p>
+<p>&#x27;丁&#x27;</p>
+<p>,</p>
+<p>&#x27;戊&#x27;</p>
+<p>,</p>
+<p>&#x27;己&#x27;</p>
+<p>,</p>
+<p>&#x27;庚&#x27;</p>
+<p>,</p>
+<p>&#x27;辛&#x27;</p>
+<p>,</p>
+<p>&#x27;壬&#x27;</p>
+<p>,</p>
+<p>&#x27;癸&#x27;</p>
+<p>]</p>
+<p>ELEM</p>
+<p>=</p>
+<p>[</p>
+<p>&#x27;wood&#x27;</p>
+<p>,</p>
+<p>&#x27;wood&#x27;</p>
+<p>,</p>
+<p>&#x27;fire&#x27;</p>
+<p>,</p>
+<p>&#x27;fire&#x27;</p>
+<p>,</p>
+<p>&#x27;earth&#x27;</p>
+<p>,</p>
+<p>&#x27;earth&#x27;</p>
+<p>,</p>
+<p>&#x27;metal&#x27;</p>
+<p>,</p>
+<p>&#x27;metal&#x27;</p>
+<p>,</p>
+<p>&#x27;water&#x27;</p>
+<p>,</p>
+<p>&#x27;water&#x27;</p>
+<p>]</p>
+<p>POL</p>
+<p>=</p>
+<p>[</p>
+<p>0</p>
+<p>,</p>
+<p>1</p>
+<p>,</p>
+<p>0</p>
+<p>,</p>
+<p>1</p>
+<p>,</p>
+<p>0</p>
+<p>,</p>
+<p>1</p>
+<p>,</p>
+<p>0</p>
+<p>,</p>
+<p>1</p>
+<p>,</p>
+<p>0</p>
+<p>,</p>
+<p>1</p>
+<p>]</p>
+<p># 0 = yang, 1 = yin</p>
+<p>GEN</p>
+<p>=</p>
+<p>{</p>
+<p>&#x27;wood&#x27;</p>
+<p>:</p>
+<p>&#x27;fire&#x27;</p>
+<p>,</p>
+<p>&#x27;fire&#x27;</p>
+<p>:</p>
+<p>&#x27;earth&#x27;</p>
+<p>,</p>
+<p>&#x27;earth&#x27;</p>
+<p>:</p>
+<p>&#x27;metal&#x27;</p>
+<p>,</p>
+<p>&#x27;metal&#x27;</p>
+<p>:</p>
+<p>&#x27;water&#x27;</p>
+<p>,</p>
+<p>&#x27;water&#x27;</p>
+<p>:</p>
+<p>&#x27;wood&#x27;</p>
+<p>}</p>
+<p>CTL</p>
+<p>=</p>
+<p>{</p>
+<p>&#x27;wood&#x27;</p>
+<p>:</p>
+<p>&#x27;earth&#x27;</p>
+<p>,</p>
+<p>&#x27;earth&#x27;</p>
+<p>:</p>
+<p>&#x27;water&#x27;</p>
+<p>,</p>
+<p>&#x27;water&#x27;</p>
+<p>:</p>
+<p>&#x27;fire&#x27;</p>
+<p>,</p>
+<p>&#x27;fire&#x27;</p>
+<p>:</p>
+<p>&#x27;metal&#x27;</p>
+<p>,</p>
+<p>&#x27;metal&#x27;</p>
+<p>:</p>
+<p>&#x27;wood&#x27;</p>
+<p>}</p>
+<p>def</p>
+<p>ten_god</p>
+<p>(</p>
+<p>day_stem</p>
+<p>,</p>
+<p>other_stem</p>
+<p>)</p>
+<p>:</p>
+<p>de</p>
+<p>,</p>
+<p>oe</p>
+<p>=</p>
+<p>ELEM</p>
+<p>[</p>
+<p>day_stem</p>
+<p>]</p>
+<p>,</p>
+<p>ELEM</p>
+<p>[</p>
+<p>other_stem</p>
+<p>]</p>
+<p>same</p>
+<p>=</p>
+<p>POL</p>
+<p>[</p>
+<p>day_stem</p>
+<p>]</p>
+<p>==</p>
+<p>POL</p>
+<p>[</p>
+<p>other_stem</p>
+<p>]</p>
+<p>if</p>
+<p>de</p>
+<p>==</p>
+<p>oe</p>
+<p>:</p>
+<p>return</p>
+<p>&#x27;比肩&#x27;</p>
+<p>if</p>
+<p>same</p>
+<p>else</p>
+<p>&#x27;劫財&#x27;</p>
+<p>if</p>
+<p>GEN</p>
+<p>[</p>
+<p>de</p>
+<p>]</p>
+<p>==</p>
+<p>oe</p>
+<p>:</p>
+<p>return</p>
+<p>&#x27;食神&#x27;</p>
+<p>if</p>
+<p>same</p>
+<p>else</p>
+<p>&#x27;傷官&#x27;</p>
+<p>if</p>
+<p>CTL</p>
+<p>[</p>
+<p>de</p>
+<p>]</p>
+<p>==</p>
+<p>oe</p>
+<p>:</p>
+<p>return</p>
+<p>&#x27;偏財&#x27;</p>
+<p>if</p>
+<p>same</p>
+<p>else</p>
+<p>&#x27;正財&#x27;</p>
+<p>if</p>
+<p>CTL</p>
+<p>[</p>
+<p>oe</p>
+<p>]</p>
+<p>==</p>
+<p>de</p>
+<p>:</p>
+<p>return</p>
+<p>&#x27;偏官&#x27;</p>
+<p>if</p>
+<p>same</p>
+<p>else</p>
+<p>&#x27;正官&#x27;</p>
+<p>if</p>
+<p>GEN</p>
+<p>[</p>
+<p>oe</p>
+<p>]</p>
+<p>==</p>
+<p>de</p>
+<p>:</p>
+<p>return</p>
+<p>&#x27;偏印&#x27;</p>
+<p>if</p>
+<p>same</p>
+<p>else</p>
+<p>&#x27;正印&#x27;</p>
+<p>Branches work the same way through their main hidden stem (本気), which our API exposes as</p>
+<p>jijanggan</p>
+<p>:</p>
+<p>子:癸  丑:己  寅:甲  卯:乙  辰:戊  巳:丙</p>
+<p>午:丁  未:己  申:庚  酉:辛  戌:戊  亥:壬</p>
+<p>The 2027 丁未 lookup</p>
+<p>2027 is the year 丁未: stem 丁 (yin fire), branch 未 (yin earth, main qi 己). Running the function above against 丁 and 己 for each of the ten possible day stems gives the complete 2027 table:</p>
+<p>Day stem</p>
+<p>丁 (year stem)</p>
+<p>未 main qi 己 (year branch)</p>
+<p>甲 (yang wood)</p>
+<p>傷官</p>
+<p>正財</p>
+<p>乙 (yin wood)</p>
+<p>食神</p>
+<p>偏財</p>
+<p>丙 (yang fire)</p>
+<p>劫財</p>
+<p>傷官</p>
+<p>丁 (yin fire)</p>
+<p>比肩</p>
+<p>食神</p>
+<p>戊 (yang earth)</p>
+<p>正印</p>
+<p>劫財</p>
+<p>己 (yin earth)</p>
+<p>偏印</p>
+<p>比肩</p>
+<p>庚 (yang metal)</p>
+<p>正官</p>
+<p>正印</p>
+<p>辛 (yin metal)</p>
+<p>偏官</p>
+<p>偏印</p>
+<p>壬 (yang water)</p>
+<p>正財</p>
+<p>正官</p>
+<p>癸 (yin water)</p>
+<p>偏財</p>
+<p>偏官</p>
+<p>Conventionally the stem is read as what surfaces, the branch as the environment underneath. A 庚 day master sees 正官 over 正印 in 2027; a 壬 day master sees 正財 over 正官. Both are just labels for relations — the reading depends on the whole chart, not on the label alone.</p>
+<p>You can regenerate this table in one line and check it against the code above; it is deterministic and needs no calendar table.</p>
+<p>Pitfall 1: a branch is not one element</p>
+<p>未 is not &quot;earth&quot; and nothing else. Its hidden stems are 己, 丁 and 乙, with 己 as the main qi. The table above uses only the main qi, but our API returns all hidden stems per branch so you can see the other two. If your code reduces every branch to a single element, 未, 丑, 辰 and 戌 all collapse into &quot;earth&quot; and you lose the reason a branch can carry two different Ten Gods at once.</p>
+<p>Pitfall 2: the month pillar changes mid-month</p>
+<p>The year pillar changes at 입춘 (around 4 February), not on 1 January — for 2027 the boundary is 2027-02-04 10:46:02 UTC+9. The month pillar changes at each of the 12 solar terms. So the month stem and branch — and therefore their Ten Gods — switch in the middle of a calendar month.</p>
+<p>For 2027 the twelve month pillars run from 壬寅 (from 4 February) to 癸丑 (from 6 January 2028). The month stems follow mechanically from the year stem (丁 year → 寅 month is 壬寅, then 癸卯, 甲辰 … in order). We published the twelve 2027 boundary timestamps to the second on our verification page, computed from the sun&#x27;s apparent longitude:</p>
+<p>立春 2027-02-04 10:46:02 (寅月, 壬寅)</p>
+<p>驚蟄 2027-03-06 04:39:20 (卯月, 癸卯)</p>
+<p>清明 2027-04-05 09:17:22 (辰月, 甲辰)</p>
+<p>立夏 2027-05-06 02:25:08 (巳月, 乙巳)</p>
+<p>芒種 2027-06-06 06:25:48 (午月, 丙午)</p>
+<p>小暑 2027-07-07 16:37:05 (未月, 丁未)</p>
+<p>立秋 2027-08-08 02:26:45 (申月, 戊申)</p>
+<p>白露 2027-09-08 05:28:20 (酉月, 己酉)</p>
+<p>寒露 2027-10-08 21:16:55 (戌月, 庚戌)</p>
+<p>立冬 2027-11-08 00:38:21 (亥月, 辛亥)</p>
+<p>大雪 2027-12-07 17:37:25 (子月, 壬子)</p>
+<p>小寒 2028-01-06 04:54:21 (丑月, 癸丑)</p>
+<p>If a birth date with no birth time falls on a transition day, the month pillar is genuinely ambiguous. Our engine flags that case instead of silently picking one side; the same rule applies when you chart someone born on one of these days.</p>
+<p>Where this shows up in the API response</p>
+<p>day_master</p>
+<p>— the day stem, with element and polarity</p>
+<p>pillars.year | month | day | hour</p>
+<p>— each with stem, branch, Ten God (</p>
+<p>sipsin</p>
+<p>), twelve stage and hidden stems</p>
+<p>sipsin</p>
+<p>/</p>
+<p>sipsin_dist</p>
+<p>— Ten God per position, and a count across the ten labels</p>
+<p>ohang.count</p>
+<p>/</p>
+<p>ohang.score</p>
+<p>— visible element counts (8, or 6 without hour) and hidden-stem weighted scores</p>
+<p>We also publish 16 reproducible test outputs from the production engine (all fictional inputs) so you  can compare your own implementation at the boundaries:</p>
+<p>bujasaju.net/en/verify</p>
+<p>.</p>
+<p>For the 2027 year view — twelve monthly scores from the month pillars against the natal chart, fixed rules with no LLM in the loop — see</p>
+<p>bujasaju.net/en/2027</p>
+<p>. The API and its MCP server (free taste key, no card) are described at</p>
+<p>bujasaju.net/en/api-personality.html</p>
+<p>.</p>
+<p>Pattern reference from Four Pillars theory, not investment, medical or legal advice.</p></div>
+<a class="btn" href="https://dev.to/bujasaju/ten-gods-sipsin-in-a-saju-api-a-30-line-derivation-and-the-2027-ding-wei-lookup-table-15hf" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Built an AI hourly/weekly usage desktop widget for Claude, Codex and Antigravity — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/Hilo-Inc/ai-cli-usage
+Comments URL:
+https://news.ycombinator.com/item?id=51127221
+Points: 1
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/built-an-ai-hourly-weekly-usage-desktop-widget-for-claude-codex-and-antigravity-69e918b8.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Built an AI hourly/weekly usage desktop widget for Claude, Codex and Antigravity</h1>
+<div class="meta">Hacker News: Newest · 2026-12-31 01:20 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/201266e1a6b0251c8e4e1d20f7852d50a65a62cc901fed73db29a7c1b08d550a/Hilo-Inc/ai-cli-usage" alt="Built an AI hourly/weekly usage desktop widget for Claude, Codex and Antigravity" loading="lazy">
+<div class="content"><p>Shown on Windows 11. Open the full video</p>
+<p>Download: Windows 11 (.exe) · macOS 13+ (.zip)</p>
+<p>A lightweight native floating desktop widget that auto-detects your installed AI CLIs and displays live 5-hour session and weekly remaining usage with reset countdowns.</p>
+<p>Both apps show the same cards, themes and settings, and use the same settings.json format.</p>
+<p>- Claude Code (claude) — reads OAuth session from ~/.claude/.credentials.json (on macOS, from the login Keychain item Claude Code-credentials) and queries Anthropic&#x27;s OAuth usage endpoint (five_hour + seven_day + plan tier badge).</p>
+<p>- Codex CLI (codex) — reads OAuth session from ~/.codex/auth.json and queries ChatGPT&#x27;s WHAM usage endpoint (primary_window 5h + secondary_window 7d), with automatic fallback to local ~/.codex/sessions/**/*.jsonl rate-limit snapshots.</p>
+<p>- Antigravity (agy) — runs agy usage --json silently in the background to display both Gemini and Claude &amp; GPT 5-hour and weekly quota pools.</p>
+<p>- Native translucent backdrop with rounded corners: Windows 11 Acrylic (hidden from Alt+Tab and Taskbar) or macOS vibrancy (no Dock icon, hidden from Cmd+Tab)</p>
+<p>- In-widget Settings &amp; Themes panel (⚙) with live preview and 8 built-in themes: Glass, Frost, Tokyo Night, Cyberpunk, Forest, Ocean, Sunset, and Nord</p>
+<p>- Drag the header bar (Windows) or any empty part of the widget (macOS) to reposition (position persists across restarts)</p>
+<p>- Pin modes: Float (normal), On Top (always above windows), or Desktop (pinned behind open windows)</p>
+<p>- One-click Left / Used toggle for % remaining vs % used</p>
+<p>- Compact strip collapse mode for minimal screen footprint</p>
+<p>- Taskbar panel (Windows 11): session and weekly usage for each CLI in the free space of the taskbar (20% / 10%, session bar above weekly bar), as % left or % used like the rest of the widget</p>
+<p>- › lasts comfortably until the reset, ›› will be close, ››› runs out before the reset, with the time until empty; no arrow while idle</p>
+<p>- Each percentage and bar turns to the warning color at 35% left and the danger color at 15%</p>
+<p>- Hover for details, left-click to show or hide the full widget, right-click for the menu</p>
+<p>- Hides for fullscreen apps, and while Start is open because Windows then raises the taskbar above other windows</p>
+<p>- Menu bar panel (macOS): the same gauges, arrows and colors in the menu bar, chosen with the Menu Bar layout</p>
+<p>- Hover for details, click to show or hide the full widget, right-click (or Control-click) for the menu</p>
+<p>- Text follows the menu bar&#x27;s light or dark appearance; when the menu bar is short of room the names become colored dots, then only the CLI closest to running out is shown, then the plain icon</p>
+<p>- Rename or hide CLIs: give each CLI your own name, or hide it, in Settings; applies to the cards, compact strip, taskbar or menu bar panel, and tray or menu bar tooltip</p>
+<p>- System tray icon (Windows) / menu bar icon (macOS) &amp; right-click context menu (Settings &amp; Themes, Theme switcher, Refresh, Pin Mode, Auto-Refresh Interval, Start with Windows / Start at Login, Reset Position, Exit)</p>
+<p>- Hover any progress bar for exact percentages and local reset timestamps</p>
+<p>- Download the latest CliUsageWidget.exe (or zip archive) from the Releases page.</p>
+<p>- Move it to a permanent folder of your choice (for example, C:\Users\&lt;you&gt;\AppData\Local\Programs\CliUsageWidget\).</p>
+<p>- Double-click CliUsageWidget.exe to launch.</p>
+<p>- If you downloaded a framework-dependent build and Windows prompts for a runtime, install the .NET 9 Desktop Runtime (x64).</p>
+<p>- If Windows SmartScreen appears for an unsigned binary, click More info → Run anyway.</p>
+<p>- (Optional) Click the ⚙ icon (or right-click the widget / system tray icon) and enable Start with Windows.</p>
+<p>- Windows 11 (Windows 10 also works, without native Acrylic/rounded DWM chrome)</p>
+<p>- .NET 9 SDK</p>
+<p>git clone https://github.com/Hilo-Inc/ai-cli-usage.git</p>
+<p>cd ai-cli-usage</p>
+<p>dotnet build -c Release</p>
+<p>.\bin\Release\net9.0-windows\CliUsageWidget.exedotnet test tests/CliUsageWidget.Tests</p>
+<p>To produce a portable self-contained CliUsageWidget.exe that does not require the .NET runtime to be installed on the target machine:</p>
+<p>dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true</p>
+<p>The standalone executable will be output to bin\Release\net9.0-windows\win-x64\publish\CliUsageWidget.exe.</p>
+<p>- Download CliUsageWidget-1.2.0-macos-universal.zip (Apple silicon and Intel).</p>
+<p>- Unzip it and move CliUsageWidget.app to /Applications.</p>
+<p>- Open it. The app is not notarized, so macOS blocks the first launch: go to System Settings → Privacy &amp; Security and click Open Anyway.</p>
+<p>- (Optional) Click the menu bar icon and enable Start at Login.</p>
+<p>- macOS 13 Ventura or later</p>
+<p>- Xcode 15+ or the Xcode Command Line Tools (xcode-select --install) for the Swift toolchain</p>
+<p>git clone https://github.com/Hilo-Inc/ai-cli-usage.git</p>
+<p>cd ai-cli-usage/macos</p>
+<p>./build-app.sh</p>
+<p>open dist/CliUsageWidget.app</p>
+<p>build-app.sh compiles a release build, generates the app icon, and assembles an ad-hoc signed dist/CliUsageWidget.app for your Mac&#x27;s architecture. Run UNIVERSAL=1 ./build-app.sh for a universal (Apple silicon + Intel) app; that requires full Xcode. Move the app to /Applications before enabling Start at Login, so the login item points at a permanent location.</p>
+<p>The widget appears in the top-right corner and adds a three-bar icon to the menu bar. Click the menu bar icon, or right-click the widget, for the full menu. The ✕ button hides the widget; choose Show / Bring to Front from the menu bar icon to bring it back.</p>
+<p>Choose Menu Bar under Layout in the settings panel (or Menu Bar Panel in the menu) to replace the icon with live usage gauges. In that layout the floating widget starts hidden: click the gauges to show or hide it, and right-click them for the menu. Opening the app again also brings the widget back.</p>
+<p>- Claude Code credentials live in the login Keychain on macOS. The widget reads them through /usr/bin/security, the same tool Claude Code uses, so it does not show its own Keychain prompt. If the token has expired, run claude once to refresh it.</p>
+<p>- CLI detection searches your PATH plus the usual install locations (~/.local/bin, /opt/homebrew/bin, /usr/local/bin, ~/.npm-global/bin, ~/.bun/bin, ~/.volta/bin, nvm&#x27;s Node versions), because apps launched from Finder do not inherit your shell&#x27;s PATH.</p>
+<p>- Pin to Desktop places the widget just above the desktop icons and behind all app windows, on every Space.</p>
+<p>- The app is not notarized. If you download a build rather than compiling it yourself, macOS Gatekeeper will block the first launch; allow it under System Settings → Privacy &amp; Security → Open Anyway.</p>
+<p>cd macos</p>
+<p>swift test                                  # unit tests for parsing, formatting, settings and themes</p>
+<p>swift run CliUsageWidget                    # run without bundling (Start at Login is unavailable)</p>
+<p>swift run CliUsageWidget --snapshot out.png # render the widget to a PNG with sample data</p>
+<p>--snapshot also accepts --view cards|compact|settings|menubar, --theme &lt;id&gt;, --used, and --live (query the installed CLIs instead of using sample data). For --view menubar, --density 0|1|2 picks the names, dots or most-urgent-only form and --light-bar draws it on a light menu bar. --rename &lt;cli&gt;=&lt;name&gt; and --hide &lt;cli&gt; preview custom names and hidden CLIs.</p>
+<p>The package has two targets: CliUsageCore (models, themes, settings, CLI detection, usage providers and the burn-rate and gauge calculations, with no UI dependencies) and CliUsageWidget (the AppKit panel, SwiftUI views and menu bar item).</p>
+<p>Settings (theme, layout, window position, pin mode, display mode, refresh interval, and CLI names and visibility) are saved automatically to:</p>
+<p>Windows:  %LOCALAPPDATA%\CliUsageWidget\settings.json</p>
+<p>macOS:    ~/Library/Application Support/CliUsageWidget/settings.json</p></div>
+<a class="btn" href="https://github.com/Hilo-Inc/ai-cli-usage" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

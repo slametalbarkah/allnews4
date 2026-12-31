@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Proposal to make BTC quantum resistant without freezing coins — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://mirror.b10c.me/lists/bitcoindev/c8b83577-c6e4-449b-aa9c-049d2f795592n%40googlegroups.com/T/
+Comments URL:
+https://news.ycombinator.com">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/proposal-to-make-btc-quantum-resistant-without-freezing-coins-ec648d40.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Proposal to make BTC quantum resistant without freezing coins</h1>
+<div class="meta">Hacker News: Newest · 2026-12-31 01:25 UTC</div>
+
+<div class="content"><p>* [bitcoindev] [BIP Proposal] Waystone: P2MR with secp521r1 and SHRINCs signatures</p>
+<p>@ 2026-12-30 20:43 Greg Sanders</p>
+<p>2026-12-30 22:36 ` [bitcoindev] &quot; &#x27;conduition&#x27; via Bitcoin Development Mailing List</p>
+<p>0 siblings, 1 reply; 2+ messages in thread</p>
+<p>From: Greg Sanders @ 2026-12-30 20:43 UTC (permalink / raw)</p>
+<p>To: Bitcoin Development Mailing List</p>
+<p>[-- Attachment #1.1: Type: text/plain, Size: 1336 bytes --]</p>
+<p>Hi all,</p>
+<p>We&#x27;d like to present the draft BIPs for our Waystone proposal to add</p>
+<p>stronger cryptographic schemes to Bitcoin. This comes after several rounds</p>
+<p>of changes in response to public comments on delvingbitcoin.org. Thanks to</p>
+<p>everyone who participated in the discussion so far.</p>
+<p>Links:</p>
+<p>1. Waystone proposes a variant of the Pay-to-Merkle-Root (P2MR) output type</p>
+<p>specified in BIP 360. https://github.com/BitcoinWaystone/bips/pull/2</p>
+<p>2. Wayscript extends Tapscript with support for secp521r1 Schnorr</p>
+<p>signatures, SHRINCS signatures (BIP 363), and hybrid signatures.</p>
+<p>https://github.com/BitcoinWaystone/bips/pull/1</p>
+<p>3. Schnorr Signatures for secp521r1 adapts BIP 340 to secp521r1 (P-521).</p>
+<p>https://github.com/BitcoinWaystone/bips/pull/3</p>
+<p>We&#x27;d appreciate further review and feedback on both the individual BIPs and</p>
+<p>the proposal as a whole.</p>
+<p>Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo,</p>
+<p>Murch, Pieter Wuille, and Tim Ruffing</p>
+<p>--</p>
+<p>You received this message because you are subscribed to the Google Groups &quot;Bitcoin Development Mailing List&quot; group.</p>
+<p>To unsubscribe from this group and stop receiving emails from it, send an email to bitcoindev+unsubscribe@googlegroups.com.</p>
+<p>To view this discussion visit https://groups.google.com/d/msgid/bitcoindev/14a94ba0-fbb2-491e-9253-9fbcc6411d13n%40googlegroups.com.</p>
+<p>[-- Attachment #1.2: Type: text/html, Size: 6252 bytes --]</p>
+<p>^ permalink raw reply	[flat|nested] 2+ messages in thread</p>
+<p>* [bitcoindev] Re: [BIP Proposal] Waystone: P2MR with secp521r1 and SHRINCs signatures</p>
+<p>2026-12-30 20:43 [bitcoindev] [BIP Proposal] Waystone: P2MR with secp521r1 and SHRINCs signatures Greg Sanders</p>
+<p>@ 2026-12-30 22:36 ` &#x27;conduition&#x27; via Bitcoin Development Mailing List</p>
+<p>0 siblings, 0 replies; 2+ messages in thread</p>
+<p>From: &#x27;conduition&#x27; via Bitcoin Development Mailing List @ 2026-12-30 22:36 UTC (permalink / raw)</p>
+<p>To: Bitcoin Development Mailing List</p>
+<p>[-- Attachment #1.1: Type: text/plain, Size: 3083 bytes --]</p>
+<p>Hi Greg, waystone team,</p>
+<p>I&#x27;m mildly disappointed to see that standalone secp256k1 is being proposed.</p>
+<p>We should not be redeploying secp256k1 as a response to conjectured</p>
+<p>vulnerability of secp256k1. Still, if the masses must have their favorite</p>
+<p>curve, then let them eat cake I suppose.</p>
+<p>More pressingly, I am left feeling raw after skimming the Wayscript BIP. I</p>
+<p>believe there was a golden opportunity for collaboration here that was</p>
+<p>missed.</p>
+<p>While I think we all appreciate the acknowledgement, I suspect Wayscript</p>
+<p>would have served better as a PR to improve the quickly-maturing CHECKSIGMUX</p>
+<p>&lt;https://github.com/pqc-workgroup/CHECKSIGMUX&gt; BIP (of which I am a</p>
+<p>co-author), rather than as a new standalone BIP. The Wayscript authors</p>
+<p>clearly knew about CHECKSIGMUX, but rather than collaborating or suggesting</p>
+<p>improvements, BIP-Wayscript appears to be a rewrite using the core ideas of</p>
+<p>CHECKSIGMUX, better in some ways (e.g. committing to MAST auth paths in the</p>
+<p>signature message), worse in others (e.g. see review comments</p>
+<p>&lt;https://github.com/BitcoinWaystone/bips/pull/1#discussion_r5103350933&gt;).</p>
+<p>Collaboration is better than competition, but I heard about this proposal</p>
+<p>only just a few hours before it was published, so there was no time to</p>
+<p>reconcile or merge the best features of the two proposals. If BIPs are only</p>
+<p>ever developed in silos, then the community certainly loses out on</p>
+<p>something. I hope we can find a more cooperative workflow, going forward.</p>
+<p>Though I am having a hard time mustering the motivation at present.</p>
+<p>regards,</p>
+<p>conduition</p>
+<p>On Wednesday, December 30, 2026 at 2:44:26 PM UTC-6 Greg Sanders wrote:</p>
+<p>&gt; Hi all,</p>
+<p>&gt;</p>
+<p>&gt; We&#x27;d like to present the draft BIPs for our Waystone proposal to add</p>
+<p>&gt; stronger cryptographic schemes to Bitcoin. This comes after several rounds</p>
+<p>&gt; of changes in response to public comments on delvingbitcoin.org. Thanks</p>
+<p>&gt; to everyone who participated in the discussion so far.</p>
+<p>&gt;</p>
+<p>&gt; Links:</p>
+<p>&gt; 1. Waystone proposes a variant of the Pay-to-Merkle-Root (P2MR) output</p>
+<p>&gt; type specified in BIP 360. https://github.com/BitcoinWaystone/bips/pull/2</p>
+<p>&gt;</p>
+<p>&gt; 2. Wayscript extends Tapscript with support for secp521r1 Schnorr</p>
+<p>&gt; signatures, SHRINCS signatures (BIP 363), and hybrid signatures.</p>
+<p>&gt; https://github.com/BitcoinWaystone/bips/pull/1</p>
+<p>&gt;</p>
+<p>&gt; 3. Schnorr Signatures for secp521r1 adapts BIP 340 to secp521r1 (P-521).</p>
+<p>&gt; https://github.com/BitcoinWaystone/bips/pull/3</p>
+<p>&gt;</p>
+<p>&gt; We&#x27;d appreciate further review and feedback on both the individual BIPs</p>
+<p>&gt; and the proposal as a whole.</p>
+<p>&gt;</p>
+<p>&gt; Antoine Poinsot, Cory Fields, Greg Sanders, Jonas Nick, Matt Corallo,</p>
+<p>&gt; Murch, Pieter Wuille, and Tim Ruffing</p>
+<p>&gt;</p>
+<p>&gt;</p>
+<p>--</p>
+<p>You received this message because you are subscribed to the Google Groups &quot;Bitcoin Development Mailing List&quot; group.</p>
+<p>To unsubscribe from this group and stop receiving emails from it, send an email to bitcoindev+unsubscribe@googlegroups.com.</p>
+<p>To view this discussion visit https://groups.google.com/d/msgid/bitcoindev/c8b83577-c6e4-449b-aa9c-049d2f795592n%40googlegroups.com.</p>
+<p>[-- Attachment #1.2: Type: text/html, Size: 8640 bytes --]</p>
+<p>^ permalink raw reply	[flat|nested] 2+ messages in thread</p>
+<p>end of thread, other threads:[~2026-12-30 23:56 UTC | newest]</p>
+<p>Thread overview: 2+ messages (download: mbox.gz follow: Atom feed</p>
+<p>-- links below jump to the message on this page --</p>
+<p>2026-12-30 20:43 [bitcoindev] [BIP Proposal] Waystone: P2MR with secp521r1 and SHRINCs signatures Greg Sanders</p>
+<p>2026-12-30 22:36 ` [bitcoindev] &quot; &#x27;conduition&#x27; via Bitcoin Development Mailing List</p>
+<p>This is a public inbox, see mirroring instructions</p>
+<p>for how to clone and mirror all data and code used for this inbox</p></div>
+<a class="btn" href="https://mirror.b10c.me/lists/bitcoindev/c8b83577-c6e4-449b-aa9c-049d2f795592n%40googlegroups.com/T" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

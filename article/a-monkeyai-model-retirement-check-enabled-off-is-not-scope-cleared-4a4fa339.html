@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>A MonkeyAI Model Retirement Check: Enabled Off Is Not Scope Cleared — AllNews Portal</title>
+<meta name="description" content="Before a team treats a MonkeyAI model record as retired, checking only the
+enabled
+switch can leave a separate question unanswered: are the editor-side aut">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/a-monkeyai-model-retirement-check-enabled-off-is-not-scope-cleared-4a4fa339.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>A MonkeyAI Model Retirement Check: Enabled Off Is Not Scope Cleared</h1>
+<div class="meta">DEV Community · 2026-12-31 01:31 UTC</div>
+
+<div class="content"><p>Before a team treats a MonkeyAI model record as retired, checking only the</p>
+<p>enabled</p>
+<p>switch can leave a separate question unanswered: are the editor-side authorization lists empty? In the</p>
+<p>model editor mapping code</p>
+<p>,</p>
+<p>enabled</p>
+<p>is read separately from</p>
+<p>authorization.group_ids</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>. That separation means a switched-off record and a scope-cleared record are different editor states even though both use the same screen. The example below turns that into a hand-checkable label; it does not prove what the server will allow.</p>
+<p>What the cited editor code supports</p>
+<p>The cited code maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>. It reads the model&#x27;s</p>
+<p>enabled</p>
+<p>flag separately and describes these fields as editor state, not the server&#x27;s access-control decision. The safe reading is therefore narrow: compare what the editor shows, and do not conclude that access has ended.</p>
+<p>For this walkthrough, a hypothetical review convention assigns four literal labels. It is a proposal, not a MonkeyAI feature:</p>
+<p>switch on; lists empty</p>
+<p>switch on; scope IDs remain</p>
+<p>switch off; lists empty</p>
+<p>switch off; scope IDs remain</p>
+<p>&quot;Scope IDs remain&quot; means at least one mapped list is non-empty. &quot;Lists empty&quot; means both mapped lists are</p>
+<p>[]</p>
+<p>. The label follows from two inputs only: the</p>
+<p>enabled</p>
+<p>value and whether either mapped list contains an ID.</p>
+<p>Worked hand-check: one base record and one changed input</p>
+<p>All snapshots, IDs, and labels below are invented. Expected labels are calculated from the mapping and convention above; they are not observations from a running instance.</p>
+<p>Snapshot</p>
+<p>Input:</p>
+<p>enabled</p>
+<p>;</p>
+<p>group_ids</p>
+<p>;</p>
+<p>user_ids</p>
+<p>Mapped editor values:</p>
+<p>enabled</p>
+<p>;</p>
+<p>groupIds</p>
+<p>;</p>
+<p>memberIds</p>
+<p>Calculated label</p>
+<p>A, base record</p>
+<p>false</p>
+<p>;</p>
+<p>[&quot;g-finance&quot;]</p>
+<p>;</p>
+<p>[&quot;u-204&quot;]</p>
+<p>false</p>
+<p>;</p>
+<p>[&quot;g-finance&quot;]</p>
+<p>;</p>
+<p>[&quot;u-204&quot;]</p>
+<p>switch off; scope IDs remain</p>
+<p>B, counterexample: change only</p>
+<p>enabled</p>
+<p>true</p>
+<p>;</p>
+<p>[&quot;g-finance&quot;]</p>
+<p>;</p>
+<p>[&quot;u-204&quot;]</p>
+<p>true</p>
+<p>;</p>
+<p>[&quot;g-finance&quot;]</p>
+<p>;</p>
+<p>[&quot;u-204&quot;]</p>
+<p>switch on; scope IDs remain</p>
+<p>C, clear only</p>
+<p>group_ids</p>
+<p>false</p>
+<p>;</p>
+<p>[]</p>
+<p>;</p>
+<p>[&quot;u-204&quot;]</p>
+<p>false</p>
+<p>;</p>
+<p>[]</p>
+<p>;</p>
+<p>[&quot;u-204&quot;]</p>
+<p>switch off; scope IDs remain</p>
+<p>D, clear both lists</p>
+<p>false</p>
+<p>;</p>
+<p>[]</p>
+<p>;</p>
+<p>[]</p>
+<p>false</p>
+<p>;</p>
+<p>[]</p>
+<p>;</p>
+<p>[]</p>
+<p>switch off; lists empty</p>
+<p>The hand-check runs in four steps:</p>
+<p>Record the raw</p>
+<p>enabled</p>
+<p>value.</p>
+<p>Map each authorization list to its editor array, keeping IDs and order.</p>
+<p>Check whether either mapped array is non-empty.</p>
+<p>Apply the literal label, and list server access separately as an open question.</p>
+<p>For base record A, the editor shows</p>
+<p>enabled=false</p>
+<p>and both mapped arrays populated. Because the switch is off but a list is non-empty, A is</p>
+<p>switch off; scope IDs remain</p>
+<p>, not</p>
+<p>switch off; lists empty</p>
+<p>.</p>
+<p>Counterexample B changes one input,</p>
+<p>enabled</p>
+<p>, from</p>
+<p>false</p>
+<p>to</p>
+<p>true</p>
+<p>; the two authorization lists stay fixed. The mapped arrays are unchanged, but the label becomes</p>
+<p>switch on; scope IDs remain</p>
+<p>. The label follows the separate</p>
+<p>enabled</p>
+<p>read, not the list contents.</p>
+<p>Snapshot C removes only the group ID. One populated list remains, so C is still</p>
+<p>switch off; scope IDs remain</p>
+<p>. D empties both lists while leaving the switch off; under the convention, that is the only passing case for</p>
+<p>switch off; lists empty</p>
+<p>.</p>
+<p>What this check does not prove</p>
+<p>The cited source is explicit that editor fields are not the server&#x27;s access-control decision. This evidence leaves two questions open: whether the server rejects model calls while</p>
+<p>enabled</p>
+<p>is false, and whether stored group and member IDs take effect again if the switch is turned back on. Settling either requires server-side authorization code or a controlled request against a disposable deployment, with the client outcome and server log recorded. A handoff should not say &quot;access removed&quot; based only on this table.</p>
+<p>There is also a tradeoff. Preserving scope IDs during a temporary switch-off keeps the prior scope visible for a later resume, but it leaves a switched-off record with stored IDs. Clearing both lists before a switch-off makes the editor label unambiguous for retirement, at the cost of having to select scope again when resuming. Label the intent honestly and keep the server-access check separate.</p>
+<p>AI-assistance disclosure: This draft was prepared with AI assistance. No human review or runtime test is claimed; a human should verify the cited code, the calculations, and current DEV policy before publishing. The team preparing material on this project commissioned this article.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/annabianchi948/a-monkeyai-model-retirement-check-enabled-off-is-not-scope-cleared-mg0" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

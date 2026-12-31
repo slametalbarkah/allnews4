@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Model Access Sign-Off: Member, Grant, and Client Check — AllNews Portal</title>
+<meta name="description" content="It is tempting to close a model-access onboarding ticket with two screenshots: the member exists, and the model editor lists them. The self-host setup path">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/model-access-sign-off-member-grant-and-client-check-8b7db792.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Model Access Sign-Off: Member, Grant, and Client Check</h1>
+<div class="meta">DEV Community · 2026-12-31 01:31 UTC</div>
+
+<div class="content"><p>It is tempting to close a model-access onboarding ticket with two screenshots: the member exists, and the model editor lists them. The self-host setup path also describes a third step — the member selects the model in the client — and the editor&#x27;s list fields are not the server&#x27;s access decision. The practical takeaway is to treat member creation, grant evidence, and a client-side selection check as three separate evidence items; if one is missing, leave the ticket incomplete and name which item is missing.</p>
+<p>Separate facts, separate evidence</p>
+<p>The MonkeyAI self-host guide places member creation in System → Members / Groups and grants a team model in Resources → Models. It then says the member signs in to the client and selects a model in a conversation; when a model is missing, the guide advises checking whether it is enabled and accessible to the member or group (</p>
+<p>README, self-host section</p>
+<p>).</p>
+<p>The model editor source adds a boundary. It maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>, uses</p>
+<p>[]</p>
+<p>for a missing list, and reads</p>
+<p>enabled</p>
+<p>separately. Those fields describe editor state, not the server&#x27;s access-control decision (</p>
+<p>models-page.tsx, lines 319–325</p>
+<p>).</p>
+<p>So an admin screenshot can document configuration evidence; it cannot by itself document either the client step or the server decision. That gap is what the sign-off check below addresses.</p>
+<p>Assumptions for the example: the deployment follows the cited guide; the target model already exists; the grant is recorded directly for members, so group membership is not an input; and the operator has evidence from the three steps named in the guide. Group-targeted grants are outside this example because the supplied source does not establish how group membership is evaluated. Nothing here concerns billing amounts or proves server-side enforcement.</p>
+<p>Hypothetical sign-off rule and hand-check</p>
+<p>The decision rule below is invented for this walkthrough. It is a ticket-evidence rule, not a description of how the server authorizes requests.</p>
+<p>A model-access ticket may be marked</p>
+<p>Verified</p>
+<p>only when its log records all three items: (1) a System → Members / Groups entry for the member; (2) a Resources → Models editor record showing that member in</p>
+<p>memberIds</p>
+<p>for the target model; and (3) an observation that the member signed in to the client and selected that model in a conversation. If any item is missing, do not mark Verified; record the specific gap.</p>
+<p>The records and member labels below are hypothetical, and the expected statuses are calculated from that rule. No tool was run and no live deployment was observed.</p>
+<p>Hypothetical member</p>
+<p>System → Members / Groups entry</p>
+<p>Editor</p>
+<p>memberIds</p>
+<p>includes member</p>
+<p>Client selection observed</p>
+<p>Status calculated by the rule</p>
+<p>Next evidence or action</p>
+<p>Member 1</p>
+<p>Yes</p>
+<p>Yes</p>
+<p>Yes</p>
+<p>Verified</p>
+<p>Keep the three evidence items with the ticket</p>
+<p>Member 2</p>
+<p>Yes</p>
+<p>Yes</p>
+<p>Not recorded</p>
+<p>Not verified — client evidence missing</p>
+<p>Record a client selection check before closing</p>
+<p>Member 3</p>
+<p>Yes</p>
+<p>No</p>
+<p>Not recorded</p>
+<p>Not verified — grant evidence missing</p>
+<p>Inspect the model&#x27;s grant and</p>
+<p>enabled</p>
+<p>state in Resources → Models, then plan the client check</p>
+<p>The reasoning is mechanical: Member 1 satisfies all three required items. Member 2 fails the third requirement even though the two admin inputs are present; the editor fields are not the server decision, so they cannot substitute for the client observation. Member 3 fails the second requirement; the output says the ticket lacks grant evidence, not that the server will deny access.</p>
+<p>Counterexample and the limit of the evidence</p>
+<p>Change one input for Member 1: keep System → Members / Groups = Yes and editor</p>
+<p>memberIds</p>
+<p>= Yes, but change Client selection observed from Yes to Not recorded. The same rule now produces</p>
+<p>Not verified — client evidence missing</p>
+<p>. This calculated change is the counterexample: identical admin screenshots, different required evidence, different sign-off result.</p>
+<p>If a member later reports that the model is missing in the client, the sources cited here do not determine whether the cause is</p>
+<p>enabled</p>
+<p>, the grant, group membership, or server-side enforcement. The guide directs the operator to check enabled and accessibility; the editor source says editor state is not the access-control decision. Settling that case requires a deployment-specific observation of the server&#x27;s access decision. The provided sources do not identify a particular log, API, or endpoint for that observation.</p>
+<p>Do not use this rule as proof that access is denied, and do not use it to reconcile billing. Its scope is narrow: deciding whether a model-access onboarding ticket has enough recorded evidence to be called complete.</p>
+<p>AI assistance disclosure: This draft was prepared with AI assistance. A human should verify the cited facts, the hypothetical examples, and the current DEV policy before publication. The team preparing material on this project commissioned this article.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/nadiahassan694/model-access-sign-off-member-grant-and-client-check-f16" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

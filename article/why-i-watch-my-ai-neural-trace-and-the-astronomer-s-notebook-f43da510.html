@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Why I Watch My AI: Neural Trace and the Astronomer&#x27;s Notebook — AllNews Portal</title>
+<meta name="description" content="Originally published at
+https://agreatopportunity.github.io/nemotron-observatory.html
+NEMOTRON is the AI I run on my own hardware. No company is on the oth">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/why-i-watch-my-ai-neural-trace-and-the-astronomer-s-notebook-f43da510.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Why I Watch My AI: Neural Trace and the Astronomer&#x27;s Notebook</h1>
+<div class="meta">DEV Community · 2026-12-31 01:31 UTC</div>
+
+<div class="content"><p>Originally published at</p>
+<p>https://agreatopportunity.github.io/nemotron-observatory.html</p>
+<p>NEMOTRON is the AI I run on my own hardware. No company is on the other end checking whether it got worse last night, so that job is mine. I built two pages for it. Neural Trace shows what the system looks up before it answers. The Astronomer&#x27;s Notebook shows what it is turning into over hundreds of answers.</p>
+<p>One question, two very different lookups</p>
+<p>Before my model sees a question, the system searches my own files and memory for anything related. These are two real traces from December 30, 2026. The question sits in the middle. Each dot is something the search brought back, and the closer the dot, the better the match.</p>
+<p>Scores are copied from the traces, and I shortened the descriptions. The cutoff slider is for this article, so you can see what a stricter search would have kept. The chart and the slider are on the original article.</p>
+<p>Neural Trace: what it looked up</p>
+<p>When an AI gives a bad answer, there are two suspects. Either the model reasoned badly, or it was handed the wrong pages. From the chat window they look the same. They have completely different fixes: swapping the model does nothing if the search is feeding it junk.</p>
+<p>So Neural Trace leaves the model out of it. I type a question and it shows the three steps that happen first:</p>
+<p>The question becomes numbers.</p>
+<p>A small second model turns the sentence into a list of a few hundred numbers that stand for its meaning.</p>
+<p>The numbers get searched.</p>
+<p>The system compares that list against five collections: memory, personal, blockchain, codebase and research. Each match gets a score.</p>
+<p>The context is put together.</p>
+<p>Recent conversation and whatever was found become the text the model reads along with the question.</p>
+<p>[Screenshot 1 is on the original article: The Neural Trace page. A sidebar lists the embedding, search and context steps. On the right, a green planet for the question connects to blue, orange and purple planets for the collections it matched.]</p>
+<p>Neural Trace after the TRU question. Each planet is a collection, and it grows with the number of matches. Dim planets came back empty.</p>
+<p>What it caught</p>
+<p>The TRU question went the way it should. The best match scored 0.68 and came from a memory about the project. Five pieces of the blockchain docs followed, between 0.60 and 0.65.</p>
+<p>Then I asked, &quot;What model is this?&quot; Nothing that came back answers it. The search returned five pieces of blockchain documentation, all at 0.39, plus a leftover entry that just says &quot;test.&quot; A search like this returns the nearest thing it has, even when nothing is near.</p>
+<p>In a chat I would only have seen the final answer. Here I can see the unrelated material the search dragged in, and the two groups of scores show where a cutoff belongs. Drag the slider above to 0.50: every match for the second question disappears, and the first question loses only &quot;test.&quot;</p>
+<p>A good lookup</p>
+<p>[Screenshot 2 is on the original article: Trace for What is the TRU blockchain. One memory match at 0.68, one personal match at 0.35, five blockchain matches from 0.60 to 0.65. Total 142.8 milliseconds.]</p>
+<p>A bad one</p>
+<p>[Screenshot 3 is on the original article: Trace for What model is this. One personal match reading test at 0.35 and five blockchain matches at 0.39. Total 102.2 milliseconds.]</p>
+<p>Why I keep it</p>
+<p>It tells me what to fix.</p>
+<p>Bad matches mean I work on the files, the cutoff or the search. Good matches with a bad answer mean I look at the model.</p>
+<p>It shows me where the time goes.</p>
+<p>The whole lookup took 143 milliseconds for one question and 102 for the other. If a reply feels slow, this step probably isn&#x27;t why.</p>
+<p>It shows me what private material gets used.</p>
+<p>My personal notes are one of the collections. I want to see when a question reaches into them.</p>
+<p>The page says &quot;Watch your AI think.&quot; Strictly, it shows everything that happens right before the thinking. If that part goes wrong, the answer never had much of a chance.</p>
+<p>The Astronomer&#x27;s Notebook: what it&#x27;s becoming</p>
+<p>Neural Trace looks at one question. Some problems never show up in one question. An answer that&#x27;s a little vague is just an answer. Forty of them in a row is a change, and nobody notices a change that slow by chatting.</p>
+<p>My setup changes constantly. I swap models, rewrite instructions, add documents and update the software underneath. Any of those can make things quietly worse. The Notebook is how I&#x27;d find out.</p>
+<p>It&#x27;s layer 11 of the</p>
+<p>twelve layers around my model</p>
+<p>. Most of the others deal with one answer at a time. This one asks a different question, and it&#x27;s printed at the top of the page: &quot;What is the model becoming?&quot;</p>
+<p>[Screenshot 4 is on the original article: The Astronomer&#x27;s Notebook page with a glowing health score of 92, eight gauges, a 24-hour timeline of colored dots, counts of each pattern and a list of notes.]</p>
+<p>The Notebook, running my actual code on made-up readings so there is something to show. It isn&#x27;t a picture of my live system.</p>
+<p>Where the readings come from</p>
+<p>The Notebook doesn&#x27;t measure anything itself. It collects what other layers already noticed about each answer: how confident Oracle was, whether Marcus Aurelius had to clean it up, whether Sisyphus had to retry it and whether that helped, and whether I kept talking afterward.</p>
+<p>The most unusual reading comes from what I call the Latent Geometric Monitor. A model picks each word from a list of candidates with odds attached. When the odds are spread out, it&#x27;s weighing options. When they pile onto one word, it&#x27;s sure. That spread is called entropy, and the monitor follows it word by word. A sudden drop that lasts can mean the model is stuck in a rut.</p>
+<p>One number for the overview</p>
+<p>Six of those readings are blended into a health score from 0 to 100, with these weights:</p>
+<p>Confidence: 25%</p>
+<p>Clean answers: 20%</p>
+<p>Word-choice pattern: 20%</p>
+<p>I kept talking: 15%</p>
+<p>No leaked thinking: 10%</p>
+<p>Retries that helped: 10%</p>
+<p>Above 80 is excellent, above 65 is nominal, above 45 is degraded, and anything lower is critical. A new answer only moves a running average by 15 percent, so one odd reply can&#x27;t swing it.</p>
+<p>Try to spot the slide</p>
+<p>Each dot is the confidence of one answer. The line is the running average. Step through them and notice how ordinary each new answer looks.</p>
+<p>The readings are invented. The averaging and the alert rule are the ones my Notebook uses. The chart, with its Steady, One bad answer and Slow slide buttons, is on the original article.</p>
+<p>The patterns it writes down</p>
+<p>I named the patterns so I&#x27;d remember them. Each one comes with a plain rule, and several need more than one sign before a note gets written.</p>
+<p>Knowledge boundary: Weak search results, hedging language and low confidence in the same answer. Where I look first: Missing documents. Then Neural Trace, to see what the search found</p>
+<p>Confidence erosion: The last three answers average 35% confidence or less, or confidence is falling very steeply. Where I look first: Stale documents, or a topic it hasn&#x27;t seen before</p>
+<p>Thinking hemorrhage: Private reasoning leaked into at least 15% of recent answers. Where I look first: The instructions that separate thinking from speaking</p>
+<p>Correction cascade: Three or more retries, and half or more didn&#x27;t help. Where I look first: What Marcus keeps flagging</p>
+<p>Entropy collapse: Word choice gets very narrow, plus at least one other warning sign. Where I look first: Repetitive prompts and the temperature setting</p>
+<p>Emergent coherence: Confidence, clean answers and health all high for a stretch. Where I look first: Nothing to fix. The note gives me a good date to compare against</p>
+<p>Good stretches get written down too. When something breaks, knowing the last time everything worked is half the repair.</p>
+<p>Two more rules, attention saturation and activation drift, need readings from inside the model&#x27;s layers. The software I run the model with now doesn&#x27;t provide those, so the rules are waiting. Two other names, deep reasoning and tool synergy, are reserved with no rule behind them yet.</p>
+<p>Different clocks</p>
+<p>A third page, the Neural Monitor, covers the moment in between. Together they answer three different questions.</p>
+<p>Neural Trace: Before an answer. What it answers: Did it find the right material?</p>
+<p>Neural Monitor: During an answer. What it answers: How fast is it going, and how sure is it of each word?</p>
+<p>Astronomer&#x27;s Notebook: After many answers. What it answers: Is it getting better or worse?</p>
+<p>What these pages can&#x27;t tell me</p>
+<p>A high score doesn&#x27;t mean a right answer.</p>
+<p>Confidence measures how sure the system sounds and how good its sources look. A model can be sure and wrong. If a fact matters, I check the fact.</p>
+<p>The health score needs data behind it.</p>
+<p>A missing reading counts as middling, so the score starts out around 75 with nothing connected. I read the number of answers under it before I read the score.</p>
+<p>The word-choice reading is a hint.</p>
+<p>It compares the shape of the odds from one word to the next and doesn&#x27;t look at which words they were. A run of confident, perfectly good words can look like a stall.</p>
+<p>If you build a trace page, lock it</p>
+<p>A trace prints pieces of your notes and recent conversations on screen. That&#x27;s the point of it, and it&#x27;s also why it belongs behind a sign-in. The Notebook is safer by design: its records hold scores and counts, never the questions or answers.</p>
+<p>Start with a smaller one</p>
+<p>You don&#x27;t need planets or a glowing orb. If you run your own AI, two habits get you most of the way:</p>
+<p>For every question, save what the search returned and the scores. Read ten of them. You&#x27;ll find your own &quot;test&quot; entry.</p>
+<p>For every answer, save the date, the model, a confidence number and whether it needed fixing. Compare this week with last week.</p>
+<p>When something looks off, you&#x27;ll have a record instead of a feeling. My</p>
+<p>guide to building a self-hosted AI</p>
+<p>has a small starter version you can add this to.</p>
+<p>I&#x27;m Burton Cummings, a self-taught developer. I build custom software and AI systems as BC Tech. You can find me on</p>
+<p>GitHub</p>
+<p>and on</p>
+<p>my website</p>
+<p>. For the assistant these pages watch, read</p>
+<p>How I Built NEMOTRON, a Self-Hosted AI</p>
+<p>and</p>
+<p>The Lyceum: 12 Layers Around My AI Model</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/burton_cummings/why-i-watch-my-ai-neural-trace-and-the-astronomers-notebook-22do" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

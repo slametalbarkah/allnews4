@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Wasmdevkit: A portable WebAssembly development kit for Windows — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://nullprogram.com/blog/2026/12/31/
+Comments URL:
+https://news.ycombinator.com/item?id=51127136
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/wasmdevkit-a-portable-webassembly-development-kit-for-windows-c7e4318c.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Wasmdevkit: A portable WebAssembly development kit for Windows</h1>
+<div class="meta">Hacker News: Newest · 2026-12-31 01:08 UTC</div>
+
+<div class="content"><p>wasmdevkit: a portable WebAssembly development kit for Windows</p>
+<p>In 2020 I made w64devkit, an no-install, no-nonsense C, C++, and</p>
+<p>Fortran development environment for Windows, and my most successful</p>
+<p>project. Obtaining a decent set of development tools for Windows was</p>
+<p>unnecessarily difficult, practically out-of-reach for newcomers. It uses</p>
+<p>Docker as a hermetic build environment by side effect: Build an image,</p>
+<p>extract the build artifact, and discard the image. I recently needed</p>
+<p>WebAssembly tools to make WASI reactors, and just as before the offerings</p>
+<p>were disappointing — though this time on all platforms — being incomplete,</p>
+<p>messy, or non-standalone. So I solved it the same way with a new project:</p>
+<p>wasmdevkit. A small self-extracting archive with state-of-the-art</p>
+<p>C and C++ toolchain (LLVM+Binaryen), WASI runtimes, assembler, binary</p>
+<p>tools, Wasm runtime with WASI host (wasm-run), and the</p>
+<p>debut of a GUI WebAssembly debugger (wasm-debug).</p>
+<p>While w64devkit is a comprehensive development environment, including unix</p>
+<p>utilities, shell, editor, build tools, and source control, wasmdevkit is</p>
+<p>just WebAssembly tools, intended to complement w64devkit though by no</p>
+<p>means requires it. Program names do not collide with w64devkit, most using</p>
+<p>wasm- prefixes such as wasm-cc and wasm-c++ for the compilers. For</p>
+<p>example, with u-config:</p>
+<p>$ wasm-cc -o pkg-config.wasm main_posix.c</p>
+<p>$ wasm-run pkg-config.wasm --help</p>
+<p>u-config 0.35.0 https://github.com/skeeto/u-config</p>
+<p>free and unencumbered software released into the public domain</p>
+<p>usage: pkg-config [OPTIONS...] [PACKAGES...]</p>
+<p>--cflags, --cflags-only-I, --cflags-only-other</p>
+<p>...</p>
+<p>Which links wasi-libc. This particular project has its own WASI runtime as a platform layer, and so a leaner freestanding build:</p>
+<p>$ wasm-cc -nostdlib -o pkg-config.wasm main_wasm.c</p>
+<p>C++ programs link with LLVM’s libc++, which is fairly lean as WebAssembly,</p>
+<p>especially under LTO (-flto), which has both exception and no-exception</p>
+<p>flavors. There are also 64-bit targets with wasm64-cc, etc., though</p>
+<p>without WASI as it lacks a 64-bit definition.</p>
+<p>The runtime, wasm-run, implements the full WebAssembly 3.0 specification</p>
+<p>including exceptions and garbage collection. The C and C++ compilers also</p>
+<p>target Wasm 3.0 exceptions by default, I believe the very first project to</p>
+<p>distribute compilers in this configuration.</p>
+<p>Despite the “web” in WebAssembly, wasmdevkit is generally unsuited to</p>
+<p>building software for the web. In other words it does not replace</p>
+<p>Emscripten. It does not generate JavaScript glue to bind it into a web</p>
+<p>page. You’d use it to craft .wasm modules to run in embedded contexts,</p>
+<p>perhaps as a software extension. This can include web contexts</p>
+<p>if you’re dealing with the bindings yourself.</p>
+<p>When I got into WebAssembly last year I complained about the dire debugging situation:</p>
+<p>Debugging Wasm programs is really dang hard!</p>
+<p>At the time it was not possible to step through WebAssembly line by line</p>
+<p>and inspect variables. My workaround was to build as a native program and</p>
+<p>use a native debugger, or otherwise resort to printf debugging like a</p>
+<p>caveman. So in this year of debuggers, wasmdevkit includes a</p>
+<p>brand new debugger GUI for WebAssembly called wasm-debug.</p>
+<p>It reads DWARF and understands your program’s types and exceptions. It’s</p>
+<p>the pleasant, first-class debugging experience we deserve. (Makes me wish</p>
+<p>w64devkit had a debugger that worked this well…) It’s a standalone .exe</p>
+<p>so you can pluck it out of the kit and use it in any other context, Or</p>
+<p>compile it from source on other platforms. It accepts the same command</p>
+<p>line flags as wasm-run, except you can step through the program.</p>
+<p>Neither wasm-run nor wasm-debug can run reactors, e.g. _initialize</p>
+<p>entry point. Reactors require definitions for their non-WASI imports, and</p>
+<p>so in practice they’re not sufficiently standalone. Instead write a driver</p>
+<p>command, e.g. _start entry point, that stubs these imports and drives</p>
+<p>your tests. Then debug that driver.</p>
+<p>wasmdevkit is the development environment I wished for a year and a half ago. Better late than never! It’s useful enough that it may be worth porting to macOS and Linux as well.</p>
+<p>Have a comment on this article? Start a discussion in my public inbox by sending an email to ~skeeto/public-inbox@lists.sr.ht [mailing list etiquette] , or see existing discussions.</p></div>
+<a class="btn" href="https://nullprogram.com/blog/2026/12/31" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

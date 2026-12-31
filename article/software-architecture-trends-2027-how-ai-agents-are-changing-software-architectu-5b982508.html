@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Software Architecture Trends 2027: How AI Agents Are Changing Software Architecture — AllNews Portal</title>
+<meta name="description" content="Software architecture trends for 2027 at a glance
+On December 24, 2026, InfoQ published its
+Software Architecture and Design Trends Report
+. Its editors pl">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/software-architecture-trends-2027-how-ai-agents-are-changing-software-architectu-5b982508.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Software Architecture Trends 2027: How AI Agents Are Changing Software Architecture</h1>
+<div class="meta">DEV Community · 2026-12-31 01:33 UTC</div>
+
+<div class="content"><p>Software architecture trends for 2027 at a glance</p>
+<p>On December 24, 2026, InfoQ published its</p>
+<p>Software Architecture and Design Trends Report</p>
+<p>. Its editors place each trend in a stage of adoption. The stages run from innovators, the first teams to try something, through early adopters and the early majority to the late majority, when it is common practice. The placements are the editors&#x27; judgment and do not measure market share.</p>
+<p>The table lists the ten trends we expect architects to spend time on in 2027. The order is not a ranking. The list concentrates on what AI agents are changing, so it leaves out established topics such as event-driven design and platform engineering.</p>
+<p>Trend</p>
+<p>InfoQ&#x27;s 2026 stage</p>
+<p>What to decide in 2027</p>
+<p>1. Harness engineering</p>
+<p>Innovators</p>
+<p>Which agent controls to keep, and which to remove as models improve</p>
+<p>2. Architecture as Code</p>
+<p>Innovators</p>
+<p>Which system should get a machine-readable model first</p>
+<p>3. AI software factories</p>
+<p>Innovators</p>
+<p>What an agent may change, and when a person takes over</p>
+<p>4. Spec-driven development</p>
+<p>Early adopters</p>
+<p>Who reviews the specification</p>
+<p>5. Continuous AI evaluation</p>
+<p>Innovators</p>
+<p>Which failures stop a release</p>
+<p>6. Context and knowledge architecture</p>
+<p>Early adopters</p>
+<p>Which sources agents may trust</p>
+<p>7. Agent protocols and gateways</p>
+<p>Early adopters (protocols), innovators (gateways)</p>
+<p>Who approves a tool before agents can use it</p>
+<p>8. Digital sovereignty</p>
+<p>Innovators</p>
+<p>Which dependencies you must be able to replace</p>
+<p>9. Durable execution</p>
+<p>Early adopters</p>
+<p>Which steps are safe to repeat</p>
+<p>10. Checked architecture decisions</p>
+<p>Not listed (our addition)</p>
+<p>Which recorded decisions deserve an automatic check</p>
+<p>How AI agents are changing software architecture</p>
+<p>Architects have long written for people. A diagram or an architecture decision record (ADR) worked because a developer read it, asked questions and applied it with some judgment. Coding agents now write code too. They work from the repository, their instructions and whatever tools they can reach.</p>
+<p>So more of the architect&#x27;s output has to be something software can read, and some of it has to be something software can check. Figure 1 in the</p>
+<p>original article</p>
+<p>shows the three forms. Each one adds to the last, and teams still need the documents. Decision authority, in the third box, means it is clear which decisions are current and who can change them.</p>
+<p>Harness engineering</p>
+<p>A harness is the software around an AI model. It assembles context, runs tools, checks results and tracks cost.</p>
+<p>InfoQ&#x27;s Daniel Bryant divides a harness into two kinds of parts. Some make up for what current models do badly, and should be easy to remove as models improve. Others cover lasting concerns such as security, reliability and governance, and belong in the architecture.</p>
+<p>A retry loop that repairs badly formatted model output is the first kind. A rule that an agent can&#x27;t deploy without approval is the second. Sort your own harness this way before you invest in it further. Our</p>
+<p>guide to harness engineering</p>
+<p>covers the parts in detail.</p>
+<p>Architecture as Code</p>
+<p>Architecture as Code describes a system in files that tools can validate. InfoQ&#x27;s example is the Common Architecture Language Model (CALM), an open-source specification hosted by the Fintech Open Source Foundation (FINOS), part of the Linux Foundation. The</p>
+<p>CALM repository</p>
+<p>now carries FINOS&#x27;s Graduated status.</p>
+<p>Morgan Stanley uses CALM for its API platform. In a</p>
+<p>QCon London talk</p>
+<p>, its engineers said they had deployed more than 110 APIs to production this way, with checks at deployment. That is the company&#x27;s own account.</p>
+<p>A valid model does not prove that the code matches it. An</p>
+<p>InfoQ article on CALM</p>
+<p>notes that detecting an undeclared database connection in source code still depends on separate tooling, such as continuous integration (CI) scripts or AI-assisted comparisons. Start with one system whose boundaries matter, and plan how you will compare the model with the code. Our</p>
+<p>Architecture as Code page</p>
+<p>compares the approaches.</p>
+<p>AI software factories</p>
+<p>A software factory gives an agent a work item and gets back a tested pull request. In InfoQ&#x27;s description, it defines what the agent receives, what it may change, which checks it must pass and when a person takes over.</p>
+<p>The Strands team at Amazon Web Services (AWS) published an open-source example,</p>
+<p>Strands Factory</p>
+<p>. It runs every shell command in a separate sandbox with narrower credentials than the agent. The project calls itself experimental, and a maintainer approves everything before it merges.</p>
+<p>Its</p>
+<p>security documentation</p>
+<p>is useful reading for any architect. It says the factory does not prevent prompt injection, where hidden text steers an agent, and only limits what an injected instruction can reach. It also says a scheduled check can restart an agent conversation, for up to 14 days, using the identity and role saved when a person set up the check. The factory does not look up that person&#x27;s access again. Ask the same question of your own factory: what happens to running work when someone&#x27;s access changes?</p>
+<p>Figure 2 in the</p>
+<p>original article</p>
+<p>shows where these pieces sit. The governance layer is separate from the factory, so the agent does not approve its own work.</p>
+<p>Spec-driven development</p>
+<p>In spec-driven development, the team writes down what the software should do, and agents build from that document. InfoQ&#x27;s editors argue that when code is cheap to produce, defining the right behavior becomes the hard part.</p>
+<p>GitHub&#x27;s Spec Kit</p>
+<p>carries a specification through planning and implementation. Each project also gets a &quot;constitution&quot;, a file of principles for its agents to follow.</p>
+<p>A specification usually covers one feature. It may not repeat the decisions that apply to every feature, such as which service owns customer data. Review specifications as carefully as code, and keep the lasting decisions in a place every specification can refer to. We compare specifications with lasting architecture decisions in</p>
+<p>Spec-Driven Development Still Needs Architectural Governance</p>
+<p>.</p>
+<p>Continuous AI evaluation</p>
+<p>InfoQ&#x27;s report points out that an AI feature can change behavior when its model, prompt or data changes, even if the code stays the same. Continuous evaluation reruns test cases and uses production feedback to catch this.</p>
+<p>InfoQ&#x27;s Eran Stiller adds that teams have to decide which results stop a release. In a</p>
+<p>talk on Spotify&#x27;s advertising agents</p>
+<p>, Pratik Rasam said his team keeps these evaluations out of the merge step, citing the cost of the model calls. They run on demand and overnight. He describes a model acting as judge as a way to detect problems, not to prevent them, and says anything that can be coded deterministically should be.</p>
+<p>He also recommends adding an exact check when the judge finds a problem. Our advice is to use exact, repeatable checks to block a change, and model-scored evaluations to find what to check next.</p>
+<p>Context and knowledge architecture</p>
+<p>InfoQ separates retrieval, which finds information for an agent, from context architecture, which settles what the agent should know at each point and which sources deserve trust. That includes where information came from, how fresh it is, who may see it and how long it is kept.</p>
+<p>InfoQ also warns that a larger context window does not settle a conflict between two documents. If a 2023 standard and its 2026 replacement are both in the wiki, an agent may find either one. Give each source an owner and a status, and mark what has been replaced.</p>
+<p>Agent protocols and gateways</p>
+<p>The Model Context Protocol (MCP) connects agents to tools. Agent2Agent (A2A) lets agents work with each other. As the number of connections grows, companies put a gateway in front of them to control access.</p>
+<p>Uber says its gateway</p>
+<p>hosts more than 800 MCP servers and 5,000 tools. New tools are found automatically but start switched off, and the team that owns the service must review and enable them. Uber sums up the principle as &quot;discovery doesn&#x27;t imply exposure.&quot;</p>
+<p>A gateway decides whether an agent may call a tool. It does not decide whether the resulting code fits your architecture. An agent with permission to query the orders database can still add that query to the wrong service.</p>
+<p>Digital sovereignty</p>
+<p>Digital sovereignty is the ability to keep control of your systems when a supplier, a law or a political situation changes. InfoQ sees it shaping architecture most in Europe. It goes beyond where data is stored, to who operates the service, who holds the encryption keys and which managed services and AI models you depend on.</p>
+<p>Replacing every outside supplier is expensive, so list the dependencies you could not replace within a set time and decide which of those risks to accept. Include the coding agents. If your engineering rules live only in one vendor&#x27;s settings, they are one of those dependencies.</p>
+<p>Durable execution</p>
+<p>Durable execution saves each step of a long process, so that it can stop and resume. Agents need this when they wait hours for an approval or when a tool fails halfway through a task.</p>
+<p>Resuming safely still takes design work. If a step sent a payment just before the crash, running it again could send a second one. InfoQ stresses that you still need a way to prevent or reverse the duplicate.</p>
+<p>Decide, too, how tied you want to be to one engine.</p>
+<p>Brex&#x27;s workflow logic</p>
+<p>does not depend on the engine that runs it. The same logic runs on Temporal, a durable workflow engine, in production and in a light local process for evaluations.</p>
+<p>Architecture decisions that are checked, not only recorded</p>
+<p>InfoQ moved ADRs into its late majority stage this year, so it now considers writing decisions down a widely adopted practice. Our view is that the next step is to check changes against the decisions that matter most.</p>
+<p>Suppose an ADR says that only the billing service may write to the invoices table. An agent working on a support tool adds a direct write, because that is the shortest route to a working feature. The tests pass. The ADR is correct and up to date, and it had no effect on the change.</p>
+<p>To prevent this, a team needs to know which decisions are current, which code each one covers, and what happens when a change breaks one. We call this</p>
+<p>engineering decision governance</p>
+<p>. Figure 3 in the</p>
+<p>original article</p>
+<p>compares it with two earlier stages: documented architecture, and executable architecture, where models and constraints can be checked by software.</p>
+<p>Many decisions can&#x27;t be reduced to a check. &quot;Prefer simple designs&quot; needs a reviewer. &quot;The support tool must not import the billing database client&quot; does not.</p>
+<p>Architecture practices that still matter</p>
+<p>Agents don&#x27;t remove the need for clear module boundaries, sound data ownership, observability or security. They make weak boundaries more expensive, because a change that crosses one can now be written in minutes.</p>
+<p>InfoQ keeps modular monoliths in its early majority stage and moves OpenTelemetry, the open standard for collecting traces and metrics, to the late majority. It also lists security threats from AI and quantum computing among its innovator topics. If your systems hold data that must stay secret for years, find out now where you use encryption that a quantum computer could break.</p>
+<p>What software architects should prioritize in 2027</p>
+<p>List your current decisions.</p>
+<p>Mark each ADR as current, replaced or unknown, and give each current one an owner.</p>
+<p>Choose five decisions to check automatically.</p>
+<p>Pick the ones reviewers have to point out most often, or that would cost most to repair if broken.</p>
+<p>Write down what agents may do.</p>
+<p>Cover the tools they can call, the code they can change and the actions that need a person.</p>
+<p>Keep blocking checks independent.</p>
+<p>An agent should not be able to edit the rule that judges its own change.</p>
+<p>Model one important system.</p>
+<p>Try Architecture as Code there before you ask every team to adopt it.</p>
+<p>Test recovery.</p>
+<p>Stop an agent workflow halfway and look for lost or repeated work.</p>
+<p>For your own learning, we would start with writing precise specifications, designing evaluations, managing identity and permissions for agents, and turning a decision into a test.</p>
+<p>Where Mneme fits</p>
+<p>We make Mneme, an open-source tool for the tenth trend, so we have an interest in it. Other products work on this problem too. Mneme checks code changes against architecture decisions your team has written as rules. In the billing example, a rule can keep the support tool away from the billing database by forbidding the text</p>
+<p>billing_db</p>
+<p>in files under</p>
+<p>services/support/</p>
+<p>.</p>
+<p>Run Mneme in CI and make it a required check, and a pull request that adds that text to those files can&#x27;t merge unless someone bypasses the check or changes the rule. Require review for changes to the rules and the CI workflow. When Mneme blocks a change, it provides you with the decision behind the block. The rule matches that exact name as a whole word, so a longer name such as</p>
+<p>billing_db_client</p>
+<p>, or a different name for the same database, would pass. Decisions without a rule still depend on reviewers.</p>
+<p>Set up Mneme in CI</p>
+<p>explains the steps.</p>
+<p>Originally published at</p>
+<p>mnemehq.com</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/mnemehq/software-architecture-trends-2027-how-ai-agents-are-changing-software-architecture-hdc" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>

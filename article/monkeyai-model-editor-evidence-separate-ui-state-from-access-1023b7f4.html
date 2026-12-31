@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>MonkeyAI Model Editor Evidence: Separate UI State from Access — AllNews Portal</title>
+<meta name="description" content="A model editor can show an enabled value and a listed member, but those UI fields do not establish the server&#x27;s access decision. That gap matters during an">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/monkeyai-model-editor-evidence-separate-ui-state-from-access-1023b7f4.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>MonkeyAI Model Editor Evidence: Separate UI State from Access</h1>
+<div class="meta">DEV Community · 2026-12-31 01:32 UTC</div>
+
+<div class="content"><p>A model editor can show an enabled value and a listed member, but those UI fields do not establish the server&#x27;s access decision. That gap matters during an access review: the editor snapshot belongs in the ticket as presentation evidence, but it should not become the access verdict. The takeaway is to reconstruct the editor state precisely, then keep access labeled according to what was actually observed—</p>
+<p>unproven</p>
+<p>until a direct server decision or an observed client result is recorded.</p>
+<p>What the editor can tell you—and what it cannot</p>
+<p>At the pinned revision, the model editor maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>. It substitutes</p>
+<p>[]</p>
+<p>when either list is missing, and it reads the model&#x27;s</p>
+<p>enabled</p>
+<p>flag separately. The same source states that these fields describe the editor state, not the server&#x27;s access-control decision. See</p>
+<p>models-page.tsx</p>
+<p>.</p>
+<p>That gives you a narrow, checkable operation: reconstruct what the form shows. It does not tell you what the backend will allow.</p>
+<p>Hypothetical input and hand check</p>
+<p>Consider this invented editor record for a model called</p>
+<p>pilot-summarizer</p>
+<p>:</p>
+<p># Hypothetical example, not a real record</p>
+<p>enabled</p>
+<p>:</p>
+<p>true</p>
+<p>authorization</p>
+<p>:</p>
+<p>user_ids</p>
+<p>:</p>
+<p>[</p>
+<p>&quot;u-31&quot;</p>
+<p>]</p>
+<p># group_ids is omitted</p>
+<p>Apply the documented mapping by hand in four steps:</p>
+<p>Read</p>
+<p>enabled</p>
+<p>separately: the editor value is</p>
+<p>true</p>
+<p>.</p>
+<p>Map</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>:</p>
+<p>[&quot;u-31&quot;]</p>
+<p>.</p>
+<p>Since</p>
+<p>authorization.group_ids</p>
+<p>is missing, map it to</p>
+<p>groupIds</p>
+<p>:</p>
+<p>[]</p>
+<p>.</p>
+<p>Keep the two lists separate; do not collapse them into one &quot;authorized&quot; list.</p>
+<p>Expected editor state:</p>
+<p>enabled: true</p>
+<p>,</p>
+<p>memberIds: [&quot;u-31&quot;]</p>
+<p>,</p>
+<p>groupIds: []</p>
+<p>. The editor therefore shows one member entry, no group entries, and an enabled value. It does not show whether</p>
+<p>u-31</p>
+<p>can use the model.</p>
+<p>Verification criteria: the hand check is consistent only if the three expected fields are reported exactly as above and the missing</p>
+<p>group_ids</p>
+<p>is recorded as</p>
+<p>[]</p>
+<p>, not guessed from another field. This verifies reconstruction, not access.</p>
+<p>A decision rule and a one-input counterexample</p>
+<p>For this exercise, use an explicit evidence rule—hypothetical, not a MonkeyAI feature:</p>
+<p>Record</p>
+<p>server-allowed</p>
+<p>only when a direct server access decision says allowed.</p>
+<p>Record</p>
+<p>server-denied</p>
+<p>only when a direct server access decision says denied.</p>
+<p>Record</p>
+<p>client-observed-available</p>
+<p>or</p>
+<p>client-observed-unavailable</p>
+<p>only when an observed client attempt to select or use the model has that result. These labels describe the client observation;</p>
+<p>client-observed-unavailable</p>
+<p>does not by itself explain why.</p>
+<p>Otherwise record</p>
+<p>unproven</p>
+<p>.</p>
+<p>Editor fields never change these labels by themselves.</p>
+<p>A direct server decision is different from a client observation; do not translate one into the other. The table compares a base case and a one-input counterexample.</p>
+<p>Case</p>
+<p>Input values or change</p>
+<p>Editor output</p>
+<p>Access label under the rule</p>
+<p>Reason</p>
+<p>Base</p>
+<p>enabled: true</p>
+<p>;</p>
+<p>user_ids: [&quot;u-31&quot;]</p>
+<p>;</p>
+<p>group_ids</p>
+<p>omitted; no server decision or client attempt recorded</p>
+<p>enabled: true</p>
+<p>;</p>
+<p>memberIds: [&quot;u-31&quot;]</p>
+<p>;</p>
+<p>groupIds: []</p>
+<p>unproven</p>
+<p>No direct server decision or client observation is recorded</p>
+<p>Counterexample</p>
+<p>Same editor record plus a hypothetical direct server decision: denied for</p>
+<p>u-31</p>
+<p>on</p>
+<p>pilot-summarizer</p>
+<p>Unchanged:</p>
+<p>enabled: true</p>
+<p>;</p>
+<p>memberIds: [&quot;u-31&quot;]</p>
+<p>;</p>
+<p>groupIds: []</p>
+<p>server-denied</p>
+<p>The direct decision satisfies the rule; it can differ from what the editor displays</p>
+<p>The counterexample is invented to show the rule in action; it is not a reported MonkeyAI incident. The useful point is structural: adding a server observation changes the evidence label even when the editor snapshot stays the same.</p>
+<p>In the base case, what additional observation would settle the unknown? A direct server authorization decision for</p>
+<p>u-31</p>
+<p>on</p>
+<p>pilot-summarizer</p>
+<p>settles</p>
+<p>server-allowed</p>
+<p>or</p>
+<p>server-denied</p>
+<p>. An observed client attempt to select the model and its outcome settles</p>
+<p>client-observed-available</p>
+<p>or</p>
+<p>client-observed-unavailable</p>
+<p>. A client observation does not establish</p>
+<p>server-allowed</p>
+<p>or</p>
+<p>server-denied</p>
+<p>; if a server verdict is required, only the direct server decision settles it.</p>
+<p>The setup guide describes a member signing in and selecting a model in a conversation; when a model is missing, it advises checking whether it is enabled and accessible to the member or group. See the</p>
+<p>self-host setup guide</p>
+<p>. An editor screenshot cannot replace either observation.</p>
+<p>Failure modes and limits</p>
+<p>Treating the editor as the verdict.</p>
+<p>A listed member or an enabled value is not a server decision. Keep</p>
+<p>server-allowed</p>
+<p>and</p>
+<p>server-denied</p>
+<p>unset until you have direct evidence.</p>
+<p>Collapsing the lists.</p>
+<p>memberIds</p>
+<p>and</p>
+<p>groupIds</p>
+<p>come from separate authorization fields. A single combined list hides which field produced the entry and can mislead the follow-up check.</p>
+<p>Confusing a missing list with a blocked member.</p>
+<p>The editor defaults a missing list to</p>
+<p>[]</p>
+<p>, so an empty rendered list should be reported as an observed editor output, not as proof of denial or availability.</p>
+<p>Stopping at a disagreement.</p>
+<p>If the editor shows a member as listed and a direct server decision says denied, record both observations separately and escalate to the server-side authorization record. Do not overwrite the editor evidence.</p>
+<p>This method is for building a defensible evidence note from an editor snapshot. It does not explain why the server decided as it did, prove group membership, determine billing or charges, or establish backend enforcement. Those questions need their own primary observations. If no editor record or direct or client observation is available, the honest label is</p>
+<p>unproven</p>
+<p>.</p>
+<p>AI assistance and disclosure: This article was created with AI assistance. The example records and evidence rule are hypothetical illustrations, not observed test results. A human must verify the cited source lines, the worked example, and DEV&#x27;s current policy before publishing. The team preparing material on this project commissioned this article.</p></div>
+<a class="btn" href="https://dev.to/erikconti101/monkeyai-model-editor-evidence-separate-ui-state-from-access-40lc" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 01:37 UTC · 22,267 articles in database</footer>
+</body>
+</html>
