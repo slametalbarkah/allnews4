@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>A Gateway Restart Drops Chat for 90 Seconds: Deployment Discipline for Small-Team Agent Services — AllNews Portal</title>
+<meta name="description" content="One machine and one OpenClaw gateway power a knowledge-retrieval Q&amp;A service. How long does a restart actually knock chat offline?
+We stopped guessing and ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/a-gateway-restart-drops-chat-for-90-seconds-deployment-discipline-for-small-team-e063b02e.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>A Gateway Restart Drops Chat for 90 Seconds: Deployment Discipline for Small-Team Agent Services</h1>
+<div class="meta">DEV Community · 2026-12-31 09:01 UTC</div>
+
+<div class="content"><p>One machine and one OpenClaw gateway power a knowledge-retrieval Q&amp;A service. How long does a restart actually knock chat offline?</p>
+<p>We stopped guessing and hung a 1-second external probe on the real path. Four very different tiers came back: a backend restart takes</p>
+<p>~4 s</p>
+<p>, a web rebuild takes</p>
+<p>~10 s</p>
+<p>, a chat WebSocket reconnect takes</p>
+<p>~35 s</p>
+<p>, and a full gateway restart blocks chat messages for a full</p>
+<p>90 s (a minute and a half)</p>
+<p>— alongside</p>
+<p>~55 s</p>
+<p>for loopback forward recovery. Early team folklore claimed &quot;restarts take ~15s&quot; only because people watched endpoint liveness and missed long-lived connections and chat recovery.</p>
+<p>In</p>
+<p>Deploys: It&#x27;s Not Actually About Fridays</p>
+<p>, Charity Majors argues against deploy freezes and favors shipping single changes as soon as they merge. That assumes deployments are invisible to users. A single-instance, long-lived gateway does not meet that condition: one restart stops the entire service for 90 seconds. For a small team without Kubernetes or blue-green clusters, what actually holds up is four disciplines — batch disruptive edits overnight, lock automatic rollbacks with dual md5 manifests, run smoke checks that prove config took effect, and put counting gates on log-based alerts — plus host-percentage quotas for the co-located database.</p>
+<p>1. Overview</p>
+<p>When a few engineers run one self-hosted box, two fears compete on every change: kicking live conversations offline during the day, or waking up at 3 AM to a half-rolled-back deploy and a storm of harmless alerts. This post walks through a real change from prep to next-morning inspection. For multi-user isolation and permission boundaries, see</p>
+<p>Turning Self-Hosted OpenClaw into a Multi-User Service</p>
+<p>; this article sticks strictly to deploy cadence, automated rollback, alert thresholds, and co-located database quotas.</p>
+<p>Section 2 splits daytime from overnight windows using four measured outage tiers (when to ship). Section 3 turns a missing-space rollback bug into a 5-stage dual-md5 pipeline and 3-tier rehearsal (how to back out cleanly). Section 4 unpacks silent config-reload false greens and version-pinning tradeoffs (did the change actually load). Section 5 sets counting gates for log-based alerts (what should wake you at night). Section 6 covers percentage-based PostgreSQL quotas and two container traps, and Section 7 wraps up 5 cross-section traps plus a 7-item pre-deploy checklist.</p>
+<p>Before diving in, here is how six reference playbooks line up against a single-host agent service.</p>
+<p>Core Question</p>
+<p>Common Reference Advice</p>
+<p>Single-Host Agent Reality</p>
+<p>What This Post Adds</p>
+<p>When to ship and switch</p>
+<p>Deploy anytime (Charity Majors) or symlink atomic swap (</p>
+<p>qq_43635619</p>
+<p>)</p>
+<p>Stateful gateway restart drops chat for ~90 s; cannot swap atomically</p>
+<p>Four measured tiers, daytime split, overnight batching</p>
+<p>How to guarantee rollback</p>
+<p>Image/tag rollback plus rehearsal (Mu Xiaofeng)</p>
+<p>Hand-typed lists drop files; live state drifts from repo</p>
+<p>Pre-check live md5, generated backup list, 3-tier rehearsal</p>
+<p>Config and version strategy</p>
+<p>Reject bad config and keep old version; upgrade regularly (MassiveGRID)</p>
+<p>Green health check hides unloaded config; DB cannot downgrade</p>
+<p>Active-config smoke gates and pinned retest checklist</p>
+<p>How to quiet alert noise</p>
+<p>for</p>
+<p>windows and grouping (amoy-tudou); delete non-actionable alerts (Rob Ewaschuk)</p>
+<p>Benign logs fire 4/night; deleting risks missing real deadlocks</p>
+<p>Counting gates, hourly dedup, global cap</p>
+<p>Co-located DB quotas</p>
+<p>Fixed GB tuning recipes</p>
+<p>Retrieval spikes crowd the gateway; fixed values break on resize</p>
+<p>Percentage formulas and two container traps</p>
+<p>2. Why You Cannot Deploy Anytime Like Big Tech: Four Measured Outage Tiers &amp; the Overnight Window</p>
+<p>You restart the gateway during the day. Logs finish scrolling, the web page opens right away, and seconds later someone asks why messages stopped sending.</p>
+<p>That happens because &quot;the process is up&quot; and &quot;chat works again&quot; sit more than a minute apart. Too many teams treat an open local port or an HTTP 200 health check as recovery, which is how optimistic guesses like &quot;15 seconds&quot; take root. Once we pointed an external 1-second probe at the real path, the four tiers separated sharply.</p>
+<p>Change Type</p>
+<p>External Measured Outage</p>
+<p>Recommended Window</p>
+<p>Backend service restart</p>
+<p>~4 s</p>
+<p>Low-traffic or daytime with monitoring</p>
+<p>Web frontend rebuild</p>
+<p>~10 s</p>
+<p>Low-traffic window with prior notice</p>
+<p>Chat WebSocket reconnect</p>
+<p>~35 s</p>
+<p>Move to overnight window when possible</p>
+<p>Full gateway restart</p>
+<p>~90 s (1.5 min)</p>
+<p>Strictly overnight batch window</p>
+<p>Those three companion timers tell the rest of the story. PostgreSQL is ready in 2–3 s, the retrieval container passes its standalone health check in ~31 s, and loopback forward recovery takes ~55 s. Those timers sit underneath the chat disruption rather than summing cleanly onto one timeline — alongside chat WebSocket recovery, the user-facing outage hits a full minute and a half. The early &quot;~15s&quot; estimate only watched local port listeners or process liveness. An open socket does not mean session auth, retrieval, and loopback forwarding are ready again, so real chat requests still fail.</p>
+<p>That is where big-team advice breaks on premise. Charity Majors criticizes Friday deploy freezes because mature pipelines make deploys automated and invisible to users. I agree with her diagnosis of bloated team process, yet applying &quot;ship single changes anytime&quot; to a stateful single gateway just gambles live chats. Likewise, the K8s-free symlink atomic swap described by</p>
+<p>qq_43635619</p>
+<p>(stage new release, flip symlink, run health check) works cleanly for stateless HTTP apps, but a single gateway holding live WebSockets and session state cannot hand off in the same second. A restart is a hard drop.</p>
+<p>So we split changes into two tracks. Daytime still gets three safe categories: (1) check scripts, probes, and doc templates that never touch the main process, (2) 4–10 s backend fixes or static web tweaks, and (3) read-only observability and alert-rule previews. Small fixes do not sit around all day, and live conversations stay steady. Anything touching the gateway, chat connections, core config, or database schema waits for the</p>
+<p>03:00</p>
+<p>scheduled batch window, followed by an automated</p>
+<p>04:30</p>
+<p>inspection folded into the morning team group digest.</p>
+<p>Does batching widen the blast radius? Yes — that is exactly why Charity Majors warns against bundling changes that obscure root cause. We only batch overnight because the fail-closed rollback pipeline below runs unattended and reverts the entire batch on any single error.</p>
+<p>3. One Missing Space Breaks Rollback: Dual-md5 Manifests &amp; 3-Tier Rehearsal</p>
+<p>One deploy rehearsal looked completely calm until someone compared file timestamps one by one.</p>
+<p>A hand-typed rollback list dropped a single space, gluing two separate filenames into one nonexistent path (the equivalent of turning</p>
+<p>a.conf b.py</p>
+<p>into</p>
+<p>a.confb.py</p>
+<p>). When rollback ran, it failed to find the phantom path, silently skipped it, restored the remaining files, and left the two files we actually changed on the new version. The box landed in the hardest-to-debug half-new, half-old dirty state. Fortunately it happened in rehearsal, never in production.</p>
+<p>That incident ended hand-typed lists for good. Mu Xiaofeng&#x27;s</p>
+<p>Building Rollback-Safe Applications and Launch Checklist Practices</p>
+<p>(Zhihu) lays out strong discipline: keep database migrations forward-compatible (roll back code, not data), deploy downstream-to-upstream while rolling back upstream-to-downstream, revert by image or tag, and rehearse rollback in staging. All solid advice for multi-cluster teams, except it assumes production matches the version you think it runs. On a single box, last night&#x27;s hotfix or a quick daytime tweak frequently leaves live state drifted from the repo. Overwriting blindly erases someone else&#x27;s fix even if your script can roll back afterward.</p>
+<p>Think of it like a surgeon verifying the scan before cutting, and printing the instrument count straight off the checklist instead of letting anyone copy it from memory. Our single-host deploy script runs five serial stages, locking both the front door and the exit with two md5 manifests:</p>
+<p>Pre-check live state.</p>
+<p>Alongside new-file hashes, the release package ships an expected-live md5 manifest. Before writing a single byte, compare every target file. Any mismatch aborts immediately and forces someone to investigate drift first.</p>
+<p>Generate backup list from md5.</p>
+<p>Backup and restore paths are parsed directly from the verified md5 manifest. Separate hand-maintained path lists are banned, killing the missing-space failure mode at the root.</p>
+<p>Swap the full batch.</p>
+<p>Write new files only after the complete snapshot lands on disk.</p>
+<p>Smoke check N/N.</p>
+<p>Every check in the suite must pass — no &quot;core works, edge cases can wait.&quot;</p>
+<p>Final check.</p>
+<p>Confirm container health and listening ports stabilize before marking the release green.</p>
+<p>If stage 3, 4, or 5 fails, the script does not patch around it or ask anyone at 3 AM which files changed halfway. It</p>
+<p>rolls back the entire batch automatically</p>
+<p>from the stage-2 snapshot. Nobody needs to babysit the 03:00 run; the worst outcome is that tonight&#x27;s release did not ship, and you read why in the morning digest.</p>
+<p>How Do You Rehearse on a Shared Staging Box?</p>
+<p>Small teams rarely get a dedicated staging machine; in our setup,</p>
+<p>the staging box is shared with another dev track</p>
+<p>. Once, a full-batch rollback accidentally reverted a fresh file the neighboring track had just dropped in. The rule is straightforward: define file ownership up front and clamp rollback strictly inside the batch&#x27;s md5 scope — never sweep a whole directory.</p>
+<p>Rehearsal also scales by risk across three tiers.</p>
+<p>Small</p>
+<p>(no-restart tweaks) runs static checks and md5-list generation.</p>
+<p>Medium</p>
+<p>(routine backend or config edits) runs pre-check, swap, and smoke on staging without crossing file boundaries.</p>
+<p>Major</p>
+<p>(gateway restart, database, or multi-file changes) mandates</p>
+<p>two passes</p>
+<p>: pass one walks the happy path and tests rollback; pass two</p>
+<p>forces a failure</p>
+<p>(for example, planting bad config or failing smoke) to verify automated full-batch rollback genuinely restores the box.</p>
+<p>4. The Health Check Turned Green, Yet the Config Never Loaded</p>
+<p>You edit config, trigger a reload, watch the monitoring lamp stay solid green, and see HTTP probes return 200. Then someone reports the new policy is not working. Deep in the logs sits one quiet line:</p>
+<p>config reload skipped (invalid config)</p>
+<p>That is native OpenClaw behavior. On syntax errors or invalid fields, hot reload does not crash the gateway; it silently skips the reload and keeps running the old config. From outside liveness probes, the process is alive, the port answers, and the dashboard glows green.</p>
+<p>Reverse-proxy docs like Caddy often highlight &quot;reject bad config, keep the old one running&quot; as a safety win. For ingress availability, it prevents a full outage. From a deploy script&#x27;s point of view, though, it is a dangerous false positive that disguises a broken config as a successful reload. The real cost is wasted debugging: on-call stares at a green board assuming the new rules shipped, hunting through app logic until someone finally checks the raw reload log.</p>
+<p>So Smoke N/N cannot stop at liveness — it has to prove the config</p>
+<p>took effect</p>
+<p>, wiring two commands in as hard gates:</p>
+<p>config validate</p>
+<p>catches syntax and schema errors before reload instead of waiting on silent skip behavior.</p>
+<p>agents list</p>
+<p>verifies the expected agents and key entries actually entered runtime state rather than lingering on the old roster.</p>
+<p>If either check mismatches, or if</p>
+<p>config reload skipped (invalid config)</p>
+<p>appears in the log, smoke fails regardless of how green the health check looks and triggers a full-batch rollback.</p>
+<p>Pin the Version, or Upgrade Anyway?</p>
+<p>In</p>
+<p>Self-hosted app upgrade strategy</p>
+<p>, MassiveGRID recommends pinning exact versions, applying monthly patches, waiting for</p>
+<p>x.y.1</p>
+<p>on major releases, staying within two major versions, and treating irreversible database migrations as full-restore rollbacks. As a general cadence, that is sensible — yet it assumes you eventually have to upgrade.</p>
+<p>We are balancing a different ledger. A newer release fixed a cap bug, yet its bundled database migration cannot be downgraded and the release carried open known bugs at the time. For a small team running a single production database, misfiring an irreversible upgrade hurts far more than living with known quirks a little longer. We chose to</p>
+<p>stay pinned on the current version for now</p>
+<p>, hedging edge issues with a nightly scheduled restart and alert rules.</p>
+<p>To be clear, we have</p>
+<p>no</p>
+<p>quantitative data proving how much stability pinning buys us. It simply trades known old-version quirks for avoiding an irreversible migration and unknown bugs. Before any future upgrade, three retests must pass on a production copy:</p>
+<p>Long-chat compaction.</p>
+<p>Chinese long chats previously triggered early &quot;too long&quot; errors from estimation drift stacking with compaction (see</p>
+<p>Why Long Chinese Chats Keep Hitting &quot;Message Too Long&quot; Before the Window Fills</p>
+<p>); retest on every major bump.</p>
+<p>Error fallback decoupled from exact wording.</p>
+<p>Fallback previously matched a specific upstream English error phrase and broke whenever wording changed. It now triggers whenever a request fails and the response contains no Chinese text — verify the upgrade does not bypass it.</p>
+<p>Full database backup and restore drill.</p>
+<p>When migrations are one-way, rolling back app code cannot rescue data; prove the snapshot actually restores cleanly in staging.</p>
+<p>5. Four Benign Logs a Night: Counting Gates for Log-Based Alerts</p>
+<p>Your screen lights up four times at 2 AM. You crawl out of bed, open the logs, and find routine database idle-maintenance lock contention that resolved itself a second later. On the fifth buzz, do you still unlock and look?</p>
+<p>Probably not. Rob Ewaschuk&#x27;s</p>
+<p>My Philosophy on Alerting</p>
+<p>(HN 573 pts, 119 comments) argues alerts should fire only on urgent, actionable, user-facing symptoms; commenters compared noisy alerts to car alarms nobody checks. On the Chinese side,</p>
+<p>amoy-tudou</p>
+<p>&#x27;s Zhihu post</p>
+<p>Woken Up by Alerts at 2 AM? Causes and Fixes for Alert Storms</p>
+<p>breaks alert storms into four causes (oversensitive rules, missing convergence, scale, and unlayered configs) and recommends Prometheus</p>
+<p>for</p>
+<p>windows (1–5 min for liveness, 5–10 min for CPU/RAM, 30 min–1 h for disk), Alertmanager wait windows to group related alerts,</p>
+<p>equal</p>
+<p>scoping on inhibition rules (otherwise one critical alert swallows warnings cluster-wide), and avoiding</p>
+<p>avg</p>
+<p>that masks single-host failures.</p>
+<p>Our single-box service avoids cluster-scale cascades, so the first two causes — oversensitive rules and missing tiers — hit us hardest. What neither article covers in detail is discrete, benign log lines. You cannot slap a metric</p>
+<p>for</p>
+<p>window onto one-off log events. Before tuning, that idle lock log fired</p>
+<p>4 times a night (once per hour), pushing every single hit</p>
+<p>. Deleting it risks missing a real deadlock later; forwarding every line numbs the team — especially because people rarely click thumbs-down (see</p>
+<p>Two Weeks After Launch: 12.6% Unanswered, Zero Thumbs-Down</p>
+<p>), leaving alerts as the last line of visibility.</p>
+<p>Instead of deleting or forwarding everything, we put counting gates and a dedup funnel in front of team chat alerts.</p>
+<p>Treat it like an office building separating fire alarms from maintenance tickets. A smoke alarm evacuates the building immediately; a flickering hallway tube goes into the logbook and only opens a work order if it flickers twice in an hour or ten times in a day. Here is the exact rule table:</p>
+<p>Alert Category</p>
+<p>Trigger Gate</p>
+<p>Frequency &amp; Dedup Cap</p>
+<p>Design Intent</p>
+<p>Real error (availability impact)</p>
+<p>1st hit</p>
+<p>Dedup by category + hour; never masked</p>
+<p>Zero-delay containment</p>
+<p>Cleanup failure</p>
+<p>2 hits in same hour</p>
+<p>Dedup by category + hour</p>
+<p>Filter transient retries; catch loops</p>
+<p>Benign log (e.g., idle lock)</p>
+<p>2/hr OR 10/day</p>
+<p>Max 1 alert per day</p>
+<p>Keep signal, stop night spam</p>
+<p>Global send gate</p>
+<p>Passed-through alerts</p>
+<p>≤ 10 alerts/hr globally</p>
+<p>Keep cascades from flooding team chat</p>
+<p>The most common small-team monitoring mistake is treating &quot;log an anomaly&quot; and &quot;wake someone up&quot; as the same event. Separating 1st-hit real errors from counting funnels lets the team trust alerts again. One strict boundary applies here: we only have the pre-tuning inspection record of</p>
+<p>4 hits/night (1/hour)</p>
+<p>. After tuning, alerts push only when thresholds trip, and</p>
+<p>the exact post-tuning drop has not yet been counted</p>
+<p>— so I will not invent a tidy noise-reduction percentage.</p>
+<p>6. Searches Spike and the Gateway Stalls? Size PostgreSQL as a Share of the Host</p>
+<p>Co-locating the gateway and PostgreSQL on one box means heavy retrieval bursts can squeeze gateway responsiveness. Many tuning guides toss out fixed gigabyte numbers, which backfire on small mixed hosts: copy a big-box recipe onto a smaller machine — or resize later — and fixed quotas starve the gateway sitting next door. Our script computes quotas directly from host capacity:</p>
+<p>shared_buffers = host RAM x 10%</p>
+<p>PG container CPU cap = host cores x 60%</p>
+<p>On our</p>
+<p>4-core, 15 GB</p>
+<p>production box (~15,320 MB measured), the formula sets</p>
+<p>shared_buffers = 1532 MB</p>
+<p>and a PG CPU cap of</p>
+<p>2.4 cores</p>
+<p>. The point is not maxing out PostgreSQL; it is reserving host RAM, OS cache, and CPU headroom so the</p>
+<p>6 GB</p>
+<p>-capped gateway container can still breathe during retrieval spikes.</p>
+<p>Keep a second dataset strictly separate. In the</p>
+<p>test environment</p>
+<p>, running a</p>
+<p>133-query</p>
+<p>benchmark with</p>
+<p>shared_buffers</p>
+<p>raised to</p>
+<p>1 GB</p>
+<p>improved throughput by</p>
+<p>+15%–30%</p>
+<p>. That test setup is a different baseline and cannot be spliced into a causal claim about production&#x27;s</p>
+<p>1532 MB / 2.4 cores</p>
+<p>formula. We do not yet have before/after same-condition measurements in production, so I am stating the sizing rule and headroom rationale — not claiming the gateway never stalls under load.</p>
+<p>Two Easy-to-Miss Container and Connection-Pool Traps</p>
+<p>First,</p>
+<p>docker update --cpus 0</p>
+<p>does</p>
+<p>not</p>
+<p>clear an existing CPU cap in our testing. Do not rely on</p>
+<p>0</p>
+<p>to uncap a container; set it explicitly to the host&#x27;s total core count, or the old ceiling stays silently enforced.</p>
+<p>Second, PG comes ready in</p>
+<p>2–3 s</p>
+<p>and the retrieval container turns healthy in</p>
+<p>~31 s</p>
+<p>, yet</p>
+<p>the first 2 search queries after a PG restart fail outright</p>
+<p>because the connection pool does not validate stale connections before sending work. Never open traffic the moment the DB container turns green. Warm the pool during restart or smoke checks to clear those two dead connections — and keep them from firing a false rollback.</p>
+<p>7. Five Cross-Section Traps and the 7-Item Pre-Deploy Checklist</p>
+<p>No single rule above is complicated. Production breaks where two rules meet. These five traps cross section boundaries:</p>
+<p>Sleeping until 03:00 and still shipping nothing.</p>
+<p>You wait for Section 2&#x27;s overnight window yet forget Section 4&#x27;s</p>
+<p>config validate</p>
+<p>and</p>
+<p>agents list</p>
+<p>, so silent config skip keeps the lamp green while old config runs.</p>
+<p>Skipping pre-check amplifies batch risk.</p>
+<p>Omit Section 3&#x27;s live md5 check alongside a missing-space hand list, and batching either overwrites a hotfix or rolls back into dirty state.</p>
+<p>Directory-wide rollback on shared staging.</p>
+<p>Skip Section 3&#x27;s file-ownership boundary before a forced-fail test, and the neighboring dev track loses fresh work.</p>
+<p>Blending test stats with unmeasured claims.</p>
+<p>Pinning (Section 4) has no quantified stability gain, alert gating (Section 5) has no counted post-tune drop, and test-env</p>
+<p>1 GB</p>
+<p>/</p>
+<p>+15%–30%</p>
+<p>(Section 6) is not prod. Mixing them warps capacity planning.</p>
+<p>Sharing one channel for noise and real faults.</p>
+<p>Four benign lock alerts a night dull attention until a genuine config skip or pool failure vanishes in the flood.</p>
+<p>Run this</p>
+<p>7-item pre-deploy checklist</p>
+<p>before touching live state, checking off each item only after seeing real command output:</p>
+<p>Classify the tier.</p>
+<p>Confirm whether the edit is ~4 s (backend), ~10 s (web), ~35 s (chat WebSocket), or ~90 s (gateway). Batch the last two strictly at 03:00.</p>
+<p>Verify live md5.</p>
+<p>Run pre-check against expected hashes; any single mismatch halts the deploy to investigate drift.</p>
+<p>Generate rollback paths.</p>
+<p>Parse backup and restore lists straight from the md5 manifest, leave zero hand-typed lists in the repo, and bound shared staging scope.</p>
+<p>Match rehearsal tier.</p>
+<p>Run staging rehearsal by risk level; for major edits, run two passes with one forced failure to prove automatic rollback.</p>
+<p>Prove active config.</p>
+<p>Include</p>
+<p>config validate</p>
+<p>,</p>
+<p>agents list</p>
+<p>, and post-PG-restart pool warm-up (burning the first 2 failing queries) in Smoke N/N.</p>
+<p>Gate any version upgrade.</p>
+<p>Confirm whether the DB can downgrade, and retest long-chat compaction plus the Chinese-free error fallback on a prod copy.</p>
+<p>Check alert routing.</p>
+<p>Verify 1st-hit real errors, counting gates, and hourly dedup — and confirm the 04:30 inspection lands in the morning team group digest.</p>
+<p>Closing</p>
+<p>Small single-host teams do not win with zero-downtime magic. You measure real chat outage costs, hand rollbacks to dual-md5 automation, force smoke checks to verify active config, and keep harmless logs from burning through your team&#x27;s attention at 2 AM. Once deployments hold steady, if you start hitting multi-user isolation, concurrency, and the 256 cap, continue with</p>
+<p>One OpenClaw Gateway for Multiple Users: Month-One Traps in Isolation, Auth, Concurrency, and the 256 Cap</p>
+<p>.</p>
+<p>References</p>
+<p>amoy-tudou</p>
+<p>(Zhihu):</p>
+<p>Woken Up by Alerts at 2 AM? Causes and Fixes for Alert Storms</p>
+<p>(Chinese):</p>
+<p>https://zhuanlan.zhihu.com/p/2045890538549917327</p>
+<p>Mu Xiaofeng (Zhihu):</p>
+<p>Building Rollback-Safe Applications and Launch Checklist Practices</p>
+<p>(Chinese):</p>
+<p>https://zhuanlan.zhihu.com/p/436114963</p>
+<p>qq_43635619</p>
+<p>(CSDN):</p>
+<p>Zero-Downtime Deployment and One-Click Rollback on Self-Hosted Hosts Without K8s</p>
+<p>(Chinese):</p>
+<p>https://aicoding.csdn.net/6a5dddde662f9a54cb9132c2.html</p>
+<p>Charity Majors:</p>
+<p>Deploys: It&#x27;s Not Actually About Fridays</p>
+<p>:</p>
+<p>https://charity.wtf/p/deploys-its-not-actually-about-fridays</p>
+<p>Rob Ewaschuk:</p>
+<p>My Philosophy on Alerting</p>
+<p>(HN 573 pts / 119 comments thread):</p>
+<p>https://news.ycombinator.com/item?id=8450147</p>
+<p>MassiveGRID:</p>
+<p>Self-hosted app upgrade strategy</p>
+<p>:</p>
+<p>https://massivegrid.com/blog/self-hosted-app-upgrade-strategy/</p></div>
+<a class="btn" href="https://dev.to/huang_stephen/a-gateway-restart-drops-chat-for-90-seconds-deployment-discipline-for-small-team-agent-services-3pp2" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 09:08 UTC · 22,729 articles in database</footer>
+</body>
+</html>

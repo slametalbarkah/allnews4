@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Bypassing Telegram&#x27;s 20 MB Bot Limit (and Fixing Flat Voice Waveforms) with Local Bot API + FFmpeg — AllNews Portal</title>
+<meta name="description" content="If you have ever built a Telegram media bot with
+aiogram
+or
+python-telegram-bot
+, you quickly run into two frustrating walls:
+The hard 20 MB download cap.
+">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/bypassing-telegram-s-20-mb-bot-limit-and-fixing-flat-voice-waveforms-with-local--27073944.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Bypassing Telegram&#x27;s 20 MB Bot Limit (and Fixing Flat Voice Waveforms) with Local Bot API + FFmpeg</h1>
+<div class="meta">DEV Community · 2026-12-31 09:02 UTC</div>
+
+<div class="content"><p>If you have ever built a Telegram media bot with</p>
+<p>aiogram</p>
+<p>or</p>
+<p>python-telegram-bot</p>
+<p>, you quickly run into two frustrating walls:</p>
+<p>The hard 20 MB download cap.</p>
+<p>Telegram&#x27;s cloud</p>
+<p>api.telegram.org</p>
+<p>refuses</p>
+<p>getFile</p>
+<p>for anything over 20 MB.</p>
+<p>Flat voice waveforms.</p>
+<p>Convert an MP3 into</p>
+<p>.ogg</p>
+<p>and send it via</p>
+<p>sendVoice</p>
+<p>, and Telegram often renders a dead flat line instead of an animated waveform (especially on files longer than ~2 minutes).</p>
+<p>Here is the compact, production-tested recipe I just shipped for my 4-in-1 Telegram converter (</p>
+<p>@mp3_for_voice_bot</p>
+<p>), including two non-obvious Docker/filesystem gotchas that can easily eat an hour of debugging.</p>
+<p>1. Fixing flat voice waveforms in FFmpeg</p>
+<p>Telegram generates real voice waveforms reliably only when the file is</p>
+<p>OGG Opus, mono, 48 kHz</p>
+<p>, AND</p>
+<p>sendVoice</p>
+<p>receives an explicit integer</p>
+<p>duration</p>
+<p>(from</p>
+<p>ffprobe</p>
+<p>).</p>
+<p>ffmpeg -y -i input.mp3 -vn -ac 1 -ar 48000 \</p>
+<p>-c:a libopus -b:a 32k -vbr on -application voip voice.ogg</p>
+<p>Need loudness normalization for quiet recordings or speed presets (</p>
+<p>1.25x</p>
+<p>/</p>
+<p>1.5x</p>
+<p>)? Chain</p>
+<p>loudnorm</p>
+<p>and</p>
+<p>atempo</p>
+<p>:</p>
+<p>-af</p>
+<p>&quot;atempo=1.25,loudnorm=I=-16:TP=-1.5:LRA=11&quot;</p>
+<p>2. Clean 640x640 square Telegram video notes (circles)</p>
+<p>Center-cropping prevents vertical phone videos from stretching while keeping H.264/AAC compatible across iOS, Android, and Desktop:</p>
+<p>ffmpeg -y -i input.mp4 -t 60 \</p>
+<p>-vf</p>
+<p>&quot;crop=&#x27;min(iw,ih)&#x27;:&#x27;min(iw,ih)&#x27;,scale=640:640,fps=30&quot;</p>
+<p>\</p>
+<p>-c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p \</p>
+<p>-c:a aac -b:a 96k -movflags +faststart circle.mp4</p>
+<p>Pass both</p>
+<p>length=640</p>
+<p>and</p>
+<p>duration=int(round(dur))</p>
+<p>to</p>
+<p>sendVideoNote</p>
+<p>.</p>
+<p>3. Lifting the 20 MB limit to 150 MB+ via Local Bot API Server</p>
+<p>Running Telegram&#x27;s official Local Bot API Server (</p>
+<p>aiogram/telegram-bot-api</p>
+<p>) on loopback</p>
+<p>127.0.0.1:8081</p>
+<p>raises the theoretical file limit to 2,000 MB (I cap mine at</p>
+<p>150 MB</p>
+<p>in app code to protect a small VPS from 4K movies).</p>
+<p>docker run --rm --name tg-bot-api \</p>
+<p>--user 981:975 --entrypoint telegram-bot-api \</p>
+<p>--memory=384m --cpus=1.0 \</p>
+<p>-p 127.0.0.1:8081:8081 \</p>
+<p>--env-file /etc/tg-bot-api.env \</p>
+<p>-v /var/lib/telegram-bot-api:/var/lib/telegram-bot-api \</p>
+<p>aiogram/telegram-bot-api:latest \</p>
+<p>--local --http-port=8081 \</p>
+<p>--dir=/var/lib/telegram-bot-api \</p>
+<p>--temp-dir=/var/lib/telegram-bot-api/.tmp</p>
+<p>Two gotchas worth knowing upfront</p>
+<p>UID/GID mismatch (</p>
+<p>PermissionError</p>
+<p>).</p>
+<p>By default, the container&#x27;s</p>
+<p>/docker-entrypoint.sh</p>
+<p>runs</p>
+<p>chown</p>
+<p>and drops to container UID</p>
+<p>101</p>
+<p>, creating per-bot cache directories with mode</p>
+<p>0750</p>
+<p>. Your non-root Python bot service then cannot read or delete the local file path returned by</p>
+<p>getFile</p>
+<p>. Running directly with</p>
+<p>--user &lt;bot_uid&gt;:&lt;bot_gid&gt; --entrypoint telegram-bot-api</p>
+<p>and placing</p>
+<p>--temp-dir</p>
+<p>inside the mounted folder solves it cleanly: your bot reads the local path directly (zero HTTP copy!) and can</p>
+<p>os.unlink()</p>
+<p>it immediately in</p>
+<p>finally:</p>
+<p>.</p>
+<p>Never wipe</p>
+<p>*.binlog</p>
+<p>in your disk sweeper.</p>
+<p>Local Bot API keeps downloaded files on disk until deleted. Always add a backup 30-minute cleanup timer, but explicitly exclude</p>
+<p>*.binlog</p>
+<p>so you do not wipe TDLib&#x27;s internal state:</p>
+<p>find /var/lib/telegram-bot-api -type f ! -name</p>
+<p>&#x27;*.binlog&#x27;</p>
+<p>-mmin +30 -delete</p>
+<p>In</p>
+<p>aiogram 3</p>
+<p>, switching to the local server is literally 2 lines:</p>
+<p>from</p>
+<p>aiogram</p>
+<p>.</p>
+<p>client</p>
+<p>.</p>
+<p>session</p>
+<p>.</p>
+<p>aiohttp</p>
+<p>import</p>
+<p>AiohttpSession</p>
+<p>from</p>
+<p>aiogram</p>
+<p>.</p>
+<p>client</p>
+<p>.</p>
+<p>telegram</p>
+<p>import</p>
+<p>TelegramAPIServer</p>
+<p>session</p>
+<p>=</p>
+<p>AiohttpSession</p>
+<p>(</p>
+<p>api</p>
+<p>=</p>
+<p>TelegramAPIServer</p>
+<p>.</p>
+<p>from_base</p>
+<p>(</p>
+<p>&quot;http://127.0.0.1:8081&quot;</p>
+<p>,</p>
+<p>is_local</p>
+<p>=</p>
+<p>True</p>
+<p>)</p>
+<p>)</p>
+<p>bot</p>
+<p>=</p>
+<p>Bot</p>
+<p>(</p>
+<p>token</p>
+<p>=</p>
+<p>BOT_TOKEN</p>
+<p>,</p>
+<p>session</p>
+<p>=</p>
+<p>session</p>
+<p>)</p>
+<p>Before starting on the local server for the first time, call</p>
+<p>https://api.telegram.org/bot&lt;TOKEN&gt;/logOut</p>
+<p>once so Telegram transfers the session cleanly.</p>
+<p>Guardrails for a small VPS</p>
+<p>Run FFmpeg inside</p>
+<p>asyncio.to_thread(...)</p>
+<p>behind</p>
+<p>asyncio.Semaphore(2)</p>
+<p>so two concurrent video encodes never block polling or peg the CPU.</p>
+<p>Isolate the systemd service with</p>
+<p>PrivateTmp=true</p>
+<p>,</p>
+<p>MemoryMax=512M</p>
+<p>, and</p>
+<p>CPUQuota=120%</p>
+<p>.</p>
+<p>You can test the live 150 MB 4-in-1 bot here:</p>
+<p>@mp3_for_voice_bot</p>
+<p>(project write-up:</p>
+<p>brigadirfound.ru/cases/mp3-to-voice-bot/</p>
+<p>).</p>
+<p>Disclosure: AI-assisted drafting and editing; all FFmpeg flags, Docker configs, and Local Bot API deployment steps were tested live in production.</p></div>
+<a class="btn" href="https://dev.to/brigadirfound/bypassing-telegrams-20-mb-bot-limit-and-fixing-flat-voice-waveforms-with-local-bot-api-ffmpeg-pbk" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 09:08 UTC · 22,729 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Which narration render we retry automatically, and which we send back to a human: the retry rules behind an elocra.pro pipeline — AllNews Portal</title>
+<meta name="description" content="Which narration render we retry automatically, and which we send back to a human: the retry rules behind an elocra.pro pipeline
+Not every failed narration ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/which-narration-render-we-retry-automatically-and-which-we-send-back-to-a-human--dda0448e.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Which narration render we retry automatically, and which we send back to a human: the retry rules behind an elocra.pro pipeline</h1>
+<div class="meta">DEV Community · 2026-12-31 09:04 UTC</div>
+
+<div class="content"><p>Which narration render we retry automatically, and which we send back to a human: the retry rules behind an elocra.pro pipeline</p>
+<p>Not every failed narration render deserves a second pass. Retry everything and you burn renders on the lines that are broken by the script, not by the engine; retry nothing and one transient hiccup leaves a gap in the episode. Across the elocra.pro pipeline we split failures into three buckets and treat each one differently.</p>
+<p>The three buckets</p>
+<p>1. Transient failures — retry automatically.</p>
+<p>A dropped connection, a timeout, a render that returned before the audio finished. We retry once, reusing the same script and voice profile, and keep the first successful result. If the second attempt also fails, the line moves to the manual queue instead of looping.</p>
+<p>2. Parameter or input failures — do not retry.</p>
+<p>A malformed phrase, a term that has no pronunciation entry, a sample that failed to load. Repeating the same call reproduces the same failure. We flag the cause, fix the entry or re-check the sample, and render once after the fix.</p>
+<p>3. Sample-quality failures — back up to the source.</p>
+<p>The cloned voice came back flat, muffled, or off-register. This is not a retry problem; the reference capture needs to be reviewed first. Re-rendering over a weak sample repeats the same color.</p>
+<p>What we record on every retry</p>
+<p>Which bucket the failure fell into.</p>
+<p>Whether the retry reused the cached profile or rebuilt it.</p>
+<p>The result of the second attempt, so a hidden intermittent issue shows up over time rather than being dismissed.</p>
+<p>Why we don&#x27;t retry in a loop</p>
+<p>An automatic retry loop hides the real cause. A line that keeps failing under the same conditions is telling us the input or sample is wrong; repeating the render masks that signal until several lines have piled up. One automatic retry for transient issues, then a human look, is the balance that keeps the batch moving without papering over defects.</p>
+<p>Questions that come up</p>
+<p>How many retries is too many?</p>
+<p>More than one automatic pass for a transient failure is usually a sign the call is not actually transient. Two or three identical failures should stop and surface the root cause.</p>
+<p>Does a retry reuse the previous voice profile?</p>
+<p>For transient failures, yes — the profile is cached and reused so the retry matches the rest of the set. For sample-quality failures, the profile is not trusted again until the reference capture is reviewed.</p>
+<p>The render step is only one layer. Classifying why it failed is what lets the pipeline keep shipping clean narration instead of re-rendering the same broken line over and over.</p></div>
+<a class="btn" href="https://dev.to/shaohui698/which-narration-render-we-retry-automatically-and-which-we-send-back-to-a-human-the-retry-rules-3bga" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 09:08 UTC · 22,729 articles in database</footer>
+</body>
+</html>

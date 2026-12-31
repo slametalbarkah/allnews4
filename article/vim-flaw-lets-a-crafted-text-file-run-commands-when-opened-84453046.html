@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Vim flaw lets a crafted text file run commands when opened — AllNews Portal</title>
+<meta name="description" content="A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened-84453046.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · BleepingComputer</small></div></header>
+<main class="wrap">
+<article>
+<h1>Vim flaw lets a crafted text file run commands when opened</h1>
+<div class="meta">BleepingComputer · 2026-12-31 08:15 UTC</div>
+<img class="hero" src="https://www.bleepstatic.com/content/hl-images/2026/12/30/Document_triggers_terminal.jpg" alt="Vim flaw lets a crafted text file run commands when opened" loading="lazy">
+<div class="content"><p>Wyoming declares state of emergency after flood of cyberattacks</p>
+<p>Apache Software Foundation discloses breach, resets credentials</p>
+<p>26-year-old Linux glibc flaw gives hackers root on most distros</p>
+<p>Google confirms hackers stole Gemini 4 AI model code in breach</p>
+<p>Vim flaw lets a crafted text file run commands when opened</p>
+<p>NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</p>
+<p>Study all eight CISSP domains with this $14.97 training bundle</p>
+<p>Princess Cruises phishing emails use real customer booking data</p>
+<p>How to access the Dark Web using the Tor Browser</p>
+<p>How to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11</p>
+<p>How to backup and restore the Windows Registry</p>
+<p>How to remove a Trojan, Virus, Worm, or other Malware</p>
+<p>A vulnerability in the terminal-based Vim text editor for Linux and other Unix-like systems allows attackers to execute arbitrary operating system commands when users open specially crafted text files.</p>
+<p>The editor’s strict modeline protection, which is enabled by default for non-root users, does not prevent exploitation.</p>
+<p>Tracked as CVE-2026-160591, the vulnerability received a high severity score of 8.5 and affects all Vim for terminal versions before 9.2.1608, released on December 27. The graphical version of Vim is not affected.</p>
+<p>According to the Vim maintainers&#x27; advisory , attacker-supplied commands execute with the privileges of the user who opens the crafted file.</p>
+<p>No attacks have been publicly reported, but proof-of-concept (PoC) exploits have already been published.</p>
+<p>​The vulnerability stems from Vim&#x27;s modeline functionality, a feature that lets users define editor settings directly within text files. The modelinestrict setting restricts them to a list of approved options.</p>
+<p>Insufficient validation of terminal key-code options enables attackers to bypass existing security restrictions, including those enforced by the modelinestrict setting.</p>
+<p>By manipulating how Vim interprets automatic terminal responses, a maliciously crafted file can trigger unintended command execution without requiring additional keystrokes or displaying a security warning.</p>
+<p>The flaw also impacts Vim&#x27;s sandbox restrictions, potentially exposing additional attack surfaces.</p>
+<p>A publicly available proof-of-concept (PoC) exploit demonstrated that the  CVE-2026-160591 vulnerability could be triggered on macOS 15.8.3 running Vim 9.1.1752.</p>
+<p>The researcher showed that opening a specially crafted text file in the terminal-based editor allowed executing commands without any additional user input.</p>
+<p>The test used a pseudo-terminal to simulate automatic terminal responses. Using the same file against a patched Vim 9.2.1608 build confirmed that the vulnerability was no longer present.</p>
+<p>Depending on the target user&#x27;s privileges, successful exploitation could allow an attacker to access sensitive information, modify files, install malicious software, or compromise development environments.</p>
+<p>The Vim development team addressed the vulnerability by preventing terminal key-code modifications through modelines and sandboxed contexts.</p>
+<p>Users and system administrators are strongly advised to upgrade to Vim 9.2.1608 or later, or install a distribution-provided version containing the security fix.</p>
+<p>Organizations should also be cautious when handling untrusted text files, third-party source code repositories, and associated tags files.</p>
+<p>On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn&#x27;t, and what we learned along the way.</p>
+<p>Bring your questions and get candid insights!</p>
+<p>Anthropic removes Claude app system scanner after privacy backlash</p>
+<p>Google confirms hackers stole Gemini 4 AI model code in breach</p>
+<p>Mistral AI discloses breach, asks users to rotate credentials</p>
+<p>Terms of Use - Privacy Policy - Ethics Statement - Affiliate Disclosure</p>
+<p>Copyright @ 2003 - 2026 Bleeping Computer ® LLC -   All Rights Reserved</p>
+<p>Read our posting guidelinese to learn what content is prohibited.</p></div>
+<a class="btn" href="https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 09:08 UTC · 22,729 articles in database</footer>
+</body>
+</html>

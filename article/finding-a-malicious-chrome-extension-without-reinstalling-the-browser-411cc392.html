@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Finding a malicious Chrome extension without reinstalling the browser — AllNews Portal</title>
+<meta name="description" content="A hijacked browser rarely announces itself. The homepage changes once and changes back, search results start looking slightly wrong, a sponsored link appea">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/finding-a-malicious-chrome-extension-without-reinstalling-the-browser-411cc392.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Finding a malicious Chrome extension without reinstalling the browser</h1>
+<div class="meta">DEV Community · 2026-12-31 09:04 UTC</div>
+
+<div class="content"><p>A hijacked browser rarely announces itself. The homepage changes once and changes back, search results start looking slightly wrong, a sponsored link appears where it should not. Most people reinstall Chrome at that point, and the extension quietly reinstalls with the sync profile.</p>
+<p>The evidence is already on the machine. Chrome exposes it in four places, and reading them takes a few minutes.</p>
+<p>1. The extension list, with details open</p>
+<p>chrome://extensions</p>
+<p>, then</p>
+<p>Details</p>
+<p>on anything you do not recognise. Three fields do most of the work:</p>
+<p>ID.</p>
+<p>A 32-character string. It never changes for a given extension, so it is the thing to search for when you want to know what an extension really is.</p>
+<p>Permissions.</p>
+<p>&quot;Read and change all your data on all websites&quot; is the line that matters. An extension that only needs to show a timer has no business asking for that.</p>
+<p>Source.</p>
+<p>Chrome now says whether an extension came from the Web Store, was loaded unpacked, or was installed by a policy. &quot;Installed by your administrator&quot; on a personal laptop is a red flag, not a feature.</p>
+<p>Anything you do not recognise, remove. Chrome will warn you if other extensions depend on it.</p>
+<p>2. The policy page, which most people never open</p>
+<p>chrome://policy</p>
+<p>lists settings applied from outside Chrome: from the registry on Windows, from a configuration profile on macOS, from a managed policy on Linux. Malware and unwanted software use it because policies survive profile resets and cannot be removed from the extensions page.</p>
+<p>Look for:</p>
+<p>ExtensionInstallForcelist</p>
+<p>: extensions that are installed and cannot be uninstalled.</p>
+<p>ExtensionInstallSources</p>
+<p>or</p>
+<p>ExtensionSettings</p>
+<p>: rules that allow installs from outside the Web Store.</p>
+<p>A homepage, search provider or startup URL you did not set.</p>
+<p>If a policy is there and you did not create it, you are not fighting Chrome, you are fighting whatever wrote the registry key. On Windows that means checking</p>
+<p>HKLM\SOFTWARE\Policies\Google\Chrome</p>
+<p>and</p>
+<p>HKCU\SOFTWARE\Policies\Google\Chrome</p>
+<p>, and looking at what installed it.</p>
+<p>chrome://management</p>
+<p>tells you in one line whether the browser believes it is managed.</p>
+<p>3. The profile folder, where the truth lives</p>
+<p>Chrome&#x27;s on-disk profile is the ground truth, and it is readable as plain text:</p>
+<p>Windows:</p>
+<p>%LOCALAPPDATA%\Google\Chrome\User Data\Default\Extensions</p>
+<p>macOS:</p>
+<p>~/Library/Application Support/Google/Chrome/Default/Extensions</p>
+<p>Linux:</p>
+<p>~/.config/google-chrome/Default/Extensions</p>
+<p>Each subfolder is named after an extension ID, and inside it is the extension&#x27;s</p>
+<p>manifest.json</p>
+<p>. Open it and read:</p>
+<p>name</p>
+<p>and</p>
+<p>description</p>
+<p>, which is what the extension claims to be.</p>
+<p>permissions</p>
+<p>and</p>
+<p>host_permissions</p>
+<p>, which is what it can actually reach.</p>
+<p>update_url</p>
+<p>, which shows where it gets updates from. A store extension points at the Web Store; anything else points at a server someone controls.</p>
+<p>content_scripts</p>
+<p>with</p>
+<p>&quot;matches&quot;: [&quot;&lt;all_urls&gt;&quot;]</p>
+<p>, which is how a hijacker rewrites every page you load.</p>
+<p>An extension ID in that folder that does not appear in</p>
+<p>chrome://extensions</p>
+<p>is worth understanding before anything else.</p>
+<p>4. The symptoms that survive extension removal</p>
+<p>If the weirdness continues after removing everything suspicious, look at three more places:</p>
+<p>Default search engine</p>
+<p>and</p>
+<p>On startup</p>
+<p>in</p>
+<p>chrome://settings</p>
+<p>. Hijackers set both and hope you only check one.</p>
+<p>Shortcuts.</p>
+<p>A desktop shortcut with a URL appended after</p>
+<p>chrome.exe</p>
+<p>opens a page you never chose. Check the shortcut&#x27;s target string.</p>
+<p>The DNS or proxy settings</p>
+<p>of the operating system. Some unwanted software skips the browser entirely.</p>
+<p>What a real extension looks like, and what does not</p>
+<p>A legitimate extension that needs broad access usually says why on its store page and keeps its permissions narrow. Warning signs that hold up in practice:</p>
+<p>No store listing, or a listing with a name that imitates a popular one.</p>
+<p>Permissions that grew in an update. Chrome disables extensions that add permissions until you approve them, and people click approve without reading.</p>
+<p>A single developer account publishing five unrelated &quot;helpers&quot;.</p>
+<p>An extension that injects ads or affiliate links and calls it &quot;shopping assistance&quot;.</p>
+<p>I wrote the Arabic version of this checklist, with the removal steps, on my blog:</p>
+<p>تنظيف إضافات كروم الخبيثة</p>
+<p>.</p>
+<p>The order that works</p>
+<p>Open</p>
+<p>chrome://extensions</p>
+<p>and remove anything you cannot explain.</p>
+<p>Open</p>
+<p>chrome://policy</p>
+<p>and</p>
+<p>chrome://management</p>
+<p>. If something is forced, find what wrote it.</p>
+<p>Check the Extensions folder on disk for IDs that are not in the UI.</p>
+<p>Reset the search engine, the startup pages and any shortcut that carries a URL.</p>
+<p>Only then consider a profile reset. It is the last step, not the first, because it hides the evidence that tells you how the thing got in.</p></div>
+<a class="btn" href="https://dev.to/softjoo/finding-a-malicious-chrome-extension-without-reinstalling-the-browser-1l3o" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 09:08 UTC · 22,729 articles in database</footer>
+</body>
+</html>
