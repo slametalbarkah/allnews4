@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Browser-Local Mouse &amp; Keyboard Diagnostics: Coalesced Flick Tracking, 250ms Scroll Reversals, and Sub-Millisecond Debounce Variance — AllNews Portal</title>
+<meta name="description" content="Most peripheral issues—a jumpy scroll wheel, an optical sensor spinning out during a fast FPS flick, or a mouse microswitch double-clicking at 0 ms debounc">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/browser-local-mouse-keyboard-diagnostics-coalesced-flick-tracking-250ms-scroll-r-3fc29b03.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Browser-Local Mouse &amp; Keyboard Diagnostics: Coalesced Flick Tracking, 250ms Scroll Reversals, and Sub-Millisecond Debounce Variance</h1>
+<div class="meta">DEV Community · 2026-12-31 17:45 UTC</div>
+
+<div class="content"><p>Most peripheral issues—a jumpy scroll wheel, an optical sensor spinning out during a fast FPS flick, or a mouse microswitch double-clicking at 0 ms debounce—are annoying to prove. Support teams often ask for reproducible evidence before approving an RMA, and installing random unsigned desktop utilities just to sanity-check a switch is friction most users skip.</p>
+<p>Over the past few weeks, I built a small suite of 100% browser-local diagnostic benches on</p>
+<p>cpstest.top</p>
+<p>with zero downloads and zero server uploads. Here are four concrete browser input engineering lessons and edge cases that came up while building them in vanilla JavaScript.</p>
+<p>1. Capturing Fast Mouse Flicks with</p>
+<p>getCoalescedEvents()</p>
+<p>A standard</p>
+<p>pointermove</p>
+<p>listener fires roughly once per compositor frame (every ~16.7 ms on a 60 Hz display or ~6.9 ms on 144 Hz). During a rapid 180-degree FPS flick, that frame-level sampling hides micro-stutters and sudden vertical snapbacks caused by optical sensor spinout.</p>
+<p>Modern Chromium and Firefox expose</p>
+<p>event.getCoalescedEvents()</p>
+<p>, which returns the intermediate pointer samples batched since the previous frame:</p>
+<p>canvas</p>
+<p>.</p>
+<p>addEventListener</p>
+<p>(</p>
+<p>&#x27;pointermove&#x27;</p>
+<p>,</p>
+<p>(</p>
+<p>e</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>{</p>
+<p>const</p>
+<p>samples</p>
+<p>=</p>
+<p>typeof</p>
+<p>e</p>
+<p>.</p>
+<p>getCoalescedEvents</p>
+<p>===</p>
+<p>&#x27;function&#x27;</p>
+<p>?</p>
+<p>e</p>
+<p>.</p>
+<p>getCoalescedEvents</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>[</p>
+<p>e</p>
+<p>]</p>
+<p>;</p>
+<p>for</p>
+<p>(</p>
+<p>const</p>
+<p>s</p>
+<p>of</p>
+<p>samples</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>dt</p>
+<p>=</p>
+<p>Math</p>
+<p>.</p>
+<p>max</p>
+<p>(</p>
+<p>s</p>
+<p>.</p>
+<p>timeStamp</p>
+<p>-</p>
+<p>lastTs</p>
+<p>,</p>
+<p>0.25</p>
+<p>)</p>
+<p>;</p>
+<p>// ms guard</p>
+<p>const</p>
+<p>dx</p>
+<p>=</p>
+<p>s</p>
+<p>.</p>
+<p>clientX</p>
+<p>-</p>
+<p>lastX</p>
+<p>;</p>
+<p>const</p>
+<p>dy</p>
+<p>=</p>
+<p>s</p>
+<p>.</p>
+<p>clientY</p>
+<p>-</p>
+<p>lastY</p>
+<p>;</p>
+<p>const</p>
+<p>speedPxPerSec</p>
+<p>=</p>
+<p>(</p>
+<p>Math</p>
+<p>.</p>
+<p>hypot</p>
+<p>(</p>
+<p>dx</p>
+<p>,</p>
+<p>dy</p>
+<p>)</p>
+<p>/</p>
+<p>dt</p>
+<p>)</p>
+<p>*</p>
+<p>1000</p>
+<p>;</p>
+<p>// Heuristic: high horizontal sweep with sudden vertical spike or abrupt sign flip</p>
+<p>const</p>
+<p>verticalSpike</p>
+<p>=</p>
+<p>Math</p>
+<p>.</p>
+<p>abs</p>
+<p>(</p>
+<p>dy</p>
+<p>)</p>
+<p>&gt;</p>
+<p>Math</p>
+<p>.</p>
+<p>max</p>
+<p>(</p>
+<p>45</p>
+<p>,</p>
+<p>Math</p>
+<p>.</p>
+<p>abs</p>
+<p>(</p>
+<p>dx</p>
+<p>)</p>
+<p>*</p>
+<p>2.2</p>
+<p>)</p>
+<p>&amp;&amp;</p>
+<p>speedPxPerSec</p>
+<p>&gt;</p>
+<p>1800</p>
+<p>;</p>
+<p>recordSegment</p>
+<p>(</p>
+<p>lastX</p>
+<p>,</p>
+<p>lastY</p>
+<p>,</p>
+<p>s</p>
+<p>.</p>
+<p>clientX</p>
+<p>,</p>
+<p>s</p>
+<p>.</p>
+<p>clientY</p>
+<p>,</p>
+<p>verticalSpike</p>
+<p>)</p>
+<p>;</p>
+<p>lastX</p>
+<p>=</p>
+<p>s</p>
+<p>.</p>
+<p>clientX</p>
+<p>;</p>
+<p>lastY</p>
+<p>=</p>
+<p>s</p>
+<p>.</p>
+<p>clientY</p>
+<p>;</p>
+<p>lastTs</p>
+<p>=</p>
+<p>s</p>
+<p>.</p>
+<p>timeStamp</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>Important caveat:</p>
+<p>Browsers report CSS pixels and OS-filtered pointer packets rather than raw USB HID reports, so this does not replace lab tools like MouseTester for 8000 Hz USB polling graphs. It is, however, more than enough to plot high-speed flick curves and spot obvious tracking drops in 10 seconds—as implemented in the</p>
+<p>Mouse Sensor Spinout &amp; Flick Tracking Test</p>
+<p>.</p>
+<p>2. Flagging Mechanical Scroll Wheel Reversals (250 ms Window)</p>
+<p>Rotary encoder wear almost always manifests the same way: you scroll steadily downward, and every 10–20 notches the page jumps one tick upward.</p>
+<p>Instead of trying to guess whether a single</p>
+<p>wheel</p>
+<p>event is wrong, we track the dominant scroll direction and flag any opposing</p>
+<p>deltaY</p>
+<p>pulse that arrives within</p>
+<p>250 ms</p>
+<p>of the previous tick:</p>
+<p>let</p>
+<p>lastDir</p>
+<p>=</p>
+<p>0</p>
+<p>;</p>
+<p>let</p>
+<p>lastWheelTs</p>
+<p>=</p>
+<p>0</p>
+<p>;</p>
+<p>let</p>
+<p>reversals</p>
+<p>=</p>
+<p>0</p>
+<p>;</p>
+<p>pad</p>
+<p>.</p>
+<p>addEventListener</p>
+<p>(</p>
+<p>&#x27;wheel&#x27;</p>
+<p>,</p>
+<p>(</p>
+<p>e</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>{</p>
+<p>if</p>
+<p>(</p>
+<p>e</p>
+<p>.</p>
+<p>deltaY</p>
+<p>===</p>
+<p>0</p>
+<p>)</p>
+<p>return</p>
+<p>;</p>
+<p>e</p>
+<p>.</p>
+<p>preventDefault</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>dir</p>
+<p>=</p>
+<p>Math</p>
+<p>.</p>
+<p>sign</p>
+<p>(</p>
+<p>e</p>
+<p>.</p>
+<p>deltaY</p>
+<p>)</p>
+<p>;</p>
+<p>// +1 down, -1 up</p>
+<p>const</p>
+<p>now</p>
+<p>=</p>
+<p>performance</p>
+<p>.</p>
+<p>now</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>gapMs</p>
+<p>=</p>
+<p>now</p>
+<p>-</p>
+<p>lastWheelTs</p>
+<p>;</p>
+<p>if</p>
+<p>(</p>
+<p>lastDir</p>
+<p>!==</p>
+<p>0</p>
+<p>&amp;&amp;</p>
+<p>dir</p>
+<p>!==</p>
+<p>lastDir</p>
+<p>&amp;&amp;</p>
+<p>gapMs</p>
+<p>&lt;=</p>
+<p>250</p>
+<p>)</p>
+<p>{</p>
+<p>reversals</p>
+<p>++</p>
+<p>;</p>
+<p>logAnomaly</p>
+<p>(</p>
+<p>{</p>
+<p>dir</p>
+<p>,</p>
+<p>gapMs</p>
+<p>:</p>
+<p>Math</p>
+<p>.</p>
+<p>round</p>
+<p>(</p>
+<p>gapMs</p>
+<p>)</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>lastDir</p>
+<p>=</p>
+<p>dir</p>
+<p>;</p>
+<p>lastWheelTs</p>
+<p>=</p>
+<p>now</p>
+<p>;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>passive</p>
+<p>:</p>
+<p>false</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>Because warranty teams want something visual they can attach to a ticket, we render a self-contained</p>
+<p>1200×630 PNG diagnostic summary card</p>
+<p>client-side using an offscreen</p>
+<p>&lt;canvas&gt;</p>
+<p>(total down/up ticks, reversal count, shortest reverse gap, timestamp) with one-click download or clipboard copy. You can try the live bench at the</p>
+<p>Mouse Scroll Wheel Jumping Test</p>
+<p>.</p>
+<p>3. Measuring Sub-Millisecond Inter-Click Intervals &amp; Switch Bounce</p>
+<p>When diagnosing accidental double-clicks or testing mouse debounce settings (</p>
+<p>0ms</p>
+<p>vs</p>
+<p>4ms</p>
+<p>vs</p>
+<p>10ms</p>
+<p>), average clicks-per-second (CPS) hides the signal. What actually matters is the distribution of consecutive</p>
+<p>pointerdown</p>
+<p>gaps measured via</p>
+<p>performance.now()</p>
+<p>:</p>
+<p>Bounce threshold (</p>
+<p>&lt; 30 ms</p>
+<p>or</p>
+<p>&lt; 80 ms</p>
+<p>)</p>
+<p>: A single finger press physically cannot intentionally cycle a mechanical microswitch twice in 12 ms; gaps that narrow almost always indicate contact leaf chatter or aggressive 0 ms debounce settings.</p>
+<p>Timing standard deviation (</p>
+<p>σ ms</p>
+<p>)</p>
+<p>: Real human tapping—even at 14–18 CPS—exhibits natural jitter (</p>
+<p>σ</p>
+<p>typically 8–35 ms). Software macros produce suspiciously flat inter-click spacing (</p>
+<p>σ &lt; 2 ms</p>
+<p>).</p>
+<p>We surfaced min/avg/standard-deviation intervals alongside live</p>
+<p>&lt;30 ms</p>
+<p>bounce counters in the</p>
+<p>Auto Clicker &amp; Switch Debounce Analyzer</p>
+<p>and paired it with a quick hardware reference in</p>
+<p>Best Mouse Debounce Time Settings (0ms vs 4ms vs 10ms)</p>
+<p>.</p>
+<p>4. Filtering</p>
+<p>e.repeat</p>
+<p>for Keyboard KPS &amp; Unstable Rate (UR)</p>
+<p>For rhythm-game stream warmups (like</p>
+<p>Z/X</p>
+<p>alternating in osu!), two bugs immediately ruin naive</p>
+<p>keydown</p>
+<p>counters:</p>
+<p>OS key repeat inflation</p>
+<p>: Holding a key fires synthetic</p>
+<p>keydown</p>
+<p>events at the OS repeat rate. Always drop</p>
+<p>if (e.repeat) return;</p>
+<p>.</p>
+<p>Unstable Rate (UR) math</p>
+<p>: Standard deviation of inter-tap intervals multiplied by 10 (</p>
+<p>UR = 10 × σ ms</p>
+<p>) gives players an instant metric for tapping consistency, while tracking left-key vs right-key share exposes finger galloping right away. Converting alternating taps per second to 1/4 stream BPM is simply</p>
+<p>BPM = KPS × 15</p>
+<p>.</p>
+<p>Both metrics run locally with zero audio or client overhead in the</p>
+<p>Keyboard CPS &amp; osu! Stream BPM Tester</p>
+<p>.</p>
+<p>Closing Notes</p>
+<p>Keeping every diagnostic tool zero-dependency, static, and 100% client-side has two practical advantages:</p>
+<p>Zero measurement skew from network round-trips</p>
+<p>, since every timestamp stays inside the browser&#x27;s high-resolution monotonic clock.</p>
+<p>Instant privacy and portability</p>
+<p>, because nothing ever leaves the user&#x27;s tab and PNG score/RMA cards render straight from Canvas.</p>
+<p>If you have run into browser-specific quirks with</p>
+<p>getCoalescedEvents()</p>
+<p>, high-polling-rate mice on Linux/macOS vs Windows, or Chromium&#x27;s</p>
+<p>performance.now()</p>
+<p>coarsening, I would love to compare notes in the comments.</p></div>
+<a class="btn" href="https://dev.to/hl_93140715eed7c83a782f/browser-local-mouse-keyboard-diagnostics-coalesced-flick-tracking-250ms-scroll-reversals-and-33fh" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

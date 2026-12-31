@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>One Missing .shift(1) Made My Backtest Win in 1,000 of 1,000 Random Markets — AllNews Portal</title>
+<meta name="description" content="I generated 1,000 random price series. No trend, no pattern, nothing to find. Then I ran a simple trading rule on each one.
+The rule made excellent money i">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/one-missing-shift-1-made-my-backtest-win-in-1-000-of-1-000-random-markets-6a3f39a8.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>One Missing .shift(1) Made My Backtest Win in 1,000 of 1,000 Random Markets</h1>
+<div class="meta">DEV Community · 2026-12-31 17:43 UTC</div>
+
+<div class="content"><p>I generated 1,000 random price series. No trend, no pattern, nothing to find. Then I ran a simple trading rule on each one.</p>
+<p>The rule made excellent money in all 1,000 markets. In one of them, $1 became about $36,900 in ten years.</p>
+<p>The code had no typo and raised no warning. It was missing nine characters:</p>
+<p>.shift(1)</p>
+<p>.</p>
+<p>This is called</p>
+<p>look-ahead bias</p>
+<p>: the backtest uses information you could not have had when you placed the trade. I first wrote about it in</p>
+<p>an AlgoEdge Insights article that tests moving averages on Apple stock</p>
+<p>. Here I swap Apple for pure noise, because with noise we know the right answer in advance.</p>
+<p>The bug</p>
+<p>The rule compares today&#x27;s price with its 10-day average. Above the average, bet on a rise (+1). Below it, bet on a fall (-1).</p>
+<p>I score each run with the</p>
+<p>Sharpe ratio</p>
+<p>: average return divided by its volatility, scaled to one year. Zero means no skill. Over long periods, a broad stock index has been somewhere around 0.5.</p>
+<p>import</p>
+<p>numpy</p>
+<p>as</p>
+<p>np</p>
+<p>import</p>
+<p>pandas</p>
+<p>as</p>
+<p>pd</p>
+<p>rng</p>
+<p>=</p>
+<p>np</p>
+<p>.</p>
+<p>random</p>
+<p>.</p>
+<p>default_rng</p>
+<p>(</p>
+<p>0</p>
+<p>)</p>
+<p>days</p>
+<p>,</p>
+<p>markets</p>
+<p>=</p>
+<p>252</p>
+<p>*</p>
+<p>10</p>
+<p>,</p>
+<p>1_000</p>
+<p># 10 years, 1,000 random markets</p>
+<p>returns</p>
+<p>=</p>
+<p>pd</p>
+<p>.</p>
+<p>DataFrame</p>
+<p>(</p>
+<p>rng</p>
+<p>.</p>
+<p>normal</p>
+<p>(</p>
+<p>0</p>
+<p>,</p>
+<p>0.01</p>
+<p>,</p>
+<p>(</p>
+<p>days</p>
+<p>,</p>
+<p>markets</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>price</p>
+<p>=</p>
+<p>100</p>
+<p>*</p>
+<p>(</p>
+<p>1</p>
+<p>+</p>
+<p>returns</p>
+<p>)</p>
+<p>.</p>
+<p>cumprod</p>
+<p>(</p>
+<p>)</p>
+<p>signal</p>
+<p>=</p>
+<p>(</p>
+<p>price</p>
+<p>&gt;</p>
+<p>price</p>
+<p>.</p>
+<p>rolling</p>
+<p>(</p>
+<p>10</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>*</p>
+<p>2</p>
+<p>-</p>
+<p>1</p>
+<p># +1 above the average, -1 below</p>
+<p>def</p>
+<p>sharpe</p>
+<p>(</p>
+<p>r</p>
+<p>)</p>
+<p>:</p>
+<p>return</p>
+<p>r</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>/</p>
+<p>r</p>
+<p>.</p>
+<p>std</p>
+<p>(</p>
+<p>)</p>
+<p>*</p>
+<p>252</p>
+<p>**</p>
+<p>0.5</p>
+<p>buggy</p>
+<p>=</p>
+<p>sharpe</p>
+<p>(</p>
+<p>signal</p>
+<p>*</p>
+<p>returns</p>
+<p>)</p>
+<p># today&#x27;s signal, today&#x27;s return</p>
+<p>honest</p>
+<p>=</p>
+<p>sharpe</p>
+<p>(</p>
+<p>signal</p>
+<p>.</p>
+<p>shift</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>*</p>
+<p>returns</p>
+<p>)</p>
+<p># yesterday&#x27;s signal, today&#x27;s return</p>
+<p>for</p>
+<p>name</p>
+<p>,</p>
+<p>s</p>
+<p>in</p>
+<p>[</p>
+<p>(</p>
+<p>&quot;no shift&quot;</p>
+<p>,</p>
+<p>buggy</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>&quot;shift(1)&quot;</p>
+<p>,</p>
+<p>honest</p>
+<p>)</p>
+<p>]</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{name}  average Sharpe {s.mean():5.2f}   lowest {s.min():5.2f}   highest {s.max():5.2f}&quot;</p>
+<p>)</p>
+<p>no shift  average Sharpe  7.43   lowest  6.87   highest  8.13</p>
+<p>shift(1)  average Sharpe  0.00   lowest -1.21   highest  1.04</p>
+<p>The only difference is which signal gets multiplied by today&#x27;s return.</p>
+<p>Here is what goes wrong. Today&#x27;s signal is computed from today&#x27;s closing price. Today&#x27;s return is the move that produced that closing price. So on a day when the price jumps, the jump itself pushes the price above its average, and the buggy code then awards us the jump. We are betting on a race after seeing the finish.</p>
+<p>Look at the lowest buggy result: 6.87. With an honest backtest, luck spreads the results around zero. The bug is not luck, so it shows up every time.</p>
+<p>The slower the rule, the quieter the bug</p>
+<p>A Sharpe ratio of 7 is easy to catch, because nobody should believe it. So I tried the same mistake on slower rules. &quot;SMA&quot; means simple moving average, and SMA 1 is just the price itself.</p>
+<p>import</p>
+<p>numpy</p>
+<p>as</p>
+<p>np</p>
+<p>import</p>
+<p>pandas</p>
+<p>as</p>
+<p>pd</p>
+<p>rng</p>
+<p>=</p>
+<p>np</p>
+<p>.</p>
+<p>random</p>
+<p>.</p>
+<p>default_rng</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>returns</p>
+<p>=</p>
+<p>pd</p>
+<p>.</p>
+<p>DataFrame</p>
+<p>(</p>
+<p>rng</p>
+<p>.</p>
+<p>normal</p>
+<p>(</p>
+<p>0</p>
+<p>,</p>
+<p>0.01</p>
+<p>,</p>
+<p>(</p>
+<p>252</p>
+<p>*</p>
+<p>10</p>
+<p>,</p>
+<p>1_000</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>price</p>
+<p>=</p>
+<p>100</p>
+<p>*</p>
+<p>(</p>
+<p>1</p>
+<p>+</p>
+<p>returns</p>
+<p>)</p>
+<p>.</p>
+<p>cumprod</p>
+<p>(</p>
+<p>)</p>
+<p>sharpe</p>
+<p>=</p>
+<p>lambda</p>
+<p>r</p>
+<p>:</p>
+<p>(</p>
+<p>r</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>/</p>
+<p>r</p>
+<p>.</p>
+<p>std</p>
+<p>(</p>
+<p>)</p>
+<p>*</p>
+<p>252</p>
+<p>**</p>
+<p>0.5</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>def</p>
+<p>crossover</p>
+<p>(</p>
+<p>fast</p>
+<p>,</p>
+<p>slow</p>
+<p>)</p>
+<p>:</p>
+<p>return</p>
+<p>np</p>
+<p>.</p>
+<p>sign</p>
+<p>(</p>
+<p>price</p>
+<p>.</p>
+<p>rolling</p>
+<p>(</p>
+<p>fast</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>-</p>
+<p>price</p>
+<p>.</p>
+<p>rolling</p>
+<p>(</p>
+<p>slow</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>&quot;rule            no shift  shift(1)&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>fast</p>
+<p>,</p>
+<p>slow</p>
+<p>in</p>
+<p>[</p>
+<p>(</p>
+<p>1</p>
+<p>,</p>
+<p>5</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>1</p>
+<p>,</p>
+<p>10</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>1</p>
+<p>,</p>
+<p>50</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>5</p>
+<p>,</p>
+<p>10</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>10</p>
+<p>,</p>
+<p>50</p>
+<p>)</p>
+<p>,</p>
+<p>(</p>
+<p>50</p>
+<p>,</p>
+<p>200</p>
+<p>)</p>
+<p>]</p>
+<p>:</p>
+<p>s</p>
+<p>=</p>
+<p>crossover</p>
+<p>(</p>
+<p>fast</p>
+<p>,</p>
+<p>slow</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;SMA {fast:&gt;2} / {slow:&lt;3}     {sharpe(s * returns):8.2f}  {sharpe(s.shift(1) * returns):8.2f}&quot;</p>
+<p>)</p>
+<p>s</p>
+<p>=</p>
+<p>-</p>
+<p>crossover</p>
+<p>(</p>
+<p>1</p>
+<p>,</p>
+<p>10</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;buy below SMA10  {sharpe(s * returns):7.2f}  {sharpe(s.shift(1) * returns):8.2f}&quot;</p>
+<p>)</p>
+<p>rule            no shift  shift(1)</p>
+<p>SMA  1 / 5          11.37      0.00</p>
+<p>SMA  1 / 10          7.46      0.01</p>
+<p>SMA  1 / 50          3.14      0.01</p>
+<p>SMA  5 / 10          1.39      0.01</p>
+<p>SMA 10 / 50          0.31      0.00</p>
+<p>SMA 50 / 200         0.02     -0.01</p>
+<p>buy below SMA10    -7.46     -0.01</p>
+<p>This is the part that worries me. With 10-day and 50-day averages, the bug adds about 0.3 to the Sharpe ratio. That looks like a small, believable improvement. You would keep it.</p>
+<p>The reason is how much today&#x27;s price matters to the signal. It is a tenth of a 10-day average, but only a fiftieth of a 50-day one. The less today&#x27;s price moves the signal, the less the signal knows about today.</p>
+<p>The last row shows a second trap. A rule that buys</p>
+<p>below</p>
+<p>the average gets the bug in reverse: a Sharpe of -7.46. The leak can make a rule look terrible, and you may throw it away for the wrong reason.</p>
+<p>So &quot;the result looks reasonable&quot; is not a test. We need one that doesn&#x27;t look at the profit at all.</p>
+<p>A test that ignores the profit</p>
+<p>The idea is simple:</p>
+<p>if I change the future, the past must not move.</p>
+<p>Take a price series. Pick a day. Rewrite that day&#x27;s price and everything after it with random numbers. Run the strategy again. The position held during that day was chosen before it, so it has to be identical. If it changed, the strategy saw something it shouldn&#x27;t have.</p>
+<p>import</p>
+<p>numpy</p>
+<p>as</p>
+<p>np</p>
+<p>import</p>
+<p>pandas</p>
+<p>as</p>
+<p>pd</p>
+<p>def</p>
+<p>sees_the_future</p>
+<p>(</p>
+<p>strategy</p>
+<p>,</p>
+<p>price</p>
+<p>,</p>
+<p>checks</p>
+<p>=</p>
+<p>50</p>
+<p>,</p>
+<p>seed</p>
+<p>=</p>
+<p>0</p>
+<p>)</p>
+<p>:</p>
+<p>&quot;&quot;&quot;strategy(price) returns the position that earns each day&#x27;s return.&quot;&quot;&quot;</p>
+<p>rng</p>
+<p>=</p>
+<p>np</p>
+<p>.</p>
+<p>random</p>
+<p>.</p>
+<p>default_rng</p>
+<p>(</p>
+<p>seed</p>
+<p>)</p>
+<p>before</p>
+<p>=</p>
+<p>strategy</p>
+<p>(</p>
+<p>price</p>
+<p>)</p>
+<p>for</p>
+<p>t</p>
+<p>in</p>
+<p>rng</p>
+<p>.</p>
+<p>integers</p>
+<p>(</p>
+<p>len</p>
+<p>(</p>
+<p>price</p>
+<p>)</p>
+<p>//</p>
+<p>2</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>price</p>
+<p>)</p>
+<p>,</p>
+<p>checks</p>
+<p>)</p>
+<p>:</p>
+<p>poked</p>
+<p>=</p>
+<p>price</p>
+<p>.</p>
+<p>copy</p>
+<p>(</p>
+<p>)</p>
+<p>poked</p>
+<p>.</p>
+<p>iloc</p>
+<p>[</p>
+<p>t</p>
+<p>:</p>
+<p>]</p>
+<p>*=</p>
+<p>rng</p>
+<p>.</p>
+<p>uniform</p>
+<p>(</p>
+<p>0.5</p>
+<p>,</p>
+<p>1.5</p>
+<p>,</p>
+<p>len</p>
+<p>(</p>
+<p>price</p>
+<p>)</p>
+<p>-</p>
+<p>t</p>
+<p>)</p>
+<p># rewrite day t onwards</p>
+<p>after</p>
+<p>=</p>
+<p>strategy</p>
+<p>(</p>
+<p>poked</p>
+<p>)</p>
+<p>if</p>
+<p>not</p>
+<p>before</p>
+<p>.</p>
+<p>iloc</p>
+<p>[</p>
+<p>:</p>
+<p>t</p>
+<p>+</p>
+<p>1</p>
+<p>]</p>
+<p>.</p>
+<p>equals</p>
+<p>(</p>
+<p>after</p>
+<p>.</p>
+<p>iloc</p>
+<p>[</p>
+<p>:</p>
+<p>t</p>
+<p>+</p>
+<p>1</p>
+<p>]</p>
+<p>)</p>
+<p>:</p>
+<p># day t included</p>
+<p>return</p>
+<p>True</p>
+<p>return</p>
+<p>False</p>
+<p>side</p>
+<p>=</p>
+<p>lambda</p>
+<p>x</p>
+<p>:</p>
+<p>np</p>
+<p>.</p>
+<p>sign</p>
+<p>(</p>
+<p>x</p>
+<p>)</p>
+<p>strategies</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;rolling mean, shift(1)&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>p</p>
+<p>:</p>
+<p>side</p>
+<p>(</p>
+<p>p</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>rolling</p>
+<p>(</p>
+<p>10</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>shift</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;rolling mean, no shift&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>p</p>
+<p>:</p>
+<p>side</p>
+<p>(</p>
+<p>p</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>rolling</p>
+<p>(</p>
+<p>10</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;center=True, shift(1)&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>p</p>
+<p>:</p>
+<p>side</p>
+<p>(</p>
+<p>p</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>rolling</p>
+<p>(</p>
+<p>11</p>
+<p>,</p>
+<p>center</p>
+<p>=</p>
+<p>True</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>shift</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;full-sample mean&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>p</p>
+<p>:</p>
+<p>side</p>
+<p>(</p>
+<p>p</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>shift</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;expanding mean&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>p</p>
+<p>:</p>
+<p>side</p>
+<p>(</p>
+<p>p</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>expanding</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>mean</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>shift</p>
+<p>(</p>
+<p>1</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>rng</p>
+<p>=</p>
+<p>np</p>
+<p>.</p>
+<p>random</p>
+<p>.</p>
+<p>default_rng</p>
+<p>(</p>
+<p>2</p>
+<p>)</p>
+<p>price</p>
+<p>=</p>
+<p>pd</p>
+<p>.</p>
+<p>Series</p>
+<p>(</p>
+<p>100</p>
+<p>*</p>
+<p>np</p>
+<p>.</p>
+<p>cumprod</p>
+<p>(</p>
+<p>1</p>
+<p>+</p>
+<p>rng</p>
+<p>.</p>
+<p>normal</p>
+<p>(</p>
+<p>0</p>
+<p>,</p>
+<p>0.01</p>
+<p>,</p>
+<p>1_000</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>for</p>
+<p>name</p>
+<p>,</p>
+<p>strategy</p>
+<p>in</p>
+<p>strategies</p>
+<p>.</p>
+<p>items</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{name:&lt;24}{&#x27;LEAK&#x27; if sees_the_future(strategy, price) else &#x27;ok&#x27;}&quot;</p>
+<p>)</p>
+<p>rolling mean, shift(1)  ok</p>
+<p>rolling mean, no shift  LEAK</p>
+<p>center=True, shift(1)   LEAK</p>
+<p>full-sample mean        LEAK</p>
+<p>expanding mean          ok</p>
+<p>It catches the missing shift. It also catches two leaks that a shift doesn&#x27;t fix: a centred rolling window, which averages days that haven&#x27;t happened yet, and a mean taken over the full history, which includes every future price. The expanding mean, which only uses the past, passes.</p>
+<p>You can run this as a unit test in CI. It needs no market data and doesn&#x27;t care whether the strategy makes money. The same check works on any time series feature, such as demand forecasts or churn scores.</p>
+<p>It won&#x27;t catch everything. Shuffling the rows before a train/test split is a different leak, in the model rather than in the signal. I showed that one with a random forest in</p>
+<p>this article on volatility forecasting</p>
+<p>.</p>
+<p>Check what your library does</p>
+<p>Backtesting libraries hide this step, so test them too. I gave vectorbt 1.2.3 four prices (10, 20, 30, 40) and a buy signal on the second bar. By default it filled the order at 20, the close of the signal bar. My original article says the default is the next bar&#x27;s open. That is wrong, and this small test shows it. If you want next-bar fills, shift the signals or pass the prices yourself.</p>
+<p>Limits</p>
+<p>The shifted version is still generous.</p>
+<p>It assumes you can compute the signal from the closing price and trade at that same price. Filling at the next day&#x27;s open is stricter.</p>
+<p>The noise is simple.</p>
+<p>Returns are normal and independent. On real prices the size of the fake profit will differ.</p>
+<p>No trading costs.</p>
+<p>A rule that flips this often would pay a lot of them.</p>
+<p>The future test samples 50 dates.</p>
+<p>A leak that only appears on rare dates can slip through. Raise</p>
+<p>checks</p>
+<p>if you can afford it.</p>
+<p>It can&#x27;t see leaks in the data.</p>
+<p>If your price file was corrected later, or only contains companies that survived, the code can be clean and the result still wrong.</p>
+<p>Before trusting any backtest now, I would do two things: feed it random prices and expect zero, then rewrite the future and expect no change.</p>
+<p>What is the quietest data leak you have found in your own code, and what gave it away? If you want to see the honest version on a real stock,</p>
+<p>the original walkthrough</p>
+<p>lists five common sources of this bias and builds a day-by-day simulator that trades at the next open, with slippage and commission.</p>
+<p>AI disclosure: this post was adapted from my original article with AI assistance. All code was run to produce the output shown. Educational content, not investment advice.</p></div>
+<a class="btn" href="https://dev.to/ayratmurtazin/one-missing-shift1-made-my-backtest-win-in-1000-of-1000-random-markets-1lb0" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

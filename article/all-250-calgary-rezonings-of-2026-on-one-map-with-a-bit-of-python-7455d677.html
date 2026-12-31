@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>All 250 Calgary rezonings of 2026 on one map, with a bit of Python — AllNews Portal</title>
+<meta name="description" content="Last thing I&#x27;m doing in 2026: putting every Calgary rezoning application from this year on a map.
+250 applications, filed between January 13 and December 2">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/all-250-calgary-rezonings-of-2026-on-one-map-with-a-bit-of-python-7455d677.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>All 250 Calgary rezonings of 2026 on one map, with a bit of Python</h1>
+<div class="meta">DEV Community · 2026-12-31 17:42 UTC</div>
+
+<div class="content"><p>Last thing I&#x27;m doing in 2026: putting every Calgary rezoning application from this year on a map.</p>
+<p>250 applications, filed between January 13 and December 29. 249 of them have a location. Getting the data took about 3 seconds, the map took one short Python script, and you can look at it in a free website without installing anything.</p>
+<p>A table of addresses honestly tells me nothing unless I already know the street. Dots on a map tell you right away where the city is changing. So here&#x27;s how I did it.</p>
+<p>What you need</p>
+<p>A free Apify account. The free monthly credit covers this easily.</p>
+<p>My</p>
+<p>Calgary land use amendments tool</p>
+<p>.</p>
+<p>Python 3. Standard library only, nothing to install.</p>
+<p>The data comes from the City of Calgary&#x27;s open data portal under the Open Government Licence – City of Calgary. The tool uses the City&#x27;s official API, no scraping, and it never pulls applicant names.</p>
+<p>Step 1: Get a year of rezonings</p>
+<p>This is the input I used:</p>
+<p>{</p>
+<p>&quot;dateType&quot;</p>
+<p>:</p>
+<p>&quot;applied&quot;</p>
+<p>,</p>
+<p>&quot;dateFrom&quot;</p>
+<p>:</p>
+<p>&quot;2026-01-01&quot;</p>
+<p>,</p>
+<p>&quot;dateTo&quot;</p>
+<p>:</p>
+<p>&quot;2026-12-31&quot;</p>
+<p>,</p>
+<p>&quot;maxResults&quot;</p>
+<p>:</p>
+<p>20000</p>
+<p>}</p>
+<p>dateType: &quot;applied&quot;</p>
+<p>means &quot;filed this year&quot;, whatever happened to it after. It came back with 250 applications.</p>
+<p>Save the results as</p>
+<p>rezonings.json</p>
+<p>. On the run&#x27;s page you can export the dataset as JSON, or grab it straight from the API (swap in your token from Settings &gt; Integrations):</p>
+<p>https://api.apify.com/v2/acts/hussain_a~calgary-land-use-amendments/runs/last/dataset/items?status=SUCCEEDED&amp;format=json&amp;token=YOUR_APIFY_TOKEN</p>
+<p>Every row already has</p>
+<p>latitude</p>
+<p>and</p>
+<p>longitude</p>
+<p>. That&#x27;s the whole trick here: no geocoding, no looking up addresses.</p>
+<p>Step 2: Turn it into GeoJSON</p>
+<p>GeoJSON is just a JSON format for points and shapes on a map. Pretty much every map tool reads it.</p>
+<p>The script makes one dot per application and colours it by what the land would be rezoned</p>
+<p>to</p>
+<p>:</p>
+<p>import</p>
+<p>json</p>
+<p>from</p>
+<p>collections</p>
+<p>import</p>
+<p>Counter</p>
+<p>rows</p>
+<p>=</p>
+<p>json</p>
+<p>.</p>
+<p>load</p>
+<p>(</p>
+<p>open</p>
+<p>(</p>
+<p>&quot;rezonings.json&quot;</p>
+<p>)</p>
+<p>)</p>
+<p># One colour per proposed zoning category</p>
+<p>COLOURS</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;rowhouse-and-grade-oriented&quot;</p>
+<p>:</p>
+<p>&quot;#e67e22&quot;</p>
+<p>,</p>
+<p># orange</p>
+<p>&quot;multi-residential&quot;</p>
+<p>:</p>
+<p>&quot;#c0392b&quot;</p>
+<p>,</p>
+<p># red</p>
+<p>&quot;mixed-use&quot;</p>
+<p>:</p>
+<p>&quot;#8e44ad&quot;</p>
+<p>,</p>
+<p># purple</p>
+<p>&quot;low-density-residential&quot;</p>
+<p>:</p>
+<p>&quot;#f1c40f&quot;</p>
+<p>,</p>
+<p># yellow</p>
+<p>&quot;commercial&quot;</p>
+<p>:</p>
+<p>&quot;#2980b9&quot;</p>
+<p>,</p>
+<p># blue</p>
+<p>&quot;industrial&quot;</p>
+<p>:</p>
+<p>&quot;#7f8c8d&quot;</p>
+<p>,</p>
+<p># grey</p>
+<p>&quot;special-purpose&quot;</p>
+<p>:</p>
+<p>&quot;#27ae60&quot;</p>
+<p>,</p>
+<p># green</p>
+<p>&quot;direct-control&quot;</p>
+<p>:</p>
+<p>&quot;#2c3e50&quot;</p>
+<p>,</p>
+<p># dark blue</p>
+<p>}</p>
+<p>features</p>
+<p>,</p>
+<p>skipped</p>
+<p>=</p>
+<p>[</p>
+<p>]</p>
+<p>,</p>
+<p>[</p>
+<p>]</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>:</p>
+<p>if</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;latitude&quot;</p>
+<p>]</p>
+<p>is</p>
+<p>None</p>
+<p>or</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;longitude&quot;</p>
+<p>]</p>
+<p>is</p>
+<p>None</p>
+<p>:</p>
+<p>skipped</p>
+<p>.</p>
+<p>append</p>
+<p>(</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;applicationNumber&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>continue</p>
+<p>groups</p>
+<p>=</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;toDistrictGroups&quot;</p>
+<p>]</p>
+<p>colour</p>
+<p>=</p>
+<p>COLOURS</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>groups</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;#000000&quot;</p>
+<p>)</p>
+<p>if</p>
+<p>len</p>
+<p>(</p>
+<p>groups</p>
+<p>)</p>
+<p>==</p>
+<p>1</p>
+<p>else</p>
+<p>&quot;#000000&quot;</p>
+<p>features</p>
+<p>.</p>
+<p>append</p>
+<p>(</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;Feature&quot;</p>
+<p>,</p>
+<p>&quot;geometry&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;Point&quot;</p>
+<p>,</p>
+<p>&quot;coordinates&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;longitude&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;latitude&quot;</p>
+<p>]</p>
+<p>]</p>
+<p>}</p>
+<p>,</p>
+<p>&quot;properties&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;title&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;applicationNumber&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;address&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;address&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;community&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;community&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;applied&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;appliedDate&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;status&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;status&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;from&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;fromDistrict&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;to&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;toDistrict&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;description&quot;</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;description&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;marker-color&quot;</p>
+<p>:</p>
+<p>colour</p>
+<p>,</p>
+<p>&quot;marker-size&quot;</p>
+<p>:</p>
+<p>&quot;small&quot;</p>
+<p>,</p>
+<p>}</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>with</p>
+<p>open</p>
+<p>(</p>
+<p>&quot;calgary-rezonings-2026.geojson&quot;</p>
+<p>,</p>
+<p>&quot;w&quot;</p>
+<p>,</p>
+<p>encoding</p>
+<p>=</p>
+<p>&quot;utf-8&quot;</p>
+<p>)</p>
+<p>as</p>
+<p>f</p>
+<p>:</p>
+<p>json</p>
+<p>.</p>
+<p>dump</p>
+<p>(</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;FeatureCollection&quot;</p>
+<p>,</p>
+<p>&quot;features&quot;</p>
+<p>:</p>
+<p>features</p>
+<p>}</p>
+<p>,</p>
+<p>f</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>len</p>
+<p>(</p>
+<p>features</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;on the map, skipped:&quot;</p>
+<p>,</p>
+<p>skipped</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>Counter</p>
+<p>(</p>
+<p>f</p>
+<p>[</p>
+<p>&quot;properties&quot;</p>
+<p>]</p>
+<p>[</p>
+<p>&quot;marker-color&quot;</p>
+<p>]</p>
+<p>for</p>
+<p>f</p>
+<p>in</p>
+<p>features</p>
+<p>)</p>
+<p>.</p>
+<p>most_common</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>What it printed:</p>
+<p>249 on the map, skipped: [&#x27;LOC2026-0010&#x27;]</p>
+<p>[(&#x27;#e67e22&#x27;, 65), (&#x27;#c0392b&#x27;, 37), (&#x27;#8e44ad&#x27;, 35), (&#x27;#000000&#x27;, 30), (&#x27;#f1c40f&#x27;, 28), (&#x27;#7f8c8d&#x27;, 23), (&#x27;#2c3e50&#x27;, 13), (&#x27;#27ae60&#x27;, 9), (&#x27;#2980b9&#x27;, 9)]</p>
+<p>The file is about 100 KB.</p>
+<p>The gotcha: GeoJSON wants longitude first.</p>
+<p>[longitude, latitude]</p>
+<p>, not the other way around. Most people (me included) say &quot;lat, long&quot; out loud, so it&#x27;s an easy one to get backwards. Swap them and your dots end up nowhere near Calgary, or the file just won&#x27;t load.</p>
+<p>marker-color</p>
+<p>and</p>
+<p>marker-size</p>
+<p>aren&#x27;t part of GeoJSON itself. They&#x27;re a styling convention that geojson.io and GitHub both understand, so you get coloured dots for free.</p>
+<p>Step 3: Look at it</p>
+<p>Go to geojson.io and drag the</p>
+<p>.geojson</p>
+<p>file onto the map. That&#x27;s it. Click any dot and you get the application number, community, status and the from/to zoning.</p>
+<p>If you&#x27;d rather keep it, commit the file to a GitHub repo. GitHub shows</p>
+<p>.geojson</p>
+<p>files as an actual map, not a wall of text.</p>
+<p>What the map shows</p>
+<p>Colour count first:</p>
+<p>65</p>
+<p>orange: rowhouses and grade-oriented infill (R-CG, H-GO). The biggest group by far.</p>
+<p>37</p>
+<p>red: apartments (multi-residential).</p>
+<p>35</p>
+<p>purple: mixed use, so shops on the bottom and homes on top.</p>
+<p>28</p>
+<p>yellow,</p>
+<p>23</p>
+<p>grey,</p>
+<p>13</p>
+<p>dark blue,</p>
+<p>9</p>
+<p>green,</p>
+<p>9</p>
+<p>blue for the rest.</p>
+<p>30</p>
+<p>black: more than one category, or none. 20 of those are outline plans, which is what new subdivisions file. Makes sense, a whole new neighbourhood asks for houses, townhouses and a park all at once.</p>
+<p>48 of the applications ask to take a regular house lot straight to rowhouses (25 to H-GO, 23 to R-CG). 46 of those are still in review.</p>
+<p>My guess going in was rings: mixed use hugging downtown, rowhouses and apartments a bit further out, new subdivisions on the edges. I wanted a number for that instead of just eyeballing dots, so I measured how far each one is from City Hall:</p>
+<p>import</p>
+<p>json</p>
+<p>,</p>
+<p>math</p>
+<p>from</p>
+<p>statistics</p>
+<p>import</p>
+<p>median</p>
+<p>CITY_HALL</p>
+<p>=</p>
+<p>(</p>
+<p>51.0453</p>
+<p>,</p>
+<p>-</p>
+<p>114.0581</p>
+<p>)</p>
+<p># lat, lon, roughly</p>
+<p>def</p>
+<p>km_from_city_hall</p>
+<p>(</p>
+<p>lat</p>
+<p>,</p>
+<p>lon</p>
+<p>)</p>
+<p>:</p>
+<p>dy</p>
+<p>=</p>
+<p>(</p>
+<p>lat</p>
+<p>-</p>
+<p>CITY_HALL</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>)</p>
+<p>*</p>
+<p>111.2</p>
+<p>dx</p>
+<p>=</p>
+<p>(</p>
+<p>lon</p>
+<p>-</p>
+<p>CITY_HALL</p>
+<p>[</p>
+<p>1</p>
+<p>]</p>
+<p>)</p>
+<p>*</p>
+<p>111.2</p>
+<p>*</p>
+<p>math</p>
+<p>.</p>
+<p>cos</p>
+<p>(</p>
+<p>math</p>
+<p>.</p>
+<p>radians</p>
+<p>(</p>
+<p>CITY_HALL</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>)</p>
+<p>)</p>
+<p>return</p>
+<p>math</p>
+<p>.</p>
+<p>hypot</p>
+<p>(</p>
+<p>dx</p>
+<p>,</p>
+<p>dy</p>
+<p>)</p>
+<p>rows</p>
+<p>=</p>
+<p>[</p>
+<p>r</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>json</p>
+<p>.</p>
+<p>load</p>
+<p>(</p>
+<p>open</p>
+<p>(</p>
+<p>&quot;rezonings.json&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;latitude&quot;</p>
+<p>]</p>
+<p>]</p>
+<p>buckets</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;mixed use&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>r</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;toDistrictGroups&quot;</p>
+<p>]</p>
+<p>==</p>
+<p>[</p>
+<p>&quot;mixed-use&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;rowhouses&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>r</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;toDistrictGroups&quot;</p>
+<p>]</p>
+<p>==</p>
+<p>[</p>
+<p>&quot;rowhouse-and-grade-oriented&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;apartments&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>r</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;toDistrictGroups&quot;</p>
+<p>]</p>
+<p>==</p>
+<p>[</p>
+<p>&quot;multi-residential&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;industrial&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>r</p>
+<p>:</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;toDistrictGroups&quot;</p>
+<p>]</p>
+<p>==</p>
+<p>[</p>
+<p>&quot;industrial&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;new subdivisions&quot;</p>
+<p>:</p>
+<p>lambda</p>
+<p>r</p>
+<p>:</p>
+<p>&quot;outline-plan&quot;</p>
+<p>in</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;applicationTypes&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>for</p>
+<p>name</p>
+<p>,</p>
+<p>test</p>
+<p>in</p>
+<p>buckets</p>
+<p>.</p>
+<p>items</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>d</p>
+<p>=</p>
+<p>[</p>
+<p>km_from_city_hall</p>
+<p>(</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;latitude&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>r</p>
+<p>[</p>
+<p>&quot;longitude&quot;</p>
+<p>]</p>
+<p>)</p>
+<p>for</p>
+<p>r</p>
+<p>in</p>
+<p>rows</p>
+<p>if</p>
+<p>test</p>
+<p>(</p>
+<p>r</p>
+<p>)</p>
+<p>]</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{name:&lt;17} {len(d):&gt;3} files, median {median(d):4.1f} km from City Hall&quot;</p>
+<p>)</p>
+<p>mixed use          35 files, median  3.6 km from City Hall</p>
+<p>rowhouses          65 files, median  5.8 km from City Hall</p>
+<p>apartments         37 files, median  6.1 km from City Hall</p>
+<p>industrial         23 files, median  8.8 km from City Hall</p>
+<p>new subdivisions   26 files, median 12.0 km from City Hall</p>
+<p>It&#x27;s a flat-earth shortcut, not proper GPS math, but over a city this size it&#x27;s close enough.</p>
+<p>By quadrant, SW wins easily with 93. NW, NE and SE have 56, 50 and 50 (one citywide file has no quadrant). The busiest communities were Bowness with 10, Killarney/Glengarry with 9 and Bankview with 8.</p>
+<p>And only 29 of the 250 are approved so far. That&#x27;s not as dramatic as it sounds, rezonings are slow. The fastest approval this year took 103 days, so anything filed after about mid-September probably isn&#x27;t done yet.</p>
+<p>The one dot that&#x27;s missing</p>
+<p>LOC2026-0010 got skipped because it has no coordinates. I looked it up and the City&#x27;s description is &quot;City Wide Land Use Amendment to accommodate Zoning rollback.&quot; It applies to the whole city, so there&#x27;s no single spot to drop a pin. Kinda funny that the one rezoning covering the most ground is the one thing that won&#x27;t go on the map.</p>
+<p>Cost</p>
+<p>$0.90 per 1,000 results, so 250 rows is about 23 cents. A single community or one month is a fraction of that.</p>
+<p>The takeaway</p>
+<p>The City has published this data the whole time. It&#x27;s just that a table of 250 rows reads like nothing, and 249 coloured dots read like a story in about two seconds.</p>
+<p>What would you put on a map? Building permits, new businesses, something else? And if you know a better free map viewer than geojson.io, tell me.</p>
+<p>Happy New Year, see you in 2027.</p>
+<p>Written with some help from AI. The tools and the data are mine, tested on real runs.</p></div>
+<a class="btn" href="https://dev.to/hussain_a96/all-250-calgary-rezonings-of-2026-on-one-map-with-a-bit-of-python-2b92" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

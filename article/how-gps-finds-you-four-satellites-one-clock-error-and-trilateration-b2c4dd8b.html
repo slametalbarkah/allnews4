@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>How GPS finds you: four satellites, one clock error, and trilateration — AllNews Portal</title>
+<meta name="description" content="Your phone knows where it is because four satellites, each carrying an atomic clock, tell it what time it is. That is the whole trick, and the reason it wo">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/how-gps-finds-you-four-satellites-one-clock-error-and-trilateration-b2c4dd8b.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>How GPS finds you: four satellites, one clock error, and trilateration</h1>
+<div class="meta">DEV Community · 2026-12-31 17:46 UTC</div>
+
+<div class="content"><p>Your phone knows where it is because four satellites, each carrying an atomic clock, tell it what time it is. That is the whole trick, and the reason it works at all is a piece of arithmetic that is easy to state and hard to believe: measure the travel time of a radio signal, multiply by the speed of light, and you have a distance.</p>
+<p>The measurement</p>
+<p>Each GPS satellite broadcasts continuously. The message contains the satellite&#x27;s current position and the exact time the signal left, according to an onboard atomic clock. Your receiver has a cheap quartz clock and a rough idea of the time. It notes when each signal arrived, subtracts the departure time, and multiplies by the speed of light.</p>
+<p>That gives a distance, roughly 20,000 km for a satellite overhead. It is called a pseudorange because the receiver&#x27;s clock is not good enough for the number to be exact. A one microsecond error is 300 metres. Your phone&#x27;s clock drifts by far more than that between fixes.</p>
+<p>Why four satellites</p>
+<p>With one distance you are somewhere on a sphere around that satellite. With two, you are on a circle where two spheres intersect. With three, you are at one of two points, and the Earth&#x27;s surface rules one out. Three satellites would be enough if your clock were perfect.</p>
+<p>It is not, so the receiver solves for four unknowns at once: x, y, z and the clock bias. Four satellites give four equations, and the clock error falls out of the solution. This is why a receiver with only three satellites visible cannot give a fix, and why the fourth satellite is not redundant.</p>
+<p>The geometry matters as much as the count. Four satellites clustered in one part of the sky give a poor solution, because small timing errors translate into large position errors. Receivers report this as DOP, dilution of precision, and it is the reason a fix in a city street with a narrow strip of sky is worse than a fix in a field with the same number of satellites.</p>
+<p>What the receiver has to know first</p>
+<p>Before it can solve anything, the receiver needs to know where the satellites are. Each satellite broadcasts its own orbit (the ephemeris, valid for a few hours) and a coarse almanac for the whole constellation. Downloading that data from the signal at 50 bits per second takes about 30 seconds in clear sky.</p>
+<p>That is what assisted GPS fixes. A-GPS downloads the almanac and ephemeris over the cellular network in a second or two, so the first fix after a cold start does not have to wait for the slow satellite broadcast. It is also why a phone with no data connection can take noticeably longer to get its first fix.</p>
+<p>The error budget</p>
+<p>Source</p>
+<p>Rough effect</p>
+<p>Ionospheric delay</p>
+<p>5 to 15 m, corrected by models or a second frequency</p>
+<p>Tropospheric delay</p>
+<p>about 2.5 m at zenith, more near the horizon</p>
+<p>Satellite clock and orbit errors</p>
+<p>about 2 m</p>
+<p>Multipath (signals bouncing off buildings)</p>
+<p>metres, worst in cities</p>
+<p>Receiver noise</p>
+<p>under a metre with good hardware</p>
+<p>Consumer receivers land around 3 to 5 metres in open sky after corrections. Survey-grade gear with a base station and carrier-phase processing (RTK) reaches centimetres, which is how agricultural machinery and drone mapping work.</p>
+<p>Multi-constellation receivers, which most phones now have, track GPS, GLONASS, Galileo and BeiDou together. More satellites means better geometry and faster fixes, not necessarily better accuracy per satellite, but the practical effect on a phone is a fix that holds up better between buildings.</p>
+<p>Why your dot sometimes jumps</p>
+<p>Indoors or in a street canyon, the signals are weak and bounce. The receiver may have only three satellites, or none, and the operating system falls back to Wi-Fi and cell-tower positioning: a database of known access points and their coordinates. That is accurate to tens of metres at best and can be wrong by a block if the database is stale. The blue circle around your dot is the system admitting this.</p>
+<p>A 50-metre error is almost always a fallback fix or a bad geometry fix, not a broken GPS chip.</p>
+<p>If you are building something with it</p>
+<p>Android exposes raw GNSS measurements and NMEA sentences, so you can log satellite count, DOP, and signal-to-noise per satellite. Logging DOP with your coordinates makes bad fixes obvious after the fact.</p>
+<p>Do not trust a single fix for anything that matters. Take a few and check their spread, and prefer fixes with more satellites and lower DOP.</p>
+<p>Indoors, plan for failure. A location feature that assumes GPS works will be useless in exactly the places people use it.</p>
+<p>Mock locations are a setting, not a bug: an app that needs to detect them can check</p>
+<p>isFromMockProvider</p>
+<p>, and should assume a determined user can fake them.</p>
+<p>If you want the Arabic explainer of the signal path from satellite to phone, I wrote one here:</p>
+<p>كيف يحدد GPS مكانك؟</p>
+<p>.</p>
+<p>The short version: four satellites, one clock error solved as an unknown, and a geometry problem that gets worse the more sky you block. Everything else is correction and fallback.</p></div>
+<a class="btn" href="https://dev.to/softjoo/how-gps-finds-you-four-satellites-one-clock-error-and-trilateration-2kgp" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Skills vs MCP vs Plugins vs Connectors: Why the Same Claude Gave Two Answers — AllNews Portal</title>
+<meta name="description" content="Every morning at 9:30 AM, someone on a Bengaluru payments team has to answer one question at stand-up: which UPI payments failed last night, and why?
+By ha">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/skills-vs-mcp-vs-plugins-vs-connectors-why-the-same-claude-gave-two-answers-604bef92.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Skills vs MCP vs Plugins vs Connectors: Why the Same Claude Gave Two Answers</h1>
+<div class="meta">DEV Community · 2026-12-31 17:43 UTC</div>
+
+<div class="content"><p>Every morning at 9:30 AM, someone on a Bengaluru payments team has to answer one question at stand-up: which UPI payments failed last night, and why?</p>
+<p>By hand, it takes about 40 minutes. Open the dashboard, export the failures, group them, write the summary, post it in the team chat.</p>
+<p>So Ananya and Rahul both ask Claude to do it. Ananya gets the full report in 30 seconds, already posted in the team chat. Rahul gets this: &quot;I don&#x27;t have access to your payments data.&quot;</p>
+<p>Same Claude. Same question. Same plan.</p>
+<p>The difference is four words that confuse a lot of people:</p>
+<p>connectors, MCP, skills and plugins</p>
+<p>. This article fixes Rahul&#x27;s setup one problem at a time, so by the end you&#x27;ll know what each word means, which one you need, and where to turn it on.</p>
+<p>If you&#x27;d rather watch, here&#x27;s the animated version:</p>
+<p>Watch Here</p>
+<p>Ananya, Rahul and their team are fictional. The 40 minutes, 2 minutes and 15 vs 8 numbers are illustrative. Product details come from Anthropic&#x27;s docs, linked at the end.</p>
+<p>Problem 1: Claude can&#x27;t see the data</p>
+<p>Claude is a model. On its own, it knows what it learned in training and what you type into the chat. Your payments database is in neither.</p>
+<p>Think of Claude as a new joiner on day one: smart, fast, and with no ID card. It can&#x27;t open a single door.</p>
+<p>A</p>
+<p>connector</p>
+<p>is that ID card, for one service. It links Claude to an outside app (your files, your calendar, your issue tracker, your payments database) so Claude can find information there and take actions for you.</p>
+<p>Ananya had added two: one for the payments database and one for the team chat. So when she asked, Claude queried the database, found the failed payments, and posted the summary. Rahul had none, so Claude did the honest thing and said it couldn&#x27;t see the data.</p>
+<p>Adding one takes about a minute. In Claude, open</p>
+<p>Customize → Connectors</p>
+<p>, pick the service, select connect, and sign in with your own account.</p>
+<p>Problem 2: &quot;Can it post anything without asking me?&quot;</p>
+<p>Only if you allow it.</p>
+<p>Every connector comes with a set of small actions called</p>
+<p>tools</p>
+<p>. The payments connector might have</p>
+<p>search payments</p>
+<p>and</p>
+<p>read a payment</p>
+<p>. The chat connector has</p>
+<p>post a message</p>
+<p>. For each tool, you choose:</p>
+<p>Always allow</p>
+<p>,</p>
+<p>Needs approval</p>
+<p>, or</p>
+<p>Blocked</p>
+<p>.</p>
+<p>A good start is Rahul&#x27;s setup:</p>
+<p>Reading is always allowed.</p>
+<p>Posting needs his approval.</p>
+<p>Anything that changes data is blocked.</p>
+<p>When Claude asks, read what it&#x27;s about to do, then select</p>
+<p>Allow once</p>
+<p>or</p>
+<p>Always allow</p>
+<p>.</p>
+<p>A connector gives Claude access. You decide what it can do.</p>
+<p>Problem 3: thousands of services, each with its own language</p>
+<p>Before a common standard, every AI app needed a custom integration for every tool. Three AI apps and five tools meant 15 separate integrations, each built and fixed on its own.</p>
+<p>We&#x27;ve seen this before. Before UPI, every payment app needed its own deal with every bank. UPI gave them one shared standard, and now any UPI app works with any bank.</p>
+<p>MCP</p>
+<p>does that for AI. The Model Context Protocol is an open standard for how an AI app talks to a tool. Each app learns MCP once and each tool builds one MCP server: three apps plus five tools is 8 pieces, not 15.</p>
+<p>Two sides:</p>
+<p>The tool&#x27;s side runs an</p>
+<p>MCP server</p>
+<p>. It lists what it can do, such as search payments or post a message.</p>
+<p>The AI app&#x27;s side is an</p>
+<p>MCP client</p>
+<p>. It asks the server what&#x27;s available, and calls it.</p>
+<p>So should you use MCP or a connector? You don&#x27;t have to choose.</p>
+<p>A connector is built on MCP.</p>
+<p>It&#x27;s one connection from Claude to one service&#x27;s MCP server, with a name and a connect button.</p>
+<p>If a service isn&#x27;t in the list but gives you an MCP server link, you can add it as a</p>
+<p>custom connector</p>
+<p>. Only use a link that comes from the company itself.</p>
+<p>Problem 4: same data, worse report</p>
+<p>Rahul adds the same two connectors. Now Claude can see the data. He asks for the report and gets a long paragraph: every failure listed one by one, no bank names, and a line saying the failures look normal.</p>
+<p>Ananya&#x27;s report is three lines. Failures grouped by error code, the bank for each, and one flag: a bank above 2%.</p>
+<p>Same Claude, same data. The difference is know-how. Ananya&#x27;s team has a format, and Rahul would have to type it every single morning.</p>
+<p>That&#x27;s what a</p>
+<p>skill</p>
+<p>fixes. A skill is a folder: written instructions in a file called</p>
+<p>SKILL.md</p>
+<p>, plus optional scripts and reference files. It&#x27;s the team&#x27;s SOP, written once, for Claude.</p>
+<p>Claude doesn&#x27;t read every skill all the time:</p>
+<p>At first it only sees each skill&#x27;s</p>
+<p>name and one-line description</p>
+<p>.</p>
+<p>When your request matches, it loads the instructions in</p>
+<p>SKILL.md</p>
+<p>.</p>
+<p>Extra files open only when the steps need them.</p>
+<p>That&#x27;s why the description matters most. It&#x27;s the only part Claude reads before choosing.</p>
+<p>Three tips for skills:</p>
+<p>The test:</p>
+<p>if you keep typing the same instructions again and again, it should be a skill.</p>
+<p>Don&#x27;t start from a blank page:</p>
+<p>do the job once in a chat until the result is right, then ask Claude to turn it into a skill.</p>
+<p>Fix the skill, not just the answer:</p>
+<p>Ananya adds one line, &quot;Mention any bank that&#x27;s down&quot;, and every report after that includes it.</p>
+<p>Problem 5: eight engineers, eight different reports</p>
+<p>The team has eight engineers, each adding two connectors and a skill by hand. Someone misses one. Someone edits the skill. By Friday there are eight slightly different reports.</p>
+<p>A</p>
+<p>plugin</p>
+<p>solves that. Think of the kit a new joiner gets on day one, with everything already set up. A plugin is an installable package that can hold skills, connectors, commands you run by name, and agents that Claude hands parts of a task to.</p>
+<p>Ananya packs her setup into one plugin: the two connectors, the report skill, and a command called</p>
+<p>failed payments</p>
+<p>. The team installs it once, and each person signs in to the connectors with their own account. Same plugin, same steps, same report for everyone.</p>
+<p>One warning: a plugin or a skill brings instructions, and sometimes code, into your Claude. Only install them from people and companies you trust.</p>
+<p>Back to 9:30 AM</p>
+<p>Rahul types the command,</p>
+<p>failed payments</p>
+<p>. It starts the report skill and Claude reads its steps. It calls the payments connector, which talks MCP to the payments server, and reads last night&#x27;s failures. It writes three lines in the team&#x27;s format, and asks before posting. Rahul approves.</p>
+<p>Forty minutes of work now takes about two.</p>
+<p>The rule to remember</p>
+<p>If Claude can&#x27;t see something,</p>
+<p>add a connector</p>
+<p>.</p>
+<p>If Claude does it, but not your way,</p>
+<p>write a skill</p>
+<p>.</p>
+<p>If your whole team needs the same setup,</p>
+<p>install a plugin</p>
+<p>.</p>
+<p>If you&#x27;re the one building the tool,</p>
+<p>build an MCP server</p>
+<p>.</p>
+<p>Rahul&#x27;s Claude didn&#x27;t say no because it was less smart. It had no connector.</p>
+<p>Sources</p>
+<p>Extend Claude overview (connectors, skills, plugins):</p>
+<p>https://claude.com/docs/extend/overview</p>
+<p>Skills overview (how skills load):</p>
+<p>https://claude.com/docs/skills/overview</p>
+<p>Connectors, getting started (Customize → Connectors, tool permissions):</p>
+<p>https://claude.com/docs/connectors/getting-started</p>
+<p>Model Context Protocol:</p>
+<p>https://modelcontextprotocol.io</p>
+<p>Watch the animated version on YouTube:</p>
+<p>Watch Here</p>
+<p>Follow The Byte Mechanics</p>
+<p>How software works, under the hood ⚙️</p>
+<p>🌐</p>
+<p>Website</p>
+<p>▶️</p>
+<p>YouTube</p>
+<p>📸</p>
+<p>Instagram</p>
+<p>🧵</p>
+<p>Threads</p>
+<p>📘</p>
+<p>Facebook</p>
+<p>𝕏</p>
+<p>X</p>
+<p>✍️</p>
+<p>Medium</p>
+<p>💻</p>
+<p>DEV Community</p>
+<p>📝</p>
+<p>Hashnode</p></div>
+<a class="btn" href="https://dev.to/thebytemechanics/skills-vs-mcp-vs-plugins-vs-connectors-why-the-same-claude-gave-two-answers-5727" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

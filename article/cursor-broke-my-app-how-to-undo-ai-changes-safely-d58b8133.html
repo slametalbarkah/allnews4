@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Cursor broke my app? How to undo AI changes safely — AllNews Portal</title>
+<meta name="description" content="If Cursor broke your app, stop prompting and go back to the last version that worked. Use Cursor&#x27;s checkpoint restore for the most recent agent turn, or Gi">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/cursor-broke-my-app-how-to-undo-ai-changes-safely-d58b8133.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Cursor broke my app? How to undo AI changes safely</h1>
+<div class="meta">DEV Community · 2026-12-31 17:41 UTC</div>
+
+<div class="content"><p>If Cursor broke your app, stop prompting and go back to the last version that worked. Use Cursor&#x27;s checkpoint restore for the most recent agent turn, or Git (</p>
+<p>git stash</p>
+<p>or</p>
+<p>git restore .</p>
+<p>) if you made a commit before the change. Once the app runs again, redo the change in smaller steps and check each one before you keep it.</p>
+<p>I&#x27;m a product designer who builds with coding agents, so I&#x27;ve been on the wrong end of this. My agent has shipped bugs and then approved its own work. This is the recovery order I use now, written for people who build with Cursor, Claude Code, Lovable, Bolt or Replit and don&#x27;t read diffs for a living. As of December 2026.</p>
+<p>What should I do first when Cursor breaks my app?</p>
+<p>Stop sending prompts. &quot;Fix it&quot; after a breaking change usually makes the agent edit more files, and every extra edit makes the clean undo harder.</p>
+<p>Then write down two things:</p>
+<p>What worked before (for example, &quot;login worked, the dashboard loaded&quot;).</p>
+<p>What&#x27;s broken now, with the exact error message from the browser or terminal.</p>
+<p>That note matters later. Once you&#x27;re back on a working version, it tells you what to test.</p>
+<p>How do I undo the last thing the Cursor agent did?</p>
+<p>Cursor saves checkpoints while the agent works. In the agent chat, scroll up to the message before things went wrong and use the restore option on that checkpoint. It rolls back the files the agent edited after that point.</p>
+<p>Two limits worth knowing:</p>
+<p>A checkpoint restores files. It doesn&#x27;t undo terminal commands the agent ran, like package installs or database migrations.</p>
+<p>This guide to Cursor checkpoints</p>
+<p>lays out the same limit.</p>
+<p>Restore isn&#x27;t bulletproof. People on the Cursor forum have reported cases where</p>
+<p>revert didn&#x27;t change the code back</p>
+<p>. That&#x27;s why Git is the real safety net.</p>
+<p>If you use Claude Code, the equivalent is</p>
+<p>/rewind</p>
+<p>(or pressing Esc twice on an empty prompt). You can restore code, conversation or both. Per the</p>
+<p>Claude Code checkpointing docs</p>
+<p>, changes made only by shell commands aren&#x27;t tracked, and a subagent&#x27;s edits to files Claude hadn&#x27;t already edited stay as they are. Use Git for those.</p>
+<p>On hosted builders like Lovable, Bolt and Replit, look for the project&#x27;s version history (Replit calls them checkpoints) before asking the AI to repair anything.</p>
+<p>How do I use Git to get my working app back?</p>
+<p>If your project is a Git repo, you have the most reliable undo there is. Open the terminal in your project folder and go one step at a time.</p>
+<p>See what changed.</p>
+<p>Run</p>
+<p>git status</p>
+<p>to list changed files, and</p>
+<p>git diff</p>
+<p>to see the actual edits. You don&#x27;t need to understand every line. You&#x27;re looking at how many files the agent touched and whether any look unrelated to your request.</p>
+<p>Park the changes instead of deleting them.</p>
+<p>Run</p>
+<p>git stash</p>
+<p>. Your files go back to the last commit and the agent&#x27;s edits are saved on the side. If the app works now, the problem was in those edits. (</p>
+<p>git stash docs</p>
+<p>)</p>
+<p>Or throw the changes away.</p>
+<p>If you&#x27;re sure you don&#x27;t want any of them,</p>
+<p>git restore .</p>
+<p>discards uncommitted edits in tracked files (if you staged anything, run</p>
+<p>git restore --staged .</p>
+<p>first). This can&#x27;t be undone, so stash first if you&#x27;re unsure. (</p>
+<p>git restore docs</p>
+<p>)</p>
+<p>Go back further if the bad change was committed.</p>
+<p>Run</p>
+<p>git log --oneline</p>
+<p>to see recent commits, find the last one that worked, and run</p>
+<p>git revert &lt;commit&gt;</p>
+<p>on the bad one. Revert adds a new commit that undoes it, so your history stays intact. (</p>
+<p>git revert docs</p>
+<p>)</p>
+<p>If you never committed anything, start now. Run</p>
+<p>git init</p>
+<p>, then</p>
+<p>git add -A</p>
+<p>and</p>
+<p>git commit -m &quot;working&quot;</p>
+<p>the moment the app works again. That one commit would have made today a two-minute fix.</p>
+<p>What if I don&#x27;t know which change broke it?</p>
+<p>When the breakage showed up somewhere across several commits,</p>
+<p>git bisect</p>
+<p>finds the culprit for you. You mark one commit as good and one as bad, and Git checks out commits in between for you to test until it lands on the one that broke things. The</p>
+<p>official bisect docs</p>
+<p>walk through it, and you can ask your agent to drive it while you do the clicking and testing.</p>
+<p>Without Git, the slower path is to compare the broken files with your last backup or deploy, one file at a time, starting with the files the agent edited most recently.</p>
+<p>Why does the agent keep breaking things that already worked?</p>
+<p>From what I&#x27;ve seen, it usually comes down to three causes:</p>
+<p>The request was too big.</p>
+<p>&quot;Add payments and fix the navbar&quot; gives the agent room to rewrite files you never meant it to touch.</p>
+<p>It can&#x27;t see the whole app.</p>
+<p>The agent reads part of your code and edits from that, so it may change a shared component without knowing three other pages use it.</p>
+<p>Nobody checks the change.</p>
+<p>The same agent that wrote the code says it works. That&#x27;s the part that bit me most, which is how I ended up building a separate reviewer.</p>
+<p>How do I stop Cursor from breaking my app again?</p>
+<p>A short routine before every change keeps the damage small:</p>
+<p>Commit before every agent task, even if the message is just &quot;before navbar change&quot;.</p>
+<p>Ask for one change per prompt.</p>
+<p>Tell the agent which files it may touch, and that it should ask before editing anything else.</p>
+<p>After the change, run</p>
+<p>git diff</p>
+<p>and read the file list. If it touched a file you didn&#x27;t expect, ask why before keeping it.</p>
+<p>Click through the main flows yourself: sign up, log in, the one thing users pay for.</p>
+<p>Commit again once it works.</p>
+<p>For step 4, a second opinion helps if you can&#x27;t judge the code yourself. I built</p>
+<p>Artex PR Review</p>
+<p>after my agent kept approving its own bugs. It runs in your own agent session and checks what the AI changed for bugs, security issues and UI problems before you merge. A fresh agent chat told to review the diff, not to write code, is the free version of that idea.</p>
+<p>FAQ</p>
+<p>Can Cursor&#x27;s checkpoints replace Git?</p>
+<p>No. Checkpoints cover recent agent edits in a chat. Git covers your whole project history, survives closing the editor, and undoes changes no matter what made them.</p>
+<p>Will</p>
+<p>git restore .</p>
+<p>delete my new files?</p>
+<p>No. It resets tracked files to the last commit. New files Git doesn&#x27;t track yet stay where they are.</p>
+<p>git status</p>
+<p>lists them as untracked so you can delete them yourself if needed.</p>
+<p>My app broke after the agent installed a package. What now?</p>
+<p>Restoring files won&#x27;t remove what an install command did. Revert</p>
+<p>package.json</p>
+<p>and the lockfile with Git, delete</p>
+<p>node_modules</p>
+<p>, and reinstall. Run the install command your project already uses.</p>
+<p>Is it safe to let the agent fix its own mistake?</p>
+<p>Sometimes, but restore a working version first. Asking it to patch on top of a broken state tends to stack more changes onto the problem.</p>
+<p>Does this apply to Claude Code, Lovable, Bolt and Replit too?</p>
+<p>Yes. Each tool has its own undo (</p>
+<p>/rewind</p>
+<p>in Claude Code, version history in the hosted builders), and Git works underneath all of them if you export or sync your code.</p>
+<p>Drafted with AI assistance, edited and fact-checked by me.</p></div>
+<a class="btn" href="https://dev.to/aerfan/cursor-broke-my-app-how-to-undo-ai-changes-safely-n5p" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

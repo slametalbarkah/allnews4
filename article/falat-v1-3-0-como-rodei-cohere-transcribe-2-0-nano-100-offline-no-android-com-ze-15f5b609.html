@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>FalaT v1.3.0: como rodei Cohere Transcribe 2.0 Nano 100% offline no Android com zero permissão de internet — AllNews Portal</title>
+<meta name="description" content="Sempre me incomodou depender de servidores externos só para ditar uma mensagem ou transcrever um áudio longo no celular. Mesmo quando uma política de priva">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/falat-v1-3-0-como-rodei-cohere-transcribe-2-0-nano-100-offline-no-android-com-ze-15f5b609.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>FalaT v1.3.0: como rodei Cohere Transcribe 2.0 Nano 100% offline no Android com zero permissão de internet</h1>
+<div class="meta">DEV Community · 2026-12-31 17:41 UTC</div>
+
+<div class="content"><p>Sempre me incomodou depender de servidores externos só para ditar uma mensagem ou transcrever um áudio longo no celular. Mesmo quando uma política de privacidade parece amigável, políticas mudam.</p>
+<p>Por isso criei e acabei de lançar o</p>
+<p>FalaT v1.3.0</p>
+<p>(</p>
+<p>com.edvan.falat</p>
+<p>), um aplicativo Android 100% offline e de código aberto para transformar voz em texto usando inteligência artificial local no próprio aparelho.</p>
+<p>A premissa do projeto foi simples e inegociável: privacidade verificável na arquitetura, não apenas em texto.</p>
+<p>1. Zero permissão de internet no AndroidManifest</p>
+<p>O FalaT não declara</p>
+<p>android.permission.INTERNET</p>
+<p>nem</p>
+<p>android.permission.ACCESS_NETWORK_STATE</p>
+<p>. Também não usa</p>
+<p>AccessibilityService</p>
+<p>, define</p>
+<p>android:allowBackup=&quot;false&quot;</p>
+<p>e remove o bloco</p>
+<p>dependenciesInfo</p>
+<p>do APK.</p>
+<p>Na prática, o próprio sistema operacional impede qualquer abertura de socket ou tráfego de rede. O aplicativo funciona exatamente igual no Modo Avião, no metrô ou sem sinal.</p>
+<p>2. Motor neural local: Cohere Transcribe 2.0 Nano com C++20 e JNI</p>
+<p>Em vez de depender de runtimes pesados em ONNX (que passavam de 900 MiB em int8), o FalaT embarca dois modelos compactos rodando via</p>
+<p>transcribe.cpp</p>
+<p>e</p>
+<p>ggml</p>
+<p>compilados em C++20/JNI (</p>
+<p>libfalat_jni.so</p>
+<p>,</p>
+<p>arm64-v8a</p>
+<p>) com Android NDK 28.2:</p>
+<p>Cohere Transcribe 2.0 Nano (</p>
+<p>Q8_0 GGUF</p>
+<p>)</p>
+<p>: cerca de 503,35 MiB (~456M parâmetros, licença Apache-2.0), com pontuação automática e 14 idiomas nativos (Português, Inglês, Espanhol, Francês, Alemão, Italiano, Holandês, Polonês, Grego, Árabe, Chinês, Japonês, Coreano e Vietnamita) mais detecção automática (</p>
+<p>AUTO</p>
+<p>).</p>
+<p>Silero VAD v6.2 (</p>
+<p>F32 GGUF</p>
+<p>)</p>
+<p>: 1,18 MiB (licença MIT) para detecção de atividade de voz.</p>
+<p>O build segue o alinhamento estrito de páginas de</p>
+<p>16 KB (</p>
+<p>0x4000</p>
+<p>)</p>
+<p>exigido pelo Android 15 e 16 (</p>
+<p>-Wl,-z,max-page-size=16384</p>
+<p>), com otimização CPU ARM64 NEON e calibração de threads para arquiteturas big.LITTLE.</p>
+<p>3. Zero-copy mmap direto do APK (economizando mais de 500 MiB em disco)</p>
+<p>Um problema comum ao embarcar modelos neurais em aplicativos Android é copiar o arquivo</p>
+<p>.gguf</p>
+<p>de</p>
+<p>assets/</p>
+<p>para</p>
+<p>filesDir/</p>
+<p>na primeira abertura. Isso duplica o espaço ocupado para mais de 1 GB.</p>
+<p>No FalaT, resolvi isso com três passos:</p>
+<p>Mantive os arquivos</p>
+<p>.gguf</p>
+<p>sem compressão no APK (</p>
+<p>noCompress</p>
+<p>no Gradle).</p>
+<p>Alinhei as entradas</p>
+<p>.so</p>
+<p>e</p>
+<p>.gguf</p>
+<p>em múltiplos exatos de 16.384 bytes antes da assinatura (</p>
+<p>scripts/align_apk_assets.py</p>
+<p>).</p>
+<p>Apliquei um patch no</p>
+<p>transcribe.cpp</p>
+<p>(</p>
+<p>transcribe_model_load_fd(fd, offset, size)</p>
+<p>) para mapear os pesos diretamente via</p>
+<p>AssetManager.openFd()</p>
+<p>sem copiar um único byte extra para o armazenamento interno.</p>
+<p>4. Descarga real de RAM e badge ao vivo no teclado</p>
+<p>IA rodando no celular não pode sequestrar a memória o dia inteiro. O FalaT faz pré-aquecimento paralelo enquanto você fala e executa uma sequência determinística de liberação ao concluir ou cancelar:</p>
+<p>transcribe_session_free</p>
+<p>-&gt;</p>
+<p>transcribe_model_free</p>
+<p>-&gt;</p>
+<p>munmap</p>
+<p>-&gt;</p>
+<p>mallopt(M_PURGE)</p>
+<p>(combinado com</p>
+<p>onTrimMemory</p>
+<p>).</p>
+<p>Nos testes ao vivo em Android 16:</p>
+<p>Fase</p>
+<p>Consumo PSS</p>
+<p>Native Heap</p>
+<p>Em repouso</p>
+<p>~100 MiB</p>
+<p>~9,5 MiB</p>
+<p>Durante transcrição</p>
+<p>~480 MiB</p>
+<p>~111 MiB</p>
+<p>Após descarga automática</p>
+<p>~111 MiB</p>
+<p>~11 MiB</p>
+<p>No canto superior direito do teclado, um badge discreto mostra a saúde da memória em tempo real (verde, laranja ou vermelho), fazendo polling apenas enquanto o teclado está visível.</p>
+<p>5. Teclado de Voz (IME), áudios do WhatsApp e temas na v1.3.0</p>
+<p>Para evitar as restrições e riscos do</p>
+<p>AccessibilityService</p>
+<p>no Android 13 a 16, construí um</p>
+<p>InputMethodService</p>
+<p>nativo:</p>
+<p>Altura travada em 282dp</p>
+<p>: a tela não fica pulando quando você alterna entre o teclado comum e o FalaT.</p>
+<p>Troca inline de idioma</p>
+<p>: 14 idiomas mais</p>
+<p>AUTO</p>
+<p>sem sair da conversa.</p>
+<p>Onda sonora a 60fps</p>
+<p>e controles nativos de edição (Espaço localizado, Backspace com repetição acelerada e Enter).</p>
+<p>Transcrição offline de arquivos de áudio</p>
+<p>: compartilhe arquivos</p>
+<p>.opus</p>
+<p>,</p>
+<p>.ogg</p>
+<p>,</p>
+<p>.m4a</p>
+<p>,</p>
+<p>.mp3</p>
+<p>ou</p>
+<p>.wav</p>
+<p>(como áudios recebidos no WhatsApp) direto para o FalaT. A decodificação roda localmente via</p>
+<p>MediaExtractor</p>
+<p>e</p>
+<p>MediaCodec</p>
+<p>com reamostragem para 16 kHz mono.</p>
+<p>Novidade da v1.3.0</p>
+<p>: 6 tons oficiais ou cor livre no seletor sem reiniciar o app, atualizando também a bolha flutuante magnética e o ícone na tela inicial do Android.</p>
+<p>6. Testes, transparência e links oficiais</p>
+<p>A versão v1.3.0 (build 8) passou por</p>
+<p>93 testes automatizados</p>
+<p>(unitários e Robolectric cobrindo SDKs 26 a 35) com zero falhas e zero erros de Lint. O APK assinado (</p>
+<p>FalaT-v1.3.0-arm64.apk</p>
+<p>, 535.092.767 bytes) traz os modelos completos embarcados para funcionar imediatamente sem rede, com soma SHA-256 pública para auditoria:</p>
+<p>a1aa18de6b7c426b86cc1e4ee00f80eca0cdc91c6f75f86523520f6c0911fc32</p>
+<p>O foco atual é Android 8.0+ 64-bit (</p>
+<p>arm64-v8a</p>
+<p>), com versão para iOS no radar futuro.</p>
+<p>Página oficial e download do APK:</p>
+<p>https://edvan.org/projetos/falat/</p>
+<p>Código-fonte e Release v1.3.0 no GitHub:</p>
+<p>https://github.com/Edvan-Pinheiro/FalaT/releases/tag/v1.3.0</p>
+<p>Espelho no GitLab:</p>
+<p>https://gitlab.com/edvan.org/FalaT</p>
+<p>Se você testar em Modo Avião ou auditar o manifesto e o código nativo, vou gostar muito de ler o seu feedback nos comentários!</p>
+<p>Por Edvan Pinheiro (Brasil, São Paulo) |</p>
+<p>edvan.org</p>
+<p>|</p>
+<p>GitHub</p>
+<p>|</p>
+<p>Reddit</p></div>
+<a class="btn" href="https://dev.to/edvan_pinheiro/falat-v130-como-rodei-cohere-transcribe-20-nano-100-offline-no-android-com-zero-permissao-de-31j2" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

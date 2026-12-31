@@ -1102,3 +1102,56 @@
 2026-12-31T09:08:09.706198+00:00 | https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-GB&gl=GB&ceid=GB%3Aen | HTTP 429
 2026-12-31T09:08:09.823611+00:00 | https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-GB&gl=GB&ceid=GB%3Aen | HTTP 429
 2026-12-31T09:08:11.973106+00:00 | https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-IN&gl=IN&ceid=IN%3Aen | HTTP 429
+2026-12-31T17:46:23.143720+00:00 | https://www.euronews.com/rss?format=mrss&level=theme&name=green | HTTP 404
+2026-12-31T17:46:23.438649+00:00 | https://www.euronews.com/rss?format=mrss&level=theme&name=next | HTTP 404
+2026-12-31T17:46:23.492319+00:00 | https://www.politico.com/rss/politicopicks.xml | HTTP 403
+2026-12-31T17:46:23.720105+00:00 | https://www.politico.eu/feed | HTTP 403
+2026-12-31T17:46:31.518750+00:00 | https://www.ctvnews.ca/rss/ctvnews-ca-top-stories-public-rss-1.822009 | HTTP 404
+2026-12-31T17:46:38.758937+00:00 | https://www.cbc.ca/webfeed/rss/rss-topstories | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2026-12-31T17:46:39.399562+00:00 | https://www.cbc.ca/webfeed/rss/rss-world | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2026-12-31T17:46:39.623140+00:00 | https://indianexpress.com/feed | HTTP 403
+2026-12-31T17:46:40.431624+00:00 | https://www.cbc.ca/webfeed/rss/rss-canada | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2026-12-31T17:46:40.664913+00:00 | https://www.cbc.ca/webfeed/rss/rss-business | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2026-12-31T17:46:42.737939+00:00 | https://www.cbc.ca/webfeed/rss/rss-technology | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2026-12-31T17:46:45.312191+00:00 | https://www.arabnews.com/rss.xml | HTTP 403
+2026-12-31T17:46:45.471992+00:00 | https://gulfnews.com/rss | HTTP 404
+2026-12-31T17:46:45.489541+00:00 | https://www.khaleejtimes.com/rss | HTTP 403
+2026-12-31T17:46:45.593186+00:00 | https://www.haaretz.com/srv/htz-world-news-rss | HTTP 403
+2026-12-31T17:46:45.843387+00:00 | https://www.rte.ie/feeds/rss?index=%2Fnews%2F | HTTP 404
+2026-12-31T17:46:46.436014+00:00 | https://www.news24.com/news24/rss | HTTP 404
+2026-12-31T17:46:46.885643+00:00 | https://www.irishtimes.com/rss/irishtimes/news/world.rss | HTTP 404
+2026-12-31T17:46:58.504151+00:00 | https://venturebeat.com/feed | HTTP 429
+2026-12-31T17:47:01.637491+00:00 | https://www.yahoo.com/news/rss | HTTP 403
+2026-12-31T17:47:01.661468+00:00 | https://finance.yahoo.com/news/rssindex | HTTP 404
+2026-12-31T17:47:02.872870+00:00 | https://www.forbes.com/real-time/feed2 | HTTP 404
+2026-12-31T17:47:03.219106+00:00 | https://www.bloomberg.com/feed/podcast/etf-report.xml | HTTP 403
+2026-12-31T17:47:04.623833+00:00 | https://www.coindesk.com/arc/outboundfeeds/rss | HTTP 429
+2026-12-31T17:47:05.894578+00:00 | https://www.scientificamerican.com/feed | HTTP 404
+2026-12-31T17:47:10.686266+00:00 | https://www.ign.com/feed.xml | HTTP 404
+2026-12-31T17:47:11.939452+00:00 | https://www.espn.com/espn/rss/news | HTTP 202
+2026-12-31T17:47:15.757015+00:00 | https://www.autoblog.com/rss.xml | HTTP 403
+2026-12-31T17:47:19.307941+00:00 | https://www.publico.es/rss | HTTP 404
+2026-12-31T17:47:19.486795+00:00 | https://www.eleconomista.es/rss/rss-seleccion-ee.php | HTTP 403
+2026-12-31T17:47:21.499941+00:00 | https://www.infobae.com/feeds/rss | HTTP 404
+2026-12-31T17:47:21.774367+00:00 | https://www.milenio.com/rss | HTTP 403
+2026-12-31T17:47:22.100746+00:00 | https://www.excelsior.com.mx/rss.xml | HTTP 404
+2026-12-31T17:47:23.466480+00:00 | https://www.latercera.com/arc/outboundfeeds/rss | HTTP 404
+2026-12-31T17:47:24.654389+00:00 | https://www.emol.com/rss/rss.asp | ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2026-12-31T17:47:30.031710+00:00 | https://www.leparisien.fr/arc/outboundfeeds/rss?outputType=xml | HTTP 403
+2026-12-31T17:47:30.147480+00:00 | https://www.lesechos.fr/rss/rss_une.xml | HTTP 403
+2026-12-31T17:47:33.758162+00:00 | https://www.lesoir.be/rss2/2/cible_principale | HTTP 403
+2026-12-31T17:47:34.825316+00:00 | https://www.rtbf.be/rss/actualites | HTTP 404
+2026-12-31T17:47:36.411204+00:00 | https://www.zeit.de/index/xml | HTTP 403
+2026-12-31T17:47:44.163222+00:00 | https://rss.focus.de/fol/XML/rss_folnews.xml | HTTP 404
+2026-12-31T17:47:48.576663+00:00 | https://www.diepresse.com/rss/home | HTTP 403
+2026-12-31T17:47:55.239084+00:00 | https://www.estadao.com.br/arc/outboundfeeds/rss | HTTP 404
+2026-12-31T17:47:55.272203+00:00 | https://www.publico.pt/rss | HTTP 202
+2026-12-31T17:47:55.545356+00:00 | https://expresso.pt/rss | HTTP 403
+2026-12-31T17:47:56.994109+00:00 | https://www.repubblica.it/rss/homepage/rss2.0.xml | HTTP 403
+2026-12-31T17:47:57.414468+00:00 | https://www.lastampa.it/rss/homepage.xml | HTTP 403
+2026-12-31T17:48:07.868532+00:00 | https://www.tvn24.pl/najnowsze.xml | HTTP 403
+2026-12-31T17:48:09.028413+00:00 | https://wyborcza.pl/0,0.xml | HTTP 404
+2026-12-31T17:48:16.825011+00:00 | https://www.kathimerini.gr/infeeds/rss/nx-kathimerini-rss.xml | HTTP 404
+2026-12-31T17:48:36.006126+00:00 | https://www.cna.com.tw/rss/aall.xml | HTTP 404
+2026-12-31T17:48:38.727562+00:00 | https://www.alarabiya.net/feed/rss2/ar/latest-news.xml | HTTP 403
+2026-12-31T17:48:45.553213+00:00 | https://kyivindependent.com/feed | HTTP 404

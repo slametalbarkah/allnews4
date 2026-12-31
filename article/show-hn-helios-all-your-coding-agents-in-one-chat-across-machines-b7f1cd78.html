@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Show HN: Helios, all your coding agents in one chat, across machines — AllNews Portal</title>
+<meta name="description" content="Hi HN, I&#x27;m Vidit and I&#x27;ve been building Helios for the past few weeks because I work with a lot of coding agents. I like using different agents for differe">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/show-hn-helios-all-your-coding-agents-in-one-chat-across-machines-b7f1cd78.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Show HN: Helios, all your coding agents in one chat, across machines</h1>
+<div class="meta">Hacker News: Newest · 2026-12-31 17:36 UTC</div>
+
+<div class="content"><p>Hi HN, I&#x27;m Vidit and I&#x27;ve been building Helios for the past few weeks because I work with a lot of coding agents. I like using different agents for different tasks, but switching applications, transferring context and managing development across machines got annoying. This was also an issue I faced at work with the amount of different servers and subscriptions I work with in parallel, while having my own set of same.</p>
+<p>So I went down the ADE rabbit hole and tried the known ones: herdr, orca, t3code but I didn&#x27;t find myself liking those, they were either too complex, or just had a long learning curve, so ended building one myself with a simple goal: making a light weight and native-feeling ADE.</p>
+<p>How is it any different from other ADEs?</p>
+<p>1. Native session continuity, its bidirectional so you can continue a codex chat in helios, then if ever needed, go back after continuing it in helios, so no context is lost.</p>
+<p>2. One true chat for all agents, unlike most ADEs that &#x27;tab&#x27; / isolate the agents by putting them in terminals (i dont like TUI agents), a Helios chat is truly multi-agent/participant.</p>
+<p>3. Native /commands support, I could be wrong here but the tools ive tried did not expose the agent&#x27;s native /commands, and its something that i really like. Sure there are ADEs that have terminal based multi-agent implementations but kills the first point of it being truly multi-participant.</p>
+<p>Some of my favorite features:</p>
+<p>1. Agent handoffs: start with Claude Code, continue with Codex and have another agent review the implementation, have tried making everything feel agent-native, and the whole process is as simple as just switching the agent. It all stays in one thread.</p>
+<p>2. Devices &amp; remote execution: delegation can also work across devices, you can have backend work running on a different system, while working on frontend locally. Also supports moving conversations and changes without committing between your system and connected Linux machines, by just selecting and switching your working machine.</p>
+<p>3. Multiple accounts: use your existing agent accounts or add more, Helios detects installed agents and works on Agent Context Protocol, with Codex also supporting app server. You can also install new agents available via ACP catalog on any device of choice. Agents and runtime can be updated from Helios all at once in your other devices.</p>
+<p>4. Scratchpads: I like working with excalidraw when working or having development discussions with my team, Helios allows drawing diagrams, connecting them, adding notes (in a dedicated notes mode) and referencing the scratchpad directly in conversations.</p>
+<p>5. Stateful threads: chat sidebar can be seen in 2 views: Projects view, the one all agents have and we are used to, or the Activity view (a blend of Cursor/T3&#x27;s approach to this) with states: Working, Completed, Review and Needs Attention.</p>
+<p>6. Visual Responses: similar to ChatGPT&#x27;s intelligent UI, Helios provides visual and interactive responses, HTML outputs (good for before-after comparisons when working on frontend), LaTeX/KaTeX, Mermaid, keeping the usually verbose and long agent responses simpler and easier to understand.</p>
+<p>7. Native commands: /commands from your coding agents are available here, something I like having from Codex and Antigravity that I missed in other ADEs.</p>
+<p>It works with Codex, Claude Code, Cursor, Antigravity and other ACP agents and is built with TypeScript and Tauri, it’s MIT licensed, and it’s an early preview, so some things will break. Builds are on the releases page.</p>
+<p>Website (has the documentation):</p>
+<p>https://heliosade.vercel.app/</p>
+<p>Some tools might cover parts mentioned, but again I feel like the abstractions they bring along (in most tools) just overcomplicates it/tries reinventing the wheel all over again.</p>
+<p>Comments URL:</p>
+<p>https://news.ycombinator.com/item?id=51135972</p>
+<p>Points: 1</p>
+<p># Comments: 0</p></div>
+<a class="btn" href="https://github.com/viditvidit/helios-ade" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

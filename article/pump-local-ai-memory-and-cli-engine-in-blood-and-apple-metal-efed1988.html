@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Pump–Local AI Memory and CLI Engine in Blood and Apple Metal — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/seedmonkey/pump
+Comments URL:
+https://news.ycombinator.com/item?id=51135817
+Points: 2
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/pump-local-ai-memory-and-cli-engine-in-blood-and-apple-metal-efed1988.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Pump–Local AI Memory and CLI Engine in Blood and Apple Metal</h1>
+<div class="meta">Hacker News: Newest · 2026-12-31 17:27 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/157b94739191ca21125b8bdd218f0b35e209c5c7720c510a3e117c5cd8df4c10/seedmonkey/pump" alt="Pump–Local AI Memory and CLI Engine in Blood and Apple Metal" loading="lazy">
+<div class="content"><p>Persistent Unified Memory Pipeline — a zero-Python, local-only circulatory memory engine for Apple Silicon, built with compiled Blood 0.0.28 and Swift Metal 4 (matmul2d).</p>
+<p>Blood (blood-lang) · llama.blood (Heman10x-NGU/llama.blood) · Apple Silicon Metal · Obsidian vault · Second Brain</p>
+<p>PUMP is a local Second Brain: Sanguline keeps memory as Obsidian-compatible Markdown in an Obsidian vault, Blood (blood-lang) runs the memory daemon, and llama.blood by Heman10x-NGU serves the hot model on Apple Silicon Metal.</p>
+<p>- Version: v0.1.6</p>
+<p>- Network: bound to 127.0.0.1 only</p>
+<p>- Runtime: no Python</p>
+<p>- Hardware: any Apple Silicon Mac, from a 16 GB Mac mini or MacBook up to a 128 GB M5 Max</p>
+<p>PUMP // Sanguline Pitch Deck (PDF)</p>
+<p>PUMP splits local AI into a memory organ and a model:</p>
+<p>- Sanguline (:7420) stores notes, skills, and chat memory as Markdown and recalls them with Metal 4 hybrid search.</p>
+<p>- brain-metal (:7421) keeps embeddings in unified memory and scores them on the GPU.</p>
+<p>- Hot brain (:8082) runs a local GGUF through llama.blood when the model architecture is supported, otherwise through llama-server.</p>
+<p>- Deep brain (:8080) is an optional larger local model for harder questions.</p>
+<p>- Chat sessions roll forward and auto-distill when they hit the turn cap.</p>
+<p>- macOS on Apple Silicon (arm64), macOS 15 or later recommended</p>
+<p>- Xcode Command Line Tools: xcode-select --install</p>
+<p>- Blood 0.0.28 on your PATH, or at $HOME/.blood/toolchains/v0.0.28/blood</p>
+<p>- git, curl, perl, and jq (macOS includes perl; brew install jq if needed)</p>
+<p>git clone https://github.com/Heman10x-NGU/llama.blood</p>
+<p>cd llama.blood</p>
+<p>blood pkg fetch</p>
+<p>blood build bcpp.main --release -o blood_cpp</p>
+<p>blood build llama_blood_server.main --release -o llama-blood-server</p>
+<p>cd ..git clone https://github.com/seedmonkey/pump</p>
+<p>cd pump</p>
+<p>./build.sh</p>
+<p>./install.sh</p>
+<p>./build.sh compiles bin/sanguline and bin/brain-metal.</p>
+<p>./install.sh copies PUMP to $HOME/.local/pump, links $HOME/.local/bin/pump, and connects llama.blood when that clone sits beside pump, in $HOME/llama.blood, or at $LLAMA_BLOOD_DIR.</p>
+<p>If the binaries were not found automatically:</p>
+<p>cp ../llama.blood/blood_cpp ../llama.blood/llama-blood-server &quot;$HOME/.local/pump/bin/&quot;</p>
+<p>Add $HOME/.local/bin to your PATH if the installer says it is missing:</p>
+<p>export PATH=&quot;$HOME/.local/bin:$PATH&quot;</p>
+<p>The default model folder is $HOME/models.</p>
+<p>Nemotron is not one of the architectures llama.blood loads, so PUMP runs it with llama-server (brew install llama.cpp).</p>
+<p>mkdir -p &quot;$HOME/models&quot;</p>
+<p># place the .gguf files in $HOME/modelspump onboard</p>
+<p>pump daddy</p>
+<p>pump onboard asks for your assistant name, your name, reading style, and starter skills. Nothing is pre-filled with someone else&#x27;s name.</p>
+<p>pump onboard --advanced also reviews model folders and writes $HOME/.config/pump/config.env.</p>
+<p>pump daddy runs the local health and lock checks.</p>
+<p>The installed copy lives in $HOME/.local/pump and is not a git checkout, so the &quot;0 git remotes&quot; check applies to the running install.</p>
+<p>PUMP stands on two MIT-licensed projects. Please credit them.</p>
+<p>- Project: https://github.com/Heman10x-NGU/llama.blood</p>
+<p>- License: MIT. The upstream license text is included at licenses/LICENSE-llama.blood.txt.</p>
+<p>- Role: native Apple Metal inference for PUMP&#x27;s hot brain on 127.0.0.1:8082.</p>
+<p>- llama.blood is written in Blood, uses no Python, and the blood_cpp CLI is built without network capability.</p>
+<p>Connect it by placing both binaries where PUMP looks:</p>
+<p>$PUMP_HOME/bin/blood_cpp</p>
+<p>$PUMP_HOME/bin/llama-blood-server</p>
+<p>The default $PUMP_HOME after ./install.sh is $HOME/.local/pump.</p>
+<p>Build from source:</p>
+<p>git clone https://github.com/Heman10x-NGU/llama.blood</p>
+<p>cd llama.blood</p>
+<p>blood pkg fetch</p>
+<p>blood build bcpp.main --release -o blood_cpp</p>
+<p>blood build llama_blood_server.main --release -o llama-blood-server</p>
+<p>- Language: Blood, MIT</p>
+<p>- Role: compiled systems language for the Sanguline memory daemon on 127.0.0.1:7420 (src/daemon.blood).</p>
+<p>These numbers were measured on one M5 Max. Smaller Macs will be slower, and model choice should follow the memory table above.</p>
+<p>PUMP stays 100% local unless you opt in. The xAI bridge is OFF on every fresh start, even if a key is already saved. Nothing is sent to xAI until you turn it on inside chat.</p>
+<p>Example config line, left blank on purpose:</p>
+<p>XAI_API_KEY=</p>
+<p>While xAI is ON, chat turns, history, and Sanguline context go to xAI. Requests that contain an API key are blocked, and errors redact key-shaped text. Start a new pump chat to get the default OFF state again.</p>
+<p>bin/pump                 CLI</p>
+<p>src/daemon.blood         Sanguline daemon (Blood)</p>
+<p>metal/                   brain-metal worker (Swift, Metal 4)</p>
+<p>scripts/                 distill, agent, onboard, guard, check, pack</p>
+<p>build.sh                 compile sanguline + brain-metal</p>
+<p>install.sh               install to $HOME/.local/pump</p>
+<p>docs/                    technical manual and pitch deck</p>
+<p>licenses/                llama.blood MIT license</p>
+<p>PUMP // Sanguline is released under the MIT License.</p>
+<p>llama.blood remains under its own MIT license, copyright Heman10x-NGU / Hemant.</p></div>
+<a class="btn" href="https://github.com/seedmonkey/pump" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Rebuilding PayPal&#x27;s Chargehound in One Week with a Coordinated Multi-Agent Workflow — AllNews Portal</title>
+<meta name="description" content="PayPal used a coordinated multi-agent workflow to rebuild the front end of its chargeback dispute product, cutting an estimated 18-month rewrite down to a ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/rebuilding-paypal-s-chargehound-in-one-week-with-a-coordinated-multi-agent-workf-30fb2e53.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · InfoQ</small></div></header>
+<main class="wrap">
+<article>
+<h1>Rebuilding PayPal&#x27;s Chargehound in One Week with a Coordinated Multi-Agent Workflow</h1>
+<div class="meta">InfoQ · 2026-12-31 17:00 UTC</div>
+<img class="hero" src="https://res.infoq.com/news/2026/12/paypal-multi-agent-workflow/en/headerimage/uber-open-search-semantic-1798733575140.jpeg" alt="Rebuilding PayPal&#x27;s Chargehound in One Week with a Coordinated Multi-Agent Workflow" loading="lazy">
+<div class="content"><p>PayPal used a coordinated multi-agent workflow to rebuild the front end of its chargeback dispute product, cutting an estimated 18-month rewrite down to a working staging version in just one week and shipping to production in three months.</p>
+<p>Chargehound is a web app that merchants use to manage disputes, from collecting evidence and managing response templates to tracking funds. Its front end, described as looking “a bit dated,” was built on a 2016 codebase that relied on three distinct UI frameworks.</p>
+<p>As PayPal engineer Padam Sandhu, who led the design and implementation, explains, &quot;agents can build pages very quickly&quot; while ensuring that the new pages had exactly the same behavior as the old ones. After completing the initial implementation and deployment to staging, the remaining work focused on creating a functional test suite, getting legal and business approvals, and a few rounds of manual testing, leading to deployment to production in three months.</p>
+<p>Before development began, PayPal upgraded React from version 16 to 18, established a shared design system, extracted styling into a separate design lab, and created a roadmap comprising 26 implementation plans to distribute among the coding agents.</p>
+<p>Four research agents were assigned to compile an understanding of all of the app&#x27;s features, its code structure, and any likely landmines. Their findings were aggregated into a single summary which became an eight-phase roadmap of 26 small, spec-sized implementation plans. Within two days we had the theme, the component demo pages and the validation tooling all in place.</p>
+<p>Each coding agent worked on an isolated feature folder, allowing development to proceed in parallel. Each implementation followed a structured workflow, beginning with research and planning. Once the plan was reviewed and verified, the agents moved on to implementation and testing. To ensure correctness, the team adopted TypeScript, enforced linting, and ran tests for every file.</p>
+<p>One important concern was ensuring behavioral parity. This was accomplished using two browser agents that simultaneously executed the same workflows in both versions and compared their results. Overall, an estimated 60–70% of agent time was spent on validation rather than implementation.</p>
+<p>A third agent never touched the UI at all. That was the data agent. It owned the data layer and seeded and updated the records that both sessions were comparing against. So the classic and the new page were always being compared against the same state of the data, including the edge cases.</p>
+<p>To ensure a smooth and gradual migration, the team kept both version online and used an ExperienceGate to determine which one to display for each route, allowing them to roll back individual routes if issues arose.</p>
+<p>The new version was deployed to production in stages, with an initial phase where it was available only to a small cohort of merchants, and then slowly rolled out to the full user base.</p>
+<p>One lesson the team learned through the process was that automated tests should have been integrated into CI as merge-blocking checks before development began.</p>
+<p>Next time, build the validation harness first</p>
+<p>PayPal&#x27;s rewrite of Chargehound is one example of a broader trend that has gained significant attention in the developer community: instead of letting one &quot;omnipotent&quot; AI blindly rewrite a codebase, developers try to achieve rapid turnaround using AI agents working as a coordinated engineering team with strict boundaries, read-only planning phases, and automated verification gates. InfoQ has explored this shift in depth focusing on harness engineering, and multi-agent architectures, among others.</p></div>
+<a class="btn" href="https://www.infoq.com/news/2026/12/paypal-multi-agent-workflow" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

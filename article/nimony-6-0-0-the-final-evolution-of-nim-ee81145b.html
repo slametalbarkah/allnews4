@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Nimony 6.0.0 – The final evolution of Nim — AllNews Portal</title>
+<meta name="description" content="Comments">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/nimony-6-0-0-the-final-evolution-of-nim-ee81145b.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News</small></div></header>
+<main class="wrap">
+<article>
+<h1>Nimony 6.0.0 – The final evolution of Nim</h1>
+<div class="meta">Hacker News · 2026-12-31 16:39 UTC</div>
+
+<div class="content"><p>Nimony 6.0.0: Speedrunning Nimony&#x27;s development</p>
+<p>2026-12-29</p>
+<p>Authors: planetis, Andreas Rumpf</p>
+<p>Burned a billion tokens, and I&#x27;d burn a billion more</p>
+<p>Forgot how to read the code, don&#x27;t remember what it&#x27;s for</p>
+<p>Haven&#x27;t typed a line since summer, never felt so blessed</p>
+<p>These hands don&#x27;t write, babe, they just click &quot;yes&quot;!</p>
+<p>I&#x27;m not an engineer, I&#x27;m a machine god&#x27;s girl</p>
+<p>Dancing on the table with the keys to the world!</p>
+<p>P(doom)&#x27;s at 90, let&#x27;s live for today</p>
+<p>Tomorrow&#x27;s just a hallucination anyway!</p>
+<p>-- Relax, we do, in fact, read every line of code.</p>
+<p>6.0.0 is here. This is our first stable version. Why 6? The 0.6.4 announcement explains the numbering.</p>
+<p>Download it here, or read the changelog.</p>
+<p>What does &quot;stable&quot; mean?</p>
+<p>Code that compiles with 6.0.0 keeps compiling with the releases of the 6 line.</p>
+<p>We prepared for this. Every program the compiler accepts by mistake is a program somebody will depend on, and fixing the mistake later breaks his build. Accepting more code later breaks nobody. So 0.6.4 went after &quot;accepts-invalid&quot; bugs, to make the compiler as strict as possible before today.</p>
+<p>Some known holes are still open. When closing one touches code that compiles today, you will get warnings and a migration period.</p>
+<p>The 6 line is here for the foreseeable future, with a release about every three months. The first one of 2027 will be 6.1.</p>
+<p>What is Nimony?</p>
+<p>Nimony is the final evolution of Nim:</p>
+<p>- Generics checked where they are written. A generic proc is type-checked at its declaration, so tools can make sense of generic code.</p>
+<p>- Plugins in place of macros. A type can carry a compiler plugin. std/vectors uses one to compute vector expressions in place.</p>
+<p>- One concurrency system. Nim 2 has async/await for I/O and spawn for threads. Nimony has one system for both, and you write neither Future[T] nor await in it.</p>
+<p>- Index checks proven at compile time. Nim 2 checks every index while the program runs. Nimony proves indexes at compile time and removes those checks. Once the ids and lengths in a game that was ported had range types, its bot matches used 13% less CPU time, within 1% of switching the checks off.</p>
+<p>- A backend of its own. Nim 2 needs a C compiler. nimony n produces machine code itself, and the same game builds from scratch 2.7 times faster that way.</p>
+<p>The result is one language for the whole job, from a network server down to an interrupt handler on a microcontroller.</p>
+<p>Nimony is one language for everything, but it is not a language for everybody. If you are a functional or OOP programmer feel free to use something else, Nimony is imperative and embraces mutable state.</p>
+<p>I&#x27;m not convinced, what is the intended domain?</p>
+<p>As we said, it&#x27;s good for everything. But if you think a formal notation cannot possibly cover both low level and high level needs (why not? Is math also only good at one thing?), we do in fact focus on hard-realtime embedded systems and game programming.</p>
+<p>For example, --os:embedded --cpu:arm32 targets Cortex-M, and a board layout file says where flash, SRAM, stacks and heap go. Interrupt handlers are ordinary procs:</p>
+<p>import std/atomics</p>
+<p>var ticks = 0</p>
+<p>proc onTick {.interrupt: &quot;SysTick&quot;.} =</p>
+<p>atomicInc ticks</p>
+<p>The compiler places the handler in the vector table. Taking parameters, returning a value, or claiming the same slot twice is a compile error.</p>
+<p>Thanks to its custom code generator (not based on LLVM or GCC) we can offer a special kind of inline assembler that is type-checked.</p>
+<p>In {.assembler.} procs every statement is exactly one instruction, and every value sits in the register you named. The compiler checks register use and condition flags, which is what constant-time code and carry chains need. A 128-bit addition on x86-64:</p>
+<p>type Words = ptr UncheckedArray[uint64]</p>
+<p>proc addq(d: var uint64; s: uint64) {.instruction: &quot;add&quot;.}</p>
+<p>proc adcq(d: var uint64; s: uint64) {.instruction: &quot;adc&quot;.}</p>
+<p>proc add128(r {.register: &quot;rdi&quot;.}: Words; a {.register: &quot;rsi&quot;.}: Words;</p>
+<p>b {.register: &quot;rdx&quot;.}: Words) {.assembler.} =</p>
+<p>var x {.register: &quot;rax&quot;.}: uint64</p>
+<p>x = a[0]</p>
+<p>addq(x, b[0])        # low limbs: sets the carry flag</p>
+<p>r[0] = x</p>
+<p>x = a[1]</p>
+<p>adcq(x, b[1])        # high limbs plus the carry</p>
+<p>r[1] = x</p>
+<p>Put a mul between the add and the adc and the carry is gone:</p>
+<p>Error: `adc` reads CF as a carry, but the last instruction to set CF was `mul`, whose CF is not one</p>
+<p>I&#x27;m still not convinced, why not just use a PL with a much bigger ecosystem than Nim/Nimony?</p>
+<p>Welcome to the singularity. Ecosystems do not matter much anymore. Programming languages are going back to the days of Delphi, where you can use a single package that ships with most things one needs for programming, whether LLM assisted or hand-coded. This has huge benefits for safety as you are less exposed to supply chain attacks.</p>
+<p>Now that LLMs are here you might as well use a programming language that is pleasant to look at and produces a compact representation of your program: Indentation-based syntax, automated error handling, automatic memory management based on destructors, generics, proc and operator overloading are all useful means to this goal.</p>
+<p>What language is Nimony written in?</p>
+<p>Nimony is written in a subset of Nimony and Nim 2 so that both Nimony and Nim 2 can compile the Nimony compiler. A porting guide &quot;from Nim 2 to Nimony&quot; is in development. For now, you can consult our rough porting guide. Now that the first stable release is out, we will provide more educational material on a frequent basis. Nimony is packed with a huge number of innovations so this article does not even try to show off its rex regular expression engine, its &quot;avoidtemps&quot;-based vector operations, its plugin system, its way of dealing with out-of-memory conditions...</p>
+<p>What does speedrunning mean?</p>
+<p>In the month since 0.6.4 we fixed over 600 bugs, about 20 a day. More than 100 of them were reported by the community, thank you!</p>
+<p>How can one fix 20 bugs a day? By heavy use of AI, of course. However, we have strict policies: Every line of code is reviewed by a human being and no algorithm is implemented that wasn&#x27;t already in Araq&#x27;s mind when he started the development of Nimony (which was before LLMs became useful). The full compiler, including its backend, how it does register allocation etc. can be understood by a single man, albeit one who has 20 years of experience developing compilers.</p>
+<p>LLMs are best at the boring part, finding bugs. In about seven weeks our fuzzers reported 128 bugs and the LLMs over 1500, much more varied ones.</p>
+<p>They also fix what they find. Usually. The typical bug is a few language features that nobody had used together before, and the combination does not compile. There is nothing to design there. It has to compile, and a machine has the patience to make it. What the language looks like is still decided by people.</p>
+<p>The compiler team is tiny and partially paid by your donations. Please help us on OpenCollective. Enjoy!</p></div>
+<a class="btn" href="https://nimony.org/version_6_0_0.html" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

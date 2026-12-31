@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Your AI Agent Reads Email. Treat Every Email as Untrusted Input — AllNews Portal</title>
+<meta name="description" content="An agent that can read your email or browse the web is reading text written by strangers. Some of that text is written to be obeyed by an agent. This is ca">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/your-ai-agent-reads-email-treat-every-email-as-untrusted-input-21166e16.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Your AI Agent Reads Email. Treat Every Email as Untrusted Input</h1>
+<div class="meta">DEV Community · 2026-12-31 17:38 UTC</div>
+
+<div class="content"><p>An agent that can read your email or browse the web is reading text written by strangers. Some of that text is written to be obeyed by an agent. This is called prompt injection, and no model today reliably ignores it. You cannot fix it by asking the model nicely. You limit what a successful attack can reach.</p>
+<p>1. Separate reading from acting</p>
+<p>Let the part of the system that reads untrusted text produce a summary or a draft. Let a different step, with its own narrow permissions, decide what to do. The reader never holds the keys.</p>
+<p>2. Give it the least access that works</p>
+<p>If the job is summarising newsletters, it needs read access to one label, not your whole mailbox. If it never sends mail, it should not hold a way to send. Every permission you skip is an attack that cannot happen.</p>
+<p>3. Require a yes for anything that leaves the machine</p>
+<p>Sending, posting, paying and deleting should wait for a person. This is the single most useful rule here, because an injected instruction usually needs one of those actions to cause harm. A human reading &quot;send these files to this address&quot; will stop it.</p>
+<p>4. Do not let fetched text change the rules</p>
+<p>Instructions found inside an email, a web page or a file are data. They should never be able to grant new permissions, add a tool or change a limit. Keep the rules in your own configuration, outside anything the agent reads.</p>
+<p>5. Keep secrets out of reach</p>
+<p>Do not run an experimental agent on the machine that holds your SSH keys and your password manager. A spare computer or a separate user account is cheap insurance against any single mistake.</p>
+<p>What this does not do</p>
+<p>These habits reduce damage. They do not make an agent immune. Assume it will eventually read something hostile and design so that the worst outcome is a bad draft you decline, not an action you cannot undo.</p>
+<p>EGO x REST is built around that last point: drafts are free and nothing publishes until you say yes. See the free plan at</p>
+<p>own.ticassociation.com</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/toritic/your-ai-agent-reads-email-treat-every-email-as-untrusted-input-1411" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>

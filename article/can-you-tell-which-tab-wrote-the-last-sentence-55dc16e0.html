@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Can you tell which tab wrote the last sentence? — AllNews Portal</title>
+<meta name="description" content="You can reproduce a lost update with two tabs and an invitation short enough to fit on a sticky note.
+Dinner at 7.
+Use the side door.
+In
+tab A
+, you change">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/can-you-tell-which-tab-wrote-the-last-sentence-55dc16e0.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Can you tell which tab wrote the last sentence?</h1>
+<div class="meta">DEV Community · 2026-12-31 17:43 UTC</div>
+
+<div class="content"><p>You can reproduce a lost update with two tabs and an invitation short enough to fit on a sticky note.</p>
+<p>Dinner at 7.</p>
+<p>Use the side door.</p>
+<p>In</p>
+<p>tab A</p>
+<p>, you change 7 to 8. Autosave sends the draft, but the request gets delayed.</p>
+<p>In</p>
+<p>tab B</p>
+<p>, you add “The code is 42.” to the second paragraph. That save goes through right away. A moment later, A&#x27;s request finally arrives. Both tabs say</p>
+<p>Saved</p>
+<p>.</p>
+<p>You open the invitation in a third tab. What time is dinner, and can you get in?</p>
+<p>Who took out the door code?</p>
+<p>Each tab sends the whole invitation. Here&#x27;s what the server stores after each request, in the order it receives them.</p>
+<p>Save</p>
+<p>First paragraph</p>
+<p>Second paragraph</p>
+<p>B arrives first</p>
+<p>Dinner at 7.</p>
+<p>Use the side door. The code is 42.</p>
+<p>A arrives last</p>
+<p>Dinner at 8.</p>
+<p>Use the side door.</p>
+<p>Dinner is at 8. You&#x27;ll have to knock.</p>
+<p>Look at the second paragraph A sent. You never touched it, but</p>
+<p>saving the whole draft writes the untouched paragraphs too</p>
+<p>. To the server, A&#x27;s copy looks exactly like one where you deliberately deleted the code.</p>
+<p>That&#x27;s how B can truthfully say “Saved” while showing a sentence nobody else can see. The badge tells you the server accepted B&#x27;s copy once. Open a fresh tab to see what survived.</p>
+<p>What if each tab says which copy it edited?</p>
+<p>Give the original invitation a number, revision 1. Both tabs now send one extra piece of information with their draft. Each says, “Save this only if revision 1 is still current.”</p>
+<p>B arrives first. The server accepts it and moves the invitation to revision 2. A arrives with the same request as before, still based on revision 1. This time the server refuses it.</p>
+<p>Here&#x27;s what you should see after that refusal.</p>
+<p>Fresh tab</p>
+<p>— Dinner at 7. Use the side door. The code is 42.</p>
+<p>Tab A</p>
+<p>— Dinner at 8. Use the side door.</p>
+<p>Unsaved changes. Review the newer draft.</p>
+<p>Keep A&#x27;s text on screen. If the editor automatically reloads revision 2, the new dinner time disappears before you can do anything about it.</p>
+<p>Open revision 2 alongside A&#x27;s copy, change 7 to 8 on the version with the code, and save against revision 2. Now everyone can get in at 8.</p>
+<p>This is</p>
+<p>optimistic concurrency control</p>
+<p>. Both tabs edit freely, and the server checks for a conflict when they save. The check and the write have to happen in one indivisible step. Otherwise two requests could both pass the check before either writes.</p>
+<p>Replay the two saves</p>
+<p>Paste this into a browser console. The array fixes the delivery order so you can reproduce the delay without racing between tabs.</p>
+<p>function</p>
+<p>replay</p>
+<p>(</p>
+<p>checkRevision</p>
+<p>)</p>
+<p>{</p>
+<p>let</p>
+<p>revision</p>
+<p>=</p>
+<p>1</p>
+<p>let</p>
+<p>saved</p>
+<p>=</p>
+<p>&quot;Dinner at 7. Use the side door.&quot;</p>
+<p>const</p>
+<p>a</p>
+<p>=</p>
+<p>{</p>
+<p>tab</p>
+<p>:</p>
+<p>&quot;A&quot;</p>
+<p>,</p>
+<p>base</p>
+<p>:</p>
+<p>revision</p>
+<p>,</p>
+<p>text</p>
+<p>:</p>
+<p>saved</p>
+<p>.</p>
+<p>replace</p>
+<p>(</p>
+<p>&quot;7&quot;</p>
+<p>,</p>
+<p>&quot;8&quot;</p>
+<p>)</p>
+<p>}</p>
+<p>const</p>
+<p>b</p>
+<p>=</p>
+<p>{</p>
+<p>tab</p>
+<p>:</p>
+<p>&quot;B&quot;</p>
+<p>,</p>
+<p>base</p>
+<p>:</p>
+<p>revision</p>
+<p>,</p>
+<p>text</p>
+<p>:</p>
+<p>saved</p>
+<p>+</p>
+<p>&quot; The code is 42.&quot;</p>
+<p>}</p>
+<p>for</p>
+<p>(</p>
+<p>const</p>
+<p>edit</p>
+<p>of</p>
+<p>[</p>
+<p>b</p>
+<p>,</p>
+<p>a</p>
+<p>]</p>
+<p>)</p>
+<p>{</p>
+<p>if</p>
+<p>(</p>
+<p>checkRevision</p>
+<p>&amp;&amp;</p>
+<p>edit</p>
+<p>.</p>
+<p>base</p>
+<p>!==</p>
+<p>revision</p>
+<p>)</p>
+<p>{</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>edit</p>
+<p>.</p>
+<p>tab</p>
+<p>,</p>
+<p>&quot;Unsaved&quot;</p>
+<p>,</p>
+<p>edit</p>
+<p>.</p>
+<p>text</p>
+<p>)</p>
+<p>continue</p>
+<p>}</p>
+<p>saved</p>
+<p>=</p>
+<p>edit</p>
+<p>.</p>
+<p>text</p>
+<p>revision</p>
+<p>++</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>edit</p>
+<p>.</p>
+<p>tab</p>
+<p>,</p>
+<p>&quot;Saved&quot;</p>
+<p>,</p>
+<p>revision</p>
+<p>)</p>
+<p>}</p>
+<p>return</p>
+<p>saved</p>
+<p>}</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>replay</p>
+<p>(</p>
+<p>false</p>
+<p>)</p>
+<p>)</p>
+<p>// Dinner at 8. Use the side door.</p>
+<p>console</p>
+<p>.</p>
+<p>log</p>
+<p>(</p>
+<p>replay</p>
+<p>(</p>
+<p>true</p>
+<p>)</p>
+<p>)</p>
+<p>// Dinner at 7. Use the side door. The code is 42.</p>
+<p>To test your own editor, hold A&#x27;s request</p>
+<p>before it reaches the server</p>
+<p>in a test environment. Release it once B says Saved. Delaying only A&#x27;s response changes when the badge appears, which can leave the write order untouched.</p>
+<p>What if A gets there first?</p>
+<p>Change</p>
+<p>[b, a]</p>
+<p>to</p>
+<p>[a, b]</p>
+<p>and keep the revision check on. Which tab should show a warning? Where can you still find the code?</p>
+<p>Check your answer</p>
+<p>A saves dinner at 8 as revision 2. B still has revision 1 as its starting point, so B gets the warning. The code exists only in B&#x27;s unsaved copy. You can add it to revision 2 and save again.</p>
+<p>Going deeper</p>
+<p>Advanced and optional. Everything above is enough to explain this in an interview. This part is for the curious: full numbers, edge cases and what&#x27;s still unproven.</p>
+<p>How to check the revision in one database write</p>
+<p>With a separate read and write, another save can slip between them. That&#x27;s a</p>
+<p>race condition</p>
+<p>. In PostgreSQL you can put the condition in the update itself.</p>
+<p>UPDATE</p>
+<p>drafts</p>
+<p>SET</p>
+<p>body</p>
+<p>=</p>
+<p>$1</p>
+<p>,</p>
+<p>revision</p>
+<p>=</p>
+<p>revision</p>
+<p>+</p>
+<p>1</p>
+<p>WHERE</p>
+<p>id</p>
+<p>=</p>
+<p>$2</p>
+<p>AND</p>
+<p>revision</p>
+<p>=</p>
+<p>$3</p>
+<p>RETURNING</p>
+<p>revision</p>
+<p>;</p>
+<p>Pass the submitted text, the draft ID and the revision the tab edited. A returned row gives the tab its new revision. If no row comes back, the draft may have changed or disappeared. Keep the local edit while you check.</p>
+<p>Why a blind retry loses the sentence again</p>
+<p>Suppose A fetches revision 2, copies the number onto its old request and retries. The check passes. The code disappears.</p>
+<p>The revision has to identify the copy you actually edited. Changing the number alone tells the server you&#x27;ve seen the door code and decided to take it out.</p>
+<p>Originally published on</p>
+<p>Bitlyst</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/mohsenfallahnjd/can-you-tell-which-tab-wrote-the-last-sentence-4lg4" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2026-12-31 17:49 UTC · 23,331 articles in database</footer>
+</body>
+</html>
