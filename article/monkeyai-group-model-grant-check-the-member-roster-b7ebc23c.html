@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>MonkeyAI Group Model Grant: Check the Member Roster — AllNews Portal</title>
+<meta name="description" content="If a model is granted to a group, a member who exists in the workspace is not automatically covered by that grant. The missing link can be the group member">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/monkeyai-group-model-grant-check-the-member-roster-b7ebc23c.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>MonkeyAI Group Model Grant: Check the Member Roster</h1>
+<div class="meta">DEV Community · 2027-01-01 05:54 UTC</div>
+
+<div class="content"><p>If a model is granted to a group, a member who exists in the workspace is not automatically covered by that grant. The missing link can be the group membership record. This matters when an admin onboards a teammate or a reviewer checks why a model is absent from a conversation. The practical takeaway: verify member existence, the model&#x27;s enabled state, and group membership separately, then use the documented sign-in check as the observable outcome. Editor fields alone do not prove the server&#x27;s access decision.</p>
+<p>The setup guide keeps the records separate</p>
+<p>The MonkeyAI self-host guide says to add a member in System → Members / Groups, then grant a team model to a member or group in Resources → Models. It also says a member signs in and selects a model in a conversation, and that a missing model should prompt a check of whether it is enabled and accessible to the member or group (</p>
+<p>self-host guide</p>
+<p>). That wording separates two questions: is the model enabled, and is it accessible? It does not describe a backend resolution algorithm or name a roster field for group grants.</p>
+<p>The model editor adds another reason for care: it maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>, defaults a missing list to an empty array, and reads</p>
+<p>enabled</p>
+<p>separately. Those fields describe editor state, not the server&#x27;s access-control decision (</p>
+<p>models-page.tsx</p>
+<p>). A group entry in Resources → Models is therefore an input to investigate, not proof that a particular member is covered. For a group grant, the practical check is whether the member appears in that group in System → Members / Groups. The supplied material does not document that roster field, so verify it in the UI rather than assuming how the server resolves membership.</p>
+<p>Worked example: a group grant that still needs the roster</p>
+<p>All IDs, names, and states below are invented and hypothetical. The rule is a manual checklist for a reviewer, not MonkeyAI&#x27;s access algorithm.</p>
+<p>Initial hypothetical state:</p>
+<p>Member U-204, named Noor, exists in System → Members / Groups.</p>
+<p>Model M-7 has</p>
+<p>enabled = true</p>
+<p>.</p>
+<p>M-7 authorization has</p>
+<p>user_ids</p>
+<p>empty and</p>
+<p>group_ids</p>
+<p>containing only G-11.</p>
+<p>Group G-11 has a member roster that includes U-204.</p>
+<p>Use this conservative hand rule: a member is a candidate for model access under the documented grant paths when (1) the member exists, (2) the model is enabled, and (3) the member is named in</p>
+<p>user_ids</p>
+<p>or is in the roster of a group named in</p>
+<p>group_ids</p>
+<p>.</p>
+<p>Confirm U-204 exists. Result: true.</p>
+<p>Confirm M-7 is enabled. Result: true.</p>
+<p>Inspect M-7 authorization.</p>
+<p>user_ids</p>
+<p>is empty, so there is no direct member grant.</p>
+<p>group_ids</p>
+<p>names G-11, so there is a group route to test.</p>
+<p>Inspect G-11 in Members / Groups. U-204 is listed. Result: true.</p>
+<p>Evaluate the rule: true AND true AND (false OR true) = true. The expected checklist outcome is “candidate via group G-11.”</p>
+<p>That calculation is an expectation from the hand rule, not a server observation. To settle actual behavior, the guide&#x27;s documented check is for Noor to sign in and select M-7 in a conversation. If that cannot be observed, the remaining unknown is the server-side authorization result or an effective-access view. The supplied editor fields do not show either.</p>
+<p>Counterexample: keep the grant, remove the roster link</p>
+<p>Keep every input except one: group G-11&#x27;s roster no longer includes U-204. U-204 still exists, M-7 is still</p>
+<p>enabled = true</p>
+<p>,</p>
+<p>user_ids</p>
+<p>is still empty, and</p>
+<p>group_ids</p>
+<p>still contains only G-11.</p>
+<p>Re-evaluating the same rule gives: true AND true AND (false OR false) = false. The expected checklist outcome is “not a candidate via this group grant.” A direct</p>
+<p>user_ids</p>
+<p>entry or a group grant for a group that does list U-204 would change that result; the enabled flag would not.</p>
+<p>Record or check</p>
+<p>Initial example</p>
+<p>Counterexample</p>
+<p>Member U-204 exists</p>
+<p>yes</p>
+<p>yes</p>
+<p>M-7 enabled</p>
+<p>true</p>
+<p>true</p>
+<p>M-7</p>
+<p>user_ids</p>
+<p>empty</p>
+<p>empty</p>
+<p>M-7</p>
+<p>group_ids</p>
+<p>contains G-11</p>
+<p>contains G-11</p>
+<p>G-11 roster includes U-204</p>
+<p>yes</p>
+<p>no</p>
+<p>Hand-rule result</p>
+<p>pass</p>
+<p>fail</p>
+<p>Actual client/server access</p>
+<p>not observed</p>
+<p>not observed</p>
+<p>The failure mode is narrow but easy to miss: member creation looks complete, the model looks enabled, and the model names a group, yet the member-to-group link is absent. The reverse mismatch is also possible: a roster entry without a matching group grant does not satisfy this hand rule.</p>
+<p>The group-roster step is not the deciding check when the grant is direct to the member, or when the model is disabled and the first fix is the enabled flag. It is also not a billing check. And it cannot establish backend enforcement or charges: editor fields and model authorization inputs are not those outcomes. If a reviewer needs more certainty, record the documented sign-in observation and, where available, the server&#x27;s effective access result. Neither is established by the table above.</p>
+<p>AI assistance and provenance:</p>
+<p>This draft was written with AI assistance. The team preparing material on this project commissioned this article. No execution, sign-in, or live observation is claimed. A human must verify the facts, the hypothetical example, and DEV&#x27;s current policy before publication; disclosure and review do not by themselves establish compliance.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/yusufibrahim564/monkeyai-group-model-grant-check-the-member-roster-18c5" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

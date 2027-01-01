@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>MonkeyAI Onboarding Ends in the Model Picker, Not the Console — AllNews Portal</title>
+<meta name="description" content="Adding a member and granting a team model are two separate steps in a self-hosted MonkeyAI workspace, and finishing both of them still does not tell an ope">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/monkeyai-onboarding-ends-in-the-model-picker-not-the-console-ac91c063.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>MonkeyAI Onboarding Ends in the Model Picker, Not the Console</h1>
+<div class="meta">DEV Community · 2027-01-01 05:54 UTC</div>
+
+<div class="content"><p>Adding a member and granting a team model are two separate steps in a self-hosted MonkeyAI workspace, and finishing both of them still does not tell an operator that one named person can pick one named model. The setup guide&#x27;s last step is something only the member can do: sign in to the client and select the model in a conversation. The takeaway: build a record with one line per observer, and keep the expectation you calculate separate from the observation the member reports.</p>
+<p>What the guide asks you to check</p>
+<p>The self-host section of the</p>
+<p>MonkeyAI README</p>
+<p>describes a path with two admin surfaces and one client step: add a member in System → Members / Groups, grant a team model to a member or group in Resources → Models, then have the member sign in and select a model in a conversation. If the model is missing, the guide says to check whether it is enabled and whether it is accessible to the member or group.</p>
+<p>That sentence is a troubleshooting rule of two conditions, but it does not say how the server resolves either one. The model editor page is more explicit about the first part: it maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>, substitutes an empty array for either missing list, and reads the model&#x27;s</p>
+<p>enabled</p>
+<p>flag separately — and the</p>
+<p>source comments</p>
+<p>note that these fields describe the editor state, not the server&#x27;s access-control decision.</p>
+<p>So &quot;enabled and accessible&quot; splits into an admin-side reading you can take now and a client-side outcome you cannot. Reading &quot;accessible to the member or group&quot; against the two ID lists is a reasonable interpretation, but it is an interpretation: nothing in those two excerpts says the client picker uses those lists directly, and nothing states what the picker displays when access is denied.</p>
+<p>A record with one line per observer</p>
+<p>For a single member–model pair, four facts are worth writing down, and only the last one comes from the member:</p>
+<p>Fact</p>
+<p>Observer and surface</p>
+<p>Example reading (hypothetical)</p>
+<p>What it does not settle</p>
+<p>Member record exists</p>
+<p>Operator, System → Members / Groups</p>
+<p>member</p>
+<p>m-204</p>
+<p>is listed</p>
+<p>That any model reaches them</p>
+<p>Model entry state</p>
+<p>Operator, Resources → Models editor</p>
+<p>enabled</p>
+<p>read as true;</p>
+<p>groupIds</p>
+<p>=</p>
+<p>[&quot;g-17&quot;]</p>
+<p>;</p>
+<p>memberIds</p>
+<p>=</p>
+<p>[]</p>
+<p>The server&#x27;s access decision</p>
+<p>Member&#x27;s group listing</p>
+<p>Operator, System → Members / Groups</p>
+<p>m-204</p>
+<p>is listed in</p>
+<p>g-17</p>
+<p>What the client shows</p>
+<p>Model selectable in a conversation</p>
+<p>Member, in the client</p>
+<p>pending</p>
+<p>Why it failed, if it is absent</p>
+<p>Worked check, then one changed input</p>
+<p>The rule below is my own reconstruction of the guide&#x27;s two conditions; treat it as hypothetical rather than as documented server logic.</p>
+<p>Fix the identifiers and the pair under test: member</p>
+<p>m-204</p>
+<p>, group</p>
+<p>g-17</p>
+<p>, model entry</p>
+<p>support-triage-7b</p>
+<p>(all invented).</p>
+<p>Record the two admin readings from the table above:</p>
+<p>enabled</p>
+<p>true,</p>
+<p>groupIds</p>
+<p>[&quot;g-17&quot;]</p>
+<p>,</p>
+<p>memberIds</p>
+<p>[]</p>
+<p>, and</p>
+<p>m-204</p>
+<p>listed in</p>
+<p>g-17</p>
+<p>.</p>
+<p>Apply the rule: expected visibility =</p>
+<p>enabled</p>
+<p>AND (member ID in</p>
+<p>memberIds</p>
+<p>OR one of the member&#x27;s groups in</p>
+<p>groupIds</p>
+<p>). Here: true AND (false OR true) = true.</p>
+<p>Expected output: the model entry should be selectable for</p>
+<p>m-204</p>
+<p>. Leave the actual outcome blank until the member reports it; the calculation is an expectation, not an observation.</p>
+<p>Counterexample.</p>
+<p>Keep the model entry untouched and change only the member: a second, invented member</p>
+<p>m-231</p>
+<p>who is not in</p>
+<p>g-17</p>
+<p>, with</p>
+<p>memberIds</p>
+<p>still</p>
+<p>[]</p>
+<p>. The same rule gives true AND (false OR false) = false. Expected output for</p>
+<p>m-231</p>
+<p>: no covering entry reaches them, which matches the guide&#x27;s advice to look at accessibility. Note that the group ID in</p>
+<p>groupIds</p>
+<p>is unchanged in both runs — it is the membership reading, not the editor state, that moves the result.</p>
+<p>When the two disagree.</p>
+<p>Suppose the admin readings are as in step 2 but the member reports the model is absent. The sources do not predict what the picker renders in that case, so the discrepancy is not explained by anything quoted here. To narrow it you would need more than these excerpts: confirmation that the member opened the same entry, a current re-read of their group listing, and alignment on which build or commit the workspace runs. Anything beyond that, including any claim about backend enforcement, requires material these two files do not contain.</p>
+<p>Where this record stops</p>
+<p>It covers one member–model pair at a time; a team-wide grant needs one line per member or a separate roster check. It says nothing about billing or cost figures, since the editor fields are authorization state, not charges. And it is pinned to one commit (</p>
+<p>1c519dd</p>
+<p>): later versions of the workspace or of the historical MonkeyCode material may describe different behavior, so re-read the guide for the version you actually run.</p>
+<p>AI disclosure: this draft was written with AI assistance and has not been human-reviewed or tested; a human should verify the commit-pinned facts, the hypothetical rule and DEV&#x27;s current policy before publishing. The team preparing material on this project commissioned this article.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/davidclarke587/monkeyai-onboarding-ends-in-the-model-picker-not-the-console-2l3" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

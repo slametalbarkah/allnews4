@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Why I built my Indian creator tools with plain JS and zero backend — AllNews Portal</title>
+<meta name="description" content="I got tired of seeing YouTube and Instagram calculators that only work in USD or ask for your email before showing a single number. When I started putting ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/why-i-built-my-indian-creator-tools-with-plain-js-and-zero-backend-3b2a53cf.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Why I built my Indian creator tools with plain JS and zero backend</h1>
+<div class="meta">DEV Community · 2027-01-01 05:54 UTC</div>
+
+<div class="content"><p>I got tired of seeing YouTube and Instagram calculators that only work in USD or ask for your email before showing a single number. When I started putting together</p>
+<p>Infosaurs Creator Hub</p>
+<p>for Indian creators, I set one rule for myself: everything runs in the browser, no signup, and nothing gets stored on a server.</p>
+<p>It ended up being way simpler than I expected, except for a few India-specific details that tripped me up. Sharing them here in case anyone else is building local finance or creator utilities.</p>
+<p>1. Stop formatting Indian numbers manually</p>
+<p>At first I was writing regex to place commas for Lakhs and Crores. Turns out you don&#x27;t need any of that—</p>
+<p>en-IN</p>
+<p>is already built into JavaScript:</p>
+<p>function</p>
+<p>formatINR</p>
+<p>(</p>
+<p>val</p>
+<p>)</p>
+<p>{</p>
+<p>return</p>
+<p>&#x27;₹&#x27;</p>
+<p>+</p>
+<p>Math</p>
+<p>.</p>
+<p>round</p>
+<p>(</p>
+<p>val</p>
+<p>)</p>
+<p>.</p>
+<p>toLocaleString</p>
+<p>(</p>
+<p>&#x27;en-IN&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>function</p>
+<p>shortViews</p>
+<p>(</p>
+<p>n</p>
+<p>)</p>
+<p>{</p>
+<p>if</p>
+<p>(</p>
+<p>n</p>
+<p>&gt;=</p>
+<p>10000000</p>
+<p>)</p>
+<p>return</p>
+<p>(</p>
+<p>n</p>
+<p>/</p>
+<p>10000000</p>
+<p>)</p>
+<p>.</p>
+<p>toFixed</p>
+<p>(</p>
+<p>2</p>
+<p>)</p>
+<p>+</p>
+<p>&#x27; Cr&#x27;</p>
+<p>;</p>
+<p>if</p>
+<p>(</p>
+<p>n</p>
+<p>&gt;=</p>
+<p>100000</p>
+<p>)</p>
+<p>return</p>
+<p>(</p>
+<p>n</p>
+<p>/</p>
+<p>100000</p>
+<p>)</p>
+<p>.</p>
+<p>toFixed</p>
+<p>(</p>
+<p>2</p>
+<p>)</p>
+<p>+</p>
+<p>&#x27; Lakh&#x27;</p>
+<p>;</p>
+<p>return</p>
+<p>Math</p>
+<p>.</p>
+<p>round</p>
+<p>(</p>
+<p>n</p>
+<p>)</p>
+<p>.</p>
+<p>toLocaleString</p>
+<p>(</p>
+<p>&#x27;en-IN&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>Small tip: wrap</p>
+<p>Number(input.value) || 0</p>
+<p>in</p>
+<p>Math.max(0, ...)</p>
+<p>if you have range sliders synced to text boxes. Otherwise clearing the input box flashes</p>
+<p>NaN</p>
+<p>across the whole screen.</p>
+<p>2. The GST + TDS 194J mistake I almost shipped</p>
+<p>When Indian brands pay creators, they usually deduct 10% TDS under Section 194J. My first version subtracted 10% from the final GST-inclusive invoice total, which is wrong—TDS only applies to the base subtotal before 18% GST.</p>
+<p>While building out the</p>
+<p>Indian Creator Tax Calculator</p>
+<p>and invoice logic, separating those two steps fixed everything:</p>
+<p>function</p>
+<p>getNetPayout</p>
+<p>(</p>
+<p>subtotal</p>
+<p>,</p>
+<p>hasGst</p>
+<p>,</p>
+<p>tdsPct</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>gst</p>
+<p>=</p>
+<p>hasGst</p>
+<p>?</p>
+<p>subtotal</p>
+<p>*</p>
+<p>0.18</p>
+<p>:</p>
+<p>0</p>
+<p>;</p>
+<p>const</p>
+<p>total</p>
+<p>=</p>
+<p>subtotal</p>
+<p>+</p>
+<p>gst</p>
+<p>;</p>
+<p>const</p>
+<p>tds</p>
+<p>=</p>
+<p>subtotal</p>
+<p>*</p>
+<p>(</p>
+<p>tdsPct</p>
+<p>/</p>
+<p>100</p>
+<p>)</p>
+<p>;</p>
+<p>// only on subtotal, not GST</p>
+<p>return</p>
+<p>{</p>
+<p>gst</p>
+<p>,</p>
+<p>total</p>
+<p>,</p>
+<p>tds</p>
+<p>,</p>
+<p>netInBank</p>
+<p>:</p>
+<p>total</p>
+<p>-</p>
+<p>tds</p>
+<p>}</p>
+<p>;</p>
+<p>}</p>
+<p>Showing the expected bank payout right next to the invoice total saved a lot of confusion for creators dealing with their first agency invoice.</p>
+<p>3. Skipping PDF libraries completely</p>
+<p>I almost pulled in</p>
+<p>html2canvas</p>
+<p>+</p>
+<p>jsPDF</p>
+<p>for invoice downloads, then realized the output looks blurry and adds extra weight to the page. Plain CSS</p>
+<p>@media print</p>
+<p>with</p>
+<p>window.print()</p>
+<p>gives you a sharp A4 PDF straight from the browser:</p>
+<p>@media</p>
+<p>print</p>
+<p>{</p>
+<p>.no-print</p>
+<p>{</p>
+<p>display</p>
+<p>:</p>
+<p>none</p>
+<p>!</p>
+<p>important</p>
+<p>;</p>
+<p>}</p>
+<p>#invoiceSheet</p>
+<p>{</p>
+<p>border</p>
+<p>:</p>
+<p>0</p>
+<p>!</p>
+<p>important</p>
+<p>;</p>
+<p>box-shadow</p>
+<p>:</p>
+<p>none</p>
+<p>!</p>
+<p>important</p>
+<p>;</p>
+<p>padding</p>
+<p>:</p>
+<p>0</p>
+<p>!</p>
+<p>important</p>
+<p>;</p>
+<p>}</p>
+<p>@page</p>
+<p>{</p>
+<p>size</p>
+<p>:</p>
+<p>A4</p>
+<p>;</p>
+<p>margin</p>
+<p>:</p>
+<p>14mm</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>You just put</p>
+<p>.no-print</p>
+<p>on the navbar, editor inputs, and footer, and leave the preview sheet untouched.</p>
+<p>That’s pretty much the whole stack—plain HTML, CSS, and vanilla JS. If you’ve built any no-backend tools for local markets, what weird edge cases did you run into?</p></div>
+<a class="btn" href="https://dev.to/infosaurs/why-i-built-my-indian-creator-tools-with-plain-js-and-zero-backend-4lj8" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

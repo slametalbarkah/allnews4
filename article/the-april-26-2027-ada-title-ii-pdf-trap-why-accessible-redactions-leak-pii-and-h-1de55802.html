@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>The April 26, 2027 ADA Title II PDF Trap: Why Accessible Redactions Leak PII (and How to Verify Before Re-Tagging) — AllNews Portal</title>
+<meta name="description" content="Under the DOJ&#x27;s April 20, 2026 interim final rule extending ADA Title II web accessibility deadlines (
+28 CFR Part 35
+), US state and local governments ser">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/the-april-26-2027-ada-title-ii-pdf-trap-why-accessible-redactions-leak-pii-and-h-1de55802.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>The April 26, 2027 ADA Title II PDF Trap: Why Accessible Redactions Leak PII (and How to Verify Before Re-Tagging)</h1>
+<div class="meta">DEV Community · 2027-01-01 05:54 UTC</div>
+
+<div class="content"><p>Under the DOJ&#x27;s April 20, 2026 interim final rule extending ADA Title II web accessibility deadlines (</p>
+<p>28 CFR Part 35</p>
+<p>), US state and local governments serving 50,000+ residents-along with public colleges, universities, and school districts-must bring web content and public-facing PDFs into</p>
+<p>WCAG 2.1 Level AA</p>
+<p>compliance by</p>
+<p>April 26, 2027</p>
+<p>(smaller municipalities and special districts follow on</p>
+<p>April 26, 2028</p>
+<p>).</p>
+<p>If you build document pipelines or remediate public-facing PDFs for city/county agencies, FOIA units, or universities, there is a subtle failure mode when</p>
+<p>redaction</p>
+<p>and</p>
+<p>accessibility</p>
+<p>collide in the wrong order.</p>
+<p>The Two Failure Modes</p>
+<p>Overlay black-box redaction keeps the PDF &quot;tagged and accessible&quot; - and leaks the PII.</p>
+<p>Drawing a black rectangle or masking text in white preserves selectable text and PDF/UA tag structure, which makes quick accessibility checks look green. Meanwhile, the original text operators remain intact in the PDF content stream. A screen reader, copy-paste, or</p>
+<p>pdftotext</p>
+<p>reads the &quot;redacted&quot; SSN, student ID, or medical note right underneath the box.</p>
+<p>Raster-flattening kills the PII leak - and fails WCAG 2.1 Level AA.</p>
+<p>Flattening redacted pages to images destroys the underlying text stream so nothing survives extraction. That solves the confidentiality leak,</p>
+<p>not</p>
+<p>accessibility:  image-only PDF has zero selectable text, no heading hierarchy, and no PDF/UA tag tree.</p>
+<p>The Safe Order of Operations</p>
+<p>Path 1 (preferred) - Redact in the source file.</p>
+<p>Delete sensitive fields inside the original Word doc, Google Doc, or spreadsheet</p>
+<p>before</p>
+<p>exporting to a tagged PDF/UA file. Because the PII never enters the PDF content stream or XMP metadata, there is nothing hidden for screen readers or text extractors to read.</p>
+<p>Path 2 - When you only have an existing PDF or scan:</p>
+<p>Redact permanently first</p>
+<p>- strip underlying text/content objects,</p>
+<p>/Info</p>
+<p>keys, XMP metadata streams, and review/comment annotations.</p>
+<p>Verify independently before publishing or re-tagging</p>
+<p>- never rely solely on the redaction tool&#x27;s own UI checkmark. Test the exported file with external engines:</p>
+<p># Check surviving extractable text</p>
+<p>pdftotext redacted.pdf -</p>
+<p>|</p>
+<p>grep -iE</p>
+<p>&#x27;123-45-6789|confidential-term&#x27;</p>
+<p># Inspect uncompressed streams, metadata, and annotations</p>
+<p>qpdf --qdf --object-streams=disable redacted.pdf unpacked.pdf</p>
+<p>Or run the open-source MIT CLI wrapper (</p>
+<p>gwaydust/pdf-redaction-verifier</p>
+<p>), which fails closed on encrypted/corrupt streams and wraps external</p>
+<p>pdftotext</p>
+<p>+</p>
+<p>qpdf</p>
+<p>checks (exit code</p>
+<p>0</p>
+<p>PASS,</p>
+<p>1</p>
+<p>FAIL,</p>
+<p>2</p>
+<p>ERROR):</p>
+<p>node verify-redaction.mjs redacted.pdf --tokens tokens.txt \</p>
+<p>--fail-on-text --fail-on-metadata --require-external</p>
+<p>Only after verification passes</p>
+<p>, run OCR and rebuild the WCAG 2.1 Level AA tag tree, reading order, table headers, and alt text for the public web copy.</p>
+<p>What We Measured</p>
+<p>In a controlled 12-PDF / 24-page test with 60 planted PII tokens:</p>
+<p>Overlay black-box and white-text masking left</p>
+<p>60/60 tokens (100%)</p>
+<p>extractable and</p>
+<p>12/12 files (100%)</p>
+<p>with metadata/annotation leaks.</p>
+<p>A flattened 2.5x-DPI rebuild left</p>
+<p>0/60 tokens</p>
+<p>and</p>
+<p>0/12 metadata/annotation leaks</p>
+<p>(note:</p>
+<p>not</p>
+<p>WCAG 2.1 AA by itself until re-OCR&#x27;d and re-tagged).</p>
+<p>Raw benchmark data, methodology, and reproduction files:</p>
+<p>Benchmark:</p>
+<p>https://bateslocal.waisway.com/pdf-redaction-leak-benchmark</p>
+<p>MIT Verifier CLI:</p>
+<p>https://github.com/gwaydust/pdf-redaction-verifier</p>
+<p>How is your team sequencing FOIA/FERPA redaction and PDF/UA remediation ahead of April 26, 2027?</p></div>
+<a class="btn" href="https://dev.to/cwaydust/the-april-26-2027-ada-title-ii-pdf-trap-why-accessible-redactions-leak-pii-and-how-to-verify-5ael" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

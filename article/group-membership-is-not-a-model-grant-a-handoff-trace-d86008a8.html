@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Group Membership Is Not a Model Grant: A Handoff Trace — AllNews Portal</title>
+<meta name="description" content="A member can be in the right group and still lack a model grant. MonkeyAI&#x27;s self-host setup guide adds a member under
+System → Members / Groups
+and grants ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/group-membership-is-not-a-model-grant-a-handoff-trace-d86008a8.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Group Membership Is Not a Model Grant: A Handoff Trace</h1>
+<div class="meta">DEV Community · 2027-01-01 05:53 UTC</div>
+
+<div class="content"><p>A member can be in the right group and still lack a model grant. MonkeyAI&#x27;s self-host setup guide adds a member under</p>
+<p>System → Members / Groups</p>
+<p>and grants a team model under</p>
+<p>Resources → Models</p>
+<p>(</p>
+<p>setup guide</p>
+<p>). The takeaway: treat membership and model authorization as separate records before calling a missing model a grant bug.</p>
+<p>What the editor can and cannot tell you</p>
+<p>The model editor maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>. It substitutes</p>
+<p>[]</p>
+<p>when either list is missing, and it reads the model&#x27;s</p>
+<p>enabled</p>
+<p>flag separately. The same source states that these fields describe editor state, not the server&#x27;s access-control decision (</p>
+<p>model editor mapping</p>
+<p>).</p>
+<p>That gives a narrow, checkable question: does the editor show a candidate link between the member and the model? It does not answer whether the member can actually use the model.</p>
+<p>Worked handoff trace</p>
+<p>The records below are hypothetical. The review rule is also hypothetical: classify an editor-visible candidate link as present when either (a) a group the member belongs to appears in</p>
+<p>groupIds</p>
+<p>, or (b) the member&#x27;s ID appears in</p>
+<p>memberIds</p>
+<p>. Treat</p>
+<p>enabled</p>
+<p>as a separate gate, and treat the result as a candidate link only.</p>
+<p>Hypothetical record</p>
+<p>Value</p>
+<p>What it supports</p>
+<p>Member roster</p>
+<p>m-12</p>
+<p>belongs to group</p>
+<p>g-7</p>
+<p>(analysts)</p>
+<p>Membership claim</p>
+<p>Model editor state</p>
+<p>enabled: true</p>
+<p>,</p>
+<p>groupIds: [&quot;g-9&quot;]</p>
+<p>,</p>
+<p>memberIds: []</p>
+<p>No visible link to</p>
+<p>g-7</p>
+<p>or</p>
+<p>m-12</p>
+<p>Group label</p>
+<p>g-9</p>
+<p>is reviewers, not analysts</p>
+<p>Confirms the grant names another group</p>
+<p>Start with the member record:</p>
+<p>m-12</p>
+<p>is in</p>
+<p>g-7</p>
+<p>(analysts).</p>
+<p>Read the model editor fields:</p>
+<p>groupIds</p>
+<p>contains</p>
+<p>g-9</p>
+<p>, and</p>
+<p>memberIds</p>
+<p>is empty.</p>
+<p>Apply the rule. The member&#x27;s group is not in</p>
+<p>groupIds</p>
+<p>, and the member ID is not in</p>
+<p>memberIds</p>
+<p>. Expected result:</p>
+<p>no editor-visible candidate link</p>
+<p>. Group membership alone is not a model grant.</p>
+<p>Before closing the handoff, check whether the grant was intended for</p>
+<p>g-9</p>
+<p>(reviewers) or whether</p>
+<p>g-7</p>
+<p>should have been listed. Do not record the grant as complete from the membership record alone.</p>
+<p>The server access decision remains unknown at this point. The editor fields are evidence of UI state, not proof of access.</p>
+<p>Change one input: the counterexample</p>
+<p>Keep the same member, membership,</p>
+<p>enabled: true</p>
+<p>, and empty</p>
+<p>memberIds</p>
+<p>. Change only</p>
+<p>groupIds</p>
+<p>from</p>
+<p>[&quot;g-9&quot;]</p>
+<p>to</p>
+<p>[&quot;g-7&quot;]</p>
+<p>.</p>
+<p>m-12</p>
+<p>is still in</p>
+<p>g-7</p>
+<p>.</p>
+<p>groupIds</p>
+<p>now contains</p>
+<p>g-7</p>
+<p>.</p>
+<p>Apply the same rule:</p>
+<p>candidate link present</p>
+<p>.</p>
+<p>This is a real change in the editor-visible picture, but it is still not a grant receipt. To settle access, observe the member signing in and selecting the model in a conversation, as the setup guide describes. If that observation is unavailable or ambiguous, inspect the server-side authorization result. Until then, record “candidate link only; server decision unverified.”</p>
+<p>AI disclosure: This draft was written with AI assistance. A human should verify the technical claims, the hypothetical example, the linked source, and DEV&#x27;s current policy before publication. The team preparing material on this project commissioned this article.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/dawnharris220/group-membership-is-not-a-model-grant-a-handoff-trace-okh" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

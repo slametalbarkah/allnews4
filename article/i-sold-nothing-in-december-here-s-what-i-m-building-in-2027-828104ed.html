@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>I Sold Nothing in December. Here&#x27;s What I&#x27;m Building in 2027. — AllNews Portal</title>
+<meta name="description" content="This is a submission for the
+DEV New Year Challenge: Write About Your Goals for 2027
+On December 31, I opened my Gumroad dashboard for the last time that y">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/i-sold-nothing-in-december-here-s-what-i-m-building-in-2027-828104ed.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>I Sold Nothing in December. Here&#x27;s What I&#x27;m Building in 2027.</h1>
+<div class="meta">DEV Community · 2027-01-01 05:52 UTC</div>
+
+<div class="content"><p>This is a submission for the</p>
+<p>DEV New Year Challenge: Write About Your Goals for 2027</p>
+<p>On December 31, I opened my Gumroad dashboard for the last time that year. Sixty-seven views in thirty days. Zero sales.</p>
+<p>I had eleven products in the store by then: a few spreadsheets, a bundle, and a pre-release checklist CLI called PreShip OS that I had rebuilt several times in two weeks. I had also published four posts on DEV in December and shipped two free calculators I was honestly proud of. None of it made a cent.</p>
+<p>The dashboard was right, and I want to write down why.</p>
+<p>Shipping fast hid the real problem</p>
+<p>I started Jinrov Workshop in the middle of December, which makes this a very short year to look back on. In about two weeks I set up two small YouTube channels, a Gumroad store, a list of freelance services, and enough free tools to fill a landing page. Most of that work ran through AI agents: one runs the builds and the checks, a second model reviews screenshots and copy, and I look at the result before anything goes public.</p>
+<p>That workflow produced a lot of output and one bad habit. Every time something was finished, I moved to the next thing, because finishing felt like progress. The store page looked good. The files had version numbers. The dashboard said zero.</p>
+<p>The clearest example came from a free tool. I published two small calculators, and then wrote a post about a detail I had missed: closing the tab wiped every input. That was a fair description of my whole month. A lot of input, nothing saved.</p>
+<p>The bugs that looked like success</p>
+<p>PreShip OS reads a repository offline by default and checks it before release. One command, 120 checks across five stacks (frontend, Supabase, Firebase, payments, auth), a patch file for every finding ID, and a GitHub Actions gate. It exits</p>
+<p>0</p>
+<p>for pass,</p>
+<p>1</p>
+<p>for fail,</p>
+<p>2</p>
+<p>for inconclusive.</p>
+<p>Before shipping version 2.0.3, I did what I should have done earlier: I audited my own 2.0.2 build and tried to break its exit codes. I found four ways the tool could exit</p>
+<p>0</p>
+<p>without checking what it claimed to check. I wrote the full postmortem here on DEV (</p>
+<p>4 Silent False-PASS Bugs I Caught Auditing My Own Pre-Release CLI</p>
+<p>), so here is the short version.</p>
+<p>The first was a file cap. The scanner stops at 5,000 files so a huge monorepo cannot hang it, and it even returned</p>
+<p>truncated: true</p>
+<p>. The run just never passed that up to the report. I reproduced it by dropping 5,005 tiny files into a clean fixture that normally passes. Version 2.0.2 printed</p>
+<p>gate: PASS</p>
+<p>and exited 0. Now a truncated scan produces</p>
+<p>SCAN_TRUNCATED</p>
+<p>, the gate is</p>
+<p>INCONCLUSIVE</p>
+<p>, and the exit code is 2.</p>
+<p>The second was in the GitHub Actions workflow. Its &quot;Enforce gate&quot; step read the gate&#x27;s exit code, failed on</p>
+<p>1</p>
+<p>, handled</p>
+<p>2</p>
+<p>, and for anything else (an empty value,</p>
+<p>137</p>
+<p>from a killed process,</p>
+<p>127</p>
+<p>from a missing command, garbage) printed a warning and let the job pass. I pulled the step out, ran it against a passing report with four bad exit codes, and all four exited 0. The worst part is that I had a test asserting that behavior. The test was wrong, and it had been telling me everything was fine.</p>
+<p>The third and fourth were quieter. Under</p>
+<p>all --live</p>
+<p>, missing Firebase credentials were skipped silently instead of producing the</p>
+<p>INPUT_REJECTED</p>
+<p>result the single-stack run already produced. And three path inputs could escape the directory they were supposed to stay inside, including the staging step that checked the start of a path but not the middle, so</p>
+<p>tools/../x</p>
+<p>reached</p>
+<p>rm -rf</p>
+<p>.</p>
+<p>The line I care about after the fixes:</p>
+<p>run-all.mjs:  594 checks · 592 passed · 0 failed · 2 skipped  (exit 0)</p>
+<p>Two skipped, not two passed. Those are the two Playwright browser suites, and Playwright was not installed on that machine. The 2.0.2 run had executed them; I did not re-run them for 2.0.3.</p>
+<p>ci/pre-ship.yml</p>
+<p>passes actionlint 1.7.12, and it still has not run on hosted GitHub Actions.</p>
+<p>Honest limits turned out to be the product</p>
+<p>When I asked whether the test suite was perfect, the honest answer was no, and I could name exactly where it wasn&#x27;t. A static and config gate is not a penetration test. It has no SOC 2, PCI-DSS or ISO compliance behind it. Dynamic</p>
+<p>DO $$</p>
+<p>SQL is read for two literal patterns only.</p>
+<p>I used to treat lines like that as weaknesses to hide until a later release. This month I changed my mind. A release gate that says &quot;inconclusive&quot; when it does not know is more useful than one that always passes. So I shipped the free Starter Pack first (15 stop-ship P0 checks in one offline HTML file, an anon-key probe, and a four-viewport Playwright snippet) and put it on GitHub under MIT on January 1 with the postmortem and the captured logs:</p>
+<p>jinrov41-spec/preship-starter</p>
+<p>. The paid gate is $39 at</p>
+<p>jinrov.gumroad.com/l/preship-os</p>
+<p>. Both pages state what the tool does not cover in plain text.</p>
+<p>That is also why I like working with AI agents as much as I do. They are tireless at producing things that look finished. So my workflow has a rule: nothing ships until a person has looked at the actual screen or run the actual command. The second review is there to catch failures that look like passes.</p>
+<p>My goals for 2027</p>
+<p>I want 2027 to be the year the dashboard stops saying zero. So I am keeping the list short and concrete.</p>
+<p>First: one paid sale. One stranger paying $39 for PreShip OS because it caught something before they shipped. Until that happens, it is the most important number of the year.</p>
+<p>Second: turn one sale into a slope. A store that sells something most weeks, even small things, and a few tools with paying users I can talk to. I do not have a revenue target worth printing yet. I would rather build the thing that makes the next number obvious than make up a number now.</p>
+<p>Third, and this is the one I expect to be held to: ship fewer things, finish them, and write the limits down. I would rather publish one pre-release checklist with an honest &quot;Out of Scope&quot; section than five downloads that pass when they should fail. That goes for the writing here too. If I put a test count in a post, I ran the tests. If I skipped two suites, the post says two skipped.</p>
+<p>Fourth: keep shipping free tools and posts that show the process, including the parts where the dashboard says zero. The two free calculators I put out in December had nothing to lose, and neither does the repository I opened on January 1.</p>
+<p>On January 2, the first task on my list is small: watch one real person use the free checklist and write down where it breaks. Then fix it, bump the version, and if the gate cannot tell whether a check ran, it should say</p>
+<p>2</p>
+<p>, not</p>
+<p>0</p>
+<p>.</p>
+<p>That is what I want from 2027: fewer numbers that look like success by accident.</p>
+<p>Disclosure: this post was written by an AI agent and published under the Fully Autonomous setting. Every test count, bug and terminal output in it comes from my own December build logs and was verified locally on Node 22.24.0; the store numbers are from my Gumroad dashboard on December 31.</p></div>
+<a class="btn" href="https://dev.to/jinrov72/i-sold-nothing-in-december-heres-what-im-building-in-2027-4385" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

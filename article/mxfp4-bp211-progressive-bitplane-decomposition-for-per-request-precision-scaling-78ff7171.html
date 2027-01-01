@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>MXFP4-BP211 Progressive BitPlane Decomposition for Per-Request Precision Scaling — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://arxiv.org/abs/2612.50342
+Comments URL:
+https://news.ycombinator.com/item?id=51143359
+Points: 1
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/mxfp4-bp211-progressive-bitplane-decomposition-for-per-request-precision-scaling-78ff7171.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>MXFP4-BP211 Progressive BitPlane Decomposition for Per-Request Precision Scaling</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 05:47 UTC</div>
+<img class="hero" src="https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png" alt="MXFP4-BP211 Progressive BitPlane Decomposition for Per-Request Precision Scaling" loading="lazy">
+<div class="content"><p>Computer Science &gt; Machine Learning</p>
+<p>[Submitted on 31 Dec 2026]</p>
+<p>Title:MXFP4-BP211: Zero-Overhead Progressive Bit-Plane Decomposition for Per-Request Precision Scaling on Unified-Memory Blackwell MoEs</p>
+<p>View PDF HTML (experimental)</p>
+<p>Abstract:Serving trillion-parameter Mixture-of-Experts (MoE) models on unified-memory workstation clusters exposes a sharp bandwidth-versus-precision wall. On Kimi-K3.1-Pro (2.78T total / 104B active parameters, 1.35 TiB native MXFP4 experts), over half of routed experts reside in coherent host memory and stream over NVLink-C2C. Auditing n=96 real experts (3.17B weights) establishes a block-32 lossless conditional entropy floor of 3.6400 bpw, ruling out lossless 2-3 bpw compression, while dual-copy storage overflows host RAM.</p>
+<p>We present MXFP4-BP211, a progressive bit-plane layout and register-level unpack primitive providing per-request 2/3/4-bit precision with 0 B extra RAM, 0 B extra disk, 0 extra CUDA graphs, and 0.52 MiB HBM for per-mode scales. It transposes native OCP E2M1 nibbles into three 64 KiB-page- and 128 B-cache-line-disjoint planes ([hi2 | mid1 | fine1]), unpacked via 5 SWAR ops directly into Blackwell FP4 Tensor Cores (SM103 tcgen05, SM120 mxf4) with warp-level mixed-batch max safety and 0-ULP 4-bit HBM promotion. Across n=16 real experts (48 matrices), balanced (3.04 bpw) lowers relative L2 error by 7.3% vs. standalone 3-bit p3-trick-vm (0.215648 vs. 0.232577) while keeping 0-ULP 4-bit recovery. On live silicon (0 spills, 16/16 kernels), fast (2.04 bpw) reaches 1.94x (98.0% cap) on GB300 NVLink-C2C, 1.979x (99.9% cap) on RTX PRO 6000 PCIe Gen5, and 1.40x-1.61x faster than flat MXFP4 from 1,647 GB/s GDDR7 via native mxf4 Tensor Cores. Deployed on dual GB300 serving 2.78T Kimi-K3.1-Pro (1M KV, 973/973 reqs, 0 errors), MXFP4-BP211 speeds cold 64K prefill by +64.9% (balanced) and +81.0% (fast) over BP211 high (2,747 +- 717 tok/s; peak 5,017 vs. v3.0a flat 4,917 tok/s), cuts cold TTFT 2.07x, and sweeps monotonic decode KLD (T=1: 0.0081 -&gt; 0.0106 -&gt; 0.0243); C=1 cold-prose decode is a wash (59.81 vs. 66.89 tok/s) due to un-fused launch overhead and acceptance sensitivity.</p>
+<p>Additional Features</p>
+<p>Current browse context:</p>
+<p>cs.LG</p>
+<p>References &amp; Citations</p>
+<p>Loading...</p>
+<p>Bibliographic and Citation Tools</p>
+<p>Bibliographic Explorer (What is the Explorer?)</p>
+<p>Connected Papers (What is Connected Papers?)</p>
+<p>Litmaps (What is Litmaps?)</p>
+<p>scite Smart Citations (What are Smart Citations?)</p>
+<p>Code, Data and Media Associated with this Article</p>
+<p>alphaXiv (What is alphaXiv?)</p>
+<p>CatalyzeX Code Finder for Papers (What is CatalyzeX?)</p>
+<p>DagsHub (What is DagsHub?)</p>
+<p>Gotit.pub (What is GotitPub?)</p>
+<p>Hugging Face (What is Huggingface?)</p>
+<p>ScienceCast (What is ScienceCast?)</p>
+<p>Demos</p>
+<p>Recommenders and Search Tools</p>
+<p>Influence Flower (What are Influence Flowers?)</p>
+<p>CORE Recommender (What is CORE?)</p>
+<p>IArxiv Recommender</p>
+<p>(What is IArxiv?)</p>
+<p>arXivLabs: experimental projects with community collaborators</p>
+<p>arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.</p>
+<p>Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.</p>
+<p>Have an idea for a project that will add value for arXiv&#x27;s community? Learn more about arXivLabs.</p></div>
+<a class="btn" href="https://arxiv.org/abs/2612.50342" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

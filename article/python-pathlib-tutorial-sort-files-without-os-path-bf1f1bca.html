@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Python pathlib Tutorial: Sort Files Without os.path — AllNews Portal</title>
+<meta name="description" content="The invoice folder nobody wants to open
+Every finance inbox eventually becomes a junk drawer: invoice PDFs from three clients, a file renamed by whoever sa">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/python-pathlib-tutorial-sort-files-without-os-path-bf1f1bca.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Python pathlib Tutorial: Sort Files Without os.path</h1>
+<div class="meta">DEV Community · 2027-01-01 05:56 UTC</div>
+
+<div class="content"><p>The invoice folder nobody wants to open</p>
+<p>Every finance inbox eventually becomes a junk drawer: invoice PDFs from three clients, a file renamed by whoever saved it last, a stray text note, and one attachment with an uppercase extension because somebody&#x27;s scanner felt creative. Sorting that by hand is easy once and quietly expensive every month after. This pathlib tutorial builds a small Python sorter that reads the client and month straight out of each file name, creates the folders it needs, moves only the files it understands, and says plainly why it skipped the rest. No string surgery, no separator guessing, and nothing deleted.</p>
+<p>Sorting client invoices by name, not by hand</p>
+<p>Picture a bookkeeper who receives client invoices as PDFs named</p>
+<p>client_YYYY-MM_invoice.pdf</p>
+<p>, for example</p>
+<p>acme-corp_2026-11_invoice.pdf</p>
+<p>, and files them under</p>
+<p>client/YYYY-MM/</p>
+<p>so a month can be handed to an auditor without a treasure hunt. The client names and files below are fictional data created for this post. The naming convention is the whole design: if a file does not follow it, the script should leave it alone and report it, not guess. That one rule makes the tool safe to run on a real folder. Save this as</p>
+<p>sort_invoices.py</p>
+<p>:</p>
+<p>import</p>
+<p>argparse</p>
+<p>import</p>
+<p>sys</p>
+<p>from</p>
+<p>pathlib</p>
+<p>import</p>
+<p>Path</p>
+<p>def</p>
+<p>parse_name</p>
+<p>(</p>
+<p>path</p>
+<p>)</p>
+<p>:</p>
+<p>parts</p>
+<p>=</p>
+<p>path</p>
+<p>.</p>
+<p>stem</p>
+<p>.</p>
+<p>split</p>
+<p>(</p>
+<p>&quot;_&quot;</p>
+<p>)</p>
+<p>if</p>
+<p>len</p>
+<p>(</p>
+<p>parts</p>
+<p>)</p>
+<p>!=</p>
+<p>3</p>
+<p>or</p>
+<p>parts</p>
+<p>[</p>
+<p>2</p>
+<p>]</p>
+<p>!=</p>
+<p>&quot;invoice&quot;</p>
+<p>:</p>
+<p>return</p>
+<p>None</p>
+<p>client</p>
+<p>,</p>
+<p>month</p>
+<p>,</p>
+<p>_kind</p>
+<p>=</p>
+<p>parts</p>
+<p>if</p>
+<p>len</p>
+<p>(</p>
+<p>month</p>
+<p>)</p>
+<p>!=</p>
+<p>7</p>
+<p>or</p>
+<p>month</p>
+<p>[</p>
+<p>4</p>
+<p>]</p>
+<p>!=</p>
+<p>&quot;-&quot;</p>
+<p>:</p>
+<p>return</p>
+<p>None</p>
+<p>return</p>
+<p>client</p>
+<p>,</p>
+<p>month</p>
+<p>def</p>
+<p>sort_invoices</p>
+<p>(</p>
+<p>inbox</p>
+<p>,</p>
+<p>outbox</p>
+<p>)</p>
+<p>:</p>
+<p>moved</p>
+<p>=</p>
+<p>skipped</p>
+<p>=</p>
+<p>0</p>
+<p>for</p>
+<p>path</p>
+<p>in</p>
+<p>sorted</p>
+<p>(</p>
+<p>inbox</p>
+<p>.</p>
+<p>iterdir</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>:</p>
+<p>if</p>
+<p>not</p>
+<p>path</p>
+<p>.</p>
+<p>is_file</p>
+<p>(</p>
+<p>)</p>
+<p>or</p>
+<p>path</p>
+<p>.</p>
+<p>suffix</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>!=</p>
+<p>&quot;.pdf&quot;</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;skip {path.name}: not a PDF&quot;</p>
+<p>)</p>
+<p>skipped</p>
+<p>+=</p>
+<p>1</p>
+<p>continue</p>
+<p>parsed</p>
+<p>=</p>
+<p>parse_name</p>
+<p>(</p>
+<p>path</p>
+<p>)</p>
+<p>if</p>
+<p>parsed</p>
+<p>is</p>
+<p>None</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;skip {path.name}: name does not match client_YYYY-MM_invoice.pdf&quot;</p>
+<p>)</p>
+<p>skipped</p>
+<p>+=</p>
+<p>1</p>
+<p>continue</p>
+<p>client</p>
+<p>,</p>
+<p>month</p>
+<p>=</p>
+<p>parsed</p>
+<p>target_dir</p>
+<p>=</p>
+<p>outbox</p>
+<p>/</p>
+<p>client</p>
+<p>/</p>
+<p>month</p>
+<p>target_dir</p>
+<p>.</p>
+<p>mkdir</p>
+<p>(</p>
+<p>parents</p>
+<p>=</p>
+<p>True</p>
+<p>,</p>
+<p>exist_ok</p>
+<p>=</p>
+<p>True</p>
+<p>)</p>
+<p>target</p>
+<p>=</p>
+<p>target_dir</p>
+<p>/</p>
+<p>(</p>
+<p>path</p>
+<p>.</p>
+<p>stem</p>
+<p>+</p>
+<p>path</p>
+<p>.</p>
+<p>suffix</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>target</p>
+<p>.</p>
+<p>exists</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;skip {path.name}: {target.relative_to(outbox)} already exists&quot;</p>
+<p>)</p>
+<p>skipped</p>
+<p>+=</p>
+<p>1</p>
+<p>continue</p>
+<p>path</p>
+<p>.</p>
+<p>rename</p>
+<p>(</p>
+<p>target</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;moved {path.name} -&gt; {target.relative_to(outbox)}&quot;</p>
+<p>)</p>
+<p>moved</p>
+<p>+=</p>
+<p>1</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;Done: {moved} moved, {skipped} skipped&quot;</p>
+<p>)</p>
+<p>return</p>
+<p>0</p>
+<p>def</p>
+<p>main</p>
+<p>(</p>
+<p>argv</p>
+<p>=</p>
+<p>None</p>
+<p>)</p>
+<p>:</p>
+<p>parser</p>
+<p>=</p>
+<p>argparse</p>
+<p>.</p>
+<p>ArgumentParser</p>
+<p>(</p>
+<p>description</p>
+<p>=</p>
+<p>&quot;Sort invoice PDFs by client and month.&quot;</p>
+<p>)</p>
+<p>parser</p>
+<p>.</p>
+<p>add_argument</p>
+<p>(</p>
+<p>&quot;inbox&quot;</p>
+<p>,</p>
+<p>type</p>
+<p>=</p>
+<p>Path</p>
+<p>,</p>
+<p>help</p>
+<p>=</p>
+<p>&quot;folder holding the invoice PDFs&quot;</p>
+<p>)</p>
+<p>parser</p>
+<p>.</p>
+<p>add_argument</p>
+<p>(</p>
+<p>&quot;outbox&quot;</p>
+<p>,</p>
+<p>type</p>
+<p>=</p>
+<p>Path</p>
+<p>,</p>
+<p>help</p>
+<p>=</p>
+<p>&quot;folder to sort them into&quot;</p>
+<p>)</p>
+<p>args</p>
+<p>=</p>
+<p>parser</p>
+<p>.</p>
+<p>parse_args</p>
+<p>(</p>
+<p>argv</p>
+<p>)</p>
+<p>if</p>
+<p>not</p>
+<p>args</p>
+<p>.</p>
+<p>inbox</p>
+<p>.</p>
+<p>is_dir</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>parser</p>
+<p>.</p>
+<p>error</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;inbox is not a folder: {args.inbox}&quot;</p>
+<p>)</p>
+<p>return</p>
+<p>sort_invoices</p>
+<p>(</p>
+<p>args</p>
+<p>.</p>
+<p>inbox</p>
+<p>,</p>
+<p>args</p>
+<p>.</p>
+<p>outbox</p>
+<p>)</p>
+<p>if</p>
+<p>__name__</p>
+<p>==</p>
+<p>&quot;__main__&quot;</p>
+<p>:</p>
+<p>sys</p>
+<p>.</p>
+<p>exit</p>
+<p>(</p>
+<p>main</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>With five files in</p>
+<p>inbox</p>
+<p>, including one uppercase</p>
+<p>.PDF</p>
+<p>, one badly named PDF, and a text note, the run looked like this:</p>
+<p>$ python3 sort_invoices.py inbox sorted</p>
+<p>moved acme-corp_2026-11_invoice.pdf -</p>
+<p>&gt;</p>
+<p>acme-corp/2026-11/acme-corp_2026-11_invoice.pdf</p>
+<p>moved acme-corp_2026-12_invoice.PDF -</p>
+<p>&gt;</p>
+<p>acme-corp/2026-12/acme-corp_2026-12_invoice.pdf</p>
+<p>moved beta-labs_2026-11_invoice.pdf -</p>
+<p>&gt;</p>
+<p>beta-labs/2026-11/beta-labs_2026-11_invoice.pdf</p>
+<p>skip invoice-final-v2.pdf: name does not match client_YYYY-MM_invoice.pdf</p>
+<p>skip notes.txt: not a PDF</p>
+<p>Done: 3 moved, 2 skipped</p>
+<p>Notice how much of the work is done by attributes instead of string functions.</p>
+<p>path.name</p>
+<p>is the file name,</p>
+<p>path.stem</p>
+<p>is the name without its extension, and</p>
+<p>path.suffix</p>
+<p>is the extension including the dot. Joining paths uses the</p>
+<p>/</p>
+<p>operator, so</p>
+<p>outbox / client / month</p>
+<p>reads like the folder layout it creates.</p>
+<p>mkdir(parents=True, exist_ok=True)</p>
+<p>creates every missing level and stays quiet when the folder already exists, which is what makes a second run harmless.</p>
+<p>target.relative_to(outbox)</p>
+<p>turns a long target path into the short</p>
+<p>acme-corp/2026-11/...</p>
+<p>form worth printing. The two folder arguments arrive as</p>
+<p>Path</p>
+<p>objects because</p>
+<p>argparse</p>
+<p>was told</p>
+<p>type=Path</p>
+<p>, so the rest of the script never handles raw strings.</p>
+<p>The first version of this script compared</p>
+<p>path.suffix == &quot;.pdf&quot;</p>
+<p>directly, and that is where it quietly went wrong. For</p>
+<p>acme-corp_2026-12_invoice.PDF</p>
+<p>, the suffix is</p>
+<p>.PDF</p>
+<p>, so the comparison is</p>
+<p>False</p>
+<p>and a perfectly good invoice was skipped as &quot;not a PDF&quot; with no hint that case was the reason. Checking the value in a quick snippet printed</p>
+<p>.PDF False True</p>
+<p>for the suffix, the exact comparison, and the lowered comparison. The fix was one call: compare</p>
+<p>path.suffix.lower() != &quot;.pdf&quot;</p>
+<p>, and also store the moved file with a lowered suffix so the archive stays consistent. The general lesson is worth more than the fix. Any check on a file extension, a client name, or a month string is a check on data somebody else produced, so normalise case before you judge it, and make the skip message specific enough that the next person can see which rule fired.</p>
+<p>When pathlib earns its keep, and when it does not</p>
+<p>In my judgement, pathlib should be the default for new Python code that touches the filesystem, but it is not a replacement for every module with a path in its name. The split I use in practice looks like this:</p>
+<p>Use pathlib</p>
+<p>when you are building, inspecting, or walking paths: joining folders, reading</p>
+<p>stem</p>
+<p>and</p>
+<p>suffix</p>
+<p>, listing a directory with</p>
+<p>iterdir()</p>
+<p>or</p>
+<p>glob(&quot;*.pdf&quot;)</p>
+<p>, creating folders, renaming, and checking</p>
+<p>exists()</p>
+<p>,</p>
+<p>is_file()</p>
+<p>, or</p>
+<p>is_dir()</p>
+<p>. The object keeps the pieces straight, and methods chain in the order you think about them.</p>
+<p>Keep</p>
+<p>os.path</p>
+<p>in mind</p>
+<p>when an older API hands you strings and expects strings back, or when you are maintaining code that already speaks</p>
+<p>os.path.join</p>
+<p>fluently. Rewriting working string code purely for fashion buys nothing. The two also mix: most standard library functions accept a</p>
+<p>Path</p>
+<p>where a path string is expected, and</p>
+<p>str(path)</p>
+<p>converts back when one does not.</p>
+<p>Reach for</p>
+<p>shutil</p>
+<p>when the job is copying or moving whole trees, archiving a folder, or deleting recursively.</p>
+<p>Path.rename</p>
+<p>is fine for a move inside one filesystem, as in the sorter above, but</p>
+<p>shutil.copytree</p>
+<p>,</p>
+<p>shutil.move</p>
+<p>, and</p>
+<p>shutil.make_archive</p>
+<p>exist precisely so you do not hand-roll those cases and their edge conditions.</p>
+<p>That recommendation flips in a few recognisable situations. If the paths are not local files at all, for example keys in object storage or URLs, a</p>
+<p>Path</p>
+<p>will happily join them and quietly corrupt the separators, so plain strings or a URL library are safer. If you are writing a tiny throwaway script inside a codebase standardised on</p>
+<p>os.path</p>
+<p>, consistency with the surrounding code beats personal preference. And if the tool grows a real interface, with subcommands and prompts, that is a CLI design question rather than a path question; my</p>
+<p>Click tutorial</p>
+<p>covers that side, while a</p>
+<p>Python logging</p>
+<p>setup is what I would add once this sorter runs unattended and its skip messages need to survive somewhere other than a terminal. Whatever you choose, cover the naming rules with a test or two, because the parser is where silent data loss would hide; the</p>
+<p>Pytest tutorial</p>
+<p>shows a practical way to structure that.</p>
+<p>Four path errors, reproduced on purpose</p>
+<p>Each message below came from running the snippet shown against the same folders on Python 3.12.3. They are worth recognising because pathlib raises the standard</p>
+<p>OSError</p>
+<p>family, so the fix is usually about checking state before acting.</p>
+<p>Reading a file that is not there.</p>
+<p>Path(&quot;inbox/missing.pdf&quot;).read_bytes()</p>
+<p>raised</p>
+<p>FileNotFoundError: [Errno 2] No such file or directory: &#x27;inbox/missing.pdf&#x27;</p>
+<p>. Check</p>
+<p>path.exists()</p>
+<p>first when absence is normal, or catch</p>
+<p>FileNotFoundError</p>
+<p>when it is not.</p>
+<p>Treating a folder as a file.</p>
+<p>Path(&quot;sorted&quot;).write_text(&quot;x&quot;)</p>
+<p>raised</p>
+<p>IsADirectoryError: [Errno 21] Is a directory: &#x27;sorted&#x27;</p>
+<p>. Guard writes with</p>
+<p>is_file()</p>
+<p>checks on the parent, and be suspicious of any path built from user input that lands on an existing folder.</p>
+<p>Asking for a relative path that does not exist.</p>
+<p>Path(&quot;inbox/notes.txt&quot;).relative_to(Path(&quot;sorted&quot;))</p>
+<p>raised</p>
+<p>ValueError: &#x27;inbox/notes.txt&#x27; is not in the subpath of &#x27;sorted&#x27;</p>
+<p>.</p>
+<p>relative_to</p>
+<p>only works when the first path really sits under the second, so verify that relationship or catch the</p>
+<p>ValueError</p>
+<p>and fall back to the full path.</p>
+<p>Creating a folder under a file.</p>
+<p>(Path(&quot;inbox/notes.txt&quot;) / &quot;child&quot;).mkdir()</p>
+<p>raised</p>
+<p>NotADirectoryError: [Errno 20] Not a directory: &#x27;inbox/notes.txt/child&#x27;</p>
+<p>. The</p>
+<p>/</p>
+<p>operator joins blindly; it does not check that the left side is a folder. An</p>
+<p>is_dir()</p>
+<p>check on the base path catches this before</p>
+<p>mkdir</p>
+<p>does.</p>
+<p>Start with one folder you already dread</p>
+<p>The sorter above is small on purpose. Its value is not cleverness, it is that every rule is visible: a naming convention, a case-insensitive extension check, a refusal to overwrite, and a printed reason for every skip. Pick one folder you already dread opening, write down the naming rule its files mostly follow, and let a</p>
+<p>Path</p>
+<p>object do the joining, inspecting, and moving while your code states the rules. Run it on a copy first, read the skip lines like a report, and only then point it at the real folder. That is how a monthly chore becomes a command you trust.</p>
+<p>Further reading</p>
+<p>pathlib documentation</p>
+<p>PEP 428: The pathlib module</p>
+<p>CPython pathlib source</p>
+<p>Waqas Shahid</p>
+<p>is a software engineer from Karachi with more than 12 years of experience, including 6+ years in engineering leadership. He writes The Practical Developer.</p>
+<p>Originally published at</p>
+<p>The Practical Developer</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/practicaldevblog/python-pathlib-tutorial-sort-files-without-ospath-2a0l" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>

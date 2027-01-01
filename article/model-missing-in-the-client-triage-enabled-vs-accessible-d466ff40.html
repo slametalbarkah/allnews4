@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Model Missing in the Client: Triage Enabled vs. Accessible — AllNews Portal</title>
+<meta name="description" content="A member signs in to the client, opens a conversation, and one of your team models is simply not in the list. The self-host setup steps in the MonkeyAI REA">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/model-missing-in-the-client-triage-enabled-vs-accessible-d466ff40.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Model Missing in the Client: Triage Enabled vs. Accessible</h1>
+<div class="meta">DEV Community · 2027-01-01 05:55 UTC</div>
+
+<div class="content"><p>A member signs in to the client, opens a conversation, and one of your team models is simply not in the list. The self-host setup steps in the MonkeyAI README treat that as two separate questions: a member is added under System → Members / Groups, a team model is granted under Resources → Models, and if a model is missing the advice is to check whether it is enabled and accessible to that member or group (</p>
+<p>README, self-host section</p>
+<p>). The takeaway worth keeping: &quot;enabled&quot; and &quot;accessible&quot; are two independent gates, accessibility has two routes (a member ID list and a group ID list), and passing both still only tells you what the admin editor shows — not what the server decided.</p>
+<p>Two gates, two membership routes</p>
+<p>The model editor is explicit about how it reads the fields. It maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>, substitutes an empty array when either list is missing, and reads</p>
+<p>enabled</p>
+<p>separately. The same source adds that these fields describe the editor state, not the server&#x27;s access-control decision (</p>
+<p>models-page.tsx</p>
+<p>). Two consequences matter for triage before anyone touches a save button: an omitted list behaves like</p>
+<p>[]</p>
+<p>, not like &quot;everyone&quot;, and a group entry only reaches a person through that group&#x27;s current membership.</p>
+<p>Worked triage on hypothetical records</p>
+<p>Everything below is invented for illustration. No row was read from a live system, and no check was run.</p>
+<p>Assume one member,</p>
+<p>m-101</p>
+<p>, one group</p>
+<p>g-20</p>
+<p>whose current members are</p>
+<p>{m-101, m-103}</p>
+<p>, and these four model records as the editor would display them:</p>
+<p>Model (invented)</p>
+<p>enabled</p>
+<p>authorization.user_ids</p>
+<p>authorization.group_ids</p>
+<p>notes-summarizer</p>
+<p>true</p>
+<p>[&quot;m-101&quot;]</p>
+<p>field omitted</p>
+<p>sql-helper</p>
+<p>true</p>
+<p>[]</p>
+<p>[&quot;g-20&quot;]</p>
+<p>image-tagger</p>
+<p>false</p>
+<p>[&quot;m-101&quot;]</p>
+<p>[&quot;g-20&quot;]</p>
+<p>labeler</p>
+<p>true</p>
+<p>field omitted</p>
+<p>field omitted</p>
+<p>Apply this decision rule by hand:</p>
+<p>Confirm which model the ticket actually names — a &quot;missing model&quot; report without a model name cannot be triaged. (The ticket above names none; that is the first thing to ask.)</p>
+<p>Resolve each list: missing field →</p>
+<p>[]</p>
+<p>; keep the remaining IDs as written.</p>
+<p>Expand</p>
+<p>groupIds</p>
+<p>: replace each group ID with its current member set.</p>
+<p>Predicted visible =</p>
+<p>enabled</p>
+<p>is true AND</p>
+<p>m-101</p>
+<p>is in the resolved</p>
+<p>user_ids</p>
+<p>OR in the expanded group set.</p>
+<p>Model</p>
+<p>enabled</p>
+<p>true?</p>
+<p>Direct ID match?</p>
+<p>Via a listed group?</p>
+<p>Predicted visible</p>
+<p>Why</p>
+<p>notes-summarizer</p>
+<p>yes</p>
+<p>yes</p>
+<p>no</p>
+<p>yes</p>
+<p>Omitted group list is</p>
+<p>[]</p>
+<p>; the direct ID carries it</p>
+<p>sql-helper</p>
+<p>yes</p>
+<p>no</p>
+<p>yes</p>
+<p>yes</p>
+<p>Group route only; empty</p>
+<p>user_ids</p>
+<p>is not a blocker</p>
+<p>image-tagger</p>
+<p>no</p>
+<p>yes</p>
+<p>yes</p>
+<p>no</p>
+<p>Both lists name the member, but</p>
+<p>enabled</p>
+<p>is read separately</p>
+<p>labeler</p>
+<p>yes</p>
+<p>no</p>
+<p>no</p>
+<p>no</p>
+<p>Both lists default to</p>
+<p>[]</p>
+<p>, so there is no route at all</p>
+<p>So for the invented</p>
+<p>m-101</p>
+<p>, two models pass the editor-state test and two fail it, for three different reasons.</p>
+<p>Change one input, keep the rest fixed</p>
+<p>Counterexample A:</p>
+<p>sql-helper</p>
+<p>keeps</p>
+<p>enabled: true</p>
+<p>and</p>
+<p>user_ids: []</p>
+<p>, but</p>
+<p>group_ids</p>
+<p>is set to</p>
+<p>[]</p>
+<p>. Group</p>
+<p>g-20</p>
+<p>still contains</p>
+<p>m-101</p>
+<p>. Under the same rule there is now no direct match and no listed group, so the prediction flips to not visible. The group entry was doing the entire job, and an empty list did not mean &quot;unrestricted&quot;.</p>
+<p>Counterexample B:</p>
+<p>image-tagger</p>
+<p>keeps both lists unchanged and only</p>
+<p>enabled</p>
+<p>flips from false to true. The prediction flips to visible. Reversing that direction also works: removing</p>
+<p>m-101</p>
+<p>from</p>
+<p>user_ids</p>
+<p>would not rescue a model whose</p>
+<p>enabled</p>
+<p>is false, because the flag is a separate gate, not something the ID lists can compensate for.</p>
+<p>Both cases are arithmetic on the fixture above, not observations of a server.</p>
+<p>Where the editor row stops being evidence</p>
+<p>Suppose the ticket does name</p>
+<p>notes-summarizer</p>
+<p>, and the member still cannot find it. The fixture predicts visible, and the note from the page source is precisely why that is not a contradiction: those fields describe editor state, not the server&#x27;s access-control decision. What would settle the case is an observation from the member&#x27;s side — signing in to the client and looking at the model list in a conversation, as the setup guide&#x27;s flow describes — together with the server&#x27;s own authorization result if you can obtain it. A screenshot of the editor proves only what was displayed; it neither confirms nor disproves server-side enforcement, and it says nothing about backend limits or charges.</p>
+<p>Limits worth stating before reuse: this triage covers only these two gates at the pinned commit linked above; field names and behaviour may differ in another version, and the same fields must not be used to reason about billing entries or amounts. It also says nothing about whether a reachable model will answer. If the two gates pass and the client still hides the model, stop editing and go get a decision from the system that actually makes it.</p>
+<p>AI disclosure: this draft was produced with AI assistance from the linked repository sources. It has not been reviewed or verified by a human, and no test was run; a person must confirm the claims, the hypothetical fixture and DEV&#x27;s current policy before any public posting. The team preparing material on this project commissioned this article.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/camilagarcia760/model-missing-in-the-client-triage-enabled-vs-accessible-866" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 06:01 UTC · 22,998 articles in database</footer>
+</body>
+</html>
