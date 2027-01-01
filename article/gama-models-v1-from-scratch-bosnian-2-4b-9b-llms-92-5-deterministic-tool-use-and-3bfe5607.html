@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>GAMA models v1: from-scratch Bosnian 2.4B/9B LLMs, 92.5% deterministic tool use, and LLM-written weight-space oracles — AllNews Portal</title>
+<meta name="description" content="GAMA models v1: from-scratch Bosnian 2.4B/9B LLMs, 92.5% deterministic tool use, and LLM-written weight-space oracles
+We build GAMA — a small offline stack">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/gama-models-v1-from-scratch-bosnian-2-4b-9b-llms-92-5-deterministic-tool-use-and-3bfe5607.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>GAMA models v1: from-scratch Bosnian 2.4B/9B LLMs, 92.5% deterministic tool use, and LLM-written weight-space oracles</h1>
+<div class="meta">DEV Community · 2027-01-01 14:41 UTC</div>
+
+<div class="content"><p>GAMA models v1: from-scratch Bosnian 2.4B/9B LLMs, 92.5% deterministic tool use, and LLM-written weight-space oracles</p>
+<p>We build GAMA — a small offline stack for Bosnian/BCS: from-scratch language models, a deterministic verifier (ELIZA-BOX), hybrid RAG over 10M chunks (gama-lite), a tool harness, and — new in this release —</p>
+<p>weight-space oracle modules written directly by an LLM</p>
+<p>.</p>
+<p>What we released today</p>
+<p>Models (HuggingFace, org</p>
+<p>BH-Language-AI</p>
+<p>, Apache-2.0)</p>
+<p>All are custom</p>
+<p>bs_llm</p>
+<p>architectures (RoPE, 65,536-token BPE, context 1024) — load with</p>
+<p>trust_remote_code=True</p>
+<p>:</p>
+<p>Model</p>
+<p>Size</p>
+<p>Measured result</p>
+<p>gama-2p4b-tools-det4</p>
+<p>2.41B, 34 layers</p>
+<p>185/200 = 92.5% exact</p>
+<p>(valid 193/200 = 96.5%) on 200 held-out deterministic tasks across 6 tools (</p>
+<p>pdv17</p>
+<p>VAT 17%,</p>
+<p>date_add</p>
+<p>,</p>
+<p>convert</p>
+<p>,</p>
+<p>percent</p>
+<p>,</p>
+<p>strip_diacritics</p>
+<p>,</p>
+<p>json_check</p>
+<p>), evaluated through a verified tool-loop (ELIZA schema validation → deterministic executor → up to 2 retries)</p>
+<p>gama-2p4b-general-v18kn</p>
+<p>2.41B, 34 layers</p>
+<p>193/360 = 53.6 micro / 54.0 macro</p>
+<p>on our internal held-out 360 rubric; REFUSE 97.1%, COPY 76.7%, TOOL 55.0%, FACT 8.6%, grounded definition 100%</p>
+<p>gama-9b-chat-cont</p>
+<p>9.0B, 136 layers</p>
+<p>222/360 = 61.7 / 63.1</p>
+<p>— best general from-scratch 9B so far (REFUSE 100%, COPY 91.7%, DIACR 79.2%, BIZ 75%, LIST 38.3%, FACT 5.7%)</p>
+<p>Before tool SFT, the base 2.4B model answered only</p>
+<p>1/200</p>
+<p>deterministic tasks correctly and produced</p>
+<p>0/200</p>
+<p>valid tool calls even with schema prompts and few-shot examples. A 2,100-row synthetic tool SFT (400 steps, LR 4e-6) took verified exact match from 0% to 81.5%; 573 extra JSON-check cards pushed it to 92.5%.</p>
+<p>Datasets (HuggingFace)</p>
+<p>gama-universal-harness-sft</p>
+<p>— 17,005 tool-call SFT rows across 8 harnesses (GAMA, opencode, Claude Code, Codex CLI, Cursor, Gemini CLI, Cline, Goose): 96 tools, 3 formats (</p>
+<p>&lt;tool_call&gt;</p>
+<p>XML,</p>
+<p>&lt;tool_use&gt;</p>
+<p>, OpenAI JSON), 795 multi-turn call→result→answer rows, 1,105 negatives, 0 contamination against our evals, 100% schema-valid.</p>
+<p>gama-det-tool-sft</p>
+<p>— 2,100 deterministic-tool rows + 500 negatives.</p>
+<p>Weight-Space Programming applied: LLM-written oracle modules (no gradient, no GPU)</p>
+<p>Inspired by MIT CSAIL&#x27;s</p>
+<p>Sparks of Weight-Space Programming</p>
+<p>(Nov 2026), we asked DeepSeek V4.1 Flash (effort=max) to write the raw weights of tiny networks from a text spec. Six API calls (~2.4 minutes) produced modules that are</p>
+<p>100% exact on first try</p>
+<p>:</p>
+<p>Module</p>
+<p>Weights</p>
+<p>Exact</p>
+<p>PDV 17% HALF_UP (two looped blocks)</p>
+<p>676 params = 2,704 B</p>
+<p>100,000/100,000 (and 1,000,000/1,000,000 on 6-digit)</p>
+<p>Bosnian diacritics transducer (12→9 linear)</p>
+<p>117 params = 468 B</p>
+<p>46/46</p>
+<p>JSON schema DFA (33 states × 13 byte classes)</p>
+<p>429 int8</p>
+<p>50/50</p>
+<p>Intent classifier, 6 tools (25→6 linear)</p>
+<p>156 params = 624 B</p>
+<p>200/200</p>
+<p>We also tested a counter-result: asking the LLM to</p>
+<p>read</p>
+<p>capability differences from raw statistics of our 2.4B checkpoints did</p>
+<p>not</p>
+<p>work (16/16 &quot;not determinable&quot;) — weight-reading is much harder than weight-writing.</p>
+<p>Related prototypes:</p>
+<p>GKC-CEGIS</p>
+<p>(deterministic documents/facts compiled to executable GAMA-L cards + router) scored</p>
+<p>200/200</p>
+<p>on the same deterministic benchmark;</p>
+<p>AHF</p>
+<p>(hyperdimensional role-block prefilter over 17,994 Bosnian Wikipedia records, 64 B/record) reached hit@50 0.88 with one typo in the entity.</p>
+<p>Honest limits</p>
+<p>All numbers are on our</p>
+<p>internal</p>
+<p>benchmarks, not third-party leaderboards.</p>
+<p>Knowledge in weights is still the weak point (FACT 8.6% for 2.4B; 5.7% for 9B). We use RAG (gama-lite: 10M chunks, BM25+dense hybrid, hit@1 67.9%, hit@5 83.0%) for open-domain facts. Our 26.9k knowledge-card SFT gave +3 pp FACT; a 201k full Bosnian Wikipedia run is in progress.</p>
+<p>No GGUF quantization yet; context is 1024 tokens; custom architecture needs</p>
+<p>trust_remote_code=True</p>
+<p>.</p>
+<p>201k-card Wikipedia SFT, a 9B tool polish and a Mujo (Qwen3.5-9B) native-format LoRA are currently running — results will be added to the repos.</p>
+<p>Links</p>
+<p>GitHub:</p>
+<p>https://github.com/gamai-io/gama-models</p>
+<p>Zenodo DOI:</p>
+<p>https://doi.org/10.5281/zenodo.25869266</p>
+<p>HF models:</p>
+<p>https://huggingface.co/BH-Language-AI/gama-2p4b-tools-det4</p>
+<p>·</p>
+<p>https://huggingface.co/BH-Language-AI/gama-2p4b-general-v18kn</p>
+<p>·</p>
+<p>https://huggingface.co/BH-Language-AI/gama-9b-chat-cont</p>
+<p>HF datasets:</p>
+<p>https://huggingface.co/datasets/BH-Language-AI/gama-universal-harness-sft</p>
+<p>·</p>
+<p>https://huggingface.co/datasets/BH-Language-AI/gama-det-tool-sft</p>
+<p>Earlier releases: ELIZA-BOX v1.1.0 (DOI 10.5281/zenodo.25839404) and gama-lite v1.0.0 (DOI 10.5281/zenodo.25839416)</p></div>
+<a class="btn" href="https://dev.to/renatoschustdot/gama-models-v1-from-scratch-bosnian-24b9b-llms-925-deterministic-tool-use-and-llm-written-38l6" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

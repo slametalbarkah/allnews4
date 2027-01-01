@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Telegram Moved Its Speech Recognition ModelTinyASR to Apache 2.0 — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://huggingface.co/TelegramMessenger/TinyASR
+Comments URL:
+https://news.ycombinator.com/item?id=51147231
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/telegram-moved-its-speech-recognition-modeltinyasr-to-apache-2-0-4551943f.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Telegram Moved Its Speech Recognition ModelTinyASR to Apache 2.0</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 14:31 UTC</div>
+<img class="hero" src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/TelegramMessenger/TinyASR.png" alt="Telegram Moved Its Speech Recognition ModelTinyASR to Apache 2.0" loading="lazy">
+<div class="content"><p>Run this model with HF Jobs</p>
+<p>Run TelegramMessenger/TinyASR on Hugging Face&#x27;s managed compute, monitor its progress, and retrieve the results when it&#x27;s done.</p>
+<p>Paste one of these prompts into your coding agent:</p>
+<p>Fine-tune on my dataset</p>
+<p>Use HF Jobs to fine-tune https://huggingface.co/TelegramMessenger/TinyASR. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.</p>
+<p>Run batch inference</p>
+<p>Use HF Jobs to run batch inference with https://huggingface.co/TelegramMessenger/TinyASR on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.</p>
+<p>tinyasr</p>
+<p>tinyasr is a lightweight speech recognition library and collection of quantized INT4 Zipformer models (with corresponding float32 checkpoints) bringing competitive, multilingual ASR accuracy at a tiny download size (~30–38 MiB per model) for 75 languages to every device — mobile, desktop, and browser (WebAssembly).</p>
+<p>- Integrating into your app: INTEGRATION.md</p>
+<p>- GitHub Repository (Rust / C API / WebAssembly): https://github.com/dkaraush/tinyasr</p>
+<p>- Live Web Demo: https://dkaraush.github.io/tinyasr/web/</p>
+<p>- Full Benchmark: https://dkaraush.github.io/tinyasr/benchmark.html</p>
+<p>Benchmark across all 75 languages, visit full benchmark to see this chart in languages you are most interested in.</p>
+<p>Features</p>
+<p>- Tiny download &amp; memory footprint: ~30–38 MiB gzipped models covering 75 languages and script variants, taking ~100 MiB in RAM.</p>
+<p>- Fast on-device inference: ~39× realtime on Samsung Galaxy Z Fold7, ~120× realtime on Apple Silicon (M5 Pro, 4 threads), ~60× realtime on Chrome (M5 Pro, 4 threads) in full-context second-pass mode (beam=4).</p>
+<p>- Streaming + second pass: live streaming with real-time updates for the open sentence, plus a higher-accuracy full-context pass over finished recordings.</p>
+<p>- Ready-to-use output: punctuation, capitalization, word timestamps, automatic paragraph splitting for long text (&gt;300 chars via 700 KB tinypar), built-in Silero VAD, and end-of-turn detection.</p>
+<p>- Spoken language identification: tinylid (78 languages, 4-bit Whisper-tiny encoder, models/tinylid.bin.gz, ~4 MiB) is included alongside the ASR models, with its own C API (include/tinylid.h), and hears only the speech Silero VAD finds.</p>
+<p>- Portable &amp; zero dependencies: multi-threaded Rust library with SIMD kernels for ARM (i8mm, dotprod, NEON), x86_64 (AVX-512 VNNI, AVX-VNNI, AVX2, AVX), and WebAssembly (SIMD128).</p>
+<p>Repository Contents</p>
+<p>- models/: Shipped quantized INT4 runtime models (*.tzf.gz, 38 ASR language packs), tinylid.bin.gz (78-language spoken LID), tinypar.tpar.gz (paragraph segmentation), and silero_vad.onnx.gz (Silero VAD).</p>
+<p>- checkpoints/float32/: Float32 checkpoints in .safetensors format for all 40 models (30 original training/master checkpoints as model.safetensors, plus 10 dequantized runtime checkpoints as model.dequantized.safetensors), along with config.json, tokens.json, recovered SentencePiece tokenizers, and checkpoints/manifest.json.</p>
+<p>- train/: Example scripts and recipes for data preparation, tokenizer training, training from scratch, fine-tuning float32 checkpoints, checkpoint averaging, quantization-aware training (QAT), and exporting back to .tzf.gz.</p>
+<p>Quick Start</p>
+<p>Inference</p>
+<p>Build the native library from github.com/dkaraush/tinyasr (the git repository already includes the quantized models in models/):</p>
+<p>git clone https://github.com/dkaraush/tinyasr.git</p>
+<p>cd tinyasr</p>
+<p>cargo build --release --features c-api</p>
+<p># library will be built at target/release/libtinyasr.a</p>
+<p># include headers are at include/tinyasr.h and include/tinylid.h</p>
+<p>You can also download individual quantized packs or float32 checkpoints directly from Hugging Face without cloning the full repository:</p>
+<p># Download a single quantized runtime model</p>
+<p>hf download TelegramMessenger/TinyASR models/en-ru-uk.tzf.gz --local-dir .</p>
+<p># Download a float32 checkpoint folder for fine-tuning</p>
+<p>hf download TelegramMessenger/TinyASR --include &quot;checkpoints/float32/en-ru-uk/*&quot; --local-dir .</p>
+<p>Training &amp; Fine-Tuning</p>
+<p>See train/README.md for full instructions on preparing audio cuts, training tokenizers, fine-tuning float32 checkpoints, checkpoint averaging, QAT, and exporting .tzf.gz runtime models.</p>
+<p># Fine-tune an original float32 Zapformer checkpoint (dry-run first to inspect the command)</p>
+<p>EXP_DIR=&quot;$PWD/exp/finetune&quot; INIT_CKPT=&quot;$PWD/checkpoints/float32/bn/model.safetensors&quot; \</p>
+<p>TOK_DIR=&quot;$PWD/checkpoints/float32/bn/tokenizer&quot; MIX_JSON=&quot;$PWD/data/mix.json&quot; \</p>
+<p>DEV_CUTS=&quot;$PWD/data/valid.jsonl.gz&quot; MODEL_LANGS=bn GPUS=0 \</p>
+<p>bash train/finetune.sh --dry-run</p>
+<p>Models &amp; Benchmarks</p>
+<p>Full Benchmark: https://dkaraush.github.io/tinyasr/benchmark.html</p>
+<p>License</p>
+<p>tinyasr, including the quantized models in models/ and float32 checkpoints in checkpoints/, is licensed under the Apache License 2.0.</p>
+<p>Models were trained primarily on YODAS v3 (ESPnet, CC BY 3.0), a corpus of Creative Commons-licensed YouTube audio; see the dataset card for per-source attribution. Voice activity detection uses Silero VAD (MIT).</p>
+<p>Attribution</p>
+<p>- The Uzbek model was trained in collaboration with kotib.ai, which contributed to dataset collection and benchmarking.</p>
+<p>- Downloads last month</p>
+<p>284,439</p></div>
+<a class="btn" href="https://huggingface.co/TelegramMessenger/TinyASR" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

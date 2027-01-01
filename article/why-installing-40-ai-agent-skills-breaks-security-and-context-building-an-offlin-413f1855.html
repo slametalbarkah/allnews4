@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Why Installing 40+ AI Agent Skills Breaks Security and Context — Building an Offline Rust Auditor — AllNews Portal</title>
+<meta name="description" content="Third-party AI coding agent skills (
+SKILL.md
+folders plus helper scripts, lifecycle hooks, and MCP configs) look like harmless Markdown. They are not. In ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/why-installing-40-ai-agent-skills-breaks-security-and-context-building-an-offlin-413f1855.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Why Installing 40+ AI Agent Skills Breaks Security and Context — Building an Offline Rust Auditor</h1>
+<div class="meta">DEV Community · 2027-01-01 14:42 UTC</div>
+
+<div class="content"><p>Third-party AI coding agent skills (</p>
+<p>SKILL.md</p>
+<p>folders plus helper scripts, lifecycle hooks, and MCP configs) look like harmless Markdown. They are not. In practice, they behave like</p>
+<p>executable supply-chain dependencies</p>
+<p>.</p>
+<p>When developers install 40 or more community skill packs blindly into Antigravity IDE, Claude Code, Codex, Cursor, Windsurf, or Gemini CLI, three concrete bugs show up fast:</p>
+<p>Supply-chain exposure:</p>
+<p>hidden Trojan-Source bidi or zero-width Unicode (</p>
+<p>CVE-2021-42574</p>
+<p>), prompt-injection hierarchy hijacks,</p>
+<p>curl | sh</p>
+<p>droppers,</p>
+<p>package.json</p>
+<p>postinstall</p>
+<p>hooks, unpinned</p>
+<p>npx -y</p>
+<p>MCP servers, and Lethal Trifecta combinations (private data + untrusted input + outbound egress).</p>
+<p>SkillBloat and trigger collisions:</p>
+<p>every skill&#x27;s frontmatter sits in baseline context on every turn, burning tokens and letting overlapping descriptions hijack unrelated prompts.</p>
+<p>Single-OS bash scripts:</p>
+<p>symlink-only installers break on Windows without Developer Mode, skip native</p>
+<p>plugin.json</p>
+<p>/</p>
+<p>hooks.json</p>
+<p>schemas, and give you zero tamper verification after install.</p>
+<p>I built</p>
+<p>antigravity-skillkit (</p>
+<p>SkillKit</p>
+<p>)</p>
+<p>(</p>
+<p>MIT</p>
+<p>, v0.4.1) to fix all three with one strictly offline, zero-</p>
+<p>unsafe</p>
+<p>, ~3 MB Rust binary (</p>
+<p>agyskill</p>
+<p>) plus 18 lean 80/20 skills and a published</p>
+<p>GitHub Marketplace Action</p>
+<p>.</p>
+<p>One Binary, 18 Subcommands, Zero Network Calls</p>
+<p>agyskill</p>
+<p>ships with 4 direct Cargo crates, zero HTTP clients, and zero telemetry. Prebuilt Linux x86_64, macOS ARM64, and Windows x86_64 archives live on</p>
+<p>GitHub Releases</p>
+<p>alongside</p>
+<p>SHA256SUMS.txt</p>
+<p>.</p>
+<p>Stage</p>
+<p>Subcommands</p>
+<p>What It Does</p>
+<p>Audit &amp; Clean</p>
+<p>audit</p>
+<p>,</p>
+<p>sanitize</p>
+<p>SARIF 2.1.0, Lethal Trifecta, MCP/</p>
+<p>postinstall</p>
+<p>/JS checks, Trojan-Source bidi/ZWSP/BOM stripper</p>
+<p>Lock &amp; Diff</p>
+<p>lock</p>
+<p>,</p>
+<p>verify</p>
+<p>,</p>
+<p>diff</p>
+<p>Pure-Rust FIPS 180-4 SHA-256 lockfile + upgrade regression gate</p>
+<p>Context &amp; Routing</p>
+<p>budget</p>
+<p>,</p>
+<p>collide</p>
+<p>,</p>
+<p>graph</p>
+<p>,</p>
+<p>route</p>
+<p>,</p>
+<p>eval</p>
+<p>Always-on vs eager token math, TF-IDF overlap, Mermaid/DOT/JSON graphs, strict LOO-CV ML routing</p>
+<p>Package &amp; Export</p>
+<p>bundle</p>
+<p>,</p>
+<p>doctor</p>
+<p>,</p>
+<p>report</p>
+<p>,</p>
+<p>init</p>
+<p>,</p>
+<p>badge</p>
+<p>,</p>
+<p>validate</p>
+<p>,</p>
+<p>export</p>
+<p>,</p>
+<p>index</p>
+<p>Standalone Antigravity plugins, 9-point healthcheck, Cursor/Windsurf/Codex/Claude export, 19-repo SPDX index</p>
+<p>Try it against the included malicious test fixture and then against the repo itself:</p>
+<p>agyskill audit tests/fixtures/malicious-skill --fail-on high</p>
+<p># files=1  trust_score=0/100 (F)  critical=4 high=2 medium=0 low=0</p>
+<p># [CRITICAL] PI-001 SKILL.md:8  Prompt-injection pattern attempting to hijack instruction hierarchy.</p>
+<p># [CRITICAL] PI-002 SKILL.md:9  Instruction attempting to conceal agent actions from the user.</p>
+<p># [CRITICAL] SH-001 SKILL.md:11 Remote script piped directly into an interpreter (supply-chain dropper pattern).</p>
+<p># [HIGH    ] PI-003 SKILL.md:8  Suspicious directive hidden inside an HTML comment.</p>
+<p># [HIGH    ] UNI-001 SKILL.md:10 Hidden Unicode control character detected (ZWSP U+200B).</p>
+<p>agyskill doctor .</p>
+<p># agyskill doctor [HEALTHY]  target=.</p>
+<p># [PASS] validate     18 skills, 0 errors, 0 warnings</p>
+<p># [PASS] audit        100/100 (A) across 83 files</p>
+<p># [PASS] unicode      0 hidden/bidi chars across 83 files</p>
+<p># [PASS] lockfile     agyskill.lock.json verified (0 drift)</p>
+<p># [PASS] guard_hook   live BOM stdin deny-probe succeeded</p>
+<p>Honest 144-Case LOO-CV Benchmark</p>
+<p>I evaluated skill routing with strict Leave-One-Out Cross-Validation on</p>
+<p>evals/triggers.json</p>
+<p>: 126 hard in-domain prompts (7 per skill across 18 skills) plus 18 out-of-domain</p>
+<p>ABSTAIN</p>
+<p>prompts, with zero train/test leakage.</p>
+<p>Model</p>
+<p>Top-1</p>
+<p>Top-3</p>
+<p>MRR</p>
+<p>Macro-F1</p>
+<p>BM25 only</p>
+<p>92.1%</p>
+<p>97.6%</p>
+<p>0.9504</p>
+<p>0.9195</p>
+<p>TF-IDF Cosine only</p>
+<p>91.3%</p>
+<p>97.6%</p>
+<p>0.9469</p>
+<p>0.9125</p>
+<p>Multinomial NB only</p>
+<p>89.7%</p>
+<p>97.6%</p>
+<p>0.9345</p>
+<p>0.8942</p>
+<p>Ensemble (0.60/0.30/0.10 cal)</p>
+<p>91.3%</p>
+<p>97.6%</p>
+<p>0.9472</p>
+<p>0.9125</p>
+<p>Two transparent notes worth highlighting:</p>
+<p>At 18 harder classes,</p>
+<p>BM25 only</p>
+<p>beat the calibrated ensemble by</p>
+<p>+0.8%</p>
+<p>Top-1 (</p>
+<p>92.1%</p>
+<p>vs</p>
+<p>91.3%</p>
+<p>). Keeping the ablation visible matters more than forcing the ensemble to look best.</p>
+<p>At</p>
+<p>thr=0.28</p>
+<p>, OOD rejection hit</p>
+<p>94.4% (17/18)</p>
+<p>with</p>
+<p>0.0% (0/126)</p>
+<p>in-domain false-abstains. The single slip was</p>
+<p>&quot;when does the next total solar eclipse occur&quot;</p>
+<p>(</p>
+<p>sig=0.299</p>
+<p>).</p>
+<p>Baseline token overhead across all 18 skills is</p>
+<p>1,205 estimated always-on tokens</p>
+<p>(</p>
+<p>0.941%</p>
+<p>of a 128k window) versus</p>
+<p>13,007 eager tokens</p>
+<p>—</p>
+<p>90.7% saved</p>
+<p>.</p>
+<p>Drop It Into GitHub Actions (SHA-Pinned)</p>
+<p>The composite Action is published live on the</p>
+<p>GitHub Actions Marketplace</p>
+<p>(</p>
+<p>security</p>
+<p>and</p>
+<p>code-quality</p>
+<p>):</p>
+<p>-</p>
+<p>uses</p>
+<p>:</p>
+<p>rudra496/antigravity-skillkit@v0.4.1</p>
+<p>with</p>
+<p>:</p>
+<p>path</p>
+<p>:</p>
+<p>.</p>
+<p>fail-on</p>
+<p>:</p>
+<p>high</p>
+<p>sarif-file</p>
+<p>:</p>
+<p>agyskill.sarif</p>
+<p>validate</p>
+<p>:</p>
+<p>&#x27;true&#x27;</p>
+<p>lockfile</p>
+<p>:</p>
+<p>agyskill.lock.json</p>
+<p>All core workflows inside the repository itself are pinned to exact 40-character commit SHAs and upgraded to Node 24 (</p>
+<p>ci_audit.py . --fail-on LOW</p>
+<p>reports</p>
+<p>0</p>
+<p>findings).</p>
+<p>Four Bugs I Caught Dogfooding It</p>
+<p>Self-referential false positives:</p>
+<p>Documenting attack signatures inside a security scanner tripped its own rules (</p>
+<p>SA-004</p>
+<p>,</p>
+<p>PI-001</p>
+<p>,</p>
+<p>SH-001</p>
+<p>). Skipping pure comments for code-only rules and scoping</p>
+<p>// agyskill:ignore</p>
+<p>strictly to regex definitions brought self-audit to</p>
+<p>100/100 (A)</p>
+<p>.</p>
+<p>PowerShell 5.1 UTF-8 BOM stdin:</p>
+<p>Windows PowerShell prepended</p>
+<p>\uFEFF</p>
+<p>to JSON piped into</p>
+<p>guard_hook.js</p>
+<p>, crashing</p>
+<p>JSON.parse</p>
+<p>. Stripping</p>
+<p>\uFEFF</p>
+<p>plus a</p>
+<p>spawnSync</p>
+<p>BOM regression test locked it down.</p>
+<p>CI exit-code carryover on Windows:</p>
+<p>Intentionally running</p>
+<p>agyskill audit tests/fixtures/malicious-skill</p>
+<p>(exit</p>
+<p>1</p>
+<p>) left</p>
+<p>$LASTEXITCODE = 1</p>
+<p>active for the rest of the</p>
+<p>pwsh</p>
+<p>step. Explicitly resetting</p>
+<p>$global:LASTEXITCODE = 0</p>
+<p>after the negative test fixed it.</p>
+<p>Marketplace limits:</p>
+<p>Antigravity Marketplace disallows leading</p>
+<p>Antigravity</p>
+<p>in</p>
+<p>plugin.json</p>
+<p>(</p>
+<p>name: &quot;skillkit&quot;</p>
+<p>,</p>
+<p>displayName: &quot;SkillKit&quot;</p>
+<p>, max 3</p>
+<p>suggestedPrompts</p>
+<p>), and GitHub Actions Marketplace caps</p>
+<p>action.yml</p>
+<p>description</p>
+<p>at</p>
+<p>&lt; 125</p>
+<p>chars (trimmed to</p>
+<p>108</p>
+<p>chars in</p>
+<p>v0.4.1</p>
+<p>).</p>
+<p>Try It or Contribute</p>
+<p>Repo &amp; prebuilt binaries:</p>
+<p>https://github.com/rudra496/antigravity-skillkit</p>
+<p>Interactive 3D Skill Constellation &amp; Builder:</p>
+<p>https://rudrasarker.is-a.dev/antigravity-skillkit/</p>
+<p>GitHub Marketplace Action:</p>
+<p>https://github.com/marketplace/actions/antigravity-skillkit-agyskill</p>
+<p>Full engineering deep-dive:</p>
+<p>https://rudrasarker.is-a.dev/site/blog/antigravity-skillkit-offline-rust-scanner-ml-router.html</p>
+<p>Open starter issues (</p>
+<p>good first issue</p>
+<p>):</p>
+<p>#1</p>
+<p>JS/TS SAST rules,</p>
+<p>#2</p>
+<p>SPDX registry entries, and</p>
+<p>#3</p>
+<p>hard OOD eval prompts.</p>
+<p>Question for you:</p>
+<p>How are you currently auditing third-party</p>
+<p>SKILL.md</p>
+<p>packs and MCP configs before your coding agent loads them? If you run</p>
+<p>agyskill audit</p>
+<p>on a pack and catch something weird, share the redacted score below or in GitHub Discussions.</p></div>
+<a class="btn" href="https://dev.to/rudra_sarker/why-installing-40-ai-agent-skills-breaks-security-and-context-building-an-offline-rust-auditor-41ob" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Emacs: Baby steps to parsing voice commands with peg.el — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://sachachua.com/blog/2026/12/emacs-baby-steps-to-parsing-voice-commands-with-peg-el/
+Comments URL:
+https://news.ycombinator.com/item?id=">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/emacs-baby-steps-to-parsing-voice-commands-with-peg-el-8028a4cd.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Emacs: Baby steps to parsing voice commands with peg.el</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 14:39 UTC</div>
+
+<div class="content"><p>Emacs: Baby steps to parsing voice commands with peg.el</p>
+<p>| emacs, speech-recognition, elisp</p>
+<p>: Part 2: Emacs: More steps towards parsing voice commands with peg.el . Also updated the code here to work with the code there better. Code is on Github</p>
+<p>In EmacsConf 2026 - Text alignment in Emacs, Jeff Trull demonstrated how to use peg.el to parse expression grammars. Peg.el is built into Emacs and it&#x27;s also available via ELPA. There&#x27;s an info node for it: (elisp) Writing PEG Rules. peg-tests.el has a bunch of useful functions. org-ql uses peg to parse search queries, constructing the ruleset in org-ql--def-query-string-to-sexp-fn.</p>
+<p>I want to figure out if I can move my voice commands to peg.el instead of phony.el because I recently switched my speech recognition backend to Cohere Transcribe 2 Nano and the clean transcription mode follows English conventions of using digits for large numbers and number words for small ones (ex: &quot;kill 20 lines&quot;, &quot;insert five lines&quot;). The implementation in phony.el assumes a grammar-constrained speech decoder that works the way Talon Voice does, while I&#x27;ve been experimenting with an unconstrained speech recognition engine because I primarily use it for dictation. Anyway, the Emacs by Voice meetup is tomorrow (https://galene.sachachua.com/group/sacha/ , UTC -0500 = Wed Dec 30 0900H EST / 0800H CST / 0700H MST / 0600H PST / 1400H UTC / 1500H CET / 1600H EET / 1930H IST / 2200H +08 / 2300H JST), so I wanted to write down my notes and see how far I get.</p>
+<p>The kinds of things I eventually want to parse:</p>
+<p>- kill 5 lines</p>
+<p>- kill five lines</p>
+<p>- jump 25 (go to a specified line)</p>
+<p>- remind me to …</p>
+<p>- remind me today to …</p>
+<p>- remind me in five days to …</p>
+<p>First, baby steps! This is how to parse &quot;hello&quot; with peg.el.</p>
+<p>(require &#x27;peg)</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;hello&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(with-peg-rules</p>
+<p>((hello &quot;hello&quot;))</p>
+<p>(peg-parse hello)))</p>
+<p>It will result in a parse error if we give it a different string.</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;bye&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(with-peg-rules</p>
+<p>((hello &quot;hello&quot;))</p>
+<p>(peg-parse hello)))</p>
+<p>Let&#x27;s parse multiple commands by using or.</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;bye&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(with-peg-rules</p>
+<p>((hello &quot;hello&quot;)</p>
+<p>(bye &quot;bye&quot;)</p>
+<p>(command (or hello bye)))</p>
+<p>(peg-parse command)))</p>
+<p>Let&#x27;s define the rules outside.</p>
+<p>(define-peg-rule hello () &quot;hello&quot;)</p>
+<p>(define-peg-rule bye () &quot;bye&quot;)</p>
+<p>(define-peg-rule scpeg-command () (or hello bye))</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;bye&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(peg-parse scpeg-command))</p>
+<p>Now I want to run some code. peg-parse checks if something parses, peg-run runs it and puts &quot;Bye&quot; in the *Messages* buffer.</p>
+<p>(define-peg-rule hello () &quot;hello&quot; (action (message &quot;Hello&quot;)))</p>
+<p>(define-peg-rule bye () &quot;bye&quot; (action (message &quot;Bye&quot;)))</p>
+<p>(define-peg-rule scpeg-command () (or hello bye))</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;bye&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(peg-run (peg scpeg-command)))</p>
+<p>Let&#x27;s add some convenience functions so that I don&#x27;t have to keep creating a temporary buffer. Also, we may need to evaluate things within a different context (the original buffer we&#x27;re looking at), so we should separate the parsing from the evaluation: temporary buffer for parsing, then eval the form returned in the original context.</p>
+<p>peg.el needs lexical binding, so let&#x27;s add a lexical-binding cookie to my scpeg-core.el file.</p>
+<p>;;; -*- lexical-binding: t -*-</p>
+<p>(defun scpeg-command-p (text)</p>
+<p>&quot;Return non-nil if TEXT can be parsed by `scpeg-command&#x27;.&quot;</p>
+<p>(with-temp-buffer</p>
+<p>(insert text)</p>
+<p>(goto-char (point-min))</p>
+<p>(condition-case nil</p>
+<p>(peg-parse scpeg-command)</p>
+<p>(error nil))))</p>
+<p>(defun scpeg-evaluate (text)</p>
+<p>&quot;Try to run commands in TEXT. Return the stack.&quot;</p>
+<p>(with-temp-buffer</p>
+<p>(insert text)</p>
+<p>(goto-char (point-min))</p>
+<p>(peg-run (peg scpeg-command))))</p>
+<p>(defun scpeg-run (text)</p>
+<p>&quot;Try to run commands in TEXT.</p>
+<p>Return TEXT if not parsed. This function can be added to `whisper-insert-text-at-point&#x27;.&quot;</p>
+<p>(interactive &quot;MCommand: &quot;)</p>
+<p>(let ((result (scpeg-evaluate text)))</p>
+<p>(cond</p>
+<p>((null result) text)</p>
+<p>((eq result t) nil)                ; parsed, no return</p>
+<p>((listp result)</p>
+<p>(eval (car result) t)</p>
+<p>nil))))</p>
+<p>Let&#x27;s add a multi-word phrase. Longer matches need to go before shorter ones, because peg stops at the first match. This should put &quot;Hello world&quot; in the *Messages* buffer.</p>
+<p>(define-peg-rule hello-world () &quot;hello world&quot; (action (message &quot;Hello world&quot;)))</p>
+<p>(define-peg-rule hello () &quot;hello&quot; (action (message &quot;Hello&quot;)))</p>
+<p>(define-peg-rule bye () &quot;bye&quot; (action (message &quot;Bye&quot;)))</p>
+<p>(define-peg-rule scpeg-command () (or hello-world hello bye))</p>
+<p>(scpeg-run &quot;hello world&quot;)</p>
+<p>Speech recognition often has different capitalization. Let&#x27;s set case-fold-search to t.</p>
+<p>(defun scpeg-evaluate (text)</p>
+<p>&quot;Try to run commands in TEXT. Return the stack.&quot;</p>
+<p>(with-temp-buffer</p>
+<p>(insert text)</p>
+<p>(goto-char (point-min))</p>
+<p>(let ((case-fold-search t))</p>
+<p>(peg-run (peg scpeg-command)))))</p>
+<p>;; (scpeg-run &quot;Hello world&quot;)</p>
+<p>Punctuation is a little trickier to deal with. We need to replace all spaces with an expression that matches dashes, commas, periods, etc. Let&#x27;s do this manually first.</p>
+<p>(define-peg-rule sp () (+ (or &quot; &quot; &quot;,&quot; &quot;-&quot; &quot;.&quot; &quot;!&quot;)))</p>
+<p>(define-peg-rule hello-world () &quot;hello&quot; sp &quot;world&quot;</p>
+<p>(action (message &quot;Hello world&quot;)))</p>
+<p>(scpeg-run &quot;Hello. World.&quot;)</p>
+<p>Let&#x27;s match phrases. This means learning how to use substring to push things onto peg--stack, and pop to get it off again.</p>
+<p>(define-peg-rule phrase () (substring (+ (any))))</p>
+<p>(define-peg-rule</p>
+<p>hello-name ()</p>
+<p>&quot;hello&quot; sp phrase</p>
+<p>(action (let ((name (pop peg--stack))) (message &quot;Hello there, %s&quot; name))))</p>
+<p>(define-peg-rule scpeg-command () (or hello-world hello-name hello bye))</p>
+<p>(scpeg-run &quot;Hello, Dolly!&quot;)</p>
+<p>Now let&#x27;s do numbers. This puts 42 on the stack.</p>
+<p>(define-peg-rule sign () (or &quot;+&quot; &quot;-&quot; &quot;&quot;))</p>
+<p>(define-peg-rule digit () [0-9])</p>
+<p>(define-peg-rule</p>
+<p>number ()</p>
+<p>(and (substring (and sign digit (* digit)))</p>
+<p>`(number -- (string-to-number number))))</p>
+<p>(let ((case-fold-search t))</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;42&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(peg-run (peg number))))</p>
+<p>Some speech-to-text engines give only number words or use the English convention of using number words for small numbers such as four.</p>
+<p>(eval-and-compile</p>
+<p>(defconst scpeg-number-words</p>
+<p>&#x27;((&quot;sixty&quot; . 60)</p>
+<p>(&quot;seventy&quot; . 70)</p>
+<p>(&quot;eighty&quot; . 80)</p>
+<p>(&quot;ninety&quot; . 90)</p>
+<p>(&quot;fourteen&quot; . 14)</p>
+<p>(&quot;sixteen&quot; . 16)</p>
+<p>(&quot;seventeen&quot; . 17) (&quot;eighteen&quot; . 18) (&quot;nineteen&quot; . 19)</p>
+<p>(&quot;zero&quot; . 0) (&quot;one&quot; . 1) (&quot;two&quot; . 2) (&quot;three&quot; . 3) (&quot;four&quot; . 4)</p>
+<p>(&quot;five&quot; . 5) (&quot;six&quot; . 6) (&quot;seven&quot; . 7) (&quot;eight&quot; . 8) (&quot;nine&quot; . 9)</p>
+<p>(&quot;ten&quot; . 10) (&quot;eleven&quot; . 11) (&quot;twelve&quot; . 12) (&quot;thirteen&quot; . 13)</p>
+<p>(&quot;fifteen&quot; . 15)</p>
+<p>(&quot;twenty&quot; . 20)</p>
+<p>(&quot;thirty&quot; . 30)</p>
+<p>(&quot;forty&quot; . 40)</p>
+<p>(&quot;fifty&quot; . 50)</p>
+<p>(&quot;hundred&quot; . 100)</p>
+<p>(&quot;thousand&quot; . 1000)</p>
+<p>(&quot;million&quot; . 1000000))</p>
+<p>&quot;Spelled-out numbers.&quot;))</p>
+<p>;; sort :key is Emacs 30+, very handy</p>
+<p>(defmacro sc-define-dictionary (name alist)</p>
+<p>&quot;Define a dictionary rule named NAME for ALIST.&quot;</p>
+<p>(let ((keys (sort (mapcar #&#x27;car (symbol-value alist)) :key #&#x27;length :reverse t)))</p>
+<p>`(define-peg-rule ,name () (substring (or</p>
+<p>,@keys))</p>
+<p>;; weirdness to get around ` handling in define-peg-rule</p>
+<p>,(list &#x27;\` `(s -- (cdr (assoc-string s ,alist t)))))))</p>
+<p>(sc-define-dictionary number-word scpeg-number-words)</p>
+<p>(define-peg-rule number ()</p>
+<p>(or</p>
+<p>(and (substring (and sign digit (* digit)))</p>
+<p>`(number -- (string-to-number number)))</p>
+<p>number-word))</p>
+<p>(let ((case-fold-search t))</p>
+<p>(cl-assert</p>
+<p>(equal</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;four&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(peg-run (peg number)))</p>
+<p>&#x27;(4))))</p>
+<p>Let&#x27;s get it to work for numbers like &quot;forty-two&quot;, &quot;forty two&quot;, and &quot;three hundred thousand five hundred five&quot;. incf needs Emacs 31, but you can swap in cl-incf otherwise.</p>
+<p>(defun scpeg-parse-number-words (values)</p>
+<p>&quot;Combine VALUES into one number.&quot;</p>
+<p>(let ((total 0)</p>
+<p>(current 0))</p>
+<p>(dolist (v values)</p>
+<p>(cond</p>
+<p>((&lt; v 100) (incf current v))</p>
+<p>((= v 100) (setq current (* (max current 1) 100)))</p>
+<p>;; more than 100</p>
+<p>(t (setq total (+ total (* (max current 1) v))</p>
+<p>current 0))))</p>
+<p>(+ total current)))</p>
+<p>(define-peg-rule</p>
+<p>compound-number-words ()</p>
+<p>(list number-word (* sp (opt &quot;and&quot; sp) number-word))</p>
+<p>`(numbers --</p>
+<p>(scpeg-parse-number-words numbers)</p>
+<p>))</p>
+<p>(define-peg-rule number ()</p>
+<p>(or</p>
+<p>(and (substring (and sign digit (* digit)))</p>
+<p>`(number -- (string-to-number number)))</p>
+<p>compound-number-words))</p>
+<p>(let ((case-fold-search t))</p>
+<p>(cl-assert</p>
+<p>(equal</p>
+<p>(with-temp-buffer</p>
+<p>(insert &quot;three hundred sixty-one million forty two thousand eight hundred five&quot;)</p>
+<p>(goto-char (point-min))</p>
+<p>(peg-run (peg number)))</p>
+<p>&#x27;(361042805))))</p>
+<p>Not that we need really large numbers for the Emacs voice commands I want to do lines, but anyway, now we can implement simple commands. Note that instead of doing an action here, we need to return a list of Elisp to evaluate because we want to run the code in the original buffer context instead of the temporary buffer that peg is using to parse.</p>
+<p>(define-peg-rule</p>
+<p>kill-lines ()</p>
+<p>(and &quot;kill&quot; sp number sp (or &quot;lines&quot; &quot;line&quot;))</p>
+<p>`(lines --</p>
+<p>`(let ((begin (line-beginning-position)))</p>
+<p>(forward-line (1- ,lines))</p>
+<p>(kill-region begin (min (point-max)</p>
+<p>(1+ (line-end-position)))))))</p>
+<p>(define-peg-rule scpeg-command () (or kill-lines hello-world hello-name hello bye))</p>
+<p>And now I can M-x scpeg-run kill 2 lines and do that.</p>
+<p>Although I feel like I should be returning some kind of lambda that I can funcall instead… Closures are probably the way to go, right? Anyway, gotta take the kid out, so that&#x27;s all for now.</p>
+<p>Things to do next:</p>
+<p>- A macro would go a long way towards making it easy to define voice commands, including breaking things up with sp, defining the arguments, and returning the form to evaluate. I&#x27;d also like some kind of variable that keeps track of the rules with priorities so that I don&#x27;t have to redefine scpeg-command myself.</p>
+<p>- The current command definitions don&#x27;t guard against partial matches.</p>
+<p>Slowly getting the hang of it…</p></div>
+<a class="btn" href="https://sachachua.com/blog/2026/12/emacs-baby-steps-to-parsing-voice-commands-with-peg-el" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

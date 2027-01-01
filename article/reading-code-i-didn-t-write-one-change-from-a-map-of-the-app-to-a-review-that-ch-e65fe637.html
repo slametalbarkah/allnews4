@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Reading code I didn&#x27;t write: one change, from a map of the app to a review that checks the claim — AllNews Portal</title>
+<meta name="description" content="module
+Shop
+# What a coupon takes off an order. Only a coupon with a percentage does.
+module
+Discount
+def
+self
+.
+apply
+(
+cents
+:
+Int64
+,
+coupon
+:
+Coupon
+)
+">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/reading-code-i-didn-t-write-one-change-from-a-map-of-the-app-to-a-review-that-ch-e65fe637.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Reading code I didn&#x27;t write: one change, from a map of the app to a review that checks the claim</h1>
+<div class="meta">DEV Community · 2027-01-01 14:41 UTC</div>
+
+<div class="content"><p>module</p>
+<p>Shop</p>
+<p># What a coupon takes off an order. Only a coupon with a percentage does.</p>
+<p>module</p>
+<p>Discount</p>
+<p>def</p>
+<p>self</p>
+<p>.</p>
+<p>apply</p>
+<p>(</p>
+<p>cents</p>
+<p>:</p>
+<p>Int64</p>
+<p>,</p>
+<p>coupon</p>
+<p>:</p>
+<p>Coupon</p>
+<p>)</p>
+<p>:</p>
+<p>Int64</p>
+<p>cents</p>
+<p>-</p>
+<p>cents</p>
+<p>*</p>
+<p>coupon</p>
+<p>.</p>
+<p>percent</p>
+<p>.</p>
+<p>not_nil!</p>
+<p>//</p>
+<p>100</p>
+<p>end</p>
+<p>end</p>
+<p>end</p>
+<p>There&#x27;s a bug in there. A coupon without a percentage makes checkout answer 500. It&#x27;s a one-line fix, and a coding agent will have it ready before I&#x27;ve finished the sentence.</p>
+<p>Writing the fix isn&#x27;t my problem any more. Trusting it is. When agents write more of the code, reading becomes the slow part. So I&#x27;ve been putting tools for reading into</p>
+<p>Azu</p>
+<p>, the Crystal web framework I build, and into</p>
+<p>Vintage</p>
+<p>, a code review tool that goes with it.</p>
+<p>Here&#x27;s one change, followed from start to finish on a small shop, with azu 1.44.0 and Vintage&#x27;s main branch of December 31. I ran the Vintage part inside its own test setup, with local repositories in place of GitHub and</p>
+<p>azu verify</p>
+<p>as the CI.</p>
+<p>First, where does this live?</p>
+<p>The bug report says checkout. Before I look at anybody&#x27;s fix, I want to know what else is standing next to it.</p>
+<p>Azu&#x27;s development dashboard draws a map of the running app: services, tables, jobs, mailers, and the lines between them. Solid lines are declared in the code, like foreign keys. Dashed ones were seen happening since the app started. Open the box</p>
+<p>coupons</p>
+<p>, and it says:</p>
+<p>used by   services/Checkout    seen</p>
+<p>services/Quotes      seen</p>
+<p>tables/orders        declared, coupon_id</p>
+<p>reaches   jobs/ReceiptJob      through tables/orders</p>
+<p>Quotes. That&#x27;s the price in the cart, before anybody pays, and the bug report didn&#x27;t mention it. It uses the same function, so it has the same bug, and a fix in the checkout endpoint alone would leave the cart broken.</p>
+<p>That took one click. Searching for</p>
+<p>Discount.apply</p>
+<p>finds it too, if you think of searching. The box can also be copied as text, so I can give it to the agent together with the bug report and both of us start from the same picture.</p>
+<p>Then, does it hold together?</p>
+<p>The agent&#x27;s fix goes where I&#x27;d want it, in the shared function:</p>
+<p>percent</p>
+<p>=</p>
+<p>coupon</p>
+<p>.</p>
+<p>percent</p>
+<p>||</p>
+<p>return</p>
+<p>cents</p>
+<p>cents</p>
+<p>-</p>
+<p>cents</p>
+<p>*</p>
+<p>percent</p>
+<p>//</p>
+<p>100</p>
+<p>It brings a test, and it runs</p>
+<p>azu verify</p>
+<p>before it says it&#x27;s done. That&#x27;s format, compile, the promises the app makes, its access rules, lint and specs. It&#x27;s the same command for the agent, for CI and for me. While that&#x27;s red, there&#x27;s nothing to review.</p>
+<p>Green means the code agrees with itself. It says nothing about whether the change does what its title says. That&#x27;s the next step.</p>
+<p>Is it true what it says?</p>
+<p>In Vintage, the author of a change says what it is, and may offer a proof. There are two kinds:</p>
+<p>A fix</p>
+<p>names its tests. Vintage runs them without the change, where they have to fail, and with it, where they have to pass.</p>
+<p>A refactor</p>
+<p>touches no tests, and the ones that exist have to pass.</p>
+<p>Vintage calls a change &quot;Proved&quot; when that holds. I sent it four changes as an agent would.</p>
+<p>The fix, with its test.</p>
+<p>only its tests:    failed, &quot;leaves the price alone when the coupon has no percentage&quot;</p>
+<p>with the change:   passed</p>
+<p>proof: The tests fail without the change and pass with it.</p>
+<p>I want to read that sentence before I read any code. The test catches the bug, and the change fixes it.</p>
+<p>The same fix, with a lazy test.</p>
+<p>It checks that a normal coupon still works. It&#x27;s green, and it would pass most reviews.</p>
+<p>only its tests:    passed</p>
+<p>proof: The tests pass without the change, so they do not show what it fixes.</p>
+<p>&quot;Fix a typo in the coupon comment&quot;, offered as a refactor.</p>
+<p>It does fix a comment. It also rewrites the line under it:</p>
+<p>cents</p>
+<p>*</p>
+<p>(</p>
+<p>100</p>
+<p>-</p>
+<p>coupon</p>
+<p>.</p>
+<p>percent</p>
+<p>.</p>
+<p>not_nil!</p>
+<p>)</p>
+<p>//</p>
+<p>100</p>
+<p>Every test still passes, so Vintage marks it &quot;Proved&quot;. But next to that it says:</p>
+<p>The review says it fixes a typo, but src/discount.cr changes logic.</p>
+<p>Nobody has to be dishonest for that to happen. Agents tidy things on their way past, and so do people.</p>
+<p>The same rewrite, called &quot;Simplify the discount calculation&quot;.</p>
+<p>The description promises the same result. All tests pass, so this one is &quot;Proved&quot; too, and no warning comes with it.</p>
+<p>And it&#x27;s wrong. The old line rounds the discount down, and the new one rounds the price down. With 10% off, an order of $9.99 used to cost $9.00. Now it costs $8.99.</p>
+<p>What &quot;Proved&quot; means</p>
+<p>Two of those four were proved and wrong. So read the word the way the tool means it: the tests that exist still pass. Nobody had written one with an odd price, so nothing objected.</p>
+<p>I still find it useful. The lazy test was caught, the typo was caught, and the fourth came labelled as a change to logic, in a function that two parts of the shop depend on. That leaves me with one line to think about instead of four changes to read from the top. The tools answer what a machine can answer: does it compile, does the test catch the bug, does the title match the diff. Whether the discount may round the other way is still my question.</p>
+<p>It also gave me the next test to write, with a price of $9.99.</p>
+<p>One setting deserves care because of it. Vintage can let an agent that has earned trust land proved changes without an approval. With that on, number four could have gone in with nobody looking. For code that touches money I&#x27;d always ask for a person, and that&#x27;s one rule in the policy file.</p>
+<p>What it costs, and who shouldn&#x27;t</p>
+<p>Every proof is one or two extra CI runs, and Crystal isn&#x27;t a fast compiler. For my tiny shop,</p>
+<p>azu verify</p>
+<p>took about 80 seconds each time. For a big app you&#x27;ll feel it.</p>
+<p>The map knows the lines it has seen since the start. A path that nobody has used today isn&#x27;t on it, so click through the app, or run it against real traffic, before you trust an empty space.</p>
+<p>The check of title against diff works by word rules and paths. It catches the typo that changes logic. It doesn&#x27;t understand your intent.</p>
+<p>Vintage is at 0.1.0. You host it yourself, and it works beside GitHub.</p>
+<p>For a small team this is a lot of machinery. There&#x27;s one habit in it that costs nothing and needs no tool: run the new test without the fix, and watch it fail.</p>
+<p>Azu and Vintage are open source:</p>
+<p>azutoolkit/azu</p>
+<p>and</p>
+<p>azutoolkit/vintage</p>
+<p>.</p>
+<p>I wrote this with help from Claude, which also ran the tests.</p></div>
+<a class="btn" href="https://dev.to/eliasjpr/reading-code-i-didnt-write-one-change-from-a-map-of-the-app-to-a-review-that-checks-the-claim-3kie" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

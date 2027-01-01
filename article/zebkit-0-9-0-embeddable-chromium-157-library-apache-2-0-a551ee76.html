@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Zebkit 0.9.0 – Embeddable Chromium 157 library (Apache-2.0) — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/ikey4u/zebkit/releases/tag/v0.9.0
+Comments URL:
+https://news.ycombinator.com/item?id=51147322
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/zebkit-0-9-0-embeddable-chromium-157-library-apache-2-0-a551ee76.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Zebkit 0.9.0 – Embeddable Chromium 157 library (Apache-2.0)</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 14:39 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/417c8d18827abbb96ccf2f2a3c470f3b3eddf0e6fb0f740b0dfe6e426eed2a3e/ikey4u/zebkit/releases/tag/v0.9.0" alt="Zebkit 0.9.0 – Embeddable Chromium 157 library (Apache-2.0)" loading="lazy">
+<div class="content"><p>Repository navigation</p>
+<p>zebkit 0.9.0 (Chromium 157.0.8103.38) — our first release of 2027.</p>
+<p>Full release notes in repo: docs/releases/0.9.0.md</p>
+<p>Changes</p>
+<p>Licensing</p>
+<p>- Apache-2.0 for original zebkit code: Original zebkit sources, bindings, tools, and build scripts are now licensed under Apache-2.0. Earlier releases (including 0.8.1) and third-party components (Chromium, FFmpeg, etc.) keep their existing licenses; see Licensing.</p>
+<p>Hooks &amp; Plugins</p>
+<p>- Opt-in plugin &amp; diagnostic infrastructure: Building on the 97 native hook C APIs across 18 browser policy categories in hooks.h (C, Rust, Go, Python, and host JS), 0.9.0 adds:</p>
+<p>- Browser JS/WASM plugins (--hook) and global view observation (zebkit_on_view_created()).</p>
+<p>- Hot reload (zebkit_hooks_reload()) for browser plugins and live renderer configs over Mojo.</p>
+<p>- Mojo frame/worker lifecycle diagnostics with up to 8 isolated V8 renderer observer scripts.</p>
+<p>- Bounded JSONL logging (--hook-log), a local read-only Hook Viewer (--hook-ui), and offline replay (--hook-replay).</p>
+<p>- Built-in Blink WebIDL catalog export (--dump-idl-catalog, zebkit.idl.list()): 3,106 definitions and 21,496 members audited against Blink&#x27;s binding tables as the foundation for upcoming runtime WebIDL interception.</p>
+<p>- Experimental Linux x86-64 native C-ABI diagnostic plugin loader (--hook-native).</p>
+<p>- See Browser plugins and diagnostic logs and Hooks reference.</p>
+<p>Engine &amp; API</p>
+<p>- Named persistent browser contexts: Added zebkit_context_new_with_options() and zebkit_context_close_async() across C, Rust, Go, Python, and host JS so one engine process can keep isolated named accounts on disk under &lt;user-data-dir&gt;/Contexts/&lt;name&gt;/ across restarts (Cookies, localStorage, IndexedDB), while zebkit_context_new() stays in-memory. See Independent browser contexts.</p>
+<p>- Application-attached MCP: zebkit-mcp --attach connects to a running host over Unix sockets or Windows named pipes, scoped to document grants created via zebkit_view_expose(). See Attach to an application.</p>
+<p>- Startup customization: zebkit_init_with_settings() and CLI launch paths accept custom Chromium arguments (args, ignoreDefaultArgs, ZEBKIT_ARGS), engine-wide User-Agent Client Hints (userAgentMetadata), and opt-in chromeRuntime (all off by default).</p>
+<p>Platform &amp; Build</p>
+<p>- Linux ARM64: Added the slim-linux-arm64 cross-build profile, FFmpeg configuration, and a pre-built zebkit-0.9.0-aarch64-unknown-linux-gnu.tar.xz archive (53 MiB, engine glibc 2.17+, zebkit-mcp glibc 2.25+).</p>
+<p>- macOS &amp; Windows fixes: Resolved macOS network/storage sandbox root path races during shutdown via PathService (macOS persistent contexts), added RTCP BYE before closing Windows RTSP streams, and fixed crashed-view reentrant navigation issues.</p>
+<p>Install &amp; Pre-built Archives</p>
+<p>Pre-built archives (7 targets, with .sha256 checksums attached below):</p>
+<p>- Linux x86-64 (x86_64-unknown-linux-gnu, 64 MiB)</p>
+<p>- Linux ARM64 (aarch64-unknown-linux-gnu, 53 MiB)</p>
+<p>- macOS Apple Silicon (aarch64-apple-darwin, 50 MiB)</p>
+<p>- macOS Intel (x86_64-apple-darwin, 52 MiB)</p>
+<p>- Windows x86-64 (x86_64-pc-windows-msvc, 77 MiB)</p>
+<p>- Android arm64 + x86-64 (android, 43 MiB)</p>
+<p>- iOS arm64 + simulator (ios, 22 MiB)</p>
+<p>cargo add zebkit@0.9.0</p>
+<p>pip install zebkit==0.9.0</p>
+<p>go get github.com/ikey4u/zebkit/bindings/golang@v0.9.0</p>
+<p>Note: The Rust crates zebkit / zebkit-rs 0.9.0 on crates.io automatically download the 6 initial archives; for Rust 0.9.0 on Linux ARM64, unpack zebkit-0.9.0-aarch64-unknown-linux-gnu.tar.xz and set ZEBKIT_DIR to the unpacked directory (automatic download will be included in the next release).</p></div>
+<a class="btn" href="https://github.com/ikey4u/zebkit/releases/tag/v0.9.0" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

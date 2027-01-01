@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>A Crystal web app made for AI agents, where I still get to write the fun part — AllNews Portal</title>
+<meta name="description" content="struct
+AgentTools
+::
+RefundStatusEndpoint
+include
+Azu
+::
+Endpoint
+(
+AgentTools
+::
+RefundStatusRequest
+,
+AgentTools
+::
+RefundResponse
+)
+get
+&quot;/agent/refund_s">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/a-crystal-web-app-made-for-ai-agents-where-i-still-get-to-write-the-fun-part-9a0d5b2d.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>A Crystal web app made for AI agents, where I still get to write the fun part</h1>
+<div class="meta">DEV Community · 2027-01-01 14:42 UTC</div>
+
+<div class="content"><p>struct</p>
+<p>AgentTools</p>
+<p>::</p>
+<p>RefundStatusEndpoint</p>
+<p>include</p>
+<p>Azu</p>
+<p>::</p>
+<p>Endpoint</p>
+<p>(</p>
+<p>AgentTools</p>
+<p>::</p>
+<p>RefundStatusRequest</p>
+<p>,</p>
+<p>AgentTools</p>
+<p>::</p>
+<p>RefundResponse</p>
+<p>)</p>
+<p>get</p>
+<p>&quot;/agent/refund_status&quot;</p>
+<p>description</p>
+<p>&quot;Read where a refund stands: requested, approved, issued, declined or closed.&quot;</p>
+<p>mcp_tool</p>
+<p>&quot;refund_status&quot;</p>
+<p>,</p>
+<p>title</p>
+<p>:</p>
+<p>&quot;Read a refund&quot;</p>
+<p>def</p>
+<p>call</p>
+<p>:</p>
+<p>AgentTools</p>
+<p>::</p>
+<p>RefundResponse</p>
+<p>content_type</p>
+<p>&quot;application/json&quot;</p>
+<p>person</p>
+<p>=</p>
+<p>AgentAccess</p>
+<p>.</p>
+<p>person</p>
+<p>(</p>
+<p>principal!</p>
+<p>)</p>
+<p>.</p>
+<p>id</p>
+<p>.</p>
+<p>to_i64</p>
+<p>refund</p>
+<p>=</p>
+<p>::</p>
+<p>Refund</p>
+<p>.</p>
+<p>find_by</p>
+<p>(</p>
+<p>user_id</p>
+<p>:</p>
+<p>person</p>
+<p>,</p>
+<p>order_number</p>
+<p>:</p>
+<p>refund_status_request</p>
+<p>.</p>
+<p>order_number</p>
+<p>)</p>
+<p>raise</p>
+<p>Azu</p>
+<p>::</p>
+<p>Response</p>
+<p>::</p>
+<p>NotFound</p>
+<p>.</p>
+<p>new</p>
+<p>(</p>
+<p>&quot;/agent/refund_status&quot;</p>
+<p>)</p>
+<p>unless</p>
+<p>refund</p>
+<p>AgentTools</p>
+<p>::</p>
+<p>RefundResponse</p>
+<p>.</p>
+<p>new</p>
+<p>(</p>
+<p>refund</p>
+<p>)</p>
+<p>end</p>
+<p>end</p>
+<p>That&#x27;s an ordinary web endpoint, shortened a little. One line,</p>
+<p>mcp_tool</p>
+<p>, also makes it a tool that an AI agent can call.</p>
+<p>I like writing code like this, and I&#x27;ve published an essay about</p>
+<p>wanting to keep typing it</p>
+<p>. I also like handing a coding agent the forms. So what I want from a web framework in 2027 is simple to say: let the agent do the boring half, catch it when it makes things up, and leave me the part I enjoy.</p>
+<p>This is how close</p>
+<p>Azu</p>
+<p>gets today. I made one app and wrote down what happened, with azu 1.44.0 and its command line tool at 0.13.0.</p>
+<p>One command, and a project an agent can read</p>
+<p>$ azu new support --type agentic --yes</p>
+<p>[</p>
+<p>ok</p>
+<p>]</p>
+<p>Files        124 written into ./support     48 ms</p>
+<p>[</p>
+<p>ok</p>
+<p>]</p>
+<p>Shards       12 installed                   11.9s</p>
+<p>[</p>
+<p>ok</p>
+<p>]</p>
+<p>Type-check   src/server.cr                  13.3s</p>
+<p>support is ready · ✔</p>
+<p>You get sign-in, a page where you make agents and take them back, and a working example: a helpdesk agent that may ask for refunds.</p>
+<p>There&#x27;s also an</p>
+<p>AGENTS.md</p>
+<p>, written for this project. It says what the rules are, and which commands tell an agent the rest. The three I&#x27;d remember:</p>
+<p>azu context --json</p>
+<p># this project: versions, models, routes, jobs, env names</p>
+<p>azu commands --json</p>
+<p># every azu command, described as data</p>
+<p>azu verify --json</p>
+<p># format, type check, lint and specs as one JSON document</p>
+<p>And it says where the docs are. They&#x27;re on disk, in</p>
+<p>lib/azu/docs</p>
+<p>, for the version this project uses. That matters more for a small framework than for a big one. No model has read ten thousand blog posts about Azu, and the old ones it has read are out of date.</p>
+<p>Catching the made-up field</p>
+<p>Small framework, confident model. It invents things. So I made the mistakes an agent makes. First, a query on a column that sounds right:</p>
+<p>refund</p>
+<p>=</p>
+<p>::</p>
+<p>Refund</p>
+<p>.</p>
+<p>find_by</p>
+<p>(</p>
+<p>user_id</p>
+<p>:</p>
+<p>person</p>
+<p>,</p>
+<p>order_id</p>
+<p>:</p>
+<p>refund_status_request</p>
+<p>.</p>
+<p>order_number</p>
+<p>)</p>
+<p>Error: CQL: Refund has no column `order_id`. Its columns: agent, amount_cents, assessment, concern,</p>
+<p>created_at, id, order_number, reason, run_id, status, updated_at, user_id.</p>
+<p>Then a field of the request that doesn&#x27;t exist:</p>
+<p>13 | refund = ::Refund.find_by(user_id: person, order_number: refund_status_request.order)</p>
+<p>Error: undefined method &#x27;order&#x27; for Support::AgentTools::RefundStatusRequest</p>
+<p>Neither needed a test, and neither needed me. The first message even holds the answer, so an agent can fix it on the next try.</p>
+<p>The same goes for agents that</p>
+<p>use</p>
+<p>your app. This one calls the refund tool with</p>
+<p>amount</p>
+<p>where the tool takes</p>
+<p>amount_cents</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;text&quot;</p>
+<p>:</p>
+<p>&quot;Unknown argument: amount. request_refund takes order_number, amount_cents, reason.&quot;</p>
+<p>}</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;isError&quot;</p>
+<p>:</p>
+<p>true</p>
+<p>}</p>
+<p>Nothing ran.</p>
+<p>Is it done?</p>
+<p>azu verify</p>
+<p>is one answer to that question for the agent, for CI and for me. It runs formatting, the compiler, the promises the app makes, the models, lint and the specs, and stops at the first that fails. On the new project:</p>
+<p>ok      format (0.03s)</p>
+<p>ok      compile (12.39s)</p>
+<p>skipped contracts: no azu.contracts.lock: review the promises, then run azu contracts:accept</p>
+<p>ok      models (49.07s)</p>
+<p>skipped verified: no type is marked @[Azu::Verified]</p>
+<p>skipped lint: ameba is not installed</p>
+<p>ok      specs (79.2s)</p>
+<p>It tells you what it skipped. Look at the times, though. That&#x27;s over two minutes on a four-core cloud machine that was busy with other work. Crystal&#x27;s compiler is the price of everything above. Let the agent wait for the whole thing, and run a single spec while you&#x27;re typing.</p>
+<p>Who says yes</p>
+<p>Back to the refunds. The agent files one:</p>
+<p>{</p>
+<p>&quot;order_number&quot;</p>
+<p>:</p>
+<p>&quot;A-1042&quot;</p>
+<p>,</p>
+<p>&quot;amount_cents&quot;</p>
+<p>:</p>
+<p>1250</p>
+<p>,</p>
+<p>&quot;status&quot;</p>
+<p>:</p>
+<p>&quot;requested&quot;</p>
+<p>}</p>
+<p>It isn&#x27;t paid. It sits on a page where a person sees the order, the amount, the agent&#x27;s own words and two buttons. There&#x27;s no tool for approving. I called the approve address directly with the agent&#x27;s token, and got a 403, because that token opens the agent&#x27;s addresses and nothing else. Behind that door is a second one, the rule about who decides:</p>
+<p># Its person, and never an agent.</p>
+<p>def</p>
+<p>decide?</p>
+<p>:</p>
+<p>Bool</p>
+<p>human?</p>
+<p>&amp;&amp;</p>
+<p>record</p>
+<p>.</p>
+<p>user_id</p>
+<p>.</p>
+<p>to_s</p>
+<p>==</p>
+<p>principal</p>
+<p>.</p>
+<p>id</p>
+<p>end</p>
+<p>The project comes with a test for that rule, agent included. It&#x27;s four lines, and I&#x27;d want to write these four myself.</p>
+<p>When the person approved, a background worker picked it up, and the agent&#x27;s next question got</p>
+<p>issued</p>
+<p>. In the example no money moves. There&#x27;s a comment where your payment provider goes.</p>
+<p>The fun part</p>
+<p>Claude helped with this article and ran these tests, so &quot;which part did you type?&quot; is a fair question. In this app, the parts I&#x27;d keep are the policy above, the names, and the contract of each tool: what it takes, what it may cost, who says yes. They&#x27;re short, they&#x27;re where the thinking is, and Crystal makes them pleasant to write. It reads like Ruby, and when I get a type wrong I hear about it before anybody else does.</p>
+<p>The agent can have the forms, the tenth spec that looks like the ninth, and the two-minute waits.</p>
+<p>What you&#x27;d be signing up for</p>
+<p>A small community.</p>
+<p>Crystal has far fewer libraries than Ruby, Python or JavaScript, and Azu has few users. Before you start, check that the services you depend on have one.</p>
+<p>Agents know less Crystal.</p>
+<p>Expect more rounds with the compiler than you&#x27;d have in Python or TypeScript.</p>
+<p>It compiles, so it&#x27;s right?</p>
+<p>No. The compiler will build a refund for the wrong customer. You still read the code.</p>
+<p>Young parts.</p>
+<p>The refund example&#x27;s durable steps need Redis and a worker, and the separate server that lets an agent look into your running app is a preview.</p>
+<p>If you&#x27;re happy in Rails or Next.js, your agent knows those far better, and that counts for a lot. I&#x27;d try Azu on a side project or an internal tool first.</p>
+<p>Which half would you hand over, and which would you fight to keep?</p>
+<p>Azu is open source and on</p>
+<p>GitHub</p>
+<p>.</p>
+<p>I wrote this with help from Claude, which also ran the tests.</p></div>
+<a class="btn" href="https://dev.to/eliasjpr/a-crystal-web-app-made-for-ai-agents-where-i-still-get-to-write-the-fun-part-35do" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

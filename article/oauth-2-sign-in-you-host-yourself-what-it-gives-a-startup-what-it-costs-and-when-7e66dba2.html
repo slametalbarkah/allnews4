@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>OAuth 2 sign-in you host yourself: what it gives a startup, what it costs, and when to move to Okta — AllNews Portal</title>
+<meta name="description" content="Your startup has a web app. Then a mobile app, a partner who wants API access, and somebody who&#x27;d like to connect an AI assistant. At that point &quot;email and">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/oauth-2-sign-in-you-host-yourself-what-it-gives-a-startup-what-it-costs-and-when-7e66dba2.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>OAuth 2 sign-in you host yourself: what it gives a startup, what it costs, and when to move to Okta</h1>
+<div class="meta">DEV Community · 2027-01-01 14:42 UTC</div>
+
+<div class="content"><p>Your startup has a web app. Then a mobile app, a partner who wants API access, and somebody who&#x27;d like to connect an AI assistant. At that point &quot;email and password in the users table&quot; has quietly become an identity system, and nobody designed it.</p>
+<p>There are two sensible answers. Rent one, from Auth0, Okta, Clerk or somebody like them. Or run one. I&#x27;ve been building</p>
+<p>Authority</p>
+<p>for the second: an OAuth 2 and OpenID Connect server with sign-in pages and a console, in one program, MIT licensed, written in Crystal.</p>
+<p>If all you need is a login box, take a hosted free plan and go and build your product. On December 31, 2026, Auth0&#x27;s was free up to 25,000 monthly users. The rest of this is for people who need more than that, or who can&#x27;t put their accounts on somebody else&#x27;s servers.</p>
+<p>Signing somebody in</p>
+<p>Your app needs no special library. Any OpenID Connect client works, and the whole exchange fits on one screen. This is the heart of the</p>
+<p>sample app</p>
+<p>, in plain Node:</p>
+<p>const</p>
+<p>verifier</p>
+<p>=</p>
+<p>randomBytes</p>
+<p>(</p>
+<p>32</p>
+<p>)</p>
+<p>.</p>
+<p>toString</p>
+<p>(</p>
+<p>&#x27;base64url&#x27;</p>
+<p>)</p>
+<p>const</p>
+<p>query</p>
+<p>=</p>
+<p>new</p>
+<p>URLSearchParams</p>
+<p>(</p>
+<p>{</p>
+<p>response_type</p>
+<p>:</p>
+<p>&#x27;code&#x27;</p>
+<p>,</p>
+<p>client_id</p>
+<p>:</p>
+<p>id</p>
+<p>,</p>
+<p>redirect_uri</p>
+<p>:</p>
+<p>callback</p>
+<p>,</p>
+<p>scope</p>
+<p>:</p>
+<p>&#x27;openid profile email&#x27;</p>
+<p>,</p>
+<p>state</p>
+<p>,</p>
+<p>code_challenge</p>
+<p>:</p>
+<p>createHash</p>
+<p>(</p>
+<p>&#x27;sha256&#x27;</p>
+<p>)</p>
+<p>.</p>
+<p>update</p>
+<p>(</p>
+<p>verifier</p>
+<p>)</p>
+<p>.</p>
+<p>digest</p>
+<p>(</p>
+<p>&#x27;base64url&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>code_challenge_method</p>
+<p>:</p>
+<p>&#x27;S256&#x27;</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>// Send the browser to /oauth/authorize?… and it comes back with a code. Then:</p>
+<p>const</p>
+<p>answer</p>
+<p>=</p>
+<p>await</p>
+<p>fetch</p>
+<p>(</p>
+<p>server</p>
+<p>.</p>
+<p>token_endpoint</p>
+<p>,</p>
+<p>{</p>
+<p>method</p>
+<p>:</p>
+<p>&#x27;POST&#x27;</p>
+<p>,</p>
+<p>headers</p>
+<p>:</p>
+<p>{</p>
+<p>Authorization</p>
+<p>:</p>
+<p>`Basic ${Buffer.from(`</p>
+<p>${id}</p>
+<p>:</p>
+<p>${secret}</p>
+<p>`).toString(&#x27;base64&#x27;)}`</p>
+<p>}</p>
+<p>,</p>
+<p>body</p>
+<p>:</p>
+<p>new</p>
+<p>URLSearchParams</p>
+<p>(</p>
+<p>{</p>
+<p>grant_type</p>
+<p>:</p>
+<p>&#x27;authorization_code&#x27;</p>
+<p>,</p>
+<p>code</p>
+<p>,</p>
+<p>redirect_uri</p>
+<p>:</p>
+<p>callback</p>
+<p>,</p>
+<p>code_verifier</p>
+<p>:</p>
+<p>verifier</p>
+<p>}</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>The person sees a page that says &quot;Allow Shop?&quot; and lists what it would get: their account, name, picture and email address. You get an ID for them that never changes.</p>
+<p>Trying to break it</p>
+<p>&quot;OAuth 2 compliant&quot; is easy to write on a website. So I started the server, registered two apps, and played the thief.</p>
+<p>What I tried</p>
+<p>What Authority answered</p>
+<p>Sending people to another address after sign-in</p>
+<p>400, before anything is shown</p>
+<p>Asking without PKCE</p>
+<p>400</p>
+<p>A stolen code with a guessed verifier</p>
+<p>401</p>
+<p>unauthorized_client</p>
+<p>The same code a second time</p>
+<p>400</p>
+<p>invalid_grant</p>
+<p>An old refresh token, after the app had renewed it</p>
+<p>400, and the new one stops working too</p>
+<p>The old &quot;password&quot; grant</p>
+<p>400</p>
+<p>unsupported_grant_type</p>
+<p>The fifth row matters most for a mobile app. When an old refresh token comes back, somebody has a copy, and the server can&#x27;t tell which of the two is the owner. So it cuts off both, and the person signs in again.</p>
+<p>There&#x27;s an edge to that, and you should know it. The access token that was out there still worked, until its fifteen minutes were over. Authority itself still called it active when I asked. Ending it sooner takes a revoke: I revoked one, and the answer changed to</p>
+<p>{&quot;active&quot;: false}</p>
+<p>at once. Your API only sees that if it asks Authority about each token, and a service that only checks signatures keeps accepting it for those minutes.</p>
+<p>What you get, and what you don&#x27;t</p>
+<p>In the box: sign-in pages, a second factor with recovery codes, password reset, seven social providers, service accounts, device sign-in for televisions and command lines, key rotation, and an audit log that it never deletes from. AI agents can get tools over MCP, and a change that an agent asks for waits until a person allows it.</p>
+<p>Not in the box: SAML, SCIM, LDAP, and self-registration of OAuth clients. It doesn&#x27;t know what a person may do</p>
+<p>inside</p>
+<p>your product, either. It says who they are and what the app may ask for, and your app decides the rest.</p>
+<p>The missing SAML draws the line for me. Authority signs your customers in to your product. It won&#x27;t sign your employees in to Slack and Salesforce. For that you want Okta Workforce or something like it.</p>
+<p>What it costs</p>
+<p>There&#x27;s no licence and no price per user. You pay in other ways:</p>
+<p>a small server. The process used 72 MB of memory in my test, and a worker runs beside it</p>
+<p>PostgreSQL, Redis and a mail provider. You may have those already</p>
+<p>the encryption key for its secrets, kept somewhere that isn&#x27;t the database backup. Lose it and you lose the signing keys</p>
+<p>updates. It&#x27;s the front door of your product, so security fixes can&#x27;t wait for the next sprint</p>
+<p>somebody who picks up the phone when nobody can sign in</p>
+<p>Here&#x27;s what I read on the pricing pages on December 31, 2026:</p>
+<p>Price</p>
+<p>Auth0 Free</p>
+<p>$0 up to 25,000 monthly users, with three administrators, one day of logs, and one enterprise connection with SCIM. Role management and the &quot;Pro&quot; second factors aren&#x27;t included</p>
+<p>Auth0 Essentials</p>
+<p>from $35 a month, for 500 monthly users</p>
+<p>Okta Customer Identity, for enterprises</p>
+<p>from $3,000 a month, billed for a year</p>
+<p>Authority</p>
+<p>your server, and your time</p>
+<p>So be careful with &quot;it saves money&quot;. While Auth0&#x27;s free plan covers you, Authority costs more, because your hours count too. It starts to pay when you need what&#x27;s above the free plan, or when your bill grows with everybody who signs up for a trial. And if the accounts have to stay on your own machines, price isn&#x27;t the question.</p>
+<p>When to move to Okta</p>
+<p>I&#x27;d look at it seriously at around 3,000 people. That number is a guess and not a limit of the software. Better signals are these:</p>
+<p>A customer&#x27;s IT department asks for SAML or automatic deprovisioning.</p>
+<p>A security questionnaire wants certificates that your vendor has and you don&#x27;t.</p>
+<p>Sign-in being down costs more in an hour than Okta does in a month.</p>
+<p>What you don&#x27;t want is to find out then that you can&#x27;t leave. So I checked the door. Authority stores bcrypt hashes, and Okta&#x27;s API imports bcrypt, so nobody has to pick a new password. This query writes one user per line in the shape Okta documents:</p>
+<p>select</p>
+<p>jsonb_build_object</p>
+<p>(</p>
+<p>&#x27;profile&#x27;</p>
+<p>,</p>
+<p>jsonb_build_object</p>
+<p>(</p>
+<p>&#x27;login&#x27;</p>
+<p>,</p>
+<p>email</p>
+<p>,</p>
+<p>&#x27;email&#x27;</p>
+<p>,</p>
+<p>email</p>
+<p>,</p>
+<p>&#x27;firstName&#x27;</p>
+<p>,</p>
+<p>split_part</p>
+<p>(</p>
+<p>name</p>
+<p>,</p>
+<p>&#x27; &#x27;</p>
+<p>,</p>
+<p>1</p>
+<p>)</p>
+<p>,</p>
+<p>&#x27;lastName&#x27;</p>
+<p>,</p>
+<p>substr</p>
+<p>(</p>
+<p>name</p>
+<p>,</p>
+<p>strpos</p>
+<p>(</p>
+<p>name</p>
+<p>,</p>
+<p>&#x27; &#x27;</p>
+<p>)</p>
+<p>+</p>
+<p>1</p>
+<p>)</p>
+<p>)</p>
+<p>,</p>
+<p>&#x27;credentials&#x27;</p>
+<p>,</p>
+<p>jsonb_build_object</p>
+<p>(</p>
+<p>&#x27;password&#x27;</p>
+<p>,</p>
+<p>jsonb_build_object</p>
+<p>(</p>
+<p>&#x27;hash&#x27;</p>
+<p>,</p>
+<p>jsonb_build_object</p>
+<p>(</p>
+<p>&#x27;algorithm&#x27;</p>
+<p>,</p>
+<p>&#x27;BCRYPT&#x27;</p>
+<p>,</p>
+<p>&#x27;workFactor&#x27;</p>
+<p>,</p>
+<p>split_part</p>
+<p>(</p>
+<p>password_digest</p>
+<p>,</p>
+<p>&#x27;$&#x27;</p>
+<p>,</p>
+<p>3</p>
+<p>)</p>
+<p>::</p>
+<p>int</p>
+<p>,</p>
+<p>&#x27;salt&#x27;</p>
+<p>,</p>
+<p>substr</p>
+<p>(</p>
+<p>split_part</p>
+<p>(</p>
+<p>password_digest</p>
+<p>,</p>
+<p>&#x27;$&#x27;</p>
+<p>,</p>
+<p>4</p>
+<p>)</p>
+<p>,</p>
+<p>1</p>
+<p>,</p>
+<p>22</p>
+<p>)</p>
+<p>,</p>
+<p>&#x27;value&#x27;</p>
+<p>,</p>
+<p>substr</p>
+<p>(</p>
+<p>split_part</p>
+<p>(</p>
+<p>password_digest</p>
+<p>,</p>
+<p>&#x27;$&#x27;</p>
+<p>,</p>
+<p>4</p>
+<p>)</p>
+<p>,</p>
+<p>23</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>)</p>
+<p>from</p>
+<p>users</p>
+<p>where</p>
+<p>disabled_at</p>
+<p>is</p>
+<p>null</p>
+<p>and</p>
+<p>password_digest</p>
+<p>is</p>
+<p>not</p>
+<p>null</p>
+<p>;</p>
+<p>I checked its output against the format. I haven&#x27;t run it against a live Okta account, so try it with ten test users first. (A person with a one-word name gets it twice, as first and last name.) And three things don&#x27;t move by themselves:</p>
+<p>The ID of each person changes.</p>
+<p>Keep a table from the old</p>
+<p>sub</p>
+<p>to the new one. Better still, store your own user ID everywhere from the first day, and the</p>
+<p>sub</p>
+<p>in one column.</p>
+<p>Second factors</p>
+<p>have to be set up again. Plan a week of extra support.</p>
+<p>Everybody signs in once more,</p>
+<p>because the old tokens end with the old server.</p>
+<p>Your apps speak standard OpenID Connect, so for them it&#x27;s a new address, a new client ID and a new secret.</p>
+<p>Would I run it?</p>
+<p>For a product with a few apps, an API, and somebody on the team who&#x27;s comfortable running a server, yes, with open eyes. Authority 2 is new. Nobody outside the project has audited it that I know of, and I can&#x27;t point you to a big company that runs it. The code is there to read, the table above is there to repeat, and both are worth doing before you put your customers behind it.</p>
+<p>Before your first ten customers I&#x27;d use a free plan.</p>
+<p>Tested with Authority 2.0.0. The</p>
+<p>tutorial</p>
+<p>gets you from nothing to a working sign-in with Docker.</p>
+<p>I wrote this with help from Claude, which also ran the tests.</p></div>
+<a class="btn" href="https://dev.to/eliasjpr/oauth-2-sign-in-you-host-yourself-what-it-gives-a-startup-what-it-costs-and-when-to-move-to-okta-3ejm" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

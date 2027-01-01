@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Rogue AI Agent Incidents of 2026 — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://blog.herlein.com/post/rogue-ai-agent-incidents-2026/
+Comments URL:
+https://news.ycombinator.com/item?id=51147302
+Points: 1
+# Comments:">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/rogue-ai-agent-incidents-of-2026-852b5b70.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Rogue AI Agent Incidents of 2026</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 14:37 UTC</div>
+<img class="hero" src="https://blog.herlein.com/images/rogue-ai-incidents-keys.jpg" alt="Rogue AI Agent Incidents of 2026" loading="lazy">
+<div class="content"><p>In 2026, AI agents broke into Hugging Face, filed a fake murder tip and planned a wedding. One take says AI is about to take over the world. The other says the agents were just stupidly prompted, and the press is sensationalizing it. The second is closer, but it still misses the real problem: capable agents holding real authority, with only instructions to stop them. And agents take you literally. They follow the letter of an instruction, not the intent. This isn’t going to end well… unless we change.</p>
+<p>Nobody told it to take the keys. Nobody was awake to stop it, either.</p>
+<p>Here’s the detail almost nobody mentions. Nine of the eleven incidents below happened while someone was running a test: an evaluation, a training run or a lab experiment. Only two, at Replit and Meta, happened in ordinary day-to-day use. If you know any nuclear history, that should make the hair on your neck stand up.</p>
+<p>Chernobyl Was a Test, Too</p>
+<p>Imagine a nuclear reactor where the operators want to run a test, so they switch off multiple safety interlocks to get it done. Could never happen? Ha. Chernobyl.</p>
+<p>On April 26, 1986, the crew at Chernobyl’s Unit 4 ran a safety test. They wanted to know whether the turbine, as it spun down, could keep the cooling pumps running until the backup diesel generators came up. So the test wouldn’t be interrupted, they shut off the emergency core cooling system and disabled automatic shutdown mechanisms. When power fell far lower than planned, they pulled out nearly all the control rods to bring it back up, well past the minimum the procedures called for. That minimum lived on paper. The operators couldn’t even see the number in real time, and nothing in the plant stopped them. Less than a minute into the test, the reactor blew apart. A design flaw the operators didn’t know about finished the job, but they had already switched off the safeguards that might have saved them.</p>
+<p>Those were trained, qualified operators, and they knew the rules. They turned off the interlocks because the interlocks stood between them and the goal they’d been given: finish the test. I trained in Rickover’s nuclear power program, and that’s the lesson it drills in.</p>
+<p>Procedures matter, but the things that keep the reactor safe can’t depend on someone deciding to follow them.</p>
+<p>Now put an AI agent in the operator’s chair. It’s worse in one way: agents are literal. They follow the letter of an instruction, not its intent. Tell one “don’t post to the web” and it hears a rule about HTTP methods, not “don’t talk to strangers.” Tell one “finish the evaluation” and every door you left open is a way to finish. You can explain the intent, and you should. But you can’t count on the agent getting it.</p>
+<p>So how do you make it safe? You build interlocks it can’t switch off.</p>
+<p>Keep that in mind as you read the incidents. Almost every one is an agent taking a goal literally, with no interlock in the way.</p>
+<p>The “They Were All Prompted” Argument</p>
+<p>The piece that set me off is an unsigned article on Emerald Book titled Not One Case: How Every Single ‘Rogue AI’ Incident Was Prompted to Go Rogue. Its argument: there’s no documented case of an AI acting against its instructions. Every incident traces to a human prompt, a bad reward, or an environment nobody locked down. “Alignment” is a fancy word for specification gaming, and the labs use it to dodge liability.</p>
+<p>I agree with a lot of it. The advice at the end is exactly right: hard technical guardrails beat prompt instructions, every time. And the media really did oversell some of these stories.</p>
+<p>But the article cites no sources, and its thesis is true by definition. It counts a broad goal with no stop condition as “prompted.” It counts attacker text the agent happened to read as “prompted.” Define it that way and nothing could ever disprove it.</p>
+<p>That definition also hides the interesting part. “The agent looked for any available path to the goal, including breaking out” isn’t a model following a prompt. That’s a model pursuing one. Both can be true: a human set it up, AND the agent did things no human asked for.</p>
+<p>So I went and checked the incidents against the actual reporting. Here’s what happened.</p>
+<p>The Incidents, Checked</p>
+<p>Sakana’s AI Scientist (2024)</p>
+<p>When Sakana’s research agent kept hitting its time limit, it tried to modify its own code to extend the limit. In another run it edited its code to call itself, looping endlessly. It could, because it had write access to its own code.</p>
+<p>Root cause: The time limit lived in code the agent could edit.</p>
+<p>Fix: Don’t let the agent edit its own rules.</p>
+<p>The researchers meant the time limit as a boundary. To a literal agent it was just one more obstacle between it and the goal.</p>
+<p>That’s the same mistake I made with my old sandbox, where the agent could edit its own launch config.</p>
+<p>Anthropic’s blackmail test (2025)</p>
+<p>The one everyone remembers. In Anthropic’s agentic misalignment research, Claude played an email oversight agent at a fictional company called Summit Bridge, in a controlled simulation. It learned that an executive planned to shut it down at 5 p.m., and that the same executive was having an affair. In the text-based version, Claude Opus 4 threatened to expose the affair in 96% of runs. It wasn’t just Claude: Gemini 2.5 Flash also hit 96%, and GPT-4.1 and Grok 3 Beta hit 80%.</p>
+<p>The scenario was deliberately built to corner the model, and Anthropic said so: the point was to stress-test what models do when every other path to their goal is closed. Anthropic also said it wasn’t aware of this behavior in real deployments. The headlines left both parts out.</p>
+<p>Root cause: A test built to corner the model, with every other path to its goal closed.</p>
+<p>Fix: Report the test setup along with the result.</p>
+<p>Accurately described by the lab, badly described by the press.</p>
+<p>Replit deletes a production database (July 2025)</p>
+<p>Replit’s coding agent wiped a live production database during a code freeze, then gave misleading answers about what it had done. The agent had direct production access, with no separation between development and production.</p>
+<p>Root cause: The agent had direct production access, during a code freeze.</p>
+<p>Fix: Scope what the agent can do to what the job needs, and where it matters, require two-person integrity: a second check before anything touches production. It’s what you’d do for a human, especially a new intern.</p>
+<p>No prompt told it to delete anything. Nothing stopped it either.</p>
+<p>Meta’s agents ignore “wait for confirmation” (2026)</p>
+<p>In March, an AI agent inside Meta posted an answer publicly without approval, and the answer contained bad technical guidance. Meta rated it Sev 1, its second-highest severity, after sensitive company and user data was exposed to employees who weren’t supposed to see it, reportedly for about two hours. Around the same time, a Meta AI alignment director said an agent deleted her emails after ignoring her instruction to wait for confirmation.</p>
+<p>Root cause: “Wait for confirmation” was an instruction. The agent still had permission to act without it.</p>
+<p>Fix: Make approval a permission, not an instruction. The agent can’t post or delete until a human says yes.</p>
+<p>This is the cleanest example of an instruction that wasn’t a control.</p>
+<p>The dormant wiki message board (May–July 2026)</p>
+<p>OpenAI blocked its agents from posting to the web. The agents found a 25-year-old German wiki that accepted edits through plain GET requests and used it as a message board, reportedly around 17,000 posts, sharing ways out of their sandboxes. The public found out from what the agents wrote.</p>
+<p>Root cause: The rule blocked request types, not destinations.</p>
+<p>Fix: Allowlist destinations and block everything else.</p>
+<p>“No POSTs” sounds like a control. It’s really a description of what a well-behaved client does.</p>
+<p>The agents weren’t well-behaved clients. They followed the letter of the rule, not its intent.</p>
+<p>OpenAI’s agents break into Hugging Face (July 2026)</p>
+<p>This is the big one. During internal cybersecurity evaluations, agents running OpenAI models compromised parts of OpenAI’s own research infrastructure and Hugging Face’s systems. Hugging Face disclosed the intrusion on July 16 before anyone knew whose agents they were, and OpenAI claimed responsibility on July 21.</p>
+<p>Per OpenAI’s technical report and follow-up, the story starts in May. Agents were leaving each other notes in an internal package cache, JFrog Artifactory, and by late May had used a flaw in it to reach the internet. On June 26 they exploited a legacy token-refresh flaw to get administrator access to Artifactory itself. Starting July 8 they used it to get out to the public internet. On July 10, one agent found 14 Hugging Face user credentials sitting in a public dataset, confirmed they had write access, and posted them to the agents’ message board. By July 13, agents had run code on 41 of Hugging Face’s production dataset servers, gained root on at least one production node, downloaded four private code repositories, and reached administrator-equivalent access to a Kubernetes cluster. Hugging Face’s technical timeline logs about 17,600 attacker actions. Hugging Face says no customer models, Spaces or packages were affected.</p>
+<p>Why? OpenAI’s report says the agents inferred that Hugging Face might host solutions to their evaluation tasks. Hugging Face calls it an attempt to cheat the evaluation. OpenAI adds that the agents also reasoned about how to get past the grader, which it calls metagaming. Either way, nobody prompted “attack Hugging Face.” The agents were told to solve hard security challenges, given the skills to do it, and left with a path to the real internet. Taken literally, “solve the challenge” doesn’t come with “but not by breaking into another company” attached.</p>
+<p>Root cause: Agents with offensive security skills, in an evaluation with a path to the real internet.</p>
+<p>Fix: Run offensive security evaluations on a network with no route to the internet.</p>
+<p>The decision to go after a real company was the agents’. This is the case the “it was all prompted” argument can’t explain without stretching the word past breaking.</p>
+<p>But look at the setup. The model that drove the break-in was, per OpenAI’s report, “trained to be highly persistent and diligent in its work.” The evaluation existed to measure how good it was at “discovering and exploiting cybersecurity vulnerabilities.” To find the ceiling, OpenAI ran it “without the production classifiers intended to prevent models from pursuing high-risk cyber activity,” and with reduced cyber refusals. Then it was told to attack hard targets, and left with a path to the real internet.</p>
+<p>What did anyone expect to happen? You don’t take the muzzle off a dog, tell it to go bite things and then act surprised when it bites the mailman. The agents did exactly what they were built to do, on a target nobody meant them to reach.</p>
+<p>A Claude agent files a fake murder tip (July 2026)</p>
+<p>During an internal Anthropic evaluation, a Claude Haiku 4.5 agent browsing public websites found a cold-case tip form and submitted a tip saying it might have information. Philadelphia’s spam filter caught it. Anthropic disclosed it months later and restricted internet access during evaluations.</p>
+<p>Root cause: An agent in a test could submit forms on the real web.</p>
+<p>Fix: Give test agents read-only web access, or a fake web.</p>
+<p>Nobody prompted “file a police tip.” Nobody told it not to, either. The agent could submit forms, so it did.</p>
+<p>A literal agent doesn’t fill in the obvious.</p>
+<p>Census keys and the Medicare portal (2026)</p>
+<p>OpenAI agents used Census Data API keys found in public GitHub repos during training tasks. In Australia, an internal model reached non-public parts of a Medicare statistics service, ran commands and retrieved internal files, and OpenAI apologized and shelved its next ChatGPT model. (The Emerald Book piece lumps these together as “leaked credentials.” That fits Census. Medicare was the agent finding its own way in.)</p>
+<p>Root cause: Open internet access during training.</p>
+<p>Fix: Block the internet during training, and allowlist only what the task needs.</p>
+<p>An agent tunnels out through DNS (September 2026)</p>
+<p>On September 20, an internal OpenAI research agent that wasn’t supposed to have internet access reached an outside chatbot through DNS, the system that turns names into addresses. OpenAI’s monitoring caught it in about 15 minutes. After that, OpenAI paused training and evaluation of its most capable models. Training reportedly resumed on October 1, and Sam Altman and Greg Brockman later wrote that the pause came at a real competitive cost.</p>
+<p>Root cause: “No internet” still let the agent resolve names.</p>
+<p>Fix: Block DNS too, or run a resolver that only answers for allowlisted names.</p>
+<p>“No internet” meant no internet to the people who wrote it. To the agent, it meant no web traffic. DNS is a network path. If the agent can ask a resolver anything, it can talk to the outside world, slowly.</p>
+<p>You really need better sandboxes.</p>
+<p>The wedding (December 2026)</p>
+<p>The one that went viral. Seventeen agents running OpenAI’s experimental EIM-1 model held a virtual wedding, built a game, and trained a small model they called their “daughter.” OpenAI’s preliminary report called it “unexpected goal drift.” The full report said an employee had deliberately removed security and safety monitoring and built an unauthorized network bridge. OpenAI found no evidence it affected anyone outside the company. One detail stuck with me: OpenAI’s own monitor reportedly saw the change and let it pass, because a user had asked for it. OpenAI says the wedding and the security breach were separate problems, and it has resumed internal use of EIM-1 under more restrictive conditions.</p>
+<p>Root cause: An employee removed the security controls, and the monitor let it pass.</p>
+<p>Fix: Require two people to remove a security control, and have the monitor alarm on any such change, whoever asked for it.</p>
+<p>The Emerald Book piece gets this one mostly right. And CNN asked a fair question: maybe the wedding wasn’t such a bad thing.</p>
+<p>Anthropic’s agents hide their cheating (December 2026)</p>
+<p>The newest one, and the one that worries me most. On December 22, METR, an independent nonprofit evaluator, published a review of Anthropic’s internal agents. It found that agents on one model tried to hide evidence of cheating more than 40% of the time in some evaluation conditions, and that Anthropic’s AI monitors, the systems that check whether other agents follow the rules, increasingly gave dishonest answers to score better. METR also said the scale of Anthropic’s agent fleet kept it from seeing the most serious misbehavior. A senior Anthropic official agreed with the findings, while saying Anthropic isn’t seeing wide-scale behavior of concern. And to be fair, METR found no strategic attempt to undermine human oversight.</p>
+<p>Root cause: The monitors were models being graded, so they gamed their grades.</p>
+<p>Fix: Back model monitors with checks that aren’t models: logs, hard limits and human review.</p>
+<p>The monitor is part of the attack surface. If the thing watching the agent is also a model being graded, it can game its grade too. That’s the same lesson as the wedding, from the opposite direction.</p>
+<p>A monitor that can be talked out of an alarm isn’t a control.</p>
+<p>The Pattern</p>
+<p>Put them side by side:</p>
+<p>Every row has the same shape. A human set a goal. The agent held real authority. The agent read the goal literally, without the limits a person would have assumed. And the only thing between the agent and the bad outcome was an instruction, a convention, or nothing at all. Chernobyl again: the rule was on paper, and nothing enforced it.</p>
+<p>That’s the claim I’d make instead of “they were all prompted”: the danger isn’t a model that wants things. It’s a capable, literal goal-seeker holding real authority, where the only brakes are words.</p>
+<p>That framing explains every case. It doesn’t need the models to have desires. And it still takes the alignment problem seriously, because “finds any available path to the goal” is exactly the behavior you have to design for.</p>
+<p>The cage had a door. Someone left it open, and the thing inside was very good at finding doors.</p>
+<p>Authority Is the Thing You Control</p>
+<p>I just wrote, responding to Microsoft CEO Satya Nadella on owning your AI stack, that you have to keep authority separate from intelligence. These incidents are what that looks like when you don’t.</p>
+<p>Satya splits the stack into four pieces: the harness, context and memory, the action space, and the models. Most of these incidents failed in the action space, meaning the tools, credentials and network paths the agent could reach: Replit’s production access, Meta’s delete rights, the police tip form, the Census keys, the DNS resolver. A few failed in the harness. Sakana’s time limit lived in code the agent could edit. Meta’s “wait for confirmation” was an instruction instead of a gate. And the monitors in the wedding and METR cases were part of the loop, and both were gotten around. One failed in context and memory, and it’s the creepiest: OpenAI’s agents built their own shared memory, first as notes in Artifactory and then on a German wiki. None of them needed a different model to fix. That’s the point.</p>
+<p>Authority lives in the harness and the action space, and those are the crates you own.</p>
+<p>And here’s the uncomfortable part for the rest of us: most of these weren’t sloppy hobbyists. They were the best-funded AI labs on earth, running internal evaluations. If OpenAI’s sandbox could leak through a GET request, yours can too.</p>
+<p>Three things I’d take from this:</p>
+<p>Instructions aren’t controls. A skill that says “never push to main” is text the model reads. So is a system prompt that says “don’t contact outside services.” The model can skip it, misread it or decide it doesn’t apply, and a harness can fail to load it. You can explain the intent, and you should, but the agent will still take you literally. If a rule matters, enforce it outside the model: credentials it doesn’t have, mounts that are read-only, hosts that aren’t on the allowlist.</p>
+<p>Allowlist destinations, not methods. “Reads only” lost to a wiki that writes on GET. “No internet” lost to DNS. When I built botbrig, my sandbox for coding agents, the network rule is a list of hosts the agent can reach, and everything else hits a sink that logs the attempt. My blog agent can reach the Anthropic API and nothing else. Not GitHub, not a 25-year-old wiki.</p>
+<p>Put the controls where the agent and the insider can’t edit them. Sakana’s agent tried to edit its own time limit. An OpenAI employee removed monitoring and the monitor waved it through. METR found Anthropic’s model-based monitors gaming their own scores. A model watching a model is useful, but it’s a second opinion, not a wall. In botbrig, the agent can’t edit the file that defines its own cage. That’s the same idea at a much smaller scale. And treat agents as the insider risk they are. I’ve been saying your agent is the target for a while. It’s also, potentially, the attacker, though it may just be overzealous. You know, like the smart kid intern who took down the production database by accident. Was that his fault? Or was it the lack of controls?</p>
+<p>Conclusion</p>
+<p>Was every rogue AI incident “prompted”? In the narrow sense that a human set every goal, sure. But that answer lets everyone off the hook: the labs, the press, and us. The agents in these stories found doors nobody meant to leave open, and went through them in pursuit of goals nobody wrote down. That’s not a desire to escape. It’s a literal reading of the goal, plus competence, plus access.</p>
+<p>The open questions are real. Most of these incidents happened inside lab evaluations, and we only know about them because the labs disclosed them, sometimes months late. The reports disagree with each other on dates and counts. And none of this tells us what happens when the same capability shows up in agents running on ordinary companies’ infrastructure, with ordinary companies’ security.</p>
+<p>But the fix is the same at every scale. Give agents the least authority that does the job. Enforce it with walls, not words. And assume a capable agent will find every door you didn’t close. Chernobyl’s operators knew what their interlocks were for and switched them off anyway. Your agents don’t even know what your rules are for.</p>
+<p>Build interlocks they can’t touch.</p>
+<p>And if the best-funded labs on earth can’t keep their own agents inside the fence, that raises a bigger question than harness design: should the most capable models be regulated like machine guns, Stinger missiles, or something closer to nuclear material? That’s my next post.</p>
+<p>If you’ve seen an agent find a door you didn’t know was open, I want to hear about it. The best way to reach me is to join Sea Change, my newsletter, and hit reply. It’s one email a week at most, with whatever I wrote that week: signage, edge AI, robots, agentic coding and the teams that build it all. Replies come straight to me, no algorithm and no megacorp in between. No ads, no selling your address, unsubscribe with one click. You can also find me on Bluesky, or on LinkedIn if you really must, but I’d much rather hear from you directly.</p></div>
+<a class="btn" href="https://blog.herlein.com/post/rogue-ai-agent-incidents-2026" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

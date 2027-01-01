@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>gpu-486: A PC that runs in a Vulkan compute shader — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/theblazehen/gpu-486
+Comments URL:
+https://news.ycombinator.com/item?id=51147265
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/gpu-486-a-pc-that-runs-in-a-vulkan-compute-shader-90c1d9ce.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>gpu-486: A PC that runs in a Vulkan compute shader</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 14:34 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/3e729e563708e989d3d255149a71a0471772bfd0939969fdddb1ea7cebd612a3/theblazehen/gpu-486" alt="gpu-486: A PC that runs in a Vulkan compute shader" loading="lazy">
+<div class="content"><p>A PC that runs in a Vulkan compute shader. It boots Windows Server 2008 R2 with 224 CPUs on a GTX 1080 Ti, and FreeDOS, Linux and Windows NT 4 too.</p>
+<p>The processors, floating-point units, interrupt controllers, timers, disk controller and graphics card are all GLSL. The program on the host keeps the clock, passes in your keystrokes, reads and writes the disk file and shows you the picture.</p>
+<p>Run it · How it works · How fast it is · What it can&#x27;t do</p>
+<p>You need a C++17 compiler, make, glslc (from shaderc), iasl (from ACPICA), curl, unzip, and the Vulkan headers and loader. I&#x27;ve only run it on Linux.</p>
+<p>make                 # also downloads SeaBIOS and a VGA BIOS from QEMU</p>
+<p>make img/dos.img     # downloads FreeDOS 1.4</p>
+<p>./pc dos             # FreeDOS in this terminal; Ctrl-] leaves</p>
+<p>The first start compiles the shader, which took 44 seconds on a Radeon RX 7900 XT. After that the driver has it cached.</p>
+<p>For a DOS PC in a window, run ./gpu-486 --disk img/dos.img and point a VNC viewer at localhost:5986. ./pc wall runs 28 of them at once. ./gpu-486 --help lists everything else.</p>
+<p>Bring your own installation disc. Setup and the first boot would take hours on the GPU, so they happen on your processor: setup in QEMU, then the first boot in boot-pc64, which is the same shader source compiled as C++. The GPU carries on from the machine it saves.</p>
+<p>cd r2                # put the disc here as r2.iso</p>
+<p>x86_64-w64-mingw32-gcc -O2 -s -nostdlib -ffreestanding -Wl,-e,start,--subsystem,windows:6.1 \</p>
+<p>-o burn64.exe burn64.c -lkernel32 -luser32</p>
+<p>./install.sh full    # needs KVM and Nix; the password is Gpu-486-dx</p>
+<p>cd ..</p>
+<p>mv r2/full.img img/r2.img</p>
+<p>cp --sparse=always img/r2.img /tmp/r2-scratch.img</p>
+<p>make boot-pc64</p>
+<p>./boot-pc64 --bios roms/bios-256k.bin --vgabios roms/vgabios-stdvga.bin --dsdt dsdt.aml \</p>
+<p>--disk /tmp/r2-scratch.img --save-state img/r2-start.state --every 5 --shot /tmp/r2</p>
+<p># /tmp/r2-*.ppm are its screens. Press Ctrl-C once the desktop is up.</p>
+<p>./pc r2              # 224 CPUs, on VNC port 5988</p>
+<p>boot-pc64 starts one process per CPU, so it&#x27;s happiest on a machine with a lot of cores.</p>
+<p>flowchart LR</p>
+<p>subgraph host [Host program]</p>
+<p>clock[Clock]</p>
+<p>keys[Keyboard and mouse]</p>
+<p>disk[(Disk file)]</p>
+<p>vnc[VNC server]</p>
+<p>end</p>
+<p>subgraph gpu [Compute shader]</p>
+<p>cpus[224 workgroups, one per CPU]</p>
+<p>dev[Interrupt controllers, timers, disk controller, VGA]</p>
+<p>ram[(Guest memory)]</p>
+<p>scan[Scanout shader]</p>
+<p>end</p>
+<p>clock --&gt; dev</p>
+<p>keys --&gt; dev</p>
+<p>disk &lt;--&gt; dev</p>
+<p>cpus &lt;--&gt; dev</p>
+<p>cpus &lt;--&gt; ram</p>
+<p>ram --&gt; scan</p>
+<p>scan --&gt; vnc</p>
+<p>Each CPU is one workgroup. Its first lane is the processor: it fetches an instruction, carries it out and moves on, as an interpreter on a CPU would. Its other 31 lanes help where work can be split. When the CPU reaches code it hasn&#x27;t seen, all 32 lanes decode a line of it together, each assuming that an instruction starts at a different byte.</p>
+<p>Memory is a buffer they all share. Locked instructions become atomic operations on it. Each CPU has its own cache of address translations, and they interrupt one another through emulated local APICs, which is how Windows wakes a CPU or tells it that a page has moved.</p>
+<p>A dispatch is a slice of time. A GPU won&#x27;t let a shader run forever, so each dispatch runs every CPU for a few milliseconds, 25 for Windows, then puts their registers away until the next one.</p>
+<p>The source is also C++. The core avoids whatever GLSL and C++ don&#x27;t share, so native.h is enough to compile it for the host. That&#x27;s what the tests run, and it&#x27;s how Windows gets its first boot.</p>
+<p>On a GTX 1080 Ti, running the 224-CPU Windows desktop:</p>
+<p>Windows draws most of its desktop on one CPU at a time, so it feels like the second row. A letter shows up in Notepad after a second or two, and a window can take a minute or more to come to the front.</p>
+<p>make check compares the shader source with the processor in your machine. On mine:</p>
+<p>- 64-bit instructions: 58,962 of 58,962 random ones leave the same registers, flags and memory.</p>
+<p>- Several CPUs at once: 1,305 of 1,305 checks on locks, ordering and shared page tables pass.</p>
+<p>- Floating point: 8 of 151,659 instructions differ, among them sines of numbers far too large for the instruction.</p>
+<p>test-moo runs the 80386 tests recorded from real hardware.</p>
+<p>- Be useful. Each CPU is about as quick as a real 486.</p>
+<p>- Networking, sound and USB. The PC doesn&#x27;t have them.</p>
+<p>- Run on every GPU. It needs Vulkan 1.2 with 64-bit integers and atomics, 8- and 16-bit storage and a shader clock. Windows has 1.5 GB of memory, all of it on the card.</p>
+<p>- Go fast on AMD. It works on a Radeon RX 7900 XT, but FreeDOS boots much more slowly there than on the 1080 Ti.</p>
+<p>- Keep secrets. The VNC server has no password. It only accepts connections from your own machine unless you pass --vnc-public.</p>
+<p>MIT. SeaBIOS, the VGA BIOS and FreeDOS are downloaded from their own projects and have their own licences. Windows isn&#x27;t included.</p></div>
+<a class="btn" href="https://github.com/theblazehen/gpu-486" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>

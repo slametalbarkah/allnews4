@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Send an image to the Claude API in Python and work out what it costs — AllNews Portal</title>
+<meta name="description" content="Originally published on
+KBY Technologies
+.
+If you are adding image questions to a Python script or a small internal tool, we would read the size limits and">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/send-an-image-to-the-claude-api-in-python-and-work-out-what-it-costs-14e2157d.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Send an image to the Claude API in Python and work out what it costs</h1>
+<div class="meta">DEV Community · 2027-01-01 14:42 UTC</div>
+
+<div class="content"><p>Originally published on</p>
+<p>KBY Technologies</p>
+<p>.</p>
+<p>If you are adding image questions to a Python script or a small internal tool, we would read the size limits and the token formula below before you choose between base64, a URL and the Files API.</p>
+<p>Claude can read a photo, a chart or a screenshot if you send it in the same message as your question. In Python that is an image block placed before a text block.</p>
+<p>Facts and limits are as of 31 December 2026. The code was checked for syntax only, not run against the API, so try it on a small, harmless image first.</p>
+<p>New to the API? Start with</p>
+<p>your first Claude API call in Python</p>
+<p>.</p>
+<p>What you need</p>
+<p>Python and the</p>
+<p>anthropic</p>
+<p>package (</p>
+<p>pip install anthropic</p>
+<p>).</p>
+<p>An API key from the Claude Console, stored in the</p>
+<p>ANTHROPIC_API_KEY</p>
+<p>environment variable. The SDK reads it from there, so the key never appears in your code.</p>
+<p>An image that is a JPEG, PNG, GIF or WebP file. Anthropic&#x27;s Vision page lists those four formats. For an animated GIF, only the first frame is used.</p>
+<p>An image you are allowed to send. The file goes to Anthropic with the request. Keep personal, client and confidential images out unless your organisation has approved that use.</p>
+<p>Three ways to give Claude an image</p>
+<p>On the API, an image goes in as an image content block. Anthropic&#x27;s Vision page lists three kinds of source:</p>
+<p>base64</p>
+<p>: the image&#x27;s bytes, encoded as text, inside the request.</p>
+<p>url</p>
+<p>: a link to an image hosted online.</p>
+<p>file</p>
+<p>: a</p>
+<p>file_id</p>
+<p>returned by the Files API, where you upload once and refer to it again.</p>
+<p>The Vision page also says Claude works best when images come before text. Images after text still perform well, but put the image first if you can.</p>
+<p>Send an image by URL</p>
+<p>A URL is the shortest route. This sample uses the example image from Anthropic&#x27;s own documentation:</p>
+<p>import</p>
+<p>anthropic</p>
+<p>client</p>
+<p>=</p>
+<p>anthropic</p>
+<p>.</p>
+<p>Anthropic</p>
+<p>(</p>
+<p>)</p>
+<p>message</p>
+<p>=</p>
+<p>client</p>
+<p>.</p>
+<p>messages</p>
+<p>.</p>
+<p>create</p>
+<p>(</p>
+<p>model</p>
+<p>=</p>
+<p>&quot;claude-haiku-5-5&quot;</p>
+<p>,</p>
+<p>max_tokens</p>
+<p>=</p>
+<p>1024</p>
+<p>,</p>
+<p>messages</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;role&quot;</p>
+<p>:</p>
+<p>&quot;user&quot;</p>
+<p>,</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;image&quot;</p>
+<p>,</p>
+<p>&quot;source&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;url&quot;</p>
+<p>,</p>
+<p>&quot;url&quot;</p>
+<p>:</p>
+<p>&quot;https://platform.claude.com/docs/images/vision-example.jpg&quot;</p>
+<p>,</p>
+<p>}</p>
+<p>,</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;text&quot;</p>
+<p>,</p>
+<p>&quot;text&quot;</p>
+<p>:</p>
+<p>&quot;Describe this image.&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>]</p>
+<p>,</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>message</p>
+<p>.</p>
+<p>content</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>.</p>
+<p>text</p>
+<p>)</p>
+<p>Save it as</p>
+<p>describe_url.py</p>
+<p>and run</p>
+<p>python describe_url.py</p>
+<p>. The model name is the Claude API ID that Anthropic&#x27;s Models overview page lists for Claude Haiku 5.5. Check that page for the current list before you copy it, because model names change.</p>
+<p>An organisation admin can switch off &quot;Allow images and PDFs by URL&quot; in the Claude Console. With it off, a request with a</p>
+<p>url</p>
+<p>source fails with the error code</p>
+<p>organization_media_urls_disabled</p>
+<p>. Base64 and</p>
+<p>file_id</p>
+<p>sources keep working.</p>
+<p>Send an image from your computer</p>
+<p>For a file on disk, read it, encode it as base64 and say what type it is. This script checks the file type and the size first:</p>
+<p>import</p>
+<p>base64</p>
+<p>import</p>
+<p>sys</p>
+<p>from</p>
+<p>pathlib</p>
+<p>import</p>
+<p>Path</p>
+<p>import</p>
+<p>anthropic</p>
+<p>MEDIA_TYPES</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;.jpg&quot;</p>
+<p>:</p>
+<p>&quot;image/jpeg&quot;</p>
+<p>,</p>
+<p>&quot;.jpeg&quot;</p>
+<p>:</p>
+<p>&quot;image/jpeg&quot;</p>
+<p>,</p>
+<p>&quot;.png&quot;</p>
+<p>:</p>
+<p>&quot;image/png&quot;</p>
+<p>,</p>
+<p>&quot;.gif&quot;</p>
+<p>:</p>
+<p>&quot;image/gif&quot;</p>
+<p>,</p>
+<p>&quot;.webp&quot;</p>
+<p>:</p>
+<p>&quot;image/webp&quot;</p>
+<p>,</p>
+<p>}</p>
+<p>MAX_BASE64_BYTES</p>
+<p>=</p>
+<p>10</p>
+<p>*</p>
+<p>1024</p>
+<p>*</p>
+<p>1024</p>
+<p># the 10 MB limit on the Claude API</p>
+<p>def</p>
+<p>load_image</p>
+<p>(</p>
+<p>path_text</p>
+<p>)</p>
+<p>:</p>
+<p>path</p>
+<p>=</p>
+<p>Path</p>
+<p>(</p>
+<p>path_text</p>
+<p>)</p>
+<p>media_type</p>
+<p>=</p>
+<p>MEDIA_TYPES</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>path</p>
+<p>.</p>
+<p>suffix</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>media_type</p>
+<p>is</p>
+<p>None</p>
+<p>:</p>
+<p>sys</p>
+<p>.</p>
+<p>exit</p>
+<p>(</p>
+<p>&quot;Use a JPEG, PNG, GIF or WebP file.&quot;</p>
+<p>)</p>
+<p>data</p>
+<p>=</p>
+<p>base64</p>
+<p>.</p>
+<p>standard_b64encode</p>
+<p>(</p>
+<p>path</p>
+<p>.</p>
+<p>read_bytes</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>.</p>
+<p>decode</p>
+<p>(</p>
+<p>&quot;ascii&quot;</p>
+<p>)</p>
+<p>if</p>
+<p>len</p>
+<p>(</p>
+<p>data</p>
+<p>)</p>
+<p>&gt;</p>
+<p>MAX_BASE64_BYTES</p>
+<p>:</p>
+<p>sys</p>
+<p>.</p>
+<p>exit</p>
+<p>(</p>
+<p>&quot;That image is over 10 MB once encoded. Resize it first.&quot;</p>
+<p>)</p>
+<p>return</p>
+<p>media_type</p>
+<p>,</p>
+<p>data</p>
+<p>def</p>
+<p>main</p>
+<p>(</p>
+<p>)</p>
+<p>:</p>
+<p>if</p>
+<p>len</p>
+<p>(</p>
+<p>sys</p>
+<p>.</p>
+<p>argv</p>
+<p>)</p>
+<p>!=</p>
+<p>3</p>
+<p>:</p>
+<p>sys</p>
+<p>.</p>
+<p>exit</p>
+<p>(</p>
+<p>&#x27;Usage: python describe_image.py photo.jpg &quot;Your question&quot;&#x27;</p>
+<p>)</p>
+<p>media_type</p>
+<p>,</p>
+<p>data</p>
+<p>=</p>
+<p>load_image</p>
+<p>(</p>
+<p>sys</p>
+<p>.</p>
+<p>argv</p>
+<p>[</p>
+<p>1</p>
+<p>]</p>
+<p>)</p>
+<p>client</p>
+<p>=</p>
+<p>anthropic</p>
+<p>.</p>
+<p>Anthropic</p>
+<p>(</p>
+<p>)</p>
+<p>message</p>
+<p>=</p>
+<p>client</p>
+<p>.</p>
+<p>messages</p>
+<p>.</p>
+<p>create</p>
+<p>(</p>
+<p>model</p>
+<p>=</p>
+<p>&quot;claude-haiku-5-5&quot;</p>
+<p>,</p>
+<p>max_tokens</p>
+<p>=</p>
+<p>1024</p>
+<p>,</p>
+<p>messages</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;role&quot;</p>
+<p>:</p>
+<p>&quot;user&quot;</p>
+<p>,</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;image&quot;</p>
+<p>,</p>
+<p>&quot;source&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;base64&quot;</p>
+<p>,</p>
+<p>&quot;media_type&quot;</p>
+<p>:</p>
+<p>media_type</p>
+<p>,</p>
+<p>&quot;data&quot;</p>
+<p>:</p>
+<p>data</p>
+<p>,</p>
+<p>}</p>
+<p>,</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;text&quot;</p>
+<p>,</p>
+<p>&quot;text&quot;</p>
+<p>:</p>
+<p>sys</p>
+<p>.</p>
+<p>argv</p>
+<p>[</p>
+<p>2</p>
+<p>]</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>]</p>
+<p>,</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>message</p>
+<p>.</p>
+<p>content</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>.</p>
+<p>text</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;Input tokens: {message.usage.input_tokens}&quot;</p>
+<p>)</p>
+<p>main</p>
+<p>(</p>
+<p>)</p>
+<p>Run it as</p>
+<p>python describe_image.py screenshot.png &quot;What error does this show?&quot;</p>
+<p>. The last line prints the input tokens the request used, which is the number to watch when you work out cost.</p>
+<p>The 10 MB check in the script follows the Vision page: the limit is 10 MB, base64-encoded, on the Claude API. On Amazon Bedrock it is 5 MB. The page also gives a ceiling of 8000 by 8000 pixels per image.</p>
+<p>How many images you can send</p>
+<p>The Vision page gives these request limits:</p>
+<p>Up to 100 images per API request for models with a 200,000-token context window, and up to 600 for all other models.</p>
+<p>Once a single request holds more than 20 images, a stricter per-image dimension limit applies to every image in it. Images from earlier turns that you send again count towards that.</p>
+<p>A request size limit of 128 MB on the first-party Claude API, which can be reached before the image count is.</p>
+<p>For many images, or one you will ask about again and again, the page suggests the Files API: upload once, then refer to the</p>
+<p>file_id</p>
+<p>. That keeps each request small, because a conversation otherwise carries the full image bytes on every turn.</p>
+<p>Work out what an image costs</p>
+<p>Claude reads an image in patches of 28 by 28 pixels, and each patch is one visual token. The Vision page gives the formula:</p>
+<p>tokens = ceil(width / 28) × ceil(height / 28)</p>
+<p>For a 1000 by 1000 pixel image that is 36 × 36, or 1,296 tokens, which matches Anthropic&#x27;s table. Multiply the token count by the per-token input price of your model, from</p>
+<p>Anthropic&#x27;s pricing page</p>
+<p>, to get the cost of one image. Prices change, so read them on the day.</p>
+<p>A cap stops very large images costing without limit. A larger image is scaled down before processing.</p>
+<p>Anthropic lists two tiers. The standard tier allows a 1,568 pixel long edge and 1,568 tokens at most.</p>
+<p>The high-resolution tier, on Claude 4.7 and later models, allows a 2,576 pixel long edge and 4,784 tokens at most. Check which tier your model is in on the Vision page.</p>
+<p>Take a 1920 by 1080 image. On the standard tier it is scaled down to 1456 by 819 and costs 1,560 tokens. On the high-resolution tier it is not resized and costs 2,691.</p>
+<p>The page says images can use up to roughly three times more visual tokens on a high-resolution model. If you do not need the detail, shrink the image before you send it.</p>
+<p>Make the answer better</p>
+<p>The Vision page&#x27;s advice:</p>
+<p>Send clear images. Blurry or very small ones cause mistakes, and the page names images under 200 pixels as a risk.</p>
+<p>Keep important text legible, and do not crop out the context just to enlarge it.</p>
+<p>Resize large images yourself, because an automatic resize can make small text harder to read.</p>
+<p>Be careful with heavy compression. Lossy formats such as JPEG shrink the request, but repeated compression can make text unreadable.</p>
+<p>What Claude gets wrong with images</p>
+<p>Anthropic&#x27;s own list of limitations is worth building into your checks:</p>
+<p>People:</p>
+<p>Claude cannot be used to name people in images and refuses to.</p>
+<p>Counting:</p>
+<p>counts of objects are approximate, especially many small ones.</p>
+<p>Fake images:</p>
+<p>Claude cannot tell whether an image is AI-generated, so do not use it to spot fakes.</p>
+<p>Medical images:</p>
+<p>it is not designed to read complex diagnostic scans such as CT or MRI. Its output is no substitute for professional advice.</p>
+<p>Accuracy:</p>
+<p>it might make mistakes with low-quality, rotated or very small images.</p>
+<p>Review any answer that matters before you act on it. Do not use it where you need perfect precision without a person checking.</p>
+<p>When it goes wrong</p>
+<p>An error that names</p>
+<p>organization_media_urls_disabled</p>
+<p>:</p>
+<p>your organisation has switched off images by URL. Use base64 or the Files API.</p>
+<p>An</p>
+<p>invalid_request_error</p>
+<p>that mentions &quot;many-image requests&quot;:</p>
+<p>you are over the stricter limit that applies above 20 images. Resize the images or send fewer.</p>
+<p>The answer ignores small text:</p>
+<p>the image may have been scaled down. Crop to the part you need and send that.</p>
+<p>Keep it safe and cheap</p>
+<p>Keep the key in</p>
+<p>ANTHROPIC_API_KEY</p>
+<p>, never in the file or in version control.</p>
+<p>Check the image before it goes. Screenshots often show names, email addresses and other people&#x27;s details.</p>
+<p>Check your usage and billing in the Console, and check</p>
+<p>message.usage.input_tokens</p>
+<p>on your first runs, as our guide to</p>
+<p>cutting Claude API costs</p>
+<p>explains.</p>
+<p>If a PDF is the better format, see</p>
+<p>sending a PDF to the Claude API</p>
+<p>.</p>
+<p>Read the original on</p>
+<p>KBY Technologies</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/kbytech/send-an-image-to-the-claude-api-in-python-and-work-out-what-it-costs-47li" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 14:53 UTC · 23,587 articles in database</footer>
+</body>
+</html>
