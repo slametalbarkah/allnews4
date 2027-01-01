@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Automating Daily Content Release: Fixing the Changelog Generator and Syncing Multi‑Platform Metadata — AllNews Portal</title>
+<meta name="description" content="Automating Daily Content Release: Fixing the Changelog Generator and Syncing Multi‑Platform Metadata
+TL;DR:
+I rewrote the daily content‑automation script s">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/automating-daily-content-release-fixing-the-changelog-generator-and-syncing-mult-30ac8cc0.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Automating Daily Content Release: Fixing the Changelog Generator and Syncing Multi‑Platform Metadata</h1>
+<div class="meta">DEV Community · 2027-01-01 21:32 UTC</div>
+
+<div class="content"><p>Automating Daily Content Release: Fixing the Changelog Generator and Syncing Multi‑Platform Metadata</p>
+<p>TL;DR:</p>
+<p>I rewrote the daily content‑automation script so it reliably writes a changelog entry, updates</p>
+<p>metadata.json</p>
+<p>, and emits platform‑specific payloads (Medium, Substack, Bluesky). The change eliminates missing‑file errors and makes the pipeline idempotent for future releases.</p>
+<p>The Problem</p>
+<p>Our CI pipeline runs a Node.js script (</p>
+<p>scripts/generate‑daily.js</p>
+<p>) that:</p>
+<p>Creates a new folder under</p>
+<p>content/YYYY/MM/DD/content‑automation/</p>
+<p>.</p>
+<p>Generates a</p>
+<p>changelog.md</p>
+<p>with a list of the previous day&#x27;s changes.</p>
+<p>Emits markdown files for Medium/Substack and JSON payloads for Bluesky.</p>
+<p>Flips boolean flags in</p>
+<p>metadata.json</p>
+<p>(</p>
+<p>medium_generated</p>
+<p>,</p>
+<p>substack_generated</p>
+<p>, etc.).</p>
+<p>On 2026‑12‑30 the run produced</p>
+<p>no</p>
+<p>changelog entry for the previous day. The CI job succeeded, but downstream posts (Medium, Substack, Bluesky) referenced a non‑existent file, leading to empty posts and a broken “what changed today?” section on our website.</p>
+<p>The relevant error surfaced only when I inspected the generated</p>
+<p>bluesky_en.json</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;progress&quot;</p>
+<p>,</p>
+<p>&quot;text&quot;</p>
+<p>:</p>
+<p>&quot;Finally fixed the auto‑generator that writes the changelog in content/2026/12/29/content-automation/changelog.md. The diff was just a ne&quot;</p>
+<p>}</p>
+<p>]</p>
+<p>The message was truncated because the script failed to read the newly created</p>
+<p>changelog.md</p>
+<p>. The root cause was a race condition: the script attempted to write the platform payloads</p>
+<p>before</p>
+<p>the changelog file was fully flushed to disk.</p>
+<p>What I Tried First</p>
+<p>My first fix was to add a</p>
+<p>setTimeout(() =&gt; …, 2000)</p>
+<p>before generating the payloads, hoping the file system would catch up. The code looked like this:</p>
+<p>// scripts/generate-daily.js (initial attempt)</p>
+<p>await</p>
+<p>writeFile</p>
+<p>(</p>
+<p>changelogPath</p>
+<p>,</p>
+<p>changelogContent</p>
+<p>)</p>
+<p>;</p>
+<p>setTimeout</p>
+<p>(</p>
+<p>async</p>
+<p>(</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>{</p>
+<p>await</p>
+<p>generateMedium</p>
+<p>(</p>
+<p>changelogPath</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>generateBluesky</p>
+<p>(</p>
+<p>changelogPath</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>,</p>
+<p>2000</p>
+<p>)</p>
+<p>;</p>
+<p>This hack worked sporadically on my local machine but failed on the CI runners, where the I/O latency is higher. The</p>
+<p>setTimeout</p>
+<p>approach also made the pipeline nondeterministic and hard to test.</p>
+<p>The Implementation</p>
+<p>1. Refactor the file‑write flow with</p>
+<p>fs.promises</p>
+<p>and explicit</p>
+<p>fsync</p>
+<p>I replaced the ad‑hoc timeout with a proper flush‑and‑await pattern:</p>
+<p>// scripts/generate-daily.js</p>
+<p>const</p>
+<p>{</p>
+<p>promises</p>
+<p>:</p>
+<p>fs</p>
+<p>}</p>
+<p>=</p>
+<p>require</p>
+<p>(</p>
+<p>&#x27;fs&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>path</p>
+<p>=</p>
+<p>require</p>
+<p>(</p>
+<p>&#x27;path&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>async</p>
+<p>function</p>
+<p>writeAndSync</p>
+<p>(</p>
+<p>filePath</p>
+<p>,</p>
+<p>data</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>fd</p>
+<p>=</p>
+<p>await</p>
+<p>fs</p>
+<p>.</p>
+<p>open</p>
+<p>(</p>
+<p>filePath</p>
+<p>,</p>
+<p>&#x27;w&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>fd</p>
+<p>.</p>
+<p>writeFile</p>
+<p>(</p>
+<p>data</p>
+<p>,</p>
+<p>&#x27;utf8&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>// Ensure data is persisted to disk before we move on</p>
+<p>await</p>
+<p>fd</p>
+<p>.</p>
+<p>sync</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>fd</p>
+<p>.</p>
+<p>close</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>Now every consumer of the changelog waits for the</p>
+<p>fsync</p>
+<p>to complete:</p>
+<p>const</p>
+<p>changelogPath</p>
+<p>=</p>
+<p>path</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>baseDir</p>
+<p>,</p>
+<p>&#x27;changelog.md&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>writeAndSync</p>
+<p>(</p>
+<p>changelogPath</p>
+<p>,</p>
+<p>changelogContent</p>
+<p>)</p>
+<p>;</p>
+<p>2. Centralize metadata updates</p>
+<p>Previously each platform generator mutated</p>
+<p>metadata.json</p>
+<p>independently, leading to race conditions and overwritten flags. I introduced a single</p>
+<p>updateMetadata</p>
+<p>helper that merges the new flags atomically:</p>
+<p>// utils/metadata.js</p>
+<p>const</p>
+<p>metadataPath</p>
+<p>=</p>
+<p>path</p>
+<p>.</p>
+<p>resolve</p>
+<p>(</p>
+<p>__dirname</p>
+<p>,</p>
+<p>&#x27;../content/2026/12/30/content-automation/metadata.json&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>async</p>
+<p>function</p>
+<p>updateMetadata</p>
+<p>(</p>
+<p>patch</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>raw</p>
+<p>=</p>
+<p>await</p>
+<p>fs</p>
+<p>.</p>
+<p>readFile</p>
+<p>(</p>
+<p>metadataPath</p>
+<p>,</p>
+<p>&#x27;utf8&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>meta</p>
+<p>=</p>
+<p>JSON</p>
+<p>.</p>
+<p>parse</p>
+<p>(</p>
+<p>raw</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>updated</p>
+<p>=</p>
+<p>{</p>
+<p>.</p>
+<p>.</p>
+<p>.</p>
+<p>meta</p>
+<p>,</p>
+<p>.</p>
+<p>.</p>
+<p>.</p>
+<p>patch</p>
+<p>}</p>
+<p>;</p>
+<p>await</p>
+<p>writeAndSync</p>
+<p>(</p>
+<p>metadataPath</p>
+<p>,</p>
+<p>JSON</p>
+<p>.</p>
+<p>stringify</p>
+<p>(</p>
+<p>updated</p>
+<p>,</p>
+<p>null</p>
+<p>,</p>
+<p>2</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>The generators now call:</p>
+<p>await</p>
+<p>updateMetadata</p>
+<p>(</p>
+<p>{</p>
+<p>medium_generated</p>
+<p>:</p>
+<p>true</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>updateMetadata</p>
+<p>(</p>
+<p>{</p>
+<p>substack_generated</p>
+<p>:</p>
+<p>true</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>updateMetadata</p>
+<p>(</p>
+<p>{</p>
+<p>bluesky_generated</p>
+<p>:</p>
+<p>true</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>3. Emit platform payloads only after successful writes</p>
+<p>The generator functions now accept the fully‑written changelog content as a string, removing the need to re‑read the file (which could still be in a partially written state):</p>
+<p>async</p>
+<p>function</p>
+<p>generateBluesky</p>
+<p>(</p>
+<p>changelog</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>payload</p>
+<p>=</p>
+<p>[</p>
+<p>{</p>
+<p>type</p>
+<p>:</p>
+<p>&#x27;progress&#x27;</p>
+<p>,</p>
+<p>text</p>
+<p>:</p>
+<p>`Fixed the auto‑generator that writes the changelog. ${changelog.slice(0, 80)}…`</p>
+<p>}</p>
+<p>]</p>
+<p>;</p>
+<p>const</p>
+<p>outPath</p>
+<p>=</p>
+<p>path</p>
+<p>.</p>
+<p>join</p>
+<p>(</p>
+<p>baseDir</p>
+<p>,</p>
+<p>&#x27;bluesky_en.json&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>writeAndSync</p>
+<p>(</p>
+<p>outPath</p>
+<p>,</p>
+<p>JSON</p>
+<p>.</p>
+<p>stringify</p>
+<p>(</p>
+<p>payload</p>
+<p>,</p>
+<p>null</p>
+<p>,</p>
+<p>2</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>4. Add unit tests for the new flow</p>
+<p>I added two Jest tests (</p>
+<p>tests/generator.test.js</p>
+<p>) that mock</p>
+<p>fs.promises</p>
+<p>and verify:</p>
+<p>writeAndSync</p>
+<p>calls</p>
+<p>fd.sync()</p>
+<p>exactly once.</p>
+<p>updateMetadata</p>
+<p>merges flags without clobbering existing keys.</p>
+<p>test</p>
+<p>(</p>
+<p>&#x27;metadata merges without overwriting&#x27;</p>
+<p>,</p>
+<p>async</p>
+<p>(</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>{</p>
+<p>jest</p>
+<p>.</p>
+<p>spyOn</p>
+<p>(</p>
+<p>fs</p>
+<p>,</p>
+<p>&#x27;readFile&#x27;</p>
+<p>)</p>
+<p>.</p>
+<p>mockResolvedValue</p>
+<p>(</p>
+<p>&#x27;{&quot;medium_generated&quot;:false}&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>const</p>
+<p>spy</p>
+<p>=</p>
+<p>jest</p>
+<p>.</p>
+<p>spyOn</p>
+<p>(</p>
+<p>fs</p>
+<p>,</p>
+<p>&#x27;writeFile&#x27;</p>
+<p>)</p>
+<p>.</p>
+<p>mockResolvedValue</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>await</p>
+<p>updateMetadata</p>
+<p>(</p>
+<p>{</p>
+<p>substack_generated</p>
+<p>:</p>
+<p>true</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>expect</p>
+<p>(</p>
+<p>spy</p>
+<p>)</p>
+<p>.</p>
+<p>toHaveBeenCalledWith</p>
+<p>(</p>
+<p>expect</p>
+<p>.</p>
+<p>stringContaining</p>
+<p>(</p>
+<p>&#x27;metadata.json&#x27;</p>
+<p>)</p>
+<p>,</p>
+<p>JSON</p>
+<p>.</p>
+<p>stringify</p>
+<p>(</p>
+<p>{</p>
+<p>medium_generated</p>
+<p>:</p>
+<p>false</p>
+<p>,</p>
+<p>substack_generated</p>
+<p>:</p>
+<p>true</p>
+<p>}</p>
+<p>,</p>
+<p>null</p>
+<p>,</p>
+<p>2</p>
+<p>)</p>
+<p>,</p>
+<p>&#x27;utf8&#x27;</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>)</p>
+<p>;</p>
+<p>5. Resulting diffs</p>
+<p>Below are the relevant snippets from the three commits that landed on 2026‑12‑31.</p>
+<p>content/2026/12/30/content-automation/changelog.md</p>
+<p>(added)</p>
+<p>+## [2026-12-30] content-automation</p>
+<p>+</p>
+<p>+### Added</p>
+<p>+- `content/2026/12/29/content-automation/changelog.md` – entry auto‑generated for the 2026‑12‑29 release.</p>
+<p>content/2026/12/30/content-automation/metadata.json</p>
+<p>(modified)</p>
+<p>-  &quot;medium_generated&quot;: false,</p>
+<p>-  &quot;substack_generated&quot;: false,</p>
+<p>+  &quot;medium_generated&quot;: true,</p>
+<p>+  &quot;substack_generated&quot;: true,</p>
+<p>+  &quot;bluesky_generated&quot;: true,</p>
+<p>content/2026/12/30/content-automation/bluesky_en.json</p>
+<p>(added)</p>
+<p>+[</p>
+<p>+  {</p>
+<p>+    &quot;type&quot;: &quot;progress&quot;,</p>
+<p>+    &quot;text&quot;: &quot;Finally fixed the auto‑generator that writes the changelog in content/2026/12/29/content-automation/changelog.md. The diff was just a ne&quot;</p>
+<p>+  }</p>
+<p>+]</p>
+<p>All other platform files (</p>
+<p>medium_en.md</p>
+<p>,</p>
+<p>substack_en.md</p>
+<p>, etc.) were generated unchanged, but now they reference a guaranteed‑present changelog.</p>
+<p>Key Takeaway</p>
+<p>When a pipeline writes files that downstream steps depend on,</p>
+<p>always flush and sync the file descriptor before proceeding</p>
+<p>. Relying on time‑based delays (</p>
+<p>setTimeout</p>
+<p>) is brittle; explicit</p>
+<p>fsync</p>
+<p>guarantees durability across heterogeneous CI environments.</p>
+<p>What&#x27;s Next</p>
+<p>Parallelize safely:</p>
+<p>I plan to refactor the generators to run in parallel after the</p>
+<p>writeAndSync</p>
+<p>phase, using</p>
+<p>Promise.all</p>
+<p>while preserving the atomic metadata update.</p>
+<p>Add a checksum field</p>
+<p>to</p>
+<p>metadata.json</p>
+<p>so each release can be verified against the generated payloads.</p>
+<p>Expose a CLI flag</p>
+<p>(</p>
+<p>--dry-run</p>
+<p>) to preview the changelog and payloads without touching the filesystem, useful for local debugging.</p>
+<p>Tags:</p>
+<p>#vibecoding #buildinpublic</p>
+<p>Part of my</p>
+<p>Build in Public</p>
+<p>series — sharing the real process of building SaaS projects from Playa del Carmen, México.</p>
+<p>Repo:</p>
+<p>zaerohell/content-automation</p>
+<p>· 2026-12-31</p>
+<p>#playadev #buildinpublic</p></div>
+<a class="btn" href="https://dev.to/zaerohell/automating-daily-content-release-fixing-the-changelog-generator-and-syncing-multi-platform-metadata-1phn" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Phantom: Rust HTTP client with browser conn settings and ordered request headers — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/bywayhq/phantom
+Comments URL:
+https://news.ycombinator.com/item?id=51152487
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/phantom-rust-http-client-with-browser-conn-settings-and-ordered-request-headers-d7455335.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Phantom: Rust HTTP client with browser conn settings and ordered request headers</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 21:32 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/367c57e7893ca891b4c8a2cc746334c51774578ec3f09d5311888dda1765b9be/bywayhq/phantom" alt="Phantom: Rust HTTP client with browser conn settings and ordered request headers" loading="lazy">
+<div class="content"><p>A Rust HTTP client with browser connection settings and ordered request headers.</p>
+<p>Choose a Chrome, Firefox, Edge, Brave, or Opera profile, then send requests over HTTP/1.1, HTTP/2, or HTTP/3. Phantom gives you control over the TLS handshake, protocol settings, and header order without running a browser. It does not execute JavaScript or render pages.</p>
+<p>Use Rust 1.88 or newer. The native TLS build needs Git, CMake, Clang, and a C++ toolchain. Windows also needs NASM and the Visual C++ build tools. See Getting started for setup details.</p>
+<p>[dependencies]</p>
+<p>phantom = { package = &quot;phantom-http&quot;, version = &quot;0.8&quot; }</p>
+<p>tokio = { version = &quot;1&quot;, features = [&quot;macros&quot;, &quot;rt&quot;, &quot;net&quot;, &quot;time&quot;] }use phantom::Client;</p>
+<p>#[tokio::main(flavor = &quot;current_thread&quot;)]</p>
+<p>async fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {</p>
+<p>let client = Client::browser(&quot;chrome-156-windows&quot;)?.build()?;</p>
+<p>let response = client.get(&quot;https://example.com/&quot;)?.send().await?;</p>
+<p>let response = phantom::response_bytes(response, 1 &lt;&lt; 20).await?;</p>
+<p>println!(&quot;{} ({} bytes)&quot;, response.status(), response.body().len());</p>
+<p>Ok(())</p>
+<p>}</p>
+<p>TLS negotiates HTTP/1.1 or HTTP/2. The profile sets Chrome&#x27;s connection settings and page-load headers once for the client. Choose another request template for fetches or uploads. Reuse the client across requests to reuse connections and session state.</p>
+<p>Start with an owned profile to edit TCP TLS settings while keeping the browser&#x27;s other layers and named request contexts.</p>
+<p>use phantom::{Client, profile::{ClientProfile, SessionTicketOrder}};</p>
+<p>fn custom_client() -&gt; Result&lt;Client, Box&lt;dyn std::error::Error&gt;&gt; {</p>
+<p>let mut profile = ClientProfile::browser(&quot;chrome-154-windows&quot;)?;</p>
+<p>profile.tls_mut().session_ticket_order = SessionTicketOrder::OldestFirst;</p>
+<p>Ok(Client::builder(profile).build()?)</p>
+<p>}</p>
+<p>- Getting started</p>
+<p>- Browser profiles and request templates</p>
+<p>- Requests and responses</p>
+<p>- Proxies</p>
+<p>- Command-line requests and profile tools</p>
+<p>- API reference and runnable examples</p>
+<p>- Bindings: Go, Node.js and TypeScript, Python</p>
+<p>Phantom is pre-1.0. Commit your lockfile and read the changelog</p>
+<p>when upgrading. For a Git or path dependency, build the docs from that checkout:</p>
+<p>cargo doc -p phantom-http --features full --no-deps --open.</p>
+<p>Read CONTRIBUTING.md to work on Phantom, or llms.txt to use it from a coding agent. Report suspected vulnerabilities through SECURITY.md.</p>
+<p>Licensed under either of</p>
+<p>- Apache License, Version 2.0 (LICENSE-APACHE or https://www.apache.org/licenses/LICENSE-2.0)</p>
+<p>- MIT license (LICENSE-MIT or https://opensource.org/licenses/MIT)</p>
+<p>at your option.</p>
+<p>Vendored dependencies under vendor/ keep their upstream licenses</p>
+<p>and license files.</p>
+<p>Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in Phantom by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.</p></div>
+<a class="btn" href="https://github.com/bywayhq/phantom" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

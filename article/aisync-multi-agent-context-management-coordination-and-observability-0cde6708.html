@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Aisync: Multi-Agent Context Management, Coordination and Observability — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/MaxonT/aisync
+Comments URL:
+https://news.ycombinator.com/item?id=51152350
+Points: 2
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/aisync-multi-agent-context-management-coordination-and-observability-0cde6708.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Aisync: Multi-Agent Context Management, Coordination and Observability</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 21:20 UTC</div>
+<img class="hero" src="https://repository-images.githubusercontent.com/1427945033/65093308-b06e-4740-9360-344095bae5fe" alt="Aisync: Multi-Agent Context Management, Coordination and Observability" loading="lazy">
+<div class="content"><p>One local hub for developers working with multiple AI coding agents: share the right context, coordinate concurrent work, and verify what happened.</p>
+<p>aisync is agent-agnostic at its core. It provides native hooks for Claude Code, Codex and Cursor, and exposes its hub to other agents through a CLI, MCP server, or shared instruction files. These three native integrations are not a limit on which agents can use aisync.</p>
+<p>English · 中文 · 日本語 · 한국어 · Español · Français · Deutsch · Português · Русский · Website · Demo status board</p>
+<p>Note</p>
+<p>Multiple coding agents should not have to work with isolated rules, conflicting file ownership, and disconnected histories.</p>
+<p>aisync is a local, verifiable hub (~/.ai-sync/, a git repo) designed for multi-agent workflows:</p>
+<p>- Context management: share and 3-way-sync rules; load core context up front and inject relevant context on demand, including mid-session updates where hooks are available.</p>
+<p>- Multi-agent coordination: declare file claims, detect overlapping claims (exit code 3), release ownership, and surface blockers and other agents&#x27; activity.</p>
+<p>- Observability &amp; verification: inspect agent activity, blockers, and health through the journal, status reports, and board; aisync verify checks the journal&#x27;s hash chain for tampering.</p>
+<p>File claims are cooperative, not OS-enforced locks: agents must use the claim protocol. Hash-chain verification detects an edited event or a deleted one that a later event points at; it does not detect deleting the last line(s) of the journal (tested on 0.2.10; keep the hub in git to catch that), and it does not prove every claimed action occurred.</p>
+<p>Try it (needs uv; runs aisync demo on a throwaway hub in your temp folder with synthetic data, and your own hub is not touched):</p>
+<p>uvx --from aisync-cli aisync demo</p>
+<p>Developers running two or more AI coding agents across one or multiple repositories—especially when agents work concurrently, hand tasks off, or need a shared record of decisions and blockers. aisync is not another coding agent or a task orchestrator: it is the shared context and coordination layer those agents can use.</p>
+<p>aisync-agent-swarm-floor-40s.mp4</p>
+<p>Compatibility is not equivalent to automatic integration. For agents without native hooks, features depend on the agent&#x27;s MCP/CLI usage and configuration. aisync does not automatically intercept all edits or guarantee every agent will honor file claims.</p>
+<p>Give it to your AI. It reads the page, does a dry run first and asks before it changes anything:</p>
+<p>Read https://maxont.github.io/aisync/install and install aisync for me.</p>
+<p>Or in a terminal. It installs with uv, pipx or pip and never edits your shell config:</p>
+<p>curl -fsSL https://maxont.github.io/aisync/install.sh | bash</p>
+<p>Needs Python 3.11+ and git, on macOS or Linux. Nothing else: aisync uses only the standard library.</p>
+<p>📦 Or from a package manager. The command is still aisync:</p>
+<p>pipx install aisync-cli           # 🐍 PyPI (or: uv tool install aisync-cli)</p>
+<p>npx @mingyang2026/aisync-cli --version   # npm 0.2.9</p>
+<p>brew install maxont/tap/aisync    # 🍺 Homebrew tap (Python 3.14 first)</p>
+<p>docker run --rm ghcr.io/maxont/aisync --version   # 🐳 GHCR image</p>
+<p>A real terminal run: aisync demo (synthetic data), then two tools reach for the same file.</p>
+<p>Step by step: how it works · the same demo hub as a</p>
+<p>status board.</p>
+<p>aisync also does the rules part: one rules block copied into every tool&#x27;s own rule file, synced 3-way, conflicts never overwritten.</p>
+<p>Dogfooded: 6,700+ journal events on the author&#x27;s own hub.</p>
+<p>Keep AGENTS.md for a repo&#x27;s standing instructions. aisync sits beside it and covers what a single file cannot: the context that changes while agents work.</p>
+<p>* Measured once on one author&#x27;s own hub (2026-11-08), always-loaded rules before and after layered loading. One machine, not a benchmark: your numbers will differ. aisync tidy reports your own rule budget and uncited rules.</p>
+<p>aisync demo            # a throwaway hub with a synthetic two-week journal</p>
+<p>aisync init            # create ~/.ai-sync (or wherever AISYNC_HOME points)</p>
+<p>aisync install-hooks   # shows every tool config change as a diff, then asks</p>
+<p>aisync watch &amp;         # event-driven sync loop (or run `aisync sync` by hand)</p>
+<p>What an agent does during a session:</p>
+<p>aisync claim   -a codex -p api -f app/payments/ -m &quot;SDK upgrade&quot;  # 3 = taken</p>
+<p>aisync log     -a codex -p api -m &quot;SDK 5.0, retries kept&quot;</p>
+<p>aisync rule add -a codex --when &quot;changing an API&quot; --do &quot;add a contract test&quot;</p>
+<p>aisync release -a codex -p api</p>
+<p>A rules file grows until every session pays for it and nobody reads it. 0.2.0 treats a rule like an API:</p>
+<p>- When / Do / Not. Each rule is one line with a stable ID: [R-087] When: &lt;trigger&gt;. Do: &lt;action&gt;. Not: &lt;forbidden&gt;. The why goes to the journal, not the rule. rule_spec = true refuses anything else; rule lint lists misfits; rule rewrite reshapes old rules by ID and refuses a rewrite that drops a path, number or command.</p>
+<p>- Layers. Mark a tool copy layer = &quot;core&quot;: it carries core_topics in full and every other topic as one line.</p>
+<p>When a prompt or tool call touches a topic&#x27;s keywords ([shelf]), the hook injects that topic once per session.</p>
+<p>On the author&#x27;s own hub this cut the always-loaded rules from 20,673 to 7,876 tokens.</p>
+<p>- A stable prefix. progress_file moves the live progress table out of the shared page, so the page stays</p>
+<p>byte-identical and prompt caches keep hitting.</p>
+<p>- A clerk, not a janitor. aisync tidy proposes (duplicates, uncited rules, budget overruns) and never edits;</p>
+<p>a replaced rule moves to rules-archive.md with its ID, nothing is deleted.</p>
+<p>- Any agent. Three doors: the AGENTS.md page, the CLI, and aisync mcp (tools: rules, rule_add, log, claim,</p>
+<p>release, news, status, tidy). The core stays standard-library only; the MCP SDK is the optional aisync-cli[mcp] extra.</p>
+<p>Step through it at your own pace (play, pause, ← →)</p>
+<p>A sync cycle is harvest (new git commits in watched repos become journal events, attributed by</p>
+<p>their Agent: trailer) → rules (new entries in repos you list in rule_sources) → distribute</p>
+<p>(3-way sync of the rules block into each tool file) → render (progress page) → flush (commit the</p>
+<p>hub, optional push). Each step is isolated: one failure never blocks the others.</p>
+<p>The rules block is synced 3-way. If only the truth changed, copies are overwritten (with a backup). If one copy was edited and nobody else changed anything, the edit is adopted everywhere. If both sides changed, nothing is overwritten: it becomes a conflict for you to resolve.</p>
+<p>Reliability and observability: timeouts and retries with backoff on every git call, failure</p>
+<p>isolation per step and per project, auto-pause after fail_threshold failures in a row with an</p>
+<p>ALERT.md and a desktop notification, a per-cycle run log (state/runs.jsonl), hook call stats and</p>
+<p>aisync status for all of it.</p>
+<p>~/.ai-sync/config.toml (set AISYNC_HOME to put the hub anywhere):</p>
+<p>roster = [&quot;claude-code&quot;, &quot;codex&quot;, &quot;cursor&quot;]   # tools `report` expects to hear from</p>
+<p>scan_dirs = [&quot;~/projects&quot;]                    # every git repo inside is watched</p>
+<p>rule_sources = []                             # repos whose AGENTS.md &quot;## Meta rule&quot; feeds shared rules</p>
+<p>remote = &quot;&quot;                                   # e.g. &quot;origin&quot; to also push the hub</p>
+<p>progress_file = &quot;progress.md&quot;                 # keep agents.md byte-stable; hooks inject progress at session start</p>
+<p>rule_spec = true                              # rule add only accepts When/Do/Not rules</p>
+<p>require_enforcer = false                      # true: every new rule names --enforced-by or --judgment-only</p>
+<p>core_topics = [&quot;Safety&quot;, &quot;Meta&quot;]              # topic headings a layered copy carries in full</p>
+<p>instincts_path = &quot;&quot;                           # optional habit file injected at session start</p>
+<p>tidy_daily = false                            # the watcher starts one `aisync tidy --write` a day</p>
+<p>tidy_usage_globs = []                         # files whose R-### mentions count as a rule being used</p>
+<p>gate_hook = false                            # opt-in: the git pre-push hook runs the test gate (gate.py)</p>
+<p>guard_hook = false                           # opt-in: Claude Code runs the one-session-per-repo guard (guard.py)</p>
+<p>web_inbox_secs = 0                           # 0 = off; else poll the web-inbox branch this often</p>
+<p>[shelf]                                       # folded topic -&gt; keywords that pull it into a session</p>
+<p>Deploys = [&quot;deploy&quot;, &quot;terraform&quot;, &quot;rollback&quot;]</p>
+<p>[[target]]                                    # files carrying the shared-rules block</p>
+<p>label = &quot;claude-code&quot;</p>
+<p>path = &quot;~/.claude/CLAUDE.md&quot;</p>
+<p>layer = &quot;core&quot;                                # optional: fold non-core topics, inject them on demand</p>
+<p>To keep aisync watch running, start it from your login items, a systemd user unit or a launchd</p>
+<p>agent that runs aisync watch; create ~/.ai-sync/STOP to stop it cleanly.</p>
+<p>Opt-in features (all off by default). gate_hook, guard_hook and web_inbox_secs change behavior outside the hub,</p>
+<p>so nothing turns on until you set them. The guard can deny edits: if a session is locked out, run</p>
+<p>aisync lease status, and once the holder session has ended, aisync lease release --key &lt;repo&gt;. To undo the guard,</p>
+<p>delete the PreToolUse and SessionEnd entries whose command ends in  guard from ~/.claude/settings.json.</p>
+<p>aisync: Multi-Agent Context Management, Coordination &amp; Observability. AGENTS.md was the starting idea.</p>
+<p>aisync is an independent project, not affiliated with the projects above.</p>
+<p>python3 -m unittest discover -s tests   # includes wheel -&gt; venv -&gt; demo</p>
+<p>The images are generated: the terminal GIF is a recorded real run of</p>
+<p>.github/refine/demo-terminal.json, the how-it-works animation</p>
+<p>comes from .github/refine/how-it-works.stages.json, and the</p>
+<p>credits above from .github/refine/lineage.json. All demo data is synthetic.</p>
+<p>Contributing. See CONTRIBUTING.md. Open work you can pick up:</p>
+<p>good first issues and</p>
+<p>help wanted. Known gaps are filed</p>
+<p>as issues with a repro, for example #23 (verify does not detect a</p>
+<p>deleted last journal line). Questions and ideas go to Discussions.</p>
+<p>MIT licensed.</p></div>
+<a class="btn" href="https://github.com/MaxonT/aisync" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Detecting speech without AI in just 18 KiB of C — AllNews Portal</title>
+<meta name="description" content="Comments">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/detecting-speech-without-ai-in-just-18-kib-of-c-4a764875.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News</small></div></header>
+<main class="wrap">
+<article>
+<h1>Detecting speech without AI in just 18 KiB of C</h1>
+<div class="meta">Hacker News · 2027-01-01 20:54 UTC</div>
+<img class="hero" src="https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png" alt="Detecting speech without AI in just 18 KiB of C" loading="lazy">
+<div class="content"><p>Computer Science &gt; Sound</p>
+<p>[Submitted on 30 Dec 2026]</p>
+<p>Title:code-vad: Explainable Pure-Code Streaming Voice Activity Detection in 18 KiB of C99</p>
+<p>View PDF HTML (experimental)</p>
+<p>Abstract:Modern streaming voice activity detectors (VADs) rely on opaque neural networks and external runtimes, making decisions hard to audit or explain. We present code-vad, a pure-code, fully inspectable 16 kHz streaming conversational VAD achieving state-of-the-art competitive accuracy at under 1% of Silero v5&#x27;s ONNX weight size--and using that readability to explain how streaming VAD works. In 1,532 lines of standalone C99 with no neural network, runtime, or per-frame heap allocation, the stripped library is 17.9 KiB (18.3 kB)--0.79% of Silero v5&#x27;s 2.22 MiB ONNX weights (0.05% deployed), 17.1x smaller than TEN VAD&#x27;s core library (90.3x deployed), and 2.8x smaller than WebRTC VAD--running causally on 10 ms frames at 0.00125 pure-C RTF (801x real-time on one core). All learned state reduces to 857 closed-form Gaussian parameters (772 INT8 + 85 FP32 entries with 51 scales; 1.29 KiB, 0.06% of Silero v5&#x27;s weights): a 13-class regularized QDA scorer in an 8D Fisher subspace with whitened pitch-motion, 8-harmonic phase-vocoder, and minimum-statistics noise cues in a two-state HMM. On the frozen dev split (vs. untuned baselines, with disclosed dev selection exposure; sealed holdout pending), code-vad reaches 0.0777 FA@5% miss--far below TEN VAD (0.2508) and WebRTC modes 1/2 (0.5624/0.4991 fixed-point FA)--competitive with Silero v5 on FA@5% (0.0887) and ROC-AUC (0.9764 vs. 0.9684), while cutting FA@1% over 2x (0.2407 vs. 0.5127), singing FA@5% 2.7x (0.0812 vs. 0.2210), and onset/offset lags (70/60 vs. 90/100 ms). With 2,244-clip external ablations, we explain streaming VAD via acoustic invariances, fast/slow timescale decoupling, and multi-modal geometry (13 spherical Gaussians recover 72.5% of the LDA-to-QDA gain), causally debug a clean-voice failure (15.3% to 100.0%), and pinpoint where neural models still lead (real-world AUC 0.850 vs. 0.902; babble 0.724 vs. 0.779).</p>
+<p>Additional Features</p>
+<p>References &amp; Citations</p>
+<p>Loading...</p>
+<p>Bibliographic and Citation Tools</p>
+<p>Bibliographic Explorer (What is the Explorer?)</p>
+<p>Connected Papers (What is Connected Papers?)</p>
+<p>Litmaps (What is Litmaps?)</p>
+<p>scite Smart Citations (What are Smart Citations?)</p>
+<p>Code, Data and Media Associated with this Article</p>
+<p>alphaXiv (What is alphaXiv?)</p>
+<p>CatalyzeX Code Finder for Papers (What is CatalyzeX?)</p>
+<p>DagsHub (What is DagsHub?)</p>
+<p>Gotit.pub (What is GotitPub?)</p>
+<p>Hugging Face (What is Huggingface?)</p>
+<p>ScienceCast (What is ScienceCast?)</p>
+<p>Demos</p>
+<p>Recommenders and Search Tools</p>
+<p>Influence Flower (What are Influence Flowers?)</p>
+<p>CORE Recommender (What is CORE?)</p>
+<p>arXivLabs: experimental projects with community collaborators</p>
+<p>arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.</p>
+<p>Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.</p>
+<p>Have an idea for a project that will add value for arXiv&#x27;s community? Learn more about arXivLabs.</p></div>
+<a class="btn" href="https://arxiv.org/abs/2612.49265" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

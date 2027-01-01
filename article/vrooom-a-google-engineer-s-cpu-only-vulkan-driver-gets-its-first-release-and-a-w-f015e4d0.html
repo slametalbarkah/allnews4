@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>VROOOM, a Google engineer&#x27;s CPU-only Vulkan driver, gets its first release — and a warning label — AllNews Portal</title>
+<meta name="description" content="It needs no graphics card and claims to outrun its rivals, but Google does not officially support it">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/vrooom-a-google-engineer-s-cpu-only-vulkan-driver-gets-its-first-release-and-a-w-f015e4d0.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Latest from TechRadar</small></div></header>
+<main class="wrap">
+<article>
+<h1>VROOOM, a Google engineer&#x27;s CPU-only Vulkan driver, gets its first release — and a warning label</h1>
+<div class="meta">Latest from TechRadar · 2027-01-01 20:30 UTC</div>
+<img class="hero" src="https://cdn.mos.cms.futurecdn.net/DgMm96Hdb2z2TifD6qoc7N-1920-80.jpg" alt="VROOOM, a Google engineer&#x27;s CPU-only Vulkan driver, gets its first release — and a warning label" loading="lazy">
+<div class="content"><p>VROOOM, a Google engineer&#x27;s CPU-only Vulkan driver, gets its first release — and a warning label</p>
+<p>It needs no graphics card and claims to outrun its rivals</p>
+<p>- VROOOM, an open source driver that runs Vulkan graphics on the CPU alone, reached version 0.1.0 on December 27</p>
+<p>- The developer&#x27;s own tests put it at about 3x the speed of Google&#x27;s older SwiftShader and 1.5x that of Mesa&#x27;s Lavapipe</p>
+<p>- A December 26 notice calls it experimental and personal, and says Google does not officially support it</p>
+<p>VROOOM, an open source driver which runs Vulkan graphics entirely on a computer&#x27;s processor, has reached its first public release.</p>
+<p>Version 0.1.0 is dated December 27 2026, five days after Phoronix spotted the project and three days after TechSpot reported that Google was building it.</p>
+<p>The release follows some new fine print in tow: On December 26, lead developer and Google engineer Dominik Behr added a notice calling it &quot;an experimental personal software Vulkan 1.4 driver&quot; that Google does not officially support and that it is not meant as a security boundary in production, and that flaws in it will not earn bug bounty rewards.</p>
+<p>A graphics driver with no GPU as the CPU takes the driving seat</p>
+<p>Games and other software use Vulkan to send work to a GPU. VROOOM accepts the same instructions but carries them out on the CPU. Its explainer shows how &quot;a regular CPU pretends to be a fire-breathing Vulkan 1.4 GPU,&quot; and its design document says unmodified software should run on it under 64-bit Linux and Android.</p>
+<p>One could argue that Mesa&#x27;s Lavapipe and Google&#x27;s own SwiftShader already do this job fairly well; VROOOM supports ray tracing as well, although the same extension ran Quake 2 at one frame per second on Mesa&#x27;s CPU driver in 2024.</p>
+<p>On December 23 2026, Behr reported 164.7 fps in an updated Quake III Arena engine at 1024 x 768 on 16 threads, against 144 fps for Lavapipe and 52 fps for SwiftShader. A day later, a 1080p run on 32 threads reached 206.3 fps, compared with Lavapipe&#x27;s 137.6 fps, although a single thread managed only 11.1 fps. The processor in play, however, isn&#x27;t named, and there are no independent benchmarks yet.</p>
+<p>Skipping the GPU sounds appealing now that the RTX 5080 has doubled its US list price, but VROOOM&#x27;s figures come from a 27-year-old engine. Its Android guide even suggests raising the system&#x27;s hang timeouts a hundredfold to run the full interface on a software driver.</p>
+<p>Sign up to the TechRadar Pro newsletter to get all the top news, opinion, features and guidance your business needs to succeed!</p>
+<p>Browsers draw on the GPU for demanding content, so a CPU fallback helps on machines without one, and Google credits Rust with a sharp drop in memory-safety flaws. Chrome&#x27;s trouble with SwiftShader had a different cause. Chromium&#x27;s documentation calls it &quot;a high security risk due to JIT-ed code running in Chromium&#x27;s GPU process,&quot; and the automatic fallback was gone for all users of Chrome 141 and later by November 2025, according to a Chromium mailing list thread.</p>
+<p>VROOOM also generates code on the fly, and its script for launching Chrome turns off the browser&#x27;s GPU sandbox by default. Google&#x27;s Geoff Lang wrote in the same thread in January 2026 that SwiftShader was already mostly unmaintained, but that &quot;we would rather invest in ensuring lavapipe works well to support Linux software rasterization.&quot;</p>
+<p>Certification is still required here</p>
+<p>Behr reported a run of the official conformance suite from Khronos, the group behind Vulkan, on December 23 with 961,119 passes and one expected mismatch, but VROOOM is not certified. A version number claiming conformance was withdrawn about two hours later because, in his words, &quot;uncertified drivers must report 0.0.0.0 until a formal conformance submission has been approved.&quot;</p>
+<p>Tessellation is missing, and compiling very large shaders takes a lot of memory. Version 0.2.0 aims to improve support for the layers that help Windows games run on Linux, and outsiders already account for a significant number of the project&#x27;s 217 commits. For now, the default build is optimized for &quot;trusted local workloads (games, benchmarks, CI),&quot; and its clearest use is automated testing on servers that have no GPU.</p>
+<p>Follow TechRadar on Google News and add us as a preferred source to get our expert news, reviews, and opinion in your feeds.</p>
+<p>Rahim Amir is a UAE-based tech writer who enjoys building PCs as much as he enjoys writing about them. He has been professionally writing about PC hardware since 2023, focusing on buyer’s guides, hardware reviews, and sponsored content and features related to tech.</p>
+<p>Having built hundreds of gaming PCs and being an avid gamer in his spare time, Rahim tends to have stronger opinions about hardware than most. This is particularly on display when he gets his way with powerful, but minimalistic RGB builds even as Small Form Factor (SFF) PCs come a close second.</p>
+<p>You must confirm your public display name before commenting</p>
+<p>Please logout and then login again, you will then be prompted to enter your display name.</p></div>
+<a class="btn" href="https://www.techradar.com/pro/vrooom-a-google-engineers-cpu-only-vulkan-driver-gets-its-first-release-and-a-warning-label" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

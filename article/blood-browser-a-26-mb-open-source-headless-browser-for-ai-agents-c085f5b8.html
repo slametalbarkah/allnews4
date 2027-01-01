@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Blood Browser: A 26 MB Open-Source Headless Browser for AI Agents — AllNews Portal</title>
+<meta name="description" content="Browser automation usually means shipping Chromium.
+Blood Browser
+asks what happens if the browser is built only for agents and scraping instead.
+The short">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/blood-browser-a-26-mb-open-source-headless-browser-for-ai-agents-c085f5b8.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Blood Browser: A 26 MB Open-Source Headless Browser for AI Agents</h1>
+<div class="meta">DEV Community · 2027-01-01 21:33 UTC</div>
+
+<div class="content"><p>Browser automation usually means shipping Chromium.</p>
+<p>Blood Browser</p>
+<p>asks what happens if the browser is built only for agents and scraping instead.</p>
+<p>The short version</p>
+<p>Developer:</p>
+<p>Context.dev</p>
+<p>Licence:</p>
+<p>MIT</p>
+<p>Size:</p>
+<p>26 MB, one file, no Chromium</p>
+<p>Best for:</p>
+<p>public-page scraping, screenshots and AI agent browsing tests</p>
+<p>Watch out:</p>
+<p>no security audit yet</p>
+<p>It is written from scratch in the Blood language. An agent rarely needs a pretty window — it needs readable content, links, screenshots and a way to act.</p>
+<p>Ways in</p>
+<p>From the terminal:</p>
+<p>blood-browser html example.com</p>
+<p>The headline feature is the built-in MCP server, which lets Claude Code, Codex and Cursor browse with it directly. Prefer your existing stack? Playwright and Puppeteer connect over CDP, Selenium over WebDriver, and there is an HTTP API and CLI:</p>
+<p>blood-browser serve --cdp</p>
+<p>blood-browser serve --webdriver</p>
+<p>blood-browser serve</p>
+<p>Benchmarks, with a caveat</p>
+<p>Context.dev publishes comparisons against headless Chromium. These are the maker&#x27;s own tests, not independent verification:</p>
+<p>Test (maker&#x27;s own)</p>
+<p>Blood Browser</p>
+<p>Headless Chromium</p>
+<p>Crawling 933 pages — memory</p>
+<p>29 MB</p>
+<p>1,011 MB</p>
+<p>Crawling 933 pages — time</p>
+<p>3.8s</p>
+<p>14.5s</p>
+<p>Small page, launch to picture</p>
+<p>20ms</p>
+<p>144ms</p>
+<p>Size on disk</p>
+<p>26 MB</p>
+<p>273 MB</p>
+<p>HTML from 240 real pages</p>
+<p>8.6 pages/s</p>
+<p>4.7 pages/s</p>
+<p>Try it safely</p>
+<p>With Node, there is nothing to install first:</p>
+<p>npx -y @context-dot-dev/blood-browser html example.com</p>
+<p>Start with public pages. Extract HTML, grab links, take a screenshot. Keep it away from logins and secrets: it has had</p>
+<p>no security audit yet</p>
+<p>, and a browser runs other people&#x27;s code for a living. Audio/video do not play, bot protection still applies, and very heavy web apps can be slow.</p>
+<p>That does not make it a bad project — it makes it a young one. For public-page scraping and agent browsing tests, a 26 MB single file is a genuinely interesting trade-off.</p>
+<p>Originally published on</p>
+<p>DailyTechi</p>
+<p>, where the full guide covers setup, limits and sources. If you are wiring agents into your workflow, also see our notes on</p>
+<p>whether AI agent skills are safe</p>
+<p>before granting browser control.</p></div>
+<a class="btn" href="https://dev.to/dailytechi/blood-browser-a-26-mb-open-source-headless-browser-for-ai-agents-2p8j" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

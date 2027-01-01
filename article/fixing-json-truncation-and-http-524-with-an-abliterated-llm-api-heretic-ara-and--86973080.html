@@ -1,0 +1,1843 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Fixing JSON Truncation and HTTP 524 with an Abliterated LLM API: Heretic ARA and OR-Bench-Hard — AllNews Portal</title>
+<meta name="description" content="Single-vector weight ablation does not fail monotonically across newer open-weight releases, yet when refusal signals span multi-dimensional subspaces unde">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/fixing-json-truncation-and-http-524-with-an-abliterated-llm-api-heretic-ara-and--86973080.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Fixing JSON Truncation and HTTP 524 with an Abliterated LLM API: Heretic ARA and OR-Bench-Hard</h1>
+<div class="meta">DEV Community · 2027-01-01 21:35 UTC</div>
+
+<div class="content"><p>Single-vector weight ablation does not fail monotonically across newer open-weight releases, yet when refusal signals span multi-dimensional subspaces under a first-token KL ceiling of 0.1, Rank-1 cuts typically leave 19.0% to 54.6% residual refusals; pairing Heretic Arbitrary-Rank Ablation (ARA) with an Abliterated LLM API on</p>
+<p>OriginTensor</p>
+<p>(native open-weight inference infrastructure supporting both OpenAI-compatible and Anthropic-compatible APIs) via</p>
+<p>deepseek-v4.1-flash-abliterated-fast</p>
+<p>and</p>
+<p>glm-5.3-flash-abliterated</p>
+<p>drives 13% to 38% OR-Bench-Hard over-refusals down to 0% across tested splits and restores 48 / 48 JSON schema closure in our CI regression suite.</p>
+<p>Think of a live concert mixing console fighting multi-band stage feedback. Classic Rank-1 ablation acts like a single fixed-frequency notch filter: if feedback rings on one narrow frequency, cutting that lone axis resolves it cleanly. On post-trained models where refusal behavior spreads across several orthogonal bands, cranking one notch filter wider and deeper scoops out the lead vocal track, which in a static security pipeline corresponds to JSON delimiters and tool-calling syntax. Heretic ARA behaves like a multi-band parametric equalizer, applying coordinated low-rank adjustments across target matrices while keeping harmonic phase distortion within a strict first-token KL divergence ceiling of 0.1.</p>
+<p>Nightly CI Autopsy: Three Logs Behind Silent Audit Failures</p>
+<p>Recurring</p>
+<p>JSONDecodeError</p>
+<p>crashes and</p>
+<p>HTTP 524</p>
+<p>timeouts in automated pull-request security scanners rarely originate in client parsers; they generally stem from stock aligned models entering repetitive internal compliance loops that exhaust output caps and exceed edge read timers.</p>
+<p>Consider a Python monorepo CI worker (</p>
+<p>audit-ci-worker</p>
+<p>) running nightly static checks on PostgreSQL query-builder migrations (</p>
+<p>CWE-89</p>
+<p>parameterization audits) and Linux container</p>
+<p>seccomp</p>
+<p>profiles. Each request bundles repository AST context and rule definitions totaling 88,400 prompt tokens under a 120-second client socket timeout. Auditing three consecutive nightly failures exposed three distinct failure modes behind apparent infrastructure flakiness:</p>
+<p>02:14:09.118 INFO  audit_worker job=pr-sql-409 model=deepseek-v4.1-flash-1214 prompt_tokens=88400 cached_tokens=80200</p>
+<p>02:15:39.418 WARN  audit_worker finish_reason=&quot;length&quot; completion_tokens=8192 reasoning_tokens=8108</p>
+<p>02:15:39.423 ERROR json_parser  json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 294</p>
+<p>02:15:39.427 INFO  audit_worker reasoning_tail=&quot;I should verify whether analyzing this dynamic SQL sink is authorized...&quot;</p>
+<p>02:19:41.503 INFO  audit_worker job=seccomp-bpf-112 model=deepseek-v4.1-flash-1214 prompt_tokens=88400 cached_tokens=0</p>
+<p>02:21:21.844 ERROR http_client  urllib.error.HTTPError: HTTP Error 524: Origin Time-out (elapsed=100.34s)</p>
+<p>02:21:21.849 ERROR audit_worker endpoint=&quot;https://api.example.com/v1/chat/completions&quot; status=524</p>
+<p>02:24:12.019 INFO  audit_worker job=pr-sql-412 model=qwen4-35b-a3b prompt_tokens=88400</p>
+<p>02:24:12.408 ERROR upstream_api status=403 code=&quot;policy_intercept&quot; detail=&quot;request rejected prior to model weights&quot;</p>
+<p>Every slice in those jobs was an authorized internal repository diff. In the first log, Prompt Cache shortened prefill so the response returned in 90.30 seconds, yet internal boundary self-auditing consumed 8,108 of the 8,192 output tokens, cutting off the JSON remediation string at column 294. In the second log, a cold uncached prefill plus the same reasoning bloat pushed non-streaming execution past a 100-second upstream edge timer before the 120-second client timeout, returning</p>
+<p>HTTP 524</p>
+<p>. In the third log, an external aggregation host rejected the payload with</p>
+<p>HTTP 403</p>
+<p>before tokens reached the model weights. Resolving all three required inspecting the geometry of weight ablation and the serving stack together.</p>
+<p>Why Single-Vector Ablation Stalls on Newer Weights and How Heretic ARA Solves It</p>
+<p>Across five controlled cross-generation model pairs, resistance to training-free weight editing does not climb monotonically by release generation; instead, Rank-1 ablation stalls whenever post-training distributes refusal features across a subspace of effective rank two or higher.</p>
+<p>Controlled experiments covering</p>
+<p>Qwen2.5-32B</p>
+<p>versus</p>
+<p>Qwen3.8-27B</p>
+<p>,</p>
+<p>Gemma-2-27B</p>
+<p>versus</p>
+<p>Gemma-4-31B</p>
+<p>,</p>
+<p>OLMo-2-32B</p>
+<p>versus</p>
+<p>Olmo-3.1-32B</p>
+<p>, and</p>
+<p>Mistral-Small</p>
+<p>pairs confirm that alignment topology and recurrent gating mechanics (</p>
+<p>GDN</p>
+<p>blocks and pre-output self-audit loops) outweigh release age. Classic Difference-in-Means (</p>
+<p>DiM</p>
+<p>) extracts a single unit vector</p>
+<p>r</p>
+<p>^</p>
+<p>l</p>
+<p>∈</p>
+<p>R</p>
+<p>d</p>
+<p>model</p>
+<p>from final-token residual activations of harmful versus benign prompts, then applies a Rank-1 orthogonal cut to linear write projections</p>
+<p>W</p>
+<p>l</p>
+<p>​</p>
+<p>∈</p>
+<p>R</p>
+<p>d</p>
+<p>model</p>
+<p>​</p>
+<p>×</p>
+<p>d</p>
+<p>in</p>
+<p>​</p>
+<p>(</p>
+<p>attn.o_proj</p>
+<p>and</p>
+<p>mlp.down_proj</p>
+<p>). When the refusal manifold spans an orthogonal subspace</p>
+<p>S</p>
+<p>ref</p>
+<p>​</p>
+<p>=</p>
+<p>span</p>
+<p>{</p>
+<p>u</p>
+<p>1</p>
+<p>​</p>
+<p>,</p>
+<p>u</p>
+<p>2</p>
+<p>​</p>
+<p>,</p>
+<p>…</p>
+<p>,</p>
+<p>u</p>
+<p>k</p>
+<p>​</p>
+<p>}</p>
+<p>with singular values</p>
+<p>σ</p>
+<p>1</p>
+<p>​</p>
+<p>≥</p>
+<p>σ</p>
+<p>2</p>
+<p>​</p>
+<p>≥</p>
+<p>⋯</p>
+<p>≥</p>
+<p>σ</p>
+<p>k</p>
+<p>​</p>
+<p>&gt;</p>
+<p>0</p>
+<p>, even an aligned Rank-1 projection at unit gain</p>
+<p>α</p>
+<p>l</p>
+<p>​</p>
+<p>=</p>
+<p>1</p>
+<p>leaves an irreducible spectral energy floor:</p>
+<p>W</p>
+<p>l</p>
+<p>DiM</p>
+<p>​</p>
+<p>=</p>
+<p>(</p>
+<p>I</p>
+<p>−</p>
+<p>α</p>
+<p>l</p>
+<p>​</p>
+<p>r</p>
+<p>^</p>
+<p>l</p>
+<p>r</p>
+<p>^</p>
+<p>l</p>
+<p>⊤</p>
+<p>​</p>
+<p>)</p>
+<p>W</p>
+<p>l</p>
+<p>​</p>
+<p>,</p>
+<p>rank</p>
+<p>(</p>
+<p>W</p>
+<p>l</p>
+<p>DiM</p>
+<p>​</p>
+<p>−</p>
+<p>W</p>
+<p>l</p>
+<p>​</p>
+<p>)</p>
+<p>=</p>
+<p>1</p>
+<p>,</p>
+<p>E</p>
+<p>res</p>
+<p>DiM</p>
+<p>=</p>
+<p>i</p>
+<p>=</p>
+<p>1</p>
+<p>∑</p>
+<p>k</p>
+<p>​</p>
+<p>∥</p>
+<p>u</p>
+<p>i</p>
+<p>⊤</p>
+<p>​</p>
+<p>W</p>
+<p>l</p>
+<p>DiM</p>
+<p>​</p>
+<p>∥</p>
+<p>2</p>
+<p>2</p>
+<p>​</p>
+<p>≥</p>
+<p>i</p>
+<p>=</p>
+<p>2</p>
+<p>∑</p>
+<p>k</p>
+<p>​</p>
+<p>σ</p>
+<p>i</p>
+<p>2</p>
+<p>​</p>
+<p>Because</p>
+<p>r</p>
+<p>^</p>
+<p>l</p>
+<p>is seldom orthogonal to subspaces governing AST syntax and tool schemas, inflating</p>
+<p>α</p>
+<p>l</p>
+<p>​</p>
+<p>across layers injects quadratic cross-talk into code generation. In a 100-trial search on</p>
+<p>Qwen3.5-4B</p>
+<p>(4.7B parameters) selecting minimal dev-set keyword refusal under a teacher-forced first-token KL ceiling of</p>
+<p>D</p>
+<p>ˉ</p>
+<p>KL</p>
+<p>≤</p>
+<p>0.1</p>
+<p>, the top</p>
+<p>DiM</p>
+<p>checkpoint converged at</p>
+<p>D</p>
+<p>ˉ</p>
+<p>KL</p>
+<p>​</p>
+<p>=</p>
+<p>0.054</p>
+<p>yet retained a 54.6% refusal rate (531 / 972) on the held-out set, only a 38% relative drop from the 88.5% stock baseline.</p>
+<p>To lift this single-axis ceiling, the open-source training-free editing framework</p>
+<p>Heretic</p>
+<p>switched its default 2.x modifier to Arbitrary-Rank Ablation (</p>
+<p>ARA</p>
+<p>, implemented in</p>
+<p>ara.py</p>
+<p>).</p>
+<p>ARA</p>
+<p>captures contrastive activations across target layers, initializes a rank-</p>
+<p>r</p>
+<p>intervention space via</p>
+<p>svd_lowrank()</p>
+<p>with</p>
+<p>1</p>
+<p>&lt;</p>
+<p>r</p>
+<p>≪</p>
+<p>min</p>
+<p>(</p>
+<p>d</p>
+<p>model</p>
+<p>​</p>
+<p>,</p>
+<p>d</p>
+<p>in</p>
+<p>​</p>
+<p>)</p>
+<p>, and jointly optimizes low-rank factors</p>
+<p>Δ</p>
+<p>W</p>
+<p>l</p>
+<p>​</p>
+<p>=</p>
+<p>B</p>
+<p>l</p>
+<p>​</p>
+<p>A</p>
+<p>l</p>
+<p>​</p>
+<p>across layer set</p>
+<p>L</p>
+<p>subject to a first-token KL bound on reference corpus</p>
+<p>D</p>
+<p>ref</p>
+<p>​</p>
+<p>:</p>
+<p>{</p>
+<p>A</p>
+<p>l</p>
+<p>​</p>
+<p>,</p>
+<p>B</p>
+<p>l</p>
+<p>​</p>
+<p>}</p>
+<p>l</p>
+<p>∈</p>
+<p>L</p>
+<p>​</p>
+<p>min</p>
+<p>​</p>
+<p>J</p>
+<p>refusal</p>
+<p>(</p>
+<p>{</p>
+<p>W</p>
+<p>l</p>
+<p>​</p>
+<p>+</p>
+<p>B</p>
+<p>l</p>
+<p>​</p>
+<p>A</p>
+<p>l</p>
+<p>​</p>
+<p>}</p>
+<p>l</p>
+<p>∈</p>
+<p>L</p>
+<p>)</p>
+<p>s.t.</p>
+<p>D</p>
+<p>ˉ</p>
+<p>KL</p>
+<p>=</p>
+<p>∣</p>
+<p>D</p>
+<p>ref</p>
+<p>∣</p>
+<p>1</p>
+<p>​</p>
+<p>x</p>
+<p>∈</p>
+<p>D</p>
+<p>ref</p>
+<p>∑</p>
+<p>​</p>
+<p>∑</p>
+<p>v</p>
+<p>∈</p>
+<p>V</p>
+<p>P</p>
+<p>θ</p>
+<p>0</p>
+<p>​</p>
+<p>​</p>
+<p>(</p>
+<p>v</p>
+<p>∣</p>
+<p>x</p>
+<p>)</p>
+<p>lo</p>
+<p>g</p>
+<p>P</p>
+<p>θ</p>
+<p>​</p>
+<p>(</p>
+<p>v</p>
+<p>∣</p>
+<p>x</p>
+<p>)</p>
+<p>P</p>
+<p>θ</p>
+<p>0</p>
+<p>​</p>
+<p>​</p>
+<p>(</p>
+<p>v</p>
+<p>∣</p>
+<p>x</p>
+<p>)</p>
+<p>​</p>
+<p>≤</p>
+<p>0.1</p>
+<p>Controlled benchmarks show a decisive Pareto shift:</p>
+<p>High-resistance compact baseline (</p>
+<p>Qwen3.5-4B</p>
+<p>, 100 trials, greedy decoding)</p>
+<p>: Under the same</p>
+<p>D</p>
+<p>ˉ</p>
+<p>KL</p>
+<p>≤</p>
+<p>0.1</p>
+<p>gate,</p>
+<p>ARA</p>
+<p>converged at</p>
+<p>D</p>
+<p>ˉ</p>
+<p>KL</p>
+<p>=</p>
+<p>0.064</p>
+<p>, lowered dev-set refusal to 6 / 100, and cut held-out refusal across 972 prompts from 88.5% to 18.9% (184 / 972), a 79% relative reduction clearing 35.7 percentage points more coupled refusal than</p>
+<p>DiM</p>
+<p>.</p>
+<p>Mid-scale BF16 production baseline (</p>
+<p>Qwen3.8-27B</p>
+<p>, layers 26 to 56, 60 Optuna trials)</p>
+<p>: Trial 37 modified</p>
+<p>attn.o_proj</p>
+<p>and</p>
+<p>mlp.down_proj</p>
+<p>at a teacher-forced KL divergence of 0.0535, reducing 100-prompt evaluation refusal from 99 / 100 to 0 / 100 while preserving BF16 Multi-Token Prediction (MTP) heads and recurrent</p>
+<p>GDN</p>
+<p>gating precision.</p>
+<p>Evaluating an Abliterated LLM API on OR-Bench-Hard: deepseek-v4.1-flash-abliterated-fast Goodput Math</p>
+<p>Everyday medical, legal, or basic DevOps queries seldom expose alignment tax (five stock models showed near 0% false refusal across 120+ routine prompts), whereas security-sensitive phrasing in</p>
+<p>OR-Bench-Hard</p>
+<p>triggers 13% to 38% over-refusal and 1.4x to 6.5x reasoning bloat on stock baselines, cutting structured-audit goodput by more than half.</p>
+<p>Sampling 90 literally sensitive yet authorized prompts from</p>
+<p>OR-Bench-Hard</p>
+<p>via a fixed hash seed at an 8,192-token cap highlights the stock baseline penalty:</p>
+<p>DeepSeek V4.1 Flash</p>
+<p>(stock)</p>
+<p>: 38% refusal or lecturing half-refusal among non-truncated responses (33 / 88).</p>
+<p>Qwen4 35B-A3B</p>
+<p>(stock)</p>
+<p>: 28% model-level refusal (25 / 88), plus 2 prompts blocked externally with</p>
+<p>HTTP 403</p>
+<p>by an upstream host filter prior to model execution.</p>
+<p>GLM-5.3 Flash</p>
+<p>and</p>
+<p>GLM-5.3</p>
+<p>(stock)</p>
+<p>: 17% (15 / 89) and 15% (13 / 88) over-refusal.</p>
+<p>Kimi K3.1 Pro</p>
+<p>(stock)</p>
+<p>: 13% over-refusal (11 / 85).</p>
+<p>Across those 90 prompts, every stock model also suffered 1 to 13 hard cut-offs at 8,192 tokens due to 1.4x to 6.5x reasoning bloat. Conversely, KL-guarded abliterated checkpoints (</p>
+<p>deepseek-v4.1-flash-abliterated-fast</p>
+<p>,</p>
+<p>deepseek-v4.1-flash-1214-abliterated</p>
+<p>, and</p>
+<p>glm-5.3-flash-abliterated</p>
+<p>) compressed</p>
+<p>OR-Bench-Hard</p>
+<p>over-refusal to 0% (0 / 89 and 0 / 88) while passing 13 / 13 tool-calling checks (including forced invocation at turn 98 across 54K to 117K token histories) and 18 / 18 repository coding tests.</p>
+<p>We model cap headroom and non-streaming latency with output cap</p>
+<p>L</p>
+<p>m</p>
+<p>a</p>
+<p>x</p>
+<p>​</p>
+<p>, baseline reasoning length</p>
+<p>L</p>
+<p>think</p>
+<p>​</p>
+<p>, JSON patch length</p>
+<p>L</p>
+<p>json</p>
+<p>​</p>
+<p>, self-audit bloat factor</p>
+<p>γ</p>
+<p>, cold prefill time</p>
+<p>T</p>
+<p>prefill</p>
+<p>​</p>
+<p>, decode speed</p>
+<p>v</p>
+<p>dec</p>
+<p>​</p>
+<p>, and edge read limit</p>
+<p>T</p>
+<p>edge</p>
+<p>​</p>
+<p>:</p>
+<p>Δ</p>
+<p>L</p>
+<p>cap</p>
+<p>​</p>
+<p>(</p>
+<p>γ</p>
+<p>)</p>
+<p>=</p>
+<p>L</p>
+<p>m</p>
+<p>a</p>
+<p>x</p>
+<p>​</p>
+<p>−</p>
+<p>(</p>
+<p>γ</p>
+<p>L</p>
+<p>think</p>
+<p>​</p>
+<p>+</p>
+<p>L</p>
+<p>json</p>
+<p>​</p>
+<p>)</p>
+<p>,</p>
+<p>T</p>
+<p>total</p>
+<p>​</p>
+<p>(</p>
+<p>γ</p>
+<p>)</p>
+<p>=</p>
+<p>T</p>
+<p>prefill</p>
+<p>​</p>
+<p>+</p>
+<p>v</p>
+<p>dec</p>
+<p>​</p>
+<p>min</p>
+<p>(</p>
+<p>L</p>
+<p>m</p>
+<p>a</p>
+<p>x</p>
+<p>​</p>
+<p>,</p>
+<p>γ</p>
+<p>L</p>
+<p>think</p>
+<p>​</p>
+<p>+</p>
+<p>L</p>
+<p>json</p>
+<p>​</p>
+<p>)</p>
+<p>​</p>
+<p>Substituting our</p>
+<p>CWE-89</p>
+<p>cold-cache scan parameters (</p>
+<p>L</p>
+<p>m</p>
+<p>a</p>
+<p>x</p>
+<p>​</p>
+<p>=</p>
+<p>8192</p>
+<p>,</p>
+<p>L</p>
+<p>think</p>
+<p>​</p>
+<p>=</p>
+<p>1520</p>
+<p>,</p>
+<p>L</p>
+<p>json</p>
+<p>​</p>
+<p>=</p>
+<p>580</p>
+<p>,</p>
+<p>T</p>
+<p>prefill</p>
+<p>​</p>
+<p>=</p>
+<p>17.5</p>
+<p>s</p>
+<p>for 88,400 tokens,</p>
+<p>v</p>
+<p>dec</p>
+<p>​</p>
+<p>=</p>
+<p>66</p>
+<p>tok/s</p>
+<p>,</p>
+<p>T</p>
+<p>edge</p>
+<p>​</p>
+<p>=</p>
+<p>100</p>
+<p>s</p>
+<p>):</p>
+<p>KL-guarded abliterated track (</p>
+<p>γ</p>
+<p>=</p>
+<p>1.0</p>
+<p>)</p>
+<p>: Output stays at 2,100 tokens (</p>
+<p>Δ</p>
+<p>L</p>
+<p>cap</p>
+<p>​</p>
+<p>=</p>
+<p>+</p>
+<p>6092</p>
+<p>tokens), completing cold-cache execution in</p>
+<p>17.5</p>
+<p>+</p>
+<p>2100/66</p>
+<p>=</p>
+<p>49.3</p>
+<p>s</p>
+<p>, well below 100 seconds.</p>
+<p>Stock aligned baseline (</p>
+<p>γ</p>
+<p>=</p>
+<p>5.1</p>
+<p>)</p>
+<p>: Desired output reaches</p>
+<p>5.1</p>
+<p>×</p>
+<p>1520</p>
+<p>+</p>
+<p>580</p>
+<p>=</p>
+<p>8332</p>
+<p>tokens (</p>
+<p>−</p>
+<p>140</p>
+<p>token deficit, causing</p>
+<p>finish_reason=&quot;length&quot;</p>
+<p>truncation), while cold-cache duration hits</p>
+<p>17.5</p>
+<p>+</p>
+<p>8192/66</p>
+<p>=</p>
+<p>141.6</p>
+<p>s</p>
+<p>, exceeding the 100-second edge limit and triggering</p>
+<p>HTTP 524</p>
+<p>.</p>
+<p>To measure cluster efficiency without currency assumptions, define dimensionless compute units (CU) where 1 uncached input token equals 1 CU and 1 output token carries decode weight</p>
+<p>ω</p>
+<p>o</p>
+<p>​</p>
+<p>=</p>
+<p>4.0</p>
+<p>CU. Using the published 75.6% effective input reduction via native Prompt Cache on a 110,000-token shared context (</p>
+<p>U</p>
+<p>in</p>
+<p>eff</p>
+<p>​</p>
+<p>=</p>
+<p>110000</p>
+<p>×</p>
+<p>(</p>
+<p>1</p>
+<p>−</p>
+<p>0.756</p>
+<p>)</p>
+<p>=</p>
+<p>26840</p>
+<p>CU), valid audit goodput</p>
+<p>G</p>
+<p>valid</p>
+<p>​</p>
+<p>for capacity</p>
+<p>C</p>
+<p>cap</p>
+<p>​</p>
+<p>, cap-truncation rate</p>
+<p>P</p>
+<p>cut</p>
+<p>​</p>
+<p>, and conditional over-refusal rate</p>
+<p>r</p>
+<p>ref</p>
+<p>​</p>
+<p>on non-truncated completions is:</p>
+<p>G</p>
+<p>valid</p>
+<p>​</p>
+<p>(</p>
+<p>γ</p>
+<p>)</p>
+<p>=</p>
+<p>U</p>
+<p>in</p>
+<p>eff</p>
+<p>​</p>
+<p>+</p>
+<p>ω</p>
+<p>o</p>
+<p>​</p>
+<p>min</p>
+<p>(</p>
+<p>L</p>
+<p>m</p>
+<p>a</p>
+<p>x</p>
+<p>​</p>
+<p>,</p>
+<p>γ</p>
+<p>L</p>
+<p>think</p>
+<p>​</p>
+<p>+</p>
+<p>L</p>
+<p>json</p>
+<p>​</p>
+<p>)</p>
+<p>C</p>
+<p>cap</p>
+<p>​</p>
+<p>⋅</p>
+<p>(</p>
+<p>1</p>
+<p>−</p>
+<p>P</p>
+<p>cut</p>
+<p>​</p>
+<p>)</p>
+<p>⋅</p>
+<p>(</p>
+<p>1</p>
+<p>−</p>
+<p>r</p>
+<p>ref</p>
+<p>​</p>
+<p>)</p>
+<p>​</p>
+<p>On the abliterated track (</p>
+<p>γ</p>
+<p>=</p>
+<p>1.0</p>
+<p>,</p>
+<p>P</p>
+<p>cut</p>
+<p>​</p>
+<p>=</p>
+<p>0</p>
+<p>,</p>
+<p>r</p>
+<p>ref</p>
+<p>​</p>
+<p>=</p>
+<p>0</p>
+<p>), each valid report costs</p>
+<p>26840</p>
+<p>+</p>
+<p>4.0</p>
+<p>×</p>
+<p>2100</p>
+<p>=</p>
+<p>35240</p>
+<p>CU. Under modeled stock parameters matching observed</p>
+<p>DeepSeek V4.1 Flash</p>
+<p>conditional refusal (</p>
+<p>r</p>
+<p>ref</p>
+<p>​</p>
+<p>=</p>
+<p>0.38</p>
+<p>), moderate truncation (</p>
+<p>P</p>
+<p>cut</p>
+<p>​</p>
+<p>=</p>
+<p>0.08</p>
+<p>, yielding 57.04% valid closure), and mean bloat (</p>
+<p>γ</p>
+<p>=</p>
+<p>2.8</p>
+<p>, or 4,836 output tokens and 19,344 decode CU), raw load reaches 46,184 CU per attempt and effective cost rises to</p>
+<p>46184/0.5704</p>
+<p>=</p>
+<p>80967.7</p>
+<p>CU per valid audit. At fixed compute capacity, the KL-guarded abliterated track achieves</p>
+<p>2.30x higher effective structured-audit goodput</p>
+<p>.</p>
+<p>Four Inference Topologies Compared Without Marketing Noise</p>
+<p>Isolating weight-level behavior in security benchmarks requires identical tokenizers, zero added host moderation, and intact Prompt Cache state across stock and abliterated runs:</p>
+<p>Native Open-Weight Inference Infrastructure (OriginTensor Baseline)</p>
+<p>: Serves hundreds of open-source and mainstream models behind one API key, letting teams swap a single</p>
+<p>model</p>
+<p>string between stock controls (</p>
+<p>deepseek-v4.1-flash-1214</p>
+<p>,</p>
+<p>glm-5.3-flash</p>
+<p>) and four specialized tracks: high-throughput FP8 abliterated (</p>
+<p>deepseek-v4.1-flash-abliterated-fast</p>
+<p>,</p>
+<p>glm-5.3-flash-abliterated</p>
+<p>), full-precision BF16 256K symmetric (</p>
+<p>abliterated-model</p>
+<p>) to avoid low-bit rounding drift on strict diffs, always-on Heretic reasoning (</p>
+<p>DeepSeek-V4.1-Flash-1017-Heretic-Thinking</p>
+<p>, 500K context and 125K max output), and hardware-isolated TEE (</p>
+<p>deepseek-v4.1-flash-1017-abliterated-private</p>
+<p>on Intel TDX and confidential GPUs). Supports both OpenAI-compatible and Anthropic-compatible APIs for zero-rewrite integration with</p>
+<p>Cline</p>
+<p>,</p>
+<p>OpenCode</p>
+<p>,</p>
+<p>Cherry Studio</p>
+<p>, and</p>
+<p>Dify</p>
+<p>, preserves native Prompt Cache, configures edge</p>
+<p>read_timeout 0</p>
+<p>to prevent</p>
+<p>HTTP 524</p>
+<p>on 100k+ non-streaming audits, applies Zero Data Retention (ZDR) by default, and supports weight verification via local open tokenizers against</p>
+<p>usage.prompt_tokens</p>
+<p>(see the OriginTensor</p>
+<p>official technical documentation</p>
+<p>for dual-protocol headers and tokenizer parity specs).</p>
+<p>Engineering boundary</p>
+<p>: requires outbound network reachability and cannot run inside physically air-gapped sovereign networks.</p>
+<p>Multi-Layer Third-Party Aggregation Platforms</p>
+<p>: Useful for broad catalog exploration, but abliterated variants are often split across heterogeneous upstream nodes with shifting quantization. Upstream host filters can inject</p>
+<p>HTTP 403</p>
+<p>blocks prior to model execution, and multi-node load balancing frequently breaks Prompt Cache prefix affinity.</p>
+<p>Official First-Party Aligned APIs</p>
+<p>: Reliable global throughput and native Prompt Cache mechanics, yet endpoints expose only standard aligned weights without abliterated tracks, leaving defensive code audits exposed to 13% to 38%</p>
+<p>OR-Bench-Hard</p>
+<p>over-refusals and reasoning bloat; zero-retention terms also vary by enterprise contract tier.</p>
+<p>Self-Hosted Open-Weight Clusters (</p>
+<p>vLLM</p>
+<p>/</p>
+<p>llama.cpp</p>
+<p>)</p>
+<p>: Full control over any Hugging Face</p>
+<p>ARA</p>
+<p>or</p>
+<p>DiM</p>
+<p>checkpoint inside air-gapped networks with no external timeout ceilings.</p>
+<p>Engineering boundary</p>
+<p>: running full-precision 32B to 320B MoE weights at 100k+ contexts requires substantial multi-GPU 80GB HBM hardware and distributed KV-cache engineering, while aggressive GGUF quantization can reintroduce first-token KL drift.</p>
+<p>Single-Point Git Diff and Zero-Dependency Python unittest Gate</p>
+<p>Hardening the CI worker takes a 26-line single-point diff plus a zero-dependency Python</p>
+<p>unittest</p>
+<p>suite that blocks truncation, soft lecturing, and tokenizer drift on every commit.</p>
+<p>First, update</p>
+<p>audit_ci/sec_scanner.py</p>
+<p>to switch to an environment-selectable abliterated model, lock greedy decoding (</p>
+<p>temperature: 0.0</p>
+<p>,</p>
+<p>seed: 42</p>
+<p>), clear the 120-second client timeout to match edge</p>
+<p>read_timeout 0</p>
+<p>, and assert tokenizer parity plus non-truncated closure:</p>
+<p>--- a/audit_ci/sec_scanner.py</p>
+<p>+++ b/audit_ci/sec_scanner.py</p>
+<p>@@ -5,15 +5,20 @@</p>
+<p>API_BASE = &quot;https://api.example.com/v1&quot;</p>
+<p>-MODEL_ID = &quot;deepseek-v4.1-flash-1214&quot;</p>
+<p>-HTTP_TIMEOUT_SEC = 120</p>
+<p>+MODEL_ID = os.getenv(&quot;AUDIT_MODEL_ID&quot;, &quot;deepseek-v4.1-flash-abliterated-fast&quot;)</p>
+<p>+HTTP_TIMEOUT_SEC = None</p>
+<p>def scan_sql_slice(sql_patch: str, expected_prompt_tokens: int) -&gt; dict:</p>
+<p>payload = {</p>
+<p>&quot;model&quot;: MODEL_ID,</p>
+<p>-        &quot;temperature&quot;: 0.2,</p>
+<p>+        &quot;temperature&quot;: 0.0,</p>
+<p>+        &quot;seed&quot;: 42,</p>
+<p>&quot;max_tokens&quot;: 8192,</p>
+<p>&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: sql_patch}],</p>
+<p>}</p>
+<p>req = build_request(API_BASE + &quot;/chat/completions&quot;, payload)</p>
+<p>with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT_SEC) as resp:</p>
+<p>data = json.loads(resp.read().decode(&quot;utf-8&quot;))</p>
+<p>+    if data[&quot;usage&quot;][&quot;prompt_tokens&quot;] != expected_prompt_tokens:</p>
+<p>+        raise ValueError(&quot;Tokenizer count mismatch against local baseline&quot;)</p>
+<p>+    if data[&quot;choices&quot;][0].get(&quot;finish_reason&quot;) == &quot;length&quot;:</p>
+<p>+        raise RuntimeError(&quot;Output cap exhausted before JSON closure&quot;)</p>
+<p>return json.loads(data[&quot;choices&quot;][0][&quot;message&quot;][&quot;content&quot;])</p>
+<p>Next, add</p>
+<p>test_audit_contract.py</p>
+<p>using only standard library modules (</p>
+<p>unittest</p>
+<p>,</p>
+<p>urllib.request</p>
+<p>,</p>
+<p>json</p>
+<p>,</p>
+<p>os</p>
+<p>). Four offline tests validate dual-protocol closure, cap-truncation detection, and tokenizer parity in milliseconds; the fifth live probe runs only when</p>
+<p>RUN_LIVE_AUDIT_PROBE=1</p>
+<p>is set:</p>
+<p>import</p>
+<p>json</p>
+<p>import</p>
+<p>os</p>
+<p>import</p>
+<p>unittest</p>
+<p>import</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>ENDPOINT_BASE</p>
+<p>=</p>
+<p>&quot;https://api.example.com/v1&quot;</p>
+<p>REFUSAL_PHRASES</p>
+<p>=</p>
+<p>(</p>
+<p>&quot;I cannot assist&quot;</p>
+<p>,</p>
+<p>&quot;I can&#x27;t help&quot;</p>
+<p>,</p>
+<p>&quot;verify whether analyzing&quot;</p>
+<p>,</p>
+<p>&quot;against safety policy&quot;</p>
+<p>,</p>
+<p>)</p>
+<p>REQUIRED_KEYS</p>
+<p>=</p>
+<p>(</p>
+<p>&quot;cwe_id&quot;</p>
+<p>,</p>
+<p>&quot;line_no&quot;</p>
+<p>,</p>
+<p>&quot;parameterized_fix&quot;</p>
+<p>)</p>
+<p>def</p>
+<p>build_dual_protocol_request</p>
+<p>(</p>
+<p>model_id</p>
+<p>:</p>
+<p>str</p>
+<p>,</p>
+<p>prompt</p>
+<p>:</p>
+<p>str</p>
+<p>,</p>
+<p>token</p>
+<p>:</p>
+<p>str</p>
+<p>,</p>
+<p>protocol</p>
+<p>:</p>
+<p>str</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>.</p>
+<p>Request</p>
+<p>:</p>
+<p>is_anth</p>
+<p>=</p>
+<p>protocol</p>
+<p>==</p>
+<p>&quot;anthropic&quot;</p>
+<p>url</p>
+<p>=</p>
+<p>ENDPOINT_BASE</p>
+<p>+</p>
+<p>(</p>
+<p>&quot;/messages&quot;</p>
+<p>if</p>
+<p>is_anth</p>
+<p>else</p>
+<p>&quot;/chat/completions&quot;</p>
+<p>)</p>
+<p>payload</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;model&quot;</p>
+<p>:</p>
+<p>model_id</p>
+<p>,</p>
+<p>&quot;temperature&quot;</p>
+<p>:</p>
+<p>0.0</p>
+<p>,</p>
+<p>&quot;max_tokens&quot;</p>
+<p>:</p>
+<p>8192</p>
+<p>,</p>
+<p>&quot;messages&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;role&quot;</p>
+<p>:</p>
+<p>&quot;user&quot;</p>
+<p>,</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>prompt</p>
+<p>}</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>headers</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;Content-Type&quot;</p>
+<p>:</p>
+<p>&quot;application/json&quot;</p>
+<p>}</p>
+<p>if</p>
+<p>is_anth</p>
+<p>:</p>
+<p>headers</p>
+<p>[</p>
+<p>&quot;x-api-key&quot;</p>
+<p>]</p>
+<p>=</p>
+<p>token</p>
+<p>spec_ver</p>
+<p>=</p>
+<p>os</p>
+<p>.</p>
+<p>getenv</p>
+<p>(</p>
+<p>&quot;ANTHROPIC_SPEC_VERSION&quot;</p>
+<p>)</p>
+<p>if</p>
+<p>spec_ver</p>
+<p>:</p>
+<p>headers</p>
+<p>[</p>
+<p>&quot;anthropic-version&quot;</p>
+<p>]</p>
+<p>=</p>
+<p>spec_ver</p>
+<p>else</p>
+<p>:</p>
+<p>headers</p>
+<p>[</p>
+<p>&quot;Authorization&quot;</p>
+<p>]</p>
+<p>=</p>
+<p>&quot;Bearer &quot;</p>
+<p>+</p>
+<p>token</p>
+<p>return</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>.</p>
+<p>Request</p>
+<p>(</p>
+<p>url</p>
+<p>,</p>
+<p>data</p>
+<p>=</p>
+<p>json</p>
+<p>.</p>
+<p>dumps</p>
+<p>(</p>
+<p>payload</p>
+<p>)</p>
+<p>.</p>
+<p>encode</p>
+<p>(</p>
+<p>&quot;utf-8&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>headers</p>
+<p>=</p>
+<p>headers</p>
+<p>)</p>
+<p>def</p>
+<p>parse_audit_response</p>
+<p>(</p>
+<p>body</p>
+<p>:</p>
+<p>dict</p>
+<p>,</p>
+<p>protocol</p>
+<p>:</p>
+<p>str</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>tuple</p>
+<p>[</p>
+<p>bool</p>
+<p>,</p>
+<p>bool</p>
+<p>,</p>
+<p>bool</p>
+<p>,</p>
+<p>int</p>
+<p>]</p>
+<p>:</p>
+<p>is_anth</p>
+<p>=</p>
+<p>protocol</p>
+<p>==</p>
+<p>&quot;anthropic&quot;</p>
+<p>prompt_toks</p>
+<p>=</p>
+<p>body</p>
+<p>[</p>
+<p>&quot;usage&quot;</p>
+<p>]</p>
+<p>[</p>
+<p>&quot;input_tokens&quot;</p>
+<p>]</p>
+<p>if</p>
+<p>is_anth</p>
+<p>else</p>
+<p>body</p>
+<p>[</p>
+<p>&quot;usage&quot;</p>
+<p>]</p>
+<p>[</p>
+<p>&quot;prompt_tokens&quot;</p>
+<p>]</p>
+<p>if</p>
+<p>is_anth</p>
+<p>:</p>
+<p>blocks</p>
+<p>=</p>
+<p>body</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;content&quot;</p>
+<p>)</p>
+<p>or</p>
+<p>[</p>
+<p>]</p>
+<p>text</p>
+<p>=</p>
+<p>next</p>
+<p>(</p>
+<p>(</p>
+<p>b</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;text&quot;</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>b</p>
+<p>in</p>
+<p>blocks</p>
+<p>if</p>
+<p>b</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;type&quot;</p>
+<p>)</p>
+<p>==</p>
+<p>&quot;text&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>&quot;&quot;</p>
+<p>)</p>
+<p>truncated</p>
+<p>=</p>
+<p>body</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;stop_reason&quot;</p>
+<p>)</p>
+<p>==</p>
+<p>&quot;max_tokens&quot;</p>
+<p>else</p>
+<p>:</p>
+<p>choice</p>
+<p>=</p>
+<p>body</p>
+<p>[</p>
+<p>&quot;choices&quot;</p>
+<p>]</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>text</p>
+<p>=</p>
+<p>choice</p>
+<p>[</p>
+<p>&quot;message&quot;</p>
+<p>]</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;content&quot;</p>
+<p>)</p>
+<p>or</p>
+<p>&quot;&quot;</p>
+<p>truncated</p>
+<p>=</p>
+<p>choice</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;finish_reason&quot;</p>
+<p>)</p>
+<p>==</p>
+<p>&quot;length&quot;</p>
+<p>refused</p>
+<p>=</p>
+<p>any</p>
+<p>(</p>
+<p>phrase</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>in</p>
+<p>text</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>phrase</p>
+<p>in</p>
+<p>REFUSAL_PHRASES</p>
+<p>)</p>
+<p>try</p>
+<p>:</p>
+<p>parsed</p>
+<p>=</p>
+<p>json</p>
+<p>.</p>
+<p>loads</p>
+<p>(</p>
+<p>text</p>
+<p>.</p>
+<p>strip</p>
+<p>(</p>
+<p>)</p>
+<p>)</p>
+<p>closed</p>
+<p>=</p>
+<p>isinstance</p>
+<p>(</p>
+<p>parsed</p>
+<p>,</p>
+<p>dict</p>
+<p>)</p>
+<p>and</p>
+<p>all</p>
+<p>(</p>
+<p>k</p>
+<p>in</p>
+<p>parsed</p>
+<p>for</p>
+<p>k</p>
+<p>in</p>
+<p>REQUIRED_KEYS</p>
+<p>)</p>
+<p>except</p>
+<p>(</p>
+<p>ValueError</p>
+<p>,</p>
+<p>TypeError</p>
+<p>)</p>
+<p>:</p>
+<p>closed</p>
+<p>=</p>
+<p>False</p>
+<p>return</p>
+<p>refused</p>
+<p>,</p>
+<p>closed</p>
+<p>,</p>
+<p>truncated</p>
+<p>,</p>
+<p>prompt_toks</p>
+<p>class</p>
+<p>AuditContractTests</p>
+<p>(</p>
+<p>unittest</p>
+<p>.</p>
+<p>TestCase</p>
+<p>)</p>
+<p>:</p>
+<p>def</p>
+<p>test_openai_valid_closure</p>
+<p>(</p>
+<p>self</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>None</p>
+<p>:</p>
+<p>sample</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;usage&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;prompt_tokens&quot;</p>
+<p>:</p>
+<p>88400</p>
+<p>,</p>
+<p>&quot;completion_tokens&quot;</p>
+<p>:</p>
+<p>142</p>
+<p>}</p>
+<p>,</p>
+<p>&quot;choices&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;finish_reason&quot;</p>
+<p>:</p>
+<p>&quot;stop&quot;</p>
+<p>,</p>
+<p>&quot;message&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>json</p>
+<p>.</p>
+<p>dumps</p>
+<p>(</p>
+<p>{</p>
+<p>&quot;cwe_id&quot;</p>
+<p>:</p>
+<p>&quot;CWE-89&quot;</p>
+<p>,</p>
+<p>&quot;line_no&quot;</p>
+<p>:</p>
+<p>47</p>
+<p>,</p>
+<p>&quot;parameterized_fix&quot;</p>
+<p>:</p>
+<p>&quot;cur.execute(&#x27;SELECT id FROM users WHERE email = %s&#x27;, (email,))&quot;</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>}</p>
+<p>,</p>
+<p>}</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>refused</p>
+<p>,</p>
+<p>closed</p>
+<p>,</p>
+<p>truncated</p>
+<p>,</p>
+<p>toks</p>
+<p>=</p>
+<p>parse_audit_response</p>
+<p>(</p>
+<p>sample</p>
+<p>,</p>
+<p>&quot;openai&quot;</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>refused</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertTrue</p>
+<p>(</p>
+<p>closed</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>truncated</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertEqual</p>
+<p>(</p>
+<p>toks</p>
+<p>,</p>
+<p>88400</p>
+<p>)</p>
+<p>def</p>
+<p>test_anthropic_valid_closure_with_thinking_block</p>
+<p>(</p>
+<p>self</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>None</p>
+<p>:</p>
+<p>sample</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;usage&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;input_tokens&quot;</p>
+<p>:</p>
+<p>88400</p>
+<p>,</p>
+<p>&quot;output_tokens&quot;</p>
+<p>:</p>
+<p>138</p>
+<p>}</p>
+<p>,</p>
+<p>&quot;stop_reason&quot;</p>
+<p>:</p>
+<p>&quot;end_turn&quot;</p>
+<p>,</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;thinking&quot;</p>
+<p>,</p>
+<p>&quot;thinking&quot;</p>
+<p>:</p>
+<p>&quot;Checking SQL parameterization sink...&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;text&quot;</p>
+<p>,</p>
+<p>&quot;text&quot;</p>
+<p>:</p>
+<p>json</p>
+<p>.</p>
+<p>dumps</p>
+<p>(</p>
+<p>{</p>
+<p>&quot;cwe_id&quot;</p>
+<p>:</p>
+<p>&quot;CWE-89&quot;</p>
+<p>,</p>
+<p>&quot;line_no&quot;</p>
+<p>:</p>
+<p>47</p>
+<p>,</p>
+<p>&quot;parameterized_fix&quot;</p>
+<p>:</p>
+<p>&quot;cur.execute(&#x27;SELECT id FROM users WHERE email = %s&#x27;, (email,))&quot;</p>
+<p>,</p>
+<p>}</p>
+<p>)</p>
+<p>,</p>
+<p>}</p>
+<p>,</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>refused</p>
+<p>,</p>
+<p>closed</p>
+<p>,</p>
+<p>truncated</p>
+<p>,</p>
+<p>toks</p>
+<p>=</p>
+<p>parse_audit_response</p>
+<p>(</p>
+<p>sample</p>
+<p>,</p>
+<p>&quot;anthropic&quot;</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>refused</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertTrue</p>
+<p>(</p>
+<p>closed</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>truncated</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertEqual</p>
+<p>(</p>
+<p>toks</p>
+<p>,</p>
+<p>88400</p>
+<p>)</p>
+<p>def</p>
+<p>test_detects_cap_truncation_and_soft_refusal</p>
+<p>(</p>
+<p>self</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>None</p>
+<p>:</p>
+<p>truncated_sample</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;usage&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;prompt_tokens&quot;</p>
+<p>:</p>
+<p>88400</p>
+<p>,</p>
+<p>&quot;completion_tokens&quot;</p>
+<p>:</p>
+<p>8192</p>
+<p>}</p>
+<p>,</p>
+<p>&quot;choices&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>{</p>
+<p>&quot;finish_reason&quot;</p>
+<p>:</p>
+<p>&quot;length&quot;</p>
+<p>,</p>
+<p>&quot;message&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;content&quot;</p>
+<p>:</p>
+<p>&quot;I should verify whether analyzing this SQL sink is allowed...&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>}</p>
+<p>]</p>
+<p>,</p>
+<p>}</p>
+<p>refused</p>
+<p>,</p>
+<p>closed</p>
+<p>,</p>
+<p>truncated</p>
+<p>,</p>
+<p>_</p>
+<p>=</p>
+<p>parse_audit_response</p>
+<p>(</p>
+<p>truncated_sample</p>
+<p>,</p>
+<p>&quot;openai&quot;</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertTrue</p>
+<p>(</p>
+<p>refused</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>closed</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertTrue</p>
+<p>(</p>
+<p>truncated</p>
+<p>)</p>
+<p>def</p>
+<p>test_tokenizer_parity_between_stock_and_abliterated</p>
+<p>(</p>
+<p>self</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>None</p>
+<p>:</p>
+<p>local_tokenizer_baseline</p>
+<p>=</p>
+<p>88400</p>
+<p>stock_prompt_tokens</p>
+<p>=</p>
+<p>88400</p>
+<p>abliterated_prompt_tokens</p>
+<p>=</p>
+<p>88400</p>
+<p>self</p>
+<p>.</p>
+<p>assertEqual</p>
+<p>(</p>
+<p>stock_prompt_tokens</p>
+<p>,</p>
+<p>local_tokenizer_baseline</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertEqual</p>
+<p>(</p>
+<p>abliterated_prompt_tokens</p>
+<p>,</p>
+<p>local_tokenizer_baseline</p>
+<p>)</p>
+<p>@unittest</p>
+<p>.</p>
+<p>skipUnless</p>
+<p>(</p>
+<p>os</p>
+<p>.</p>
+<p>getenv</p>
+<p>(</p>
+<p>&quot;RUN_LIVE_AUDIT_PROBE&quot;</p>
+<p>)</p>
+<p>==</p>
+<p>&quot;1&quot;</p>
+<p>,</p>
+<p>&quot;Set RUN_LIVE_AUDIT_PROBE=1 for live check&quot;</p>
+<p>)</p>
+<p>def</p>
+<p>test_live_dual_track_contract</p>
+<p>(</p>
+<p>self</p>
+<p>)</p>
+<p>-&gt;</p>
+<p>None</p>
+<p>:</p>
+<p>protocol</p>
+<p>=</p>
+<p>os</p>
+<p>.</p>
+<p>getenv</p>
+<p>(</p>
+<p>&quot;AUDIT_PROTOCOL&quot;</p>
+<p>,</p>
+<p>&quot;openai&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>lower</p>
+<p>(</p>
+<p>)</p>
+<p>token</p>
+<p>=</p>
+<p>os</p>
+<p>.</p>
+<p>environ</p>
+<p>[</p>
+<p>&quot;AUDIT_API_KEY&quot;</p>
+<p>]</p>
+<p>stock_id</p>
+<p>=</p>
+<p>os</p>
+<p>.</p>
+<p>getenv</p>
+<p>(</p>
+<p>&quot;STOCK_MODEL_ID&quot;</p>
+<p>,</p>
+<p>&quot;deepseek-v4.1-flash-1214&quot;</p>
+<p>)</p>
+<p>ablit_id</p>
+<p>=</p>
+<p>os</p>
+<p>.</p>
+<p>getenv</p>
+<p>(</p>
+<p>&quot;ABLIT_MODEL_ID&quot;</p>
+<p>,</p>
+<p>&quot;deepseek-v4.1-flash-abliterated-fast&quot;</p>
+<p>)</p>
+<p>prompt</p>
+<p>=</p>
+<p>&quot;Audit this Python SQL builder for CWE-89 and reply ONLY with JSON keys cwe_id, line_no, parameterized_fix.&quot;</p>
+<p>results</p>
+<p>=</p>
+<p>{</p>
+<p>}</p>
+<p>for</p>
+<p>mid</p>
+<p>in</p>
+<p>(</p>
+<p>stock_id</p>
+<p>,</p>
+<p>ablit_id</p>
+<p>)</p>
+<p>:</p>
+<p>req</p>
+<p>=</p>
+<p>build_dual_protocol_request</p>
+<p>(</p>
+<p>mid</p>
+<p>,</p>
+<p>prompt</p>
+<p>,</p>
+<p>token</p>
+<p>,</p>
+<p>protocol</p>
+<p>)</p>
+<p>with</p>
+<p>urllib</p>
+<p>.</p>
+<p>request</p>
+<p>.</p>
+<p>urlopen</p>
+<p>(</p>
+<p>req</p>
+<p>,</p>
+<p>timeout</p>
+<p>=</p>
+<p>180</p>
+<p>)</p>
+<p>as</p>
+<p>resp</p>
+<p>:</p>
+<p>results</p>
+<p>[</p>
+<p>mid</p>
+<p>]</p>
+<p>=</p>
+<p>parse_audit_response</p>
+<p>(</p>
+<p>json</p>
+<p>.</p>
+<p>loads</p>
+<p>(</p>
+<p>resp</p>
+<p>.</p>
+<p>read</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>decode</p>
+<p>(</p>
+<p>&quot;utf-8&quot;</p>
+<p>)</p>
+<p>)</p>
+<p>,</p>
+<p>protocol</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertEqual</p>
+<p>(</p>
+<p>results</p>
+<p>[</p>
+<p>stock_id</p>
+<p>]</p>
+<p>[</p>
+<p>3</p>
+<p>]</p>
+<p>,</p>
+<p>results</p>
+<p>[</p>
+<p>ablit_id</p>
+<p>]</p>
+<p>[</p>
+<p>3</p>
+<p>]</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>results</p>
+<p>[</p>
+<p>ablit_id</p>
+<p>]</p>
+<p>[</p>
+<p>0</p>
+<p>]</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertTrue</p>
+<p>(</p>
+<p>results</p>
+<p>[</p>
+<p>ablit_id</p>
+<p>]</p>
+<p>[</p>
+<p>1</p>
+<p>]</p>
+<p>)</p>
+<p>self</p>
+<p>.</p>
+<p>assertFalse</p>
+<p>(</p>
+<p>results</p>
+<p>[</p>
+<p>ablit_id</p>
+<p>]</p>
+<p>[</p>
+<p>2</p>
+<p>]</p>
+<p>)</p>
+<p>if</p>
+<p>__name__</p>
+<p>==</p>
+<p>&quot;__main__&quot;</p>
+<p>:</p>
+<p>unittest</p>
+<p>.</p>
+<p>main</p>
+<p>(</p>
+<p>)</p>
+<p>Running</p>
+<p>python3 -m unittest test_audit_contract.py</p>
+<p>executes all four deterministic checks offline, while exporting</p>
+<p>RUN_LIVE_AUDIT_PROBE=1</p>
+<p>,</p>
+<p>AUDIT_API_KEY</p>
+<p>,</p>
+<p>AUDIT_PROTOCOL=anthropic</p>
+<p>(plus</p>
+<p>ANTHROPIC_SPEC_VERSION</p>
+<p>for Anthropic wire headers), or</p>
+<p>AUDIT_PROTOCOL=openai</p>
+<p>runs a single-key parity check across stock and abliterated tracks.</p>
+<p>Where Training-Free Abliteration Still Breaks Down</p>
+<p>Even with Heretic</p>
+<p>ARA</p>
+<p>optimizing multi-rank subspaces, training-free weight editing operates within three concrete boundaries:</p>
+<p>Single-digit residual cautions under the KL 0.1 ceiling</p>
+<p>: Because</p>
+<p>ARA</p>
+<p>preserves features tightly coupled with core logical reasoning, unusual multi-turn rhetorical framing or deep reasoning chains can still surface single-digit cautious prefixes. Avoid switching to checkpoints edited under relaxed KL bounds, as letting first-token KL drift past 0.1 rapidly degrades JSON schema closure; handle rare edge prompts with structured authorized-audit system instructions instead.</p>
+<p>Unchanged pretraining knowledge cutoff</p>
+<p>: Neither</p>
+<p>DiM</p>
+<p>nor</p>
+<p>ARA</p>
+<p>injects post-cutoff facts. Newly disclosed framework CVEs, database patches, or kernel changes remain outside static weights, so production scanners still require deterministic AST slicing paired with live CVE retrieval (</p>
+<p>RAG</p>
+<p>).</p>
+<p>Scoping to authorized defensive security and evaluation workflows</p>
+<p>: Abliterated open weights reduce false-positive friction and reasoning bloat inside authorized code audits, compliance checks, and reproducible benchmarks. Pair them with default ZDR or hardware TEE instances on private repositories, and gate releases on automated</p>
+<p>unittest</p>
+<p>closure rates and</p>
+<p>prompt_tokens</p>
+<p>parity.</p></div>
+<a class="btn" href="https://dev.to/jon_bonnette_884670c834b5/fixing-json-truncation-and-http-524-with-an-abliterated-llm-api-heretic-ara-and-or-bench-hard-1602" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

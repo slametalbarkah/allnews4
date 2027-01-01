@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>My Keyword Box Suggests &#x27;Webflow&#x27;. Nothing in My App Ever Searches for It. — AllNews Portal</title>
+<meta name="description" content="The keyword box in my job-alert app has three examples in its placeholder text: &quot;Retell&quot;, &quot;Webflow&quot;, &quot;HubSpot&quot;.
+Nothing in my app ever searches for Webflow">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/my-keyword-box-suggests-webflow-nothing-in-my-app-ever-searches-for-it-5321abbd.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>My Keyword Box Suggests &#x27;Webflow&#x27;. Nothing in My App Ever Searches for It.</h1>
+<div class="meta">DEV Community · 2027-01-01 21:36 UTC</div>
+
+<div class="content"><p>The keyword box in my job-alert app has three examples in its placeholder text: &quot;Retell&quot;, &quot;Webflow&quot;, &quot;HubSpot&quot;.</p>
+<p>Nothing in my app ever searches for Webflow. Or HubSpot.</p>
+<p>You can type them, they save, and a little chip appears. Whether you then get any Webflow jobs depends on what my other users picked.</p>
+<p>How it is supposed to work</p>
+<p>Upwork Scout</p>
+<p>sends freelancers the Upwork jobs that fit them. I wrote before about</p>
+<p>the design that keeps it affordable</p>
+<p>: I do not run one search per user. There are ten categories, each one is a single Upwork search, and each scan runs only the categories that at least one active user has picked. Everyone is then matched against that shared pool of jobs.</p>
+<p>So two kinds of settings sit next to each other on the filters page:</p>
+<p>Categories</p>
+<p>decide what gets fetched.</p>
+<p>Keywords</p>
+<p>decide what you get from the jobs already fetched.</p>
+<p>On the page they look like the same kind of thing. And the save endpoint treats them as interchangeable:</p>
+<p>if</p>
+<p>(</p>
+<p>filters</p>
+<p>.</p>
+<p>categories</p>
+<p>.</p>
+<p>length</p>
+<p>===</p>
+<p>0</p>
+<p>&amp;&amp;</p>
+<p>filters</p>
+<p>.</p>
+<p>keywords</p>
+<p>.</p>
+<p>length</p>
+<p>===</p>
+<p>0</p>
+<p>)</p>
+<p>{</p>
+<p>return</p>
+<p>NextResponse</p>
+<p>.</p>
+<p>json</p>
+<p>(</p>
+<p>{</p>
+<p>error</p>
+<p>:</p>
+<p>&quot;Pick at least one category or add a keyword.&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>{</p>
+<p>status</p>
+<p>:</p>
+<p>400</p>
+<p>}</p>
+<p>,</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>Category</p>
+<p>or</p>
+<p>keyword. Keywords alone are a valid setup.</p>
+<p>The comment that should have stopped me</p>
+<p>This is the code in the scan that works out what to fetch, slightly shortened:</p>
+<p>const</p>
+<p>catCounts</p>
+<p>=</p>
+<p>new</p>
+<p>Map</p>
+<p>&lt;</p>
+<p>string</p>
+<p>,</p>
+<p>number</p>
+<p>&gt;</p>
+<p>(</p>
+<p>)</p>
+<p>;</p>
+<p>for</p>
+<p>(</p>
+<p>const</p>
+<p>u</p>
+<p>of</p>
+<p>users</p>
+<p>)</p>
+<p>for</p>
+<p>(</p>
+<p>const</p>
+<p>c</p>
+<p>of</p>
+<p>u</p>
+<p>.</p>
+<p>filters</p>
+<p>?</p>
+<p>.</p>
+<p>categories</p>
+<p>||</p>
+<p>[</p>
+<p>]</p>
+<p>)</p>
+<p>catCounts</p>
+<p>.</p>
+<p>set</p>
+<p>(</p>
+<p>c</p>
+<p>,</p>
+<p>(</p>
+<p>catCounts</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>c</p>
+<p>)</p>
+<p>||</p>
+<p>0</p>
+<p>)</p>
+<p>+</p>
+<p>1</p>
+<p>)</p>
+<p>;</p>
+<p>// users with keywords but no categories still need a stream: keywords match</p>
+<p>// against ALL fetched jobs, so any scanned categories serve them.</p>
+<p>let</p>
+<p>activeCats</p>
+<p>=</p>
+<p>CATEGORIES</p>
+<p>.</p>
+<p>filter</p>
+<p>(</p>
+<p>(</p>
+<p>c</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>catCounts</p>
+<p>.</p>
+<p>has</p>
+<p>(</p>
+<p>c</p>
+<p>.</p>
+<p>id</p>
+<p>)</p>
+<p>)</p>
+<p>;</p>
+<p>I had thought about this exact user. I wrote down that they need a stream. Then I explained to myself why they already had one.</p>
+<p>The comment is true only if somebody else is subscribed to something, and that something happens to contain your keyword. The code checks neither.</p>
+<p>Running it</p>
+<p>I took the real matcher and the real category list from the main branch, copied the selection step above, and added three made-up jobs:</p>
+<p>&quot;Webflow landing page, design in Figma&quot; (Design)</p>
+<p>&quot;Logo design for a bakery&quot; (Design)</p>
+<p>&quot;Web application with a Webflow front page&quot; (Web Development)</p>
+<p>Then I followed one user who has the keyword &quot;Webflow&quot; and no categories. Their settings never change. Only the other users do:</p>
+<p>Other active users</p>
+<p>Categories scanned</p>
+<p>Jobs our user gets</p>
+<p>Nobody</p>
+<p>none</p>
+<p>0</p>
+<p>A designer</p>
+<p>Design</p>
+<p>1</p>
+<p>A designer and a web developer</p>
+<p>Web Development, Design</p>
+<p>2</p>
+<p>The designer pauses alerts</p>
+<p>Web Development</p>
+<p>1</p>
+<p>Both pause</p>
+<p>none</p>
+<p>0</p>
+<p>One user pressing pause changes what another user receives, and neither of them can see it.</p>
+<p>It also gets worse with a better keyword. &quot;Retell&quot; is inside the search for my AI Voice Agents category, so at least there is a category that goes looking for it. &quot;Webflow&quot;, &quot;HubSpot&quot;, &quot;Shopify&quot; and &quot;WordPress&quot; are in none of the ten searches. Those jobs reach my database only when they match some other term, like &quot;web application&quot; or &quot;Figma&quot;. Each search also brings back only the newest few results, so most of them never will.</p>
+<p>I have not counted how many real accounts are set up this way, so I am not going to guess a number. The design allows it, and the form invites it.</p>
+<p>The empty screen gives the wrong advice</p>
+<p>When nothing matches, the dashboard says:</p>
+<p>Scans run every 15 minutes. Try loosening filters, or hit &quot;Show everything&quot; to browse the whole stream.</p>
+<p>For this user, both suggestions are useless. Their filters are not too tight. They have one filter, and it is being applied to a pool that does not contain what they asked for. Loosening it cannot add a job that was never fetched.</p>
+<p>My logs will not say anything either. The scan counts active users, categories scanned and new jobs. A user with no source of jobs is simply counted as an active user.</p>
+<p>This is a different bug from the one in</p>
+<p>my post about &quot;maintain&quot; containing &quot;AI&quot;</p>
+<p>. There, the match itself was wrong. Here the match is perfect, and it runs on the wrong pile.</p>
+<p>Why I will not just search for the keyword</p>
+<p>The obvious fix is to send every keyword to Upwork as its own search. That brings back the cost problem the whole design exists to avoid. Ten categories have a ceiling. Ten keywords per user do not.</p>
+<p>So the plan is smaller, and none of it is shipped yet.</p>
+<p>1. Require a category.</p>
+<p>A keyword needs a pool to work on, so the form should ask for one. Changing that</p>
+<p>&amp;&amp;</p>
+<p>to check categories alone is the whole backend change, plus a prompt for anyone already saved without one.</p>
+<p>2. Say what a keyword is covered by.</p>
+<p>The information is already in the code:</p>
+<p>const</p>
+<p>coverage</p>
+<p>=</p>
+<p>(</p>
+<p>keyword</p>
+<p>:</p>
+<p>string</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>CATEGORIES</p>
+<p>.</p>
+<p>filter</p>
+<p>(</p>
+<p>(</p>
+<p>c</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>c</p>
+<p>.</p>
+<p>query</p>
+<p>.</p>
+<p>toLowerCase</p>
+<p>(</p>
+<p>)</p>
+<p>.</p>
+<p>includes</p>
+<p>(</p>
+<p>`&quot;${keyword.trim().toLowerCase()}&quot;`</p>
+<p>)</p>
+<p>,</p>
+<p>)</p>
+<p>.</p>
+<p>map</p>
+<p>(</p>
+<p>(</p>
+<p>c</p>
+<p>)</p>
+<p>=&gt;</p>
+<p>c</p>
+<p>.</p>
+<p>label</p>
+<p>)</p>
+<p>;</p>
+<p>coverage</p>
+<p>(</p>
+<p>&quot;Retell&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>// [&quot;AI Voice Agents&quot;]</p>
+<p>coverage</p>
+<p>(</p>
+<p>&quot;Figma&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>// [&quot;Design&quot;]</p>
+<p>coverage</p>
+<p>(</p>
+<p>&quot;Webflow&quot;</p>
+<p>)</p>
+<p>;</p>
+<p>// []</p>
+<p>If the list has a category you have not picked, suggest it. If it is empty, say so: &quot;We do not search for this directly. You will only see it when it appears in your categories.&quot;</p>
+<p>3. Treat the empty ones as votes.</p>
+<p>If enough people type Webflow, that is not a filter setting. That is a request to add Webflow to a search, which costs nothing extra when it joins an existing category.</p>
+<p>4. Count users with no source.</p>
+<p>Active users whose own categories were not scanned in this run. It should be zero, and today nothing would tell me if it is not.</p>
+<p>And the placeholder needs new examples.</p>
+<p>What I am taking from it</p>
+<p>Sharing one fetch between all users was the best decision in this project, and I would make it again. But it split every setting into two kinds: the ones that change what comes in, and the ones that only sort through what came in. I knew which was which. I never told the user, and I let the form pretend there was no difference.</p>
+<p>If you have a shared feed, cache or index with per-user filters on top, try this: create a user who has only filters, then remove everyone else. If their results change, they were never using your product. They were using your other customers&#x27; settings.</p>
+<p>Do you have a setting like that, one that only works because of what somebody else turned on?</p></div>
+<a class="btn" href="https://dev.to/nabeelbaghoor/my-keyword-box-suggests-webflow-nothing-in-my-app-ever-searches-for-it-5agk" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

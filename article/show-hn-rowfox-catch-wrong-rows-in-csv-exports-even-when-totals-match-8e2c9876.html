@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Show HN: Rowfox – Catch wrong rows in CSV exports even when totals match — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/danielfullsite/rowfox
+Comments URL:
+https://news.ycombinator.com/item?id=51152246
+Points: 2
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/show-hn-rowfox-catch-wrong-rows-in-csv-exports-even-when-totals-match-8e2c9876.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Show HN: Rowfox – Catch wrong rows in CSV exports even when totals match</h1>
+<div class="meta">Hacker News: Newest · 2027-01-01 21:10 UTC</div>
+<img class="hero" src="https://repository-images.githubusercontent.com/1520920483/e55084e7-2e8a-49d5-b2f6-0beadd138859" alt="Show HN: Rowfox – Catch wrong rows in CSV exports even when totals match" loading="lazy">
+<div class="content"><p>Catch wrong rows, even when totals match.</p>
+<p>Check AI-generated files against their source. Spot missing rows, changed values and incorrect report totals.</p>
+<p>Local · Python 3.10+ · No API keys · Zero runtime dependencies for CSV, TSV and JSON</p>
+<p>Try the live CSV demo · English · Español · 中文 · Agent skill · Examples · Download local playground</p>
+<p>If Rowfox caught a mistake in your export, star this repo so you can find it next time. Report a missed case with synthetic data.</p>
+<p>With uv and Git, try Rowfox directly from the public source (no API key or account):</p>
+<p>uvx --from git+https://github.com/danielfullsite/rowfox rowfox demo</p>
+<p>For reproducible installs, append @&lt;reviewed-commit-SHA&gt; to the Git URL.</p>
+<p>From this source checkout (Python 3.10+):</p>
+<p>git clone https://github.com/danielfullsite/rowfox.git</p>
+<p>cd rowfox</p>
+<p>python -m rowfox demo</p>
+<p>One order disappears. Another goes from 90 to 100. The total stays at 200, but Rowfox flags both errors. Fix the export and the check passes.</p>
+<p>The demo also checks order counts, regional totals and a stale receipt. It runs locally on invented data.</p>
+<p>No Python yet? Try the demo in your browser. Load the corrected example to see FAIL turn into PASS. For offline use, download playground.html and open it locally in a modern browser. The CSV-only playground runs in your browser with no uploads or network requests. The Python CLI adds contracts, grouped sums, JSON/XLSX and replay.</p>
+<p>python -m rowfox gate examples/source.csv examples/equivalent.csv --key id --numeric amount --json</p>
+<p>The gate returns exact counts by key. The compare command gives detailed findings and totals on smaller files. Only check verifies a reviewed contract. Build the optional C++17 engine for large ASCII inputs and aligned simple quoted/UTF-8 files. Complex CSV syntax or Unicode keys use Python.</p>
+<p>One changed value. All three implementations found it. The native Rowfox 0.7.3 gate took 1.552 s, down from 3.014 s with 0.7.2. A DuckDB 2.0.1 adapter with four threads took 2.557 s.</p>
+<p>Three warm runs per method in rotating order on one Linux host. Each CSV repeats 1,461 NOAA observations with generated IDs. All methods read both files, validate keys and numbers, compare counts and hash both inputs. The DuckDB adapter uses a narrower decimal range appropriate for this fixture. Other files and machines can change the ranking.</p>
+<p>Reproduce this test · Every sample · Tested wheels and checksums</p>
+<p>0.638 s vs 20.31 s on one Linux machine. Our pandas 2.2.3 validator took 31.9× as long on this ordered pair. It checks CSV structure in Python before calling read_csv, mapping Decimal and sorting. Both accepted the files.</p>
+<p>Median of three alternating warm runs, including file reads. We repeated 1,461 weather observations with generated IDs and changed decimal formatting. This measures one validation task. Different ordering, quoting, hardware or a different pandas implementation can change the result.</p>
+<p>Reproduce the run · Raw samples and hashes · Earlier scale tests · Excel → Markdown example</p>
+<p>Additional DuckDB and quoted/Unicode benchmark · Andon delivery-control comparison.</p>
+<p>flowchart LR</p>
+<p>A[Reviewed source] --&gt; B[Human-reviewed contract]</p>
+<p>B --&gt; C[Agent delivers output]</p>
+<p>C --&gt; D[Deterministic checks]</p>
+<p>D --&gt; E{PASS / FAIL / INVALID}</p>
+<p>E --&gt; F[Receipt + replay]</p>
+<p>The engine is model-agnostic: it checks submitted bytes, not the model&#x27;s confidence. The approved source and contract are separate from the candidate.</p>
+<p>An AI turns a sales CSV into a JSON file for another tool. It quietly drops an order worth 10 and increases another by 10. The reported total is still 200. A totals-only check is green.</p>
+<p>Rowfox compares the records themselves, recomputes explicit report claims from the original table, and reports exactly which mechanical checks pass or fail. It works regardless of whether Claude Code, Codex, Cursor, a spreadsheet, or a human wrote the candidate file.</p>
+<p>The idea: a deliverable is not done until it meets a human-reviewed, executable contract. The AI can produce the deliverable; it does not get to silently redefine what counts as success.</p>
+<p>Not sure which column should be the key? Inspect your own file locally:</p>
+<p>python -m rowfox inspect examples/source.csv</p>
+<p>It suggests nonempty unique columns and plain decimal candidates without exposing cell values. Review them before choosing a key or numeric field; numeric-looking identifiers should stay literal. No policy is approved automatically.</p>
+<p>python -m rowfox compare examples/source.csv examples/draft.json --key id --numeric amount</p>
+<p>The exit code is 1, even when revenue matches. Fix the lost row and changed amount:</p>
+<p>python -m rowfox compare examples/source.csv examples/fixed.json --key id --numeric amount</p>
+<p>The exit code is 0. Row order doesn&#x27;t matter; IDs do. IDs repeated across stores? Use --key store --key invoice; Rowfox checks exact combinations without concatenation collisions (CLI/contract/MCP; gate uses Python for multiple keys, browser playground supports one key). Numeric fields opt into exact decimal comparison; by default all other values compare literally after scalar conversion.</p>
+<p>python -m rowfox inspect-xlsx candidate.xlsx --json --redact</p>
+<p>This checks every supported declared worksheet, including hidden sheets; REVIEW</p>
+<p>blocks acceptance. Formula calculation and cached result verification remain</p>
+<p>outside scope. Use --require-no-formulas for a values-only acceptance gate.</p>
+<p>Coverage and contract options.</p>
+<p>python -m rowfox claims examples/source.csv examples/report.md --spec examples/claims.json --json</p>
+<p>The spec declares the exact labels and operations, e.g. {&quot;label&quot;:&quot;Revenue&quot;,&quot;op&quot;:&quot;sum&quot;,&quot;column&quot;:&quot;amount&quot;}. In the report use one unambiguous line Revenue: 200. Rowfox does not infer claims from prose; it checks only what you explicitly declare.</p>
+<p>python -m rowfox check examples/contract.json --json</p>
+<p>A contract pins the source data and the claim-spec SHA-256, then defines multiple checks. Draft one before the candidate exists: python -m rowfox draft original.csv future.csv --key id --numeric amount --out contract.json. A human reviews the draft and retains the digest independently. The contract itself can also be pinned using a digest obtained before delivery:</p>
+<p>python -m rowfox check examples/contract.json --contract-sha256 &lt;reviewed-64-character-digest&gt; --json</p>
+<p>The placeholder above is not a usable digest. Use a separately approved value. Do not let the same agent quietly regenerate the digest to excuse a changed source. See the contract reference.</p>
+<p>Even with the same global revenue, an AI can shift money between regions. Recompute each group from original rows:</p>
+<p>python -m rowfox group examples/source.csv examples/group-draft.csv --by region --amount amount --total total --count orders</p>
+<p>The result identifies two mismatched groups despite the same 200 total. Replace group-draft.csv with group-fixed.csv and the declared checks pass.</p>
+<p>A local receipt is not an attestation. It records exact input hashes and results so a different operator can reproduce the same check. Supply the already-reviewed contract hash separately:</p>
+<p>python -m rowfox check examples/contract.json --contract-sha256 &lt;approved-digest&gt; --receipt result.json</p>
+<p>python -m rowfox replay examples/contract.json result.json --contract-sha256 &lt;approved-digest&gt;</p>
+<p>A reproduced FAIL still returns 1. A stale or modified receipt returns INVALID (2), even if edits only reordered candidate rows. A malicious executor controlling both the verifier and trusted inputs is outside the trust model.</p>
+<p>A file diff cannot know which edit was authorized. A reviewed edit check</p>
+<p>requires exact changes while protecting every other keyed cell; json verifies</p>
+<p>nested delivery metadata; artifact checks actual delivered files. One contract</p>
+<p>binds the checks and can produce a receipt and JUnit XML for CI.</p>
+<p>On the NOAA-derived 1,461-row table, a hypothetical approved edit passes. An unchanged output, unauthorized second edit, missing row, duplicate row, bad metadata and incomplete report are blocked. 7/7 expected outcomes; a raw equivalence diff cannot distinguish an approved edit from a harmful one.</p>
+<p>New check types and CI · Reproduce seven controls · Observed results.</p>
+<p>If you use the skills installer, install the canonical project skill explicitly (Node/npm required):</p>
+<p>npx --yes skills@1.12.2 add danielfullsite/rowfox --skill rowfox --agent codex claude-code --copy -y</p>
+<p>This copies the skill, not the CLI. Review its contents and install Rowfox separately, or use the bundled installer below. Actual model invocation in both clients is not yet certified.</p>
+<p>- Install this local checkout with python -m pip install . in a dedicated environment, or use python -m rowfox from the checkout.</p>
+<p>- For Excel value-only support: python -m pip install &quot;.[xlsx]&quot;.</p>
+<p>- Install the bundled skill into a specific existing project (no global changes, never overwrites):</p>
+<p>rowfox install-skill --client codex --project . # or rowfox install-skill --client claude --project . Reload the client. You can also manually copyskills/rowfox/. Project paths are based on the OpenAI and Claude Code documentation.</p>
+<p>- Example prompt: “Make a delivery contract for this source file; show me the criteria for approval. Transform the data, run Rowfox against the approved contract, and report any discrepancies before saying done.”</p>
+<p>This skill is plain Markdown plus a CLI. It works in agents capable of executing local Python commands. Native registration in each named product was not tested. No model calls are made by Rowfox. Native client invocation is not yet certified.</p>
+<p>An official-SDK stdio adapter exposes four read-only tools for local clients, with a required explicit project root and redacted results. MCP configuration and tested protocol.</p>
+<p>The source and output are yours. We only read paths you explicitly pass, never scan your machine, execute code in files, follow embedded links, install anything automatically, or send results anywhere. Optional --html &lt;new-file.html&gt; writes a report (no overwrite), --json writes to stdout, --redact hides row keys, values and column names in results. Hashes and counts remain; they may still be sensitive. Review sharing separately.</p>
+<p>python -m rowfox doctor reports adapter availability without writing files.</p>
+<p>- 0 PASS: the specific comparisons or declared claims matched under the stated tolerance.</p>
+<p>- 1 FAIL: a declared comparison/claim failed.</p>
+<p>- 2 INVALID: malformed, unsupported, inaccessible, ambiguous, or changed pinned input. Do not treat this as pass.</p>
+<p>This is not a correctness proof for the AI, a secure execution environment, a financial audit, an OCR tool, or formula calculator. Wrong source data can produce a matching report. XLSX formulas are deliberately rejected (export reviewed values first). Locale-specific/grouped/currency numbers require explicit conversion to plain decimals. Artifacts outside the declared checks still need human review.</p>
+<p>32/32 designed acceptance decisions, zero unsafe passes, with a strict policy. Competent custom pandas, DataComPy, daff and DuckDB adapters also score 32/32. We measured file-to-decision time on 45,000 rows, five warm runs, one machine.</p>
+<p>Same declared exact policy and source/candidate; custom adapters, not unmodified competitor CLI claims. Rowfox returns findings and totals, baselines return a gate decision. These are one-machine descriptive outputs, not a universal speed or quality claim. Raw tool outcomes, all samples, source data, high-cardinality caveat and reproduction commands: benchmark · competitor scope.</p>
+<p>18/18 correct acceptance decisions. Same historical weather data, same designed mutations and controls; three actual tool implementations. csv-diff is a literal diff tool, not a policy validator. A capable custom pandas validator ties Rowfox. No performance or generalized accuracy claims.</p>
+<p>Reproduce the benchmark · Per-case results · Dataset provenance.</p>
+<p>- csv-diff #31: reproduced the misleading removed-column result on 1.2. Rowfox rejects malformed input; an additional identical-duplicate control produces an empty csv-diff but INVALID in Rowfox.</p>
+<p>- pandas #33037: reproduced dropped extra values with a warning on pandas 2.2.3. Rowfox returns INVALID before conditionally approving a deliverable.</p>
+<p>Reproductions and clean controls. No upstream adoption implied.</p>
+<p>We ran the actual Microsoft MarkItDown 0.1.10 converter on two public XLSX issue fixtures. #2532 changes 123456789.123 to 123456800. #2498 collapses NA, NULL and blank. Rowfox detects both directly with the native Markdown verifier; faithful controls and equivalent numeric spelling pass. Reproduce.</p>
+<p># Try included no-dependency example:</p>
+<p>python -m rowfox verify-markdown examples/conversion-source.csv examples/conversion-draft.md --key id --numeric amount</p>
+<p># Same values, including equivalent scientific notation:</p>
+<p>python -m rowfox verify-markdown examples/conversion-source.csv examples/conversion-fixed.md --key id --numeric amount</p>
+<p># Your own Excel file (requires optional XLSX adapter):</p>
+<p>rowfox verify-markdown original.xlsx converted.md --key id --numeric amount</p>
+<p>The first command exits 1; the second exits 0. Choose --ordered only for intentionally positional comparisons. This is a complementary</p>
+<p>verification workflow, not a claim to outperform MarkItDown as a converter.</p>
+<p>One pinned contract checks a 1,461-row CSV export, a grouped weather summary and a Markdown report against the same historical source. The authored faulty delivery has correct aggregate rainfall but wrong individual rows, group totals and day count. Result: 3/3 checks FAIL → 3/3 PASS after repair. The failed receipt replays exactly; attempting to reuse it after repair is INVALID.</p>
+<p>python -m lab.delivery</p>
+<p>Machine-readable evidence. This demo uses an independent lab-generated digest, not a human-approved production contract.</p>
+<p>The synthetic lab ran 14 declared controls/mutations against 5,000 invented rows, including equal-total corruption and grouped drift. All 14 produced their expected status. Reproduce with python -m lab.run. Grand-total baseline. This is a designed test set, not a real-world detection-rate claim.</p>
+<p>Run a first check on two local files you control. If Rowfox helped you make a decision, or something blocked your first run, share a sanitized trial result. No data upload, star, account with Rowfox, or endorsement required.</p>
+<p>python -m unittest discover -s tests -v</p>
+<p>node web/test.cjs</p>
+<p>node web/ui-test.cjs</p>
+<p>python -m rowfox demo</p>
+<p>XLSX setup and limitations · Contributing · Security · Roadmap</p>
+<p>Thanks to the open-source ecosystem. Agent Reach inspired the distribution pattern (one CLI, one skill, immediate demo); data reconciliation and deterministic testing are well-established ideas. Rowfox is an independent implementation, not a fork or a claim to invent them.</p>
+<p>Browse the launch graphics · Try your own files offline.</p>
+<p>MIT license.</p>
+<p>Use python -m rowfox demo in this checkout. Reinstall locally for the new commands. The previous CLI and MCP entry points remain aliases. Existing v1 JSON schema identifiers and historical benchmark keys stay stable for replay. Migration details.</p></div>
+<a class="btn" href="https://github.com/danielfullsite/rowfox" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>

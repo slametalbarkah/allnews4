@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>8GB VRAM in 2027: 5 Local LLMs That Actually Run Fast on an RTX 3060 Ti — AllNews Portal</title>
+<meta name="description" content="Most people think an 8GB VRAM GPU like an RTX 3060 Ti or RTX 4060 is obsolete for local AI in 2027. In this practical benchmark, we break down the exact 5 ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/8gb-vram-in-2027-5-local-llms-that-actually-run-fast-on-an-rtx-3060-ti-7cf493cf.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>8GB VRAM in 2027: 5 Local LLMs That Actually Run Fast on an RTX 3060 Ti</h1>
+<div class="meta">DEV Community · 2027-01-01 21:35 UTC</div>
+
+<div class="content"><p>Most people think an 8GB VRAM GPU like an RTX 3060 Ti or RTX 4060 is obsolete for local AI in 2027. In this practical benchmark, we break down the exact 5 model tiers that actually fit inside 8,192 MiB without PCIe bandwidth collapse — comparing Q4_K_M dense models, MoE architectures, KV-cache memory math, and real automation speed.</p>
+<p>Full Benchmark Walkthrough (Video):</p>
+<p>Watch on YouTube</p>
+<p>1. Why 8GB GPUs Still Own 60% of Desks in 2027</p>
+<p>8GB VRAM vs The $2,000 24GB Upgrade Myth</p>
+<p>Option</p>
+<p>Cost / Metric</p>
+<p>Details</p>
+<p>USED 8GB GPU (3060 TI)</p>
+<p>$280</p>
+<p>448 GB/s GDDR6 Memory Bandwidth</p>
+<p>NEW 24GB WORKSTATION GPU</p>
+<p>$1,950</p>
+<p>7x Higher Upfront Hardware Cost</p>
+<p>$ nvidia-smi --query-gpu=name,memory.total,pcie.link.gen.current --format=csv</p>
+<p>NVIDIA GeForce RTX 3060 Ti, 8192 MiB, PCIe Gen4 x16</p>
+<p>$ check-memory-bandwidth --card rtx3060ti</p>
+<p>GDDR6 Bus: 256-bit</p>
+<p>|</p>
+<p>Bandwidth: 448.0 GB/s</p>
+<p>(</p>
+<p>beats RTX 4060 272 GB/s!</p>
+<p>)</p>
+<p>Usable Model + KV Cache Budget after Windows WDDM overhead: ~6,900 MiB</p>
+<p>Every local AI forum makes it sound like you need a two-thousand-dollar twenty-four-gigabyte graphics card just to run a useful language model at home. For most solo developers and automation builders, that advice wastes over fifteen hundred dollars.</p>
+<p>Look at the actual hardware metric that controls local token speed: memory bandwidth, not just raw gigabytes. A used two-hundred-eighty-dollar RTX 3060 Ti carries a two-hundred-fifty-six-bit memory bus pushing four hundred forty-eight gigabytes per second — faster raw memory bandwidth than a newer RTX 4060.</p>
+<p>2. The VRAM + KV-Cache Math Everyone Forgets</p>
+<p>Model Weights Are Only 75% of Your Memory Budget</p>
+<p>Component / Workload</p>
+<p>Measured Footprint</p>
+<p>Windows Desktop + Display Buffer</p>
+<p>1,150 MiB</p>
+<p>8B Model Weights (Q4_K_M GGUF)</p>
+<p>4,920 MiB</p>
+<p>8K Context KV-Cache (Q8_0 Quant)</p>
+<p>780 MiB</p>
+<p>Safe Headroom (Zero Spillover)</p>
+<p>1,342 MiB Free</p>
+<p>$ llama-server -m model-8b-q4_k_m.gguf -ngl 99 -c 8192 --cache-type-k q8_0 --cache-type-v q8_0</p>
+<p>VRAM Allocated: Weights 4920 MiB + KV-Cache 780 MiB + Compute 340 MiB</p>
+<p>=</p>
+<p>6040 MiB</p>
+<p>PCIe Offload Layers: 0 / 32</p>
+<p>(</p>
+<p>100% GPU RESIDENT!</p>
+<p>)</p>
+<p>Measured Decode Speed: 64.2 tokens/sec</p>
+<p>|</p>
+<p>First-Token Latency: 0.19s</p>
+<p>Before picking a model, understand the single calculation that separates smooth sixty-token-per-second pipelines from sluggish five-token-per-second disasters: the KV cache.</p>
+<p>When you download a four-point-nine-gigabyte Q4 quantized model file, that number covers ONLY the static neural weights. The moment you open an eight-thousand or sixteen-thousand token context window, the server allocates additional gigabytes of key-value cache directly inside VRAM.</p>
+<p>3. The 5 Model Tiers That Actually Work on 8GB VRAM</p>
+<p>Matching Each 8GB Model Tier to Its Best Real Job</p>
+<p>Slot / Tier</p>
+<p>Tool / Model</p>
+<p>Memory</p>
+<p>Role</p>
+<p>TIER 1 · 3B–4B SPEEDSTER</p>
+<p>Qwen3-4B / Llama-3.2-3B</p>
+<p>2.6 GB VRAM</p>
+<p>110+ tok/s · Classification, routing, tag extraction</p>
+<p>TIER 2 · 7B–9B WORKHORSE</p>
+<p>Qwen3-8B / Gemma-3-9B</p>
+<p>5.4 GB VRAM</p>
+<p>58–68 tok/s · 100% GPU resident daily drafting &amp; JSON</p>
+<p>TIER 3 · 7B–14B CODER</p>
+<p>Qwen2.5-Coder-7B / 14B Q3</p>
+<p>5.1–6.8 GB</p>
+<p>22–62 tok/s · Regex, scripts, SQL, Python unit tests</p>
+<p>TIER 4 · 30B–35B MoE</p>
+<p>35B-A3B MoE (Hybrid Split)</p>
+<p>5.2 GB + RAM</p>
+<p>19–28 tok/s · Best long-form writing &amp; multilingual nuance</p>
+<p>Here is the practical five-tier map after testing dozens of quantized builds on eight gigabytes of video memory. Stop looking for one magic model that wins every single job — pick the right weight class for your bottleneck.</p>
+<p>Tier one is the ultra-light three-to-four-billion parameter class. At just two-point-six gigabytes of VRAM, these models run above one hundred ten tokens per second and leave five gigabytes free. Use them for spam filtering, routing webhooks, and binary yes-or-no classifiers.</p>
+<p>4. Head-to-Head Speed &amp; JSON Reliability Table</p>
+<p>Tokens/Sec, VRAM Footprint &amp; Strict JSON Pass Rate</p>
+<p>Workflow Task</p>
+<p>Local Setup</p>
+<p>Cloud / Metric</p>
+<p>Verdict</p>
+<p>4B Dense (Q4_K_M · Full GPU)</p>
+<p>112 tok/s · 2.6 GB</p>
+<p>JSON Pass: 84%</p>
+<p>ROUTING / TAGS</p>
+<p>8B Dense (Q4_K_M · Full GPU)</p>
+<p>64 tok/s · 5.4 GB</p>
+<p>JSON Pass: 94%</p>
+<p>BEST ALL-ROUNDER</p>
+<p>7B Coder (Q5_K_M · Full GPU)</p>
+<p>56 tok/s · 5.6 GB</p>
+<p>Code Pass: 91%</p>
+<p>LOCAL CODING</p>
+<p>35B-A3B MoE (Hybrid Split)</p>
+<p>23 tok/s · 5.2 GB</p>
+<p>Prose Quality: Top</p>
+<p>LONGFORM &amp; NUANCE</p>
+<p>Raw speed means nothing if your automated script breaks on malformed JSON brackets at three in the morning. Here is how each tier held up across repeated structured output prompts.</p>
+<p>Four-billion models blaze at over one hundred ten tokens per second, yet drop to roughly eighty-four percent on strict nested JSON schemas. Keep their prompts simple with two or three flat keys.</p>
+<p>5. Quantization Check: Q4_K_M vs Q5 vs Q3</p>
+<p>Why Q4_K_M Beats Q8 on Speed and Crushes Q2 on Accuracy</p>
+<p>Component / Workload</p>
+<p>Measured Footprint</p>
+<p>Q8_0 (8-bit · Often Spills 8GB)</p>
+<p>99% Quality · Too Big</p>
+<p>Q5_K_M (5-bit · Tight Fit on 7B)</p>
+<p>97% Quality · 5.6 GB</p>
+<p>Q4_K_M (4-bit · 8GB Gold Standard)</p>
+<p>95% Quality · 4.9 GB</p>
+<p>Q2_K (2-bit · Severe Loop Bugs)</p>
+<p>62% Quality · AVOID</p>
+<p>One classic beginner mistake is squeezing a giant model down to two-bit quantization just to boast that it fits inside eight gigabytes. Do not do it.</p>
+<p>Below three-point-five bits per weight, instruction following degrades sharply, JSON keys vanish, and models fall into repetitive phrasing loops halfway through long paragraphs.</p>
+<p>6. 3 Common 8GB Local LLM Pitfalls to Avoid</p>
+<p>Why Your 8GB Rig Feels Slow (Even With Good Models)</p>
+<p>01. Leaving Browser Tabs &amp; Games Eating 2GB VRAM:</p>
+<p>Hardware-accelerated Chrome tabs and Electron apps silently reserve 1.5 to 2.2 GB of VRAM, pushing your 8B model into slow PCIe RAM spill.</p>
+<p>02. Default 32K Context Allocation at Startup:</p>
+<p>Setting -c 32768 upfront reserves gigabytes of unused KV cache before you type a single word. Cap routine automation servers at -c 8192.</p>
+<p>03. Forgetting Flash Attention &amp; KV Quantization:</p>
+<p>Enabling Flash Attention (-fa) and Q8_0 KV cache typically recovers 700 to 1,200 MiB of free VRAM for zero cost.</p>
+<p>Before blaming your graphics card for sluggish speeds, check these three silent performance killers.</p>
+<p>First, background browser tabs. Twenty open Chrome tabs with hardware acceleration enabled routinely consume two gigabytes of VRAM before your LLM server even starts. Always verify free memory with nvidia-smi before benchmarking.</p>
+<p>7. The Exact 2-Model Combo for Any 8GB Workstation</p>
+<p>Stop Hoarding 30 GGUF Files — Run This 2-Model Setup</p>
+<p>8B Dense (Q4_K_M · Full GPU) (FAST INTERACTIVE · 64 TOK/S)</p>
+<p>Daily JSON extraction &amp; quick scripts</p>
+<p>Zero PCIe spill with -c 8192 &amp; Q8 KV</p>
+<p>Instant response for local IDE coding</p>
+<p>35B-A3B MoE (Hybrid Split) (DEEP BATCH · 23 TOK/S)</p>
+<p>Long-form analysis &amp; multilingual drafts</p>
+<p>Only 3B active params keep RAM spill fast</p>
+<p>Scheduled overnight runs at $0 API cost</p>
+<p>You do not need two hundred gigabytes of random GGUF weights clogging your SSD. Almost every eight-gigabyte workstation reaches peak efficiency with just two pinned models.</p>
+<p>Keep one eight-billion Q4_K_M dense model for instant sixty-token-per-second coding, JSON extraction, and interactive tasks that stay one hundred percent resident in VRAM.</p>
+<p>Which 8GB VRAM model is your daily driver right now — a fast 7B/8B dense model, a 12B-14B quant, or a 30B+ MoE model? Drop your GPU + average tokens/sec below!</p>
+<p>Full visual telemetry and live charts:</p>
+<p>https://youtu.be/-N0eyG5CXIA</p></div>
+<a class="btn" href="https://dev.to/localaibench/8gb-vram-in-2027-5-local-llms-that-actually-run-fast-on-an-rtx-3060-ti-48d4" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-01 21:41 UTC · 22,928 articles in database</footer>
+</body>
+</html>
