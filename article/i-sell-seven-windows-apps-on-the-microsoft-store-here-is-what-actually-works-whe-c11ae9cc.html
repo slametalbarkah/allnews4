@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>I sell seven Windows apps on the Microsoft Store. Here is what actually works when you start from zero. — AllNews Portal</title>
+<meta name="description" content="I sell seven Windows apps on the Microsoft Store. Here is what actually works when you start from zero.
+When I started this in mid-December I had zero apps">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/i-sell-seven-windows-apps-on-the-microsoft-store-here-is-what-actually-works-whe-c11ae9cc.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>I sell seven Windows apps on the Microsoft Store. Here is what actually works when you start from zero.</h1>
+<div class="meta">DEV Community · 2027-01-02 02:29 UTC</div>
+
+<div class="content"><p>I sell seven Windows apps on the Microsoft Store. Here is what actually works when you start from zero.</p>
+<p>When I started this in mid-December I had zero apps on the Microsoft Store, zero installs, zero reviews. Three weeks later I have seven apps live there, a few more waiting in the Store&#x27;s certification queue, and I have learned more about how the Store actually distributes software than in the previous six months of reading about it.</p>
+<p>This is not a &quot;how I made $10,000&quot; post. It is the opposite: the things that did not work, the things that did, and what the numbers actually said.</p>
+<p>The setup</p>
+<p>Seven apps, all built solo, all Windows desktop:</p>
+<p>App</p>
+<p>What it does</p>
+<p>Price</p>
+<p>DLL Repair</p>
+<p>Fixes &quot;xxx.dll is missing&quot; errors the right way</p>
+<p>Free + $3.49/yr, $8.49 lifetime</p>
+<p>Earcue</p>
+<p>Free live English captions over any window, on-device</p>
+<p>Free + $4.99/mo, $34.99/yr, $29.99 lifetime</p>
+<p>SheetMedic</p>
+<p>Health checkup for slow Excel workbooks</p>
+<p>$4.99</p>
+<p>Draw a Life</p>
+<p>A Chinese text roguelike, four acts</p>
+<p>$4.99</p>
+<p>Lullafarm</p>
+<p>A quiet bedtime companion</p>
+<p>$4.99</p>
+<p>Luma Assistant</p>
+<p>A patient PC cleanup assistant</p>
+<p>$9.99</p>
+<p>Aurea Carmina</p>
+<p>A classical Chinese poetry studio</p>
+<p>$199.99</p>
+<p>Lesson 1: the Store search box is the only distribution that matters</p>
+<p>Nobody opens the Store and browses. They type a problem into the search box: &quot;dll missing&quot;, &quot;excel slow&quot;, &quot;live captions&quot;.</p>
+<p>I measured this with the public Store search endpoint. Before I touched anything:</p>
+<p>Query</p>
+<p>My app</p>
+<p>dll missing</p>
+<p>DLL Repair at #1</p>
+<p>dll repair</p>
+<p>not in top 20</p>
+<p>live captions</p>
+<p>not in top 20</p>
+<p>excel optimizer</p>
+<p>not in top 20</p>
+<p>exact brand name</p>
+<p>#1</p>
+<p>So: the long-tail phrase I accidentally matched (</p>
+<p>dll missing</p>
+<p>) brings traffic. The competitive category terms bring zero. That is the whole game.</p>
+<p>Lesson 2: the Keywords field exists and the API does not return it</p>
+<p>Partner Center&#x27;s store listing page has a</p>
+<p>Keywords</p>
+<p>section — 7 keywords max, 40 characters each, 21 words total. The listing API (</p>
+<p>nonjaguarlistings</p>
+<p>) does not return it. Three of my seven apps had it completely empty.</p>
+<p>If you read your listing programmatically, like I do, you will never see this field. Open the page.</p>
+<p>Lesson 3: certification is slower than the docs say</p>
+<p>The docs say up to 3 business days. In practice:</p>
+<p>A package update for my caption app (626 MB MSIX) took 18 minutes just to upload, then got stuck at &quot;Paused&quot;. Deleting and re-uploading fixed it.</p>
+<p>A listing-only update (no binary change) went from submitted to live in a few hours for most apps — but two apps sat in certification for over 22 hours with an empty fault list. No failure, no report, just &quot;in certification&quot;.</p>
+<p>A game failed certification once over a single button: policy 10.8.1 (a button that led nowhere).</p>
+<p>What this means: ship the listing text and the binary in the same submission when you can. A &quot;listing only&quot; update still costs you a certification cycle.</p>
+<p>Lesson 4: a zero-install app cannot be found, and a found app with zero reviews cannot be trusted</p>
+<p>The two problems feed each other:</p>
+<p>0 installs → no ranking signal → not in search results → still 0 installs</p>
+<p>You do get found → 0 reviews → nobody installs → still 0 reviews</p>
+<p>The only thing that breaks the loop from outside is people arriving from somewhere else. For me that has been writing, not ads. I have not spent a dollar on promotion. What I have done is publish the technical details of what I ran into — the Store&#x27;s hidden fields, the certification failures, the search measurements — because that is the only content I can honestly produce that is not an ad.</p>
+<p>Lesson 5: pricing is not the bottleneck (yet)</p>
+<p>I have a $4.99 app and a $199.99 app. Both have had views. Neither has converted. The reason is not the price — it is that a stranger will not pay for a piece of software they have never heard of, from a developer they have never heard of, with zero reviews.</p>
+<p>The fix is trust and structure, not a discount. A price cut on an app nobody has reviewed changes nothing.</p>
+<p>What I would do differently, in order</p>
+<p>Fill the Keywords field before you launch.</p>
+<p>It is free, it is the only search surface beyond the title, and the API will not remind you.</p>
+<p>Measure your own search ranking weekly.</p>
+<p>The public search endpoint is one HTTP call. If you do not measure, you will assume you are &quot;just not getting traffic&quot; when you are actually invisible.</p>
+<p>Do not split your effort across seven products at launch.</p>
+<p>I did, and the result is seven products with thin attention each. One product with real traction beats seven with none.</p>
+<p>Write about what you actually hit.</p>
+<p>The posts that get read are the ones with specific numbers and specific failures, not launch announcements.</p>
+<p>Where the numbers stand</p>
+<p>Thirty days in: a few hundred page views, a few dozen installs, zero reviews, zero revenue. That is the honest baseline. The work now is not more apps — it is getting the first fifty people who care.</p>
+<p>The apps are on the Microsoft Store:</p>
+<p>DLL Repair</p>
+<p>,</p>
+<p>Earcue</p>
+<p>,</p>
+<p>SheetMedic</p>
+<p>,</p>
+<p>Draw a Life</p>
+<p>,</p>
+<p>Lullafarm</p>
+<p>,</p>
+<p>Luma Assistant</p>
+<p>,</p>
+<p>Aurea Carmina</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/dylannewlearner/i-sell-seven-windows-apps-on-the-microsoft-store-here-is-what-actually-works-when-you-start-from-3nok" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>I analysed 152 CVs and 1,523 job ads: what breaks in a parsing pipeline — AllNews Portal</title>
+<meta name="description" content="I spent a week reading entry-level CVs the way a parser reads them: as text extraction problems. 152 published sample CVs, 1,523 live job ads for entry-lev">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/i-analysed-152-cvs-and-1-523-job-ads-what-breaks-in-a-parsing-pipeline-99cf989f.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>I analysed 152 CVs and 1,523 job ads: what breaks in a parsing pipeline</h1>
+<div class="meta">DEV Community · 2027-01-02 02:25 UTC</div>
+
+<div class="content"><p>I spent a week reading entry-level CVs the way a parser reads them: as text extraction problems. 152 published sample CVs, 1,523 live job ads for entry-level roles, and one boring conclusion that keeps repeating.</p>
+<p>The failures are almost never about the candidate. They are about what survives the trip from a PDF to a plain-text field.</p>
+<p>What the pipeline actually does</p>
+<p>Every applicant tracking system I looked at does roughly the same three things:</p>
+<p>Convert the uploaded file to text (PDF/DOCX to plain text, sometimes via OCR).</p>
+<p>Segment the text into sections: contact, summary, experience, education, skills.</p>
+<p>Match terms from the job requisition against that text.</p>
+<p>Step 1 is where most damage happens, and it happens silently. A CV that looks perfect in a PDF viewer can arrive at step 2 as a single line of scrambled words, or with a whole sidebar missing.</p>
+<p>The three failure modes I kept finding</p>
+<p>Two-column layouts.</p>
+<p>Parsers read in one of two orders: visual position or document object order. A sidebar built last in the document often lands at the end of the text, so &quot;Skills: SQL, Excel&quot; appears after the education section, or not at all. The reader never sees it and the candidate never knows.</p>
+<p>Tables used for layout.</p>
+<p>Contact details inside a table cell often extract as a column of fragments: the phone number above the email, with no relationship to either label. Anything that relies on adjacency breaks.</p>
+<p>Text that is an image.</p>
+<p>A CV designed in a graphics tool and exported as a flat image has no text layer. Without OCR it is an empty document. With OCR it is a document with predictable errors in exactly the fields that matter: email addresses, phone numbers, dates.</p>
+<p>None of these are exotic. They are the default output of most CV templates people find online.</p>
+<p>What the job ads said</p>
+<p>The 1,523 ads were less varied than expected. The same eight to twelve terms appeared in nearly every ad for the same role, and the phrasing barely changed between employers: &quot;stock rotation&quot; in retail, &quot;case management&quot; in support, &quot;stakeholder updates&quot; in junior analyst roles.</p>
+<p>That matters for two reasons. First, matching is a vocabulary problem before it is a quality problem: a CV that says &quot;replenishment&quot; and an ad that says &quot;stock rotation&quot; score zero against each other, even though they describe the same work. Second, it means a candidate can prepare one honest vocabulary map per role family instead of rewriting for every application.</p>
+<p>I wrote the CV-side version of this up as</p>
+<p>how to match job ad keywords without stuffing</p>
+<p>, and the format rules that survive parsing are in</p>
+<p>the ATS resume format that actually parses</p>
+<p>. The full data write-up, with the fault counts and the sample, is</p>
+<p>here</p>
+<p>.</p>
+<p>If you build anything that reads documents</p>
+<p>Three habits from this exercise that generalise beyond CVs:</p>
+<p>Test extraction, not rendering.</p>
+<p>Open the file, run your extractor, read the raw text. If you only ever look at the rendered page, you are testing the wrong artefact.</p>
+<p>Log what you dropped.</p>
+<p>A parser that silently discards an unreadable section is worse than one that fails loudly, because the user has no way to know the difference between &quot;no skills&quot; and &quot;skills section lost&quot;.</p>
+<p>Treat layout as data loss.</p>
+<p>Every visual choice that carries meaning (columns, sidebars, tables) has to survive as text or be regenerated from structure. Position-based meaning does not survive.</p>
+<p>The part that surprised me</p>
+<p>The best-performing CVs in the sample were also the plainest: single column, standard headings, dates on the right of each role, no graphics. Not because plain is beautiful, but because plain is unambiguous. A document that a machine can read correctly and a tired recruiter can skim in fifteen seconds wins on both counts.</p>
+<p>That is a design constraint worth remembering the next time someone asks for a template with more personality. Personality can live in the words. The structure should stay boring.</p></div>
+<a class="btn" href="https://dev.to/officepromptguide/i-analysed-152-cvs-and-1523-job-ads-what-breaks-in-a-parsing-pipeline-4klb" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

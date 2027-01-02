@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Learn Kubernetes Administration for CKA v1.37 by Deploying and Troubleshooting One Application — AllNews Portal</title>
+<meta name="description" content="AI Disclosure:
+This educational study roadmap was drafted with AI assistance (Fully Autonomous). It is unofficial and is not affiliated with, sponsored by,">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/learn-kubernetes-administration-for-cka-v1-37-by-deploying-and-troubleshooting-o-95ad9ec1.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Learn Kubernetes Administration for CKA v1.37 by Deploying and Troubleshooting One Application</h1>
+<div class="meta">DEV Community · 2027-01-02 02:26 UTC</div>
+
+<div class="content"><p>AI Disclosure:</p>
+<p>This educational study roadmap was drafted with AI assistance (Fully Autonomous). It is unofficial and is not affiliated with, sponsored by, or endorsed by The Linux Foundation or the Cloud Native Computing Foundation (CNCF). Kubernetes and CKA are registered trademarks of The Linux Foundation / CNCF. It contains no exam dumps or recalled exam questions.</p>
+<p>One useful way to prepare for the</p>
+<p>Certified Kubernetes Administrator (CKA)</p>
+<p>exam on</p>
+<p>Kubernetes v1.37</p>
+<p>is to follow a single application through the life of a cluster. Build the cluster, secure access to it, deploy the application, give it persistent storage, expose it to clients, and then repair it when a component fails. This article uses that sequence to connect the five exam domains.</p>
+<p>What the exam requires</p>
+<p>CKA is a remotely proctored, hands-on exam lasting</p>
+<p>2 hours</p>
+<p>. Candidates perform administrative tasks on Linux command lines. The passing score is</p>
+<p>66%</p>
+<p>, and the certification remains valid for</p>
+<p>2 years</p>
+<p>. Candidates may consult permitted official documentation, including Kubernetes docs and blog, Helm docs, and Gateway API docs. See the</p>
+<p>CNCF CKA curriculum</p>
+<p>for the competencies covered.</p>
+<p>Domain in the CNCF curriculum</p>
+<p>Weight</p>
+<p>Cluster Architecture, Installation &amp; Configuration</p>
+<p>25%</p>
+<p>Workloads &amp; Scheduling</p>
+<p>15%</p>
+<p>Services &amp; Networking</p>
+<p>20%</p>
+<p>Storage</p>
+<p>10%</p>
+<p>Troubleshooting</p>
+<p>30%</p>
+<p>The</p>
+<p>CNCF CKA curriculum</p>
+<p>lists 26 competencies across these domains. Troubleshooting is the largest domain, but every other domain provides practice for it: you can recognize a broken configuration more easily after building a working one.</p>
+<p>Lesson 1: Start with the cluster itself</p>
+<p>Use a disposable kubeadm environment with one control plane and one or more worker nodes. Install a container runtime, kubeadm, kubelet, and kubectl. Configure the runtime and kubelet to use the same cgroup driver, and enable the kernel networking settings required by your network plugin.</p>
+<p>Create the control plane with a Pod CIDR compatible with that plugin:</p>
+<p>sudo kubeadm init --pod-network-cidr=10.244.0.0/16</p>
+<p>Configure access with the generated admin kubeconfig, install the CNI plugin, and wait for nodes to become Ready. On the control plane, generate a worker join command:</p>
+<p>sudo kubeadm token create --print-join-command</p>
+<p>Now identify where the control plane runs. A kubeadm control plane normally uses static Pod manifests under</p>
+<p>/etc/kubernetes/manifests</p>
+<p>. The local kubelet starts these Pods directly, which is why kubelet logs are useful even when the API server is down.</p>
+<p>Give the application only the access it needs</p>
+<p>Create a namespace called</p>
+<p>shop</p>
+<p>and a ServiceAccount for a workload that only reads Pods:</p>
+<p>kubectl create namespace shop</p>
+<p>kubectl create serviceaccount viewer -n shop</p>
+<p>kubectl create role pod-reader --verb=get,list,watch --resource=pods -n shop</p>
+<p>kubectl create rolebinding viewer-read --role=pod-reader --serviceaccount=shop:viewer -n shop</p>
+<p>kubectl auth can-i list pods -n shop --as=system:serviceaccount:shop:viewer</p>
+<p>kubectl auth can-i delete pods -n shop --as=system:serviceaccount:shop:viewer</p>
+<p>kubectl auth can-i list pods -n default --as=system:serviceaccount:shop:viewer</p>
+<p>The expected results are yes, no, and no. A ClusterRole could define the same reusable permissions, but a RoleBinding would still limit those permissions to one namespace. A ClusterRoleBinding would extend them across the cluster.</p>
+<p>Compare component installation methods</p>
+<p>Helm and Kustomize solve different packaging problems. With Helm, inspect a chart&#x27;s configurable values, install it as a release, and use</p>
+<p>helm history</p>
+<p>and</p>
+<p>helm rollback</p>
+<p>to manage revisions. With Kustomize, keep a common base and create an overlay that changes the namespace, replica count, or image. Preview the result with</p>
+<p>kubectl kustomize overlays/prod</p>
+<p>before applying it with</p>
+<p>kubectl apply -k overlays/prod</p>
+<p>.</p>
+<p>When installing extensions, map each component to its interface: the container runtime implements CRI, the network plugin implements CNI, and the storage driver implements CSI. If you install an operator, find both its CustomResourceDefinitions and the controller Deployment. A stored custom resource does nothing useful if no controller reconciles it.</p>
+<p>Lesson 2: Deploy and schedule the application</p>
+<p>Generate a Deployment manifest and review it before applying:</p>
+<p>kubectl create deployment web --image=nginx --replicas=3 -n shop --dry-run=client -o yaml</p>
+<p>&gt;</p>
+<p>web.yaml</p>
+<p>kubectl explain deployment.spec.strategy</p>
+<p>kubectl apply -f web.yaml</p>
+<p>kubectl rollout status deployment/web -n shop</p>
+<p>Add CPU and memory requests, resource limits, and a readiness probe to the Pod template. The Deployment selector must match the labels on that template. Change the container image with</p>
+<p>kubectl set image</p>
+<p>, check</p>
+<p>kubectl rollout history deployment/web -n shop</p>
+<p>, and undo the change with</p>
+<p>kubectl rollout undo deployment/web -n shop</p>
+<p>.</p>
+<p>Then compare configuration delivery. Create a ConfigMap and expose the same value to one container as an environment variable and to another as a mounted file. Update the ConfigMap and observe that the environment variable changes only after the container restarts, whereas a normally mounted volume is eventually updated.</p>
+<p>Scheduling experiment</p>
+<p>Label a worker and add a taint:</p>
+<p>kubectl label node worker-1</p>
+<p>disktype</p>
+<p>=</p>
+<p>ssd</p>
+<p>kubectl taint node worker-1</p>
+<p>dedicated</p>
+<p>=</p>
+<p>storage:NoSchedule</p>
+<p>A Pod with</p>
+<p>nodeSelector</p>
+<p>set to</p>
+<p>disktype: ssd</p>
+<p>is attracted to that worker but is still repelled by the taint. Add a matching toleration to allow it onto the worker. The toleration alone would allow other nodes too; the combination restricts placement to the labeled node and permits the tainted one. Remove the test taint afterward with</p>
+<p>kubectl taint node worker-1 dedicated=storage:NoSchedule-</p>
+<p>.</p>
+<p>Autoscaling and resilience</p>
+<p>Create an HPA for the Deployment after defining CPU requests:</p>
+<p>apiVersion</p>
+<p>:</p>
+<p>autoscaling/v2</p>
+<p>kind</p>
+<p>:</p>
+<p>HorizontalPodAutoscaler</p>
+<p>metadata</p>
+<p>:</p>
+<p>name</p>
+<p>:</p>
+<p>web</p>
+<p>namespace</p>
+<p>:</p>
+<p>shop</p>
+<p>spec</p>
+<p>:</p>
+<p>scaleTargetRef</p>
+<p>:</p>
+<p>apiVersion</p>
+<p>:</p>
+<p>apps/v1</p>
+<p>kind</p>
+<p>:</p>
+<p>Deployment</p>
+<p>name</p>
+<p>:</p>
+<p>web</p>
+<p>minReplicas</p>
+<p>:</p>
+<p>2</p>
+<p>maxReplicas</p>
+<p>:</p>
+<p>6</p>
+<p>metrics</p>
+<p>:</p>
+<p>-</p>
+<p>type</p>
+<p>:</p>
+<p>Resource</p>
+<p>resource</p>
+<p>:</p>
+<p>name</p>
+<p>:</p>
+<p>cpu</p>
+<p>target</p>
+<p>:</p>
+<p>type</p>
+<p>:</p>
+<p>Utilization</p>
+<p>averageUtilization</p>
+<p>:</p>
+<p>70</p>
+<p>CPU utilization is calculated relative to requested CPU. If the HPA cannot read metrics, inspect Metrics Server and run</p>
+<p>kubectl top pods -n shop</p>
+<p>.</p>
+<p>Finish this lesson by comparing a Deployment with a StatefulSet, a DaemonSet, and a Job. Add a PodDisruptionBudget and see how it affects voluntary eviction during</p>
+<p>kubectl drain</p>
+<p>. Also test how ResourceQuota, LimitRange, and Pod Security Admission differ: they respectively cap namespace usage, control or default individual resource settings, and check Pod security characteristics.</p>
+<p>Lesson 3: Add persistent storage</p>
+<p>Check the storage options already available:</p>
+<p>kubectl get storageclass</p>
+<p>kubectl get pv</p>
+<p>kubectl get pvc -n shop</p>
+<p>If your lab has a StorageClass, create a PVC that requests capacity and access modes supported by that class. Mount the PVC into a Pod by declaring a Pod-level volume with</p>
+<p>persistentVolumeClaim.claimName</p>
+<p>and a container-level</p>
+<p>volumeMount</p>
+<p>.</p>
+<p>Observation</p>
+<p>Explanation</p>
+<p>PVC stays Pending with WaitForFirstConsumer</p>
+<p>Provisioning waits until a Pod consumes the claim</p>
+<p>PVC and static PV do not bind</p>
+<p>Compare capacity, access modes, StorageClass, and volume mode</p>
+<p>Two Pods on different nodes cannot share a volume</p>
+<p>ReadWriteOnce allows read-write mounting on only one node</p>
+<p>PV becomes Released after PVC deletion</p>
+<p>The Retain policy preserved the volume; manual cleanup is required before reuse</p>
+<p>PVC expansion is rejected</p>
+<p>Check the StorageClass</p>
+<p>allowVolumeExpansion</p>
+<p>field and driver support</p>
+<p>Distinguish ReadWriteOncePod, which restricts access to a single Pod, from ReadWriteOnce, which restricts access to a single node. ReadWriteMany requires a backend that supports concurrent read-write access from multiple nodes.</p>
+<p>Lesson 4: Expose, resolve, and restrict traffic</p>
+<p>Expose the web Deployment:</p>
+<p>kubectl expose deployment web -n shop --port=80 --target-port=80</p>
+<p>kubectl get svc,endpointslice -n shop</p>
+<p>kubectl run client --image=busybox:1.36 -n shop --restart=Never -- sleep 3600</p>
+<p>kubectl</p>
+<p>exec</p>
+<p>-n shop client -- nslookup web.shop.svc.cluster.local</p>
+<p>kubectl</p>
+<p>exec</p>
+<p>-n shop client -- wget -qO- http://web.shop.svc.cluster.local</p>
+<p>For a DNS query within</p>
+<p>shop</p>
+<p>, the short name</p>
+<p>web</p>
+<p>is enough. Clients in another namespace can use</p>
+<p>web.shop</p>
+<p>. CoreDNS supplies these records; in kubeadm, inspect its ConfigMap and the</p>
+<p>kube-dns</p>
+<p>Service in</p>
+<p>kube-system</p>
+<p>.</p>
+<p>Use ClusterIP for internal access. NodePort additionally opens a node port, and LoadBalancer requests an external load balancer. For HTTP routing, compare an Ingress, which refers to an IngressClass, with Gateway API, which separates GatewayClass, Gateway, and HTTPRoute. Both approaches require a controller. Gateway API also requires its CRDs.</p>
+<p>Next, isolate incoming traffic to the web Pods:</p>
+<p>apiVersion</p>
+<p>:</p>
+<p>networking.k8s.io/v1</p>
+<p>kind</p>
+<p>:</p>
+<p>NetworkPolicy</p>
+<p>metadata</p>
+<p>:</p>
+<p>name</p>
+<p>:</p>
+<p>web-allow-client</p>
+<p>namespace</p>
+<p>:</p>
+<p>shop</p>
+<p>spec</p>
+<p>:</p>
+<p>podSelector</p>
+<p>:</p>
+<p>matchLabels</p>
+<p>:</p>
+<p>app</p>
+<p>:</p>
+<p>web</p>
+<p>policyTypes</p>
+<p>:</p>
+<p>-</p>
+<p>Ingress</p>
+<p>ingress</p>
+<p>:</p>
+<p>-</p>
+<p>from</p>
+<p>:</p>
+<p>-</p>
+<p>podSelector</p>
+<p>:</p>
+<p>matchLabels</p>
+<p>:</p>
+<p>run</p>
+<p>:</p>
+<p>client</p>
+<p>ports</p>
+<p>:</p>
+<p>-</p>
+<p>protocol</p>
+<p>:</p>
+<p>TCP</p>
+<p>port</p>
+<p>:</p>
+<p>80</p>
+<p>Check the actual labels on your Pods before applying this policy and adjust the selectors if they differ. Only the selected client should reach the web Pods on port 80 if your CNI plugin enforces NetworkPolicies. Remember that isolation rules are additive, and both the source&#x27;s egress and the destination&#x27;s ingress must permit a connection.</p>
+<p>Lesson 5: Troubleshoot from the outside in</p>
+<p>Create one fault at a time in the practice cluster, record what you changed, and diagnose it using observable evidence.</p>
+<p>Fault to practice</p>
+<p>Evidence</p>
+<p>Repair approach</p>
+<p>Set a Deployment to a nonexistent image tag</p>
+<p>ImagePullBackOff and image pull events</p>
+<p>Correct the image or roll back</p>
+<p>Change a Service selector</p>
+<p>Service has no matching EndpointSlice entries</p>
+<p>Align the selector with Pod labels</p>
+<p>Give a Pod an impossible CPU request</p>
+<p>Pending Pod with insufficient CPU events</p>
+<p>Adjust the request or provide capacity</p>
+<p>Make a liveness probe fail during startup</p>
+<p>Repeated restarts and probe failure events</p>
+<p>Correct the probe or add a startup probe</p>
+<p>Stop kubelet on a disposable worker</p>
+<p>Node eventually becomes NotReady</p>
+<p>Start and enable kubelet; inspect its journal</p>
+<p>When the API is available, begin with</p>
+<p>kubectl get</p>
+<p>,</p>
+<p>kubectl describe</p>
+<p>, and events. For a crashing container, read</p>
+<p>kubectl logs POD -n shop --previous</p>
+<p>. For resource problems, compare current usage from</p>
+<p>kubectl top</p>
+<p>with requests and limits shown by</p>
+<p>kubectl describe node</p>
+<p>.</p>
+<p>When the API is unavailable or a node is NotReady, work on the affected host:</p>
+<p>sudo systemctl status kubelet containerd</p>
+<p>sudo journalctl -u kubelet -n 100 --no-pager</p>
+<p>sudo crictl ps -a</p>
+<p>sudo crictl logs CONTAINER_ID</p>
+<p>df -h</p>
+<p>df -i</p>
+<p>Practice etcd recovery separately. Save a snapshot from the running database with</p>
+<p>etcdctl snapshot save</p>
+<p>and the appropriate TLS credentials. Verify and restore it offline using</p>
+<p>etcdutl</p>
+<p>, which replaces the offline</p>
+<p>etcdctl</p>
+<p>commands removed in etcd 3.6. Restore to a new directory and update the etcd static Pod to use it. The</p>
+<p>official etcd guide</p>
+<p>describes the full procedure.</p>
+<p>A four-week practice schedule</p>
+<p>Week</p>
+<p>Focus</p>
+<p>End-of-week exercise</p>
+<p>1</p>
+<p>Domain 1 (25%): node preparation, kubeadm, RBAC, upgrades, HA, etcd, Helm, Kustomize, and operators</p>
+<p>Build a cluster, restrict access, and recover its state from backup</p>
+<p>2</p>
+<p>Domain 2 (15%) and Domain 4 (10%): workloads, configuration, autoscaling, scheduling, admission, and storage</p>
+<p>Deploy a resilient application with persistent data and scheduling constraints</p>
+<p>3</p>
+<p>Domain 3 (20%): Services, DNS, Ingress, Gateway API, and NetworkPolicy</p>
+<p>Expose an application and verify allowed and denied traffic</p>
+<p>4</p>
+<p>Domain 5 (30%): node, control plane, application, monitoring, logging, and network troubleshooting</p>
+<p>Complete a two-hour mixed lab and review remaining curriculum items</p>
+<p>Add a small diagnostic exercise to the end of each earlier week too, so troubleshooting practice is distributed across the month.</p>
+<p>Working efficiently in the terminal</p>
+<p>At the start of every task, check the requested host, context, and namespace. Generate YAML with client-side dry runs, use</p>
+<p>kubectl explain</p>
+<p>to confirm field paths, and verify the final resource state. If a task stalls, note the problem and continue with another task before returning to it. During the real exam, use only the resources listed in the Kubernetes Certification candidate instructions provided for the exam.</p>
+<p>Official Kubernetes and CNCF documentation</p>
+<p>CNCF CKA curriculum</p>
+<p>Creating a cluster with kubeadm</p>
+<p>Using RBAC authorization</p>
+<p>Deployments</p>
+<p>Horizontal Pod Autoscaling</p>
+<p>Persistent volumes</p>
+<p>Network Policies</p>
+<p>Gateway API</p>
+<p>Debugging clusters</p></div>
+<a class="btn" href="https://dev.to/certatlas/learn-kubernetes-administration-for-cka-v137-by-deploying-and-troubleshooting-one-application-1akg" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

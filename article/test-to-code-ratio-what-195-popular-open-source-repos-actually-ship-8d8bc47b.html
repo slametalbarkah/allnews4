@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Test to code ratio: what 195 popular open-source repos actually ship — AllNews Portal</title>
+<meta name="description" content="TL;DR
+The median repo in a set of 195 popular open-source projects has
+0.52 test files per production file
+, about one test file for every two source files">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/test-to-code-ratio-what-195-popular-open-source-repos-actually-ship-8d8bc47b.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Test to code ratio: what 195 popular open-source repos actually ship</h1>
+<div class="meta">DEV Community · 2027-01-02 02:25 UTC</div>
+
+<div class="content"><p>TL;DR</p>
+<p>The median repo in a set of 195 popular open-source projects has</p>
+<p>0.52 test files per production file</p>
+<p>, about one test file for every two source files. The middle half sits between 0.19 and 0.82.</p>
+<p>188 of the 195 (96%) have test files. 28 (14%) have more test files than production files.</p>
+<p>Language decides more than size. The median Python repo has 0.70, JavaScript 0.77, Go 0.58, TypeScript 0.52, Rust 0.19. Rust is low because its unit tests sit inside the source file, so a file count misses them.</p>
+<p>Across the whole set, repos with more test files did not score better on code health. Inside Python alone they did: the half with more tests per file has a median health of 7.3 out of 10, the other half 6.9.</p>
+<p>Data: repowise (I work on it), from its index of 195 public repos with 1,000+ GitHub stars. The counts are files, not coverage, and the &quot;How I got these numbers&quot; section says exactly what counts as a test.</p>
+<p>&quot;What is a good test to code ratio?&quot; comes up on every team that is about to set a target, and the answers in most threads come from one person&#x27;s own projects. I had the file counts for 195 well-known repositories, so here is what projects people actually depend on ship, where the ratio means something, and where it does not.</p>
+<p>What is the typical test to code ratio?</p>
+<p>The ratio here is test files divided by production source files. Production means the code that ships: tests, generated code, vendored copies, build scripts, tooling and docs examples are all left out of the denominator.</p>
+<p>p25</p>
+<p>Median</p>
+<p>p75</p>
+<p>Test files per production file (195 repos)</p>
+<p>0.19</p>
+<p>0.52</p>
+<p>0.82</p>
+<p>Pooled over every repo, that is 137,794 test files next to 253,688 production files, or 0.54.</p>
+<p>The spread is wide. Here is how the 195 repos fall:</p>
+<p>Test files per production file</p>
+<p>Repos</p>
+<p>under 0.1</p>
+<p>31</p>
+<p>0.1 to 0.25</p>
+<p>31</p>
+<p>0.25 to 0.5</p>
+<p>32</p>
+<p>0.5 to 1</p>
+<p>73</p>
+<p>1 or more</p>
+<p>28</p>
+<p>So the most common band is one test file for every one or two production files. Seven repos (3.6%) have no test files at all, and 28 (14%) have more test files than production files.</p>
+<p>Size barely moves it. Repos with 50 to 249 production files have a median of 0.49, repos with 250 to 999 have 0.51, and repos with 1,000 or more have 0.52. A big codebase does not drift toward fewer tests per file, at least not in projects popular enough to have 1,000 stars.</p>
+<p>Which languages have the most tests per file?</p>
+<p>Medians by primary language, for the languages with 8 or more repos in the set:</p>
+<p>Language</p>
+<p>Repos</p>
+<p>Median test files per production file</p>
+<p>Repos with more test files than production files</p>
+<p>JavaScript</p>
+<p>13</p>
+<p>0.77</p>
+<p>5</p>
+<p>Python</p>
+<p>51</p>
+<p>0.70</p>
+<p>13</p>
+<p>Go</p>
+<p>22</p>
+<p>0.58</p>
+<p>2</p>
+<p>TypeScript</p>
+<p>52</p>
+<p>0.52</p>
+<p>3</p>
+<p>C#</p>
+<p>10</p>
+<p>0.24</p>
+<p>0</p>
+<p>Rust</p>
+<p>15</p>
+<p>0.19</p>
+<p>2</p>
+<p>C++</p>
+<p>8</p>
+<p>0.13</p>
+<p>0</p>
+<p>The groups under 15 repos are small, so read those rows as a hint.</p>
+<p>A file count rewards languages where tests live in their own files. Python projects usually keep a</p>
+<p>tests/</p>
+<p>tree with one</p>
+<p>test_*.py</p>
+<p>per module, and Go puts every test in a</p>
+<p>_test.go</p>
+<p>file next to the code. Both show up cleanly.</p>
+<p>Rust does not. The convention in the Rust book is a</p>
+<p>#[cfg(test)] mod tests</p>
+<p>block at the bottom of the same file as the code it tests, with only integration tests in a separate</p>
+<p>tests/</p>
+<p>folder. A Rust crate can be thoroughly unit tested and still show a low ratio, because most of its tests are inside production files. C# and C++ projects often keep tests in a separate project or a separate repo, which pulls their numbers down for a different reason. Compare a Rust or C++ ratio with a Python one and you are comparing layouts.</p>
+<p>What do well-known repos look like?</p>
+<p>A few names from the set, each at its own latest index (these are counts, not a ranking):</p>
+<p>Repo</p>
+<p>Production files</p>
+<p>Test files</p>
+<p>Ratio</p>
+<p>Indexed</p>
+<p>django/django</p>
+<p>870</p>
+<p>2,037</p>
+<p>2.34</p>
+<p>2026-07-29</p>
+<p>redis/redis</p>
+<p>272</p>
+<p>321</p>
+<p>1.18</p>
+<p>2026-10-09</p>
+<p>saleor/saleor</p>
+<p>1,148</p>
+<p>1,259</p>
+<p>1.10</p>
+<p>2026-07-10</p>
+<p>apache/airflow</p>
+<p>4,387</p>
+<p>4,158</p>
+<p>0.95</p>
+<p>2026-08-19</p>
+<p>gohugoio/hugo</p>
+<p>524</p>
+<p>390</p>
+<p>0.74</p>
+<p>2026-08-19</p>
+<p>gin-gonic/gin</p>
+<p>57</p>
+<p>41</p>
+<p>0.72</p>
+<p>2026-09-17</p>
+<p>grafana/grafana</p>
+<p>10,090</p>
+<p>5,797</p>
+<p>0.57</p>
+<p>2026-10-28</p>
+<p>keycloak/keycloak</p>
+<p>6,626</p>
+<p>3,134</p>
+<p>0.47</p>
+<p>2026-11-04</p>
+<p>facebook/react</p>
+<p>1,436</p>
+<p>623</p>
+<p>0.43</p>
+<p>2026-11-04</p>
+<p>The extreme in the set is fastapi: 669 test files for 52 production files, a ratio of 12.87. That says less about fastapi than about what the denominator counts, which is the next section.</p>
+<p>Why your own number may look very different</p>
+<p>I counted fastapi again on a shallow clone today (commit</p>
+<p>be15411</p>
+<p>) with plain git:</p>
+<p>$ git ls-files</p>
+<p>&quot;*.py&quot;</p>
+<p>|</p>
+<p>wc -l</p>
+<p>1244</p>
+<p>$ git ls-files</p>
+<p>&quot;*.py&quot;</p>
+<p>|</p>
+<p>grep -E</p>
+<p>&quot;(^|/)tests?/|(^|/)test_[^/]*\.py$|_test\.py$&quot;</p>
+<p>|</p>
+<p>wc -l</p>
+<p>682</p>
+<p>$ git ls-files</p>
+<p>&quot;*.py&quot;</p>
+<p>|</p>
+<p>cut -d/ -f1</p>
+<p>|</p>
+<p>sort</p>
+<p>|</p>
+<p>uniq -c</p>
+<p>|</p>
+<p>sort -rn</p>
+<p>|</p>
+<p>head -5</p>
+<p>663 tests</p>
+<p>493 docs_src</p>
+<p>54 fastapi</p>
+<p>34 scripts</p>
+<p>Take &quot;everything that is not a test&quot; as the code and you get 682 tests against 562 files, a ratio of 1.2. Count only the</p>
+<p>fastapi/</p>
+<p>package and it is 682 against 54, about 12.6. The difference is</p>
+<p>docs_src/</p>
+<p>: 493 example files that the documentation includes, and that a large share of the tests exercise (267 of the 555</p>
+<p>test_*.py</p>
+<p>files sit under</p>
+<p>tests/test_tutorial/</p>
+<p>). Those examples are code, but they are not the product. (The index saw 669 test files at an older commit,</p>
+<p>80d475b</p>
+<p>, and counts by its own rules, so plain git lands close to it but not on it.)</p>
+<p>Three decisions change the ratio more than any team&#x27;s testing habits:</p>
+<p>What counts as production.</p>
+<p>Docs examples, scripts, generated clients, migrations and vendored code can double the denominator or halve it.</p>
+<p>What counts as a test.</p>
+<p>Fixtures,</p>
+<p>conftest.py</p>
+<p>, snapshot files, test utilities and end-to-end suites may or may not be &quot;test files&quot; depending on your rule.</p>
+<p>Where the tests live.</p>
+<p>Inline tests (Rust, some Go helpers, doctests in Python) are invisible to a file count.</p>
+<p>If you track the ratio over time, fix the three rules once and write them down. A ratio is only comparable with itself.</p>
+<p>Do more tests mean healthier code?</p>
+<p>I split the 195 repos into four equal groups by ratio and compared the median code health (repowise&#x27;s 0 to 10 file score, averaged over production files and weighted by lines) and how concentrated bug fixes were.</p>
+<p>Ratio quarter</p>
+<p>Ratio range</p>
+<p>Median code health</p>
+<p>Bug-fixed files in the least-healthy 20%</p>
+<p>Fewest tests</p>
+<p>0.00 to 0.18</p>
+<p>7.44</p>
+<p>65%</p>
+<p>Second</p>
+<p>0.19 to 0.51</p>
+<p>7.14</p>
+<p>61%</p>
+<p>Third</p>
+<p>0.52 to 0.80</p>
+<p>6.96</p>
+<p>56%</p>
+<p>Most tests</p>
+<p>0.83 and up</p>
+<p>6.97</p>
+<p>58%</p>
+<p>Across the whole set, the repos with the fewest test files had the highest median health. Taken at face value, that says tests make code worse, which is not a conclusion anyone should draw.</p>
+<p>The groups are not made of the same languages. The fewest-tests quarter has 13 TypeScript, 7 Rust and 5 C++ repos. The most-tests quarter has 22 Python repos. Python has the most test files per production file in the set and also a lower median code health (6.97) than TypeScript (7.46), so the cohort-wide pattern is mostly a language mix.</p>
+<p>Compare inside one language and it turns around. Among the 51 Python repos, the half with more tests per file has a median code health of 7.3, the other half 6.9. In TypeScript the gap is small, 7.6 against 7.4. That fits what you would hope, a modest link and nothing like proof: a file count is not coverage, and code health and test habits both follow how a team works.</p>
+<p>The bug-fix column is the share of files touched by a</p>
+<p>fix:</p>
+<p>commit in the last 180 days that fall in the least-healthy fifth of the repo. It stays between 56% and 65% in every quarter. Whatever the ratio, fixes pile up in the least healthy files. Fixes cluster in the same files whatever the ratio, so where the tests are matters more than how many there are.</p>
+<p>What I would track instead of one ratio</p>
+<p>A repo-wide ratio answers &quot;do we write tests?&quot;. Almost every popular project already does. The questions that change what you do next are narrower.</p>
+<p>Which busy files have no tests at all?</p>
+<p>Join the files that changed most in the last 90 days with the files no test imports. Those are the gaps that cost something. The</p>
+<p>guide to test coverage</p>
+<p>covers line, branch and patch coverage if you already have a coverage report.</p>
+<p>Is the ratio moving on new code?</p>
+<p>Coverage on changed lines in each pull request tells you more than a repo total that moves a fraction of a point a month.</p>
+<p>Do bug fixes come with a test?</p>
+<p>A fix that lands with a test that fails on the old code is the cheapest regression test you will ever get.</p>
+<p>For the first question without a coverage report, a rough version in plain git and grep:</p>
+<p># Python: modules changed in the last 90 days that no test file mentions by name</p>
+<p>git log --since=90.days --name-only --format= --</p>
+<p>&#x27;*.py&#x27;</p>
+<p>|</p>
+<p>grep -v -E</p>
+<p>&#x27;(^|/)tests?/&#x27;</p>
+<p>|</p>
+<p>sort -u</p>
+<p>&gt;</p>
+<p>changed.txt</p>
+<p>while</p>
+<p>read</p>
+<p>f</p>
+<p>;</p>
+<p>do</p>
+<p>m</p>
+<p>=</p>
+<p>$(</p>
+<p>basename</p>
+<p>&quot;$f&quot;</p>
+<p>.py</p>
+<p>)</p>
+<p>git grep -q -w</p>
+<p>&quot;$m&quot;</p>
+<p>--</p>
+<p>&#x27;tests/&#x27;</p>
+<p>||</p>
+<p>echo</p>
+<p>&quot;$f&quot;</p>
+<p>done</p>
+<p>&lt;</p>
+<p>changed.txt</p>
+<p>It is a name match, so it misses tests that import through a package and flags modules tested indirectly. Treat the output as a list to read, not a verdict.</p>
+<p>How I got these numbers</p>
+<p>The repos are a set of 195 of the most-starred public repositories indexed on repowise.dev (1,000+ GitHub stars each, 253,688 production source files, November 2026). Each repo is measured at its own latest index, between May and November 2026, so the counts are a snapshot per repo. The full set and the other metrics are in the</p>
+<p>code health 2026 report</p>
+<p>.</p>
+<p>A file is a test file when repowise&#x27;s path-based code-origin rules classify it as a test (paths such as</p>
+<p>tests/</p>
+<p>,</p>
+<p>__tests__/</p>
+<p>,</p>
+<p>*_test.go</p>
+<p>,</p>
+<p>test_*.py</p>
+<p>,</p>
+<p>*.spec.ts</p>
+<p>) or the parser flags it as one. Production files exclude tests, generated, vendored, build, tooling and docs-example files, and count code languages only, no Markdown, JSON or YAML. &quot;Primary language&quot; is GitHub&#x27;s label for the repo. Code health and the bug-fix share come from the same index. The bug-fix share needs 25+ scored files and 5+ fixed files, so it covers 173 of the 195 repos. The fastapi commands above ran on a shallow clone at</p>
+<p>be15411</p>
+<p>on 18 December 2026. No project code was executed.</p>
+<p>If you want to see how one repo&#x27;s files split by origin, the</p>
+<p>fastapi repo page</p>
+<p>shows the indexed structure. For a related angle on where bugs concentrate, I looked at</p>
+<p>hotspots in React</p>
+<p>earlier in this series.</p>
+<p>FAQ</p>
+<p>What is a good test to code ratio?</p>
+<p>There is no single good number, because the ratio depends on how you count. In 195 popular open-source repos the median is 0.52 test files per production file, and the middle half is between 0.19 and 0.82. Pick your counting rules, measure your own baseline, and watch the trend and the untested busy files instead of chasing a target.</p>
+<p>Is a 1:1 test to code ratio necessary?</p>
+<p>No. Only 28 of the 195 repos (14%) have at least as many test files as production files, and many of those are Python projects that keep one test file per module. Plenty of well-tested projects sit between 0.4 and 0.8, and Rust projects sit lower because their unit tests live inside the source files.</p>
+<p>Is the test to code ratio the same as code coverage?</p>
+<p>No. The ratio counts files or lines of test code. Coverage measures which production lines actually ran during the tests. A repo can have many test files that exercise a small part of the code, or few test files with high coverage. Use coverage, and coverage on changed lines in particular, when you need to know what is tested.</p></div>
+<a class="btn" href="https://dev.to/repowise/test-to-code-ratio-what-195-popular-open-source-repos-actually-ship-477g" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

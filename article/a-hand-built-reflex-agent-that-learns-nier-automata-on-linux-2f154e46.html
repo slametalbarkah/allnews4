@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>A hand-built reflex agent that learns NieR:Automata on Linux — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/VeritySH/zafarayla
+Comments URL:
+https://news.ycombinator.com/item?id=51155316
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/a-hand-built-reflex-agent-that-learns-nier-automata-on-linux-2f154e46.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>A hand-built reflex agent that learns NieR:Automata on Linux</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 02:14 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/0dd57d97ccc60b1d151cf6df32df34f9ba1fc8c377e4fb3252adff7b6e254c52/VeritySH/zafarayla" alt="A hand-built reflex agent that learns NieR:Automata on Linux" loading="lazy">
+<div class="content"><p>A hand-built reflex agent that learns to play NieR:Automata on Linux — shared human/machine control, online self-imitation, and a kernel-level kill switch. Author: VeritySH. Single-machine research prototype.</p>
+<p>nier_automata-1.mp4</p>
+<p>- Zero-copy vision — frames arrive through the obs-vkcapture Vulkan layer as a mapped dmabuf; no screen scraping, no encode round-trip.</p>
+<p>- Reflex brain — 4-frame stacked CNN with 14 intent channels plus hazard and value heads, running a 60 Hz control loop.</p>
+<p>- Shared control — a dedicated input owner arbitrates human vs machine per channel; grab WASD any time, the agent keeps dodge authority and records your corrections as protected teaching data.</p>
+<p>- Online learning — each generation: play 90 s, filter self-play by future reward, merge teaching at higher weight, retrain, validate, commit.</p>
+<p>- Kernel-level kill switch — SEVER unloads the uinput module, destroying the virtual input device even if userspace is wedged. Closing the panel does NOT stop the agent.</p>
+<p>NieR:Automata (Proton/Wine)</p>
+<p>|  obs-vkcapture Vulkan layer (dmabuf, zero-copy)</p>
+<p>v</p>
+<p>feed.py ----&gt; orchestrator_v7.py   (brain, 60 Hz, calibration, trainer)</p>
+<p>|  4-frame CNN: 14 intents + hazard + value heads</p>
+<p>|  self-play -&gt; filtered replay pool -&gt; retrain per generation</p>
+<p>v</p>
+<p>input_box.py   (separate process: stdlib + numpy + evdev only)</p>
+<p>|  per-channel human/machine arbitration</p>
+<p>|  replies with post-arbitration applied labels = training truth</p>
+<p>v</p>
+<p>uinput virtual keyboard ----&gt; game</p>
+<p>SEVER: rmmod uinput -&gt; synthetic input destroyed at kernel level</p>
+<p>- Calibrate HP/EXP addresses by watching /proc//mem change during play (bounded scan; failure is non-fatal — reward is masked until a lock).</p>
+<p>- Play a 90 s generation at 60 Hz; record self-play and human takeovers separately.</p>
+<p>- Filter: positive-future-reward frames and telegraph frames kept; teaching protected at higher weight; un-warned damage up-weighted.</p>
+<p>- Retrain (15 epochs, bf16, channels-last), validate, save the best checkpoint.</p>
+<p>- Next generation starts from the new checkpoint. Repeat.</p>
+<p>- HP calibration needs a hit inside the probe window; without it the agent still plays and records, but HP reward stays masked.</p>
+<p>- The experimental background &quot;dreamer&quot; trainer is disabled in this snapshot (its tensor path was broken); learning happens between generations.</p>
+<p>- The hazard head starts cold; reflex dodges emerge after real telegraph data.</p>
+<p>- SEVER mid-generation loses the in-flight generation&#x27;s replay (completed generations and all teaching files on disk are safe).</p>
+<p>- Checkpoints (.pt) and replay data (.npz) are not included.</p>
+<p>- Linux with loadable uinput module; sudo rights (modprobe/rmmod/pkill)</p>
+<p>- Python 3.14 + numpy, opencv-python, evdev, torch (CUDA build), python3-tk</p>
+<p>- NVIDIA GPU (6 GB class tested); KDE Plasma on Wayland</p>
+<p>- gpu-screen-recorder (KMS capture) and obs-vkcapture for the game</p>
+<p>- NieR:Automata (single-player, offline)</p>
+<p>- Launch the game with the capture layer: bash game_cmd.sh, load a save.</p>
+<p>- sudo -v (cache credentials) or export ZAFARAYLA_SUDO_PASS=...</p>
+<p>- python3 yorha_gui.py -&gt; START AGENT.</p>
+<p>- Grab WASD/mouse any time to teach; hands off 2 s to hand control back.</p>
+<p>- SEVER = emergency stop. RESUME reloads uinput and restarts.</p>
+<p>All machine-specific values resolve from $HOME at runtime; the audio monitor</p>
+<p>name and panel geometry are constants near the top of each file — adjust yours.</p>
+<p>- Synthetic input goes only through uinput; physical devices are never grabbed.</p>
+<p>- Game memory is read, never written, for reward calibration.</p>
+<p>- Single-player, offline use only.</p>
+<p>- Never commit credentials; the panel reads the sudo password from the environment.</p>
+<p>GNU Affero General Public License v3.0 only (AGPL-3.0-only), with additional</p>
+<p>attribution terms under section 7 — see NOTICE and the headers in every source file.</p>
+<p>In plain terms: you are free to use, study, fork and build on this work — including commercially — on these conditions:</p>
+<p>- Derivative works must be licensed under AGPL-3.0-only, with complete source offered to recipients (and to network users, if deployed as a service).</p>
+<p>- Improvements that are distributed or deployed must be shared back under the same license, clearly over this existing work.</p>
+<p>- The attribution &quot;Zafarayla — Copyright (C) 2026 VeritySH&quot; and the NOTICE file must be preserved in all copies and derivatives.</p>
+<p>- Modified versions must be prominently marked as modified, and must not misrepresent the origin of the work.</p>
+<p>No warranty of any kind. NieR:Automata is a trademark of Square Enix / PlatinumGames; this is an unofficial fan research project with no affiliation. Capture via obs-vkcapture; recording via gpu-screen-recorder.</p></div>
+<a class="btn" href="https://github.com/VeritySH/zafarayla" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

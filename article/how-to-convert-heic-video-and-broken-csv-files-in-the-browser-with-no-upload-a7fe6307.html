@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>How to Convert HEIC, Video and Broken CSV Files in the Browser, With No Upload — AllNews Portal</title>
+<meta name="description" content="Five things I learned while building Toolipedia, a site where the files never leave your computer.
+Most free file converters work the same way: you upload ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/how-to-convert-heic-video-and-broken-csv-files-in-the-browser-with-no-upload-a7fe6307.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>How to Convert HEIC, Video and Broken CSV Files in the Browser, With No Upload</h1>
+<div class="meta">DEV Community · 2027-01-02 02:27 UTC</div>
+
+<div class="content"><p>Five things I learned while building Toolipedia, a site where the files never leave your computer.</p>
+<p>Most free file converters work the same way: you upload a file, a server converts it, and you download the result. For a holiday photo that may be fine. For a passport scan, a customer list or a recording of a meeting, it is a lot of trust to give a website you found a minute ago.</p>
+<p>A modern browser can do most of this work by itself. I build Toolipedia, a collection of more than 170 small tools that run on your own device. Here is how some of them work, and where this approach falls short.</p>
+<p>iPhone photos: decode once, then let canvas do the rest</p>
+<p>iPhones save photos as HEIC, and many browsers cannot open that format. So the HEIC to JPG converter uses a decoder written for the browser, then hands the picture to a normal canvas:</p>
+<p>const png = await HeicTo({ blob: file, type: &#x27;image/png&#x27; });</p>
+<p>const bitmap = await createImageBitmap(png);</p>
+<p>The catch is the metadata. A canvas only knows pixels, so the date and the camera model are lost. People notice this later, when their photo library is suddenly in the wrong order. The fix is to read the EXIF data from the original file and write it into the new JPG.</p>
+<p>One small trap: the decoded pixels are already turned the right way up. If you copy the old orientation tag too, the photo gets rotated twice. Always set it back to 1.</p>
+<p>Removing a location should not touch the picture</p>
+<p>Many tools remove GPS data by saving the photo again. That works, but every new JPG save costs a little quality.</p>
+<p>In a JPG, the location sits in a separate block next to the image data. You can edit that block and leave the pixels exactly as they were. That is what the GPS remover does for JPG files. Other formats, such as PNG and HEIC, do have to be saved again.</p>
+<p>Video: often there is nothing to convert</p>
+<p>FFmpeg, the program behind a lot of video software, also runs in the browser as WebAssembly. Three choices made it practical:</p>
+<p>Load it late. The engine is about 30 MB, so it is only downloaded after you add a file, not when the page opens.</p>
+<p>Do not copy the file into memory first. FFmpeg can read the file through a read-only mount (WORKERFS), which helps a lot with large videos.</p>
+<p>Check before converting. A MOV file from a phone often already contains H.264 video. Then only the container has to change:</p>
+<p>ffmpeg -i input.mov -c copy -movflags +faststart output.mp4</p>
+<p>Copying the streams is much faster than encoding them again, and no quality is lost. MOV to MP4 looks at the video first and only encodes when it has to.</p>
+<p>Garbled spreadsheets: guess the encoding, then prove it</p>
+<p>Open a Chinese CSV file with the wrong setting and 中文 turns into ÖÐÎÄ. The data is not damaged. The bytes are just being read with the wrong table.</p>
+<p>Browsers already know the old tables, through TextDecoder. The hard part is finding out which one is right. The CSV encoding fixer does it in three steps:</p>
+<p>Look for a byte order mark at the start of the file.</p>
+<p>Try strict UTF-8. Text in another encoding almost always breaks its rules.</p>
+<p>If that fails, decode a sample with each candidate and score the result.</p>
+<p>The score is simple. Common Chinese characters or Korean syllables give points, rare ones give few, and invalid characters cost a lot. Wrong guesses are usually full of rare characters, so they lose.</p>
+<p>Finally, the file is saved as UTF-8 with a byte order mark. Without that mark, Excel may guess wrong again.</p>
+<p>Batches are where local tools shine</p>
+<p>An upload site has to limit you, because each file costs it bandwidth and computing time. When the work happens on your device, that reason disappears. You can drop in a whole folder and get one ZIP back.</p>
+<p>A detail that saves time: do not compress photos and videos again inside the ZIP. They are already compressed, so storing them as they are is faster and the size is nearly the same.</p>
+<p>Where this approach is worse</p>
+<p>Speed. FFmpeg in a browser is clearly slower than the same program installed on your computer. For a two-hour film, use the desktop version.</p>
+<p>Memory. A phone with little memory can fail on very large files.</p>
+<p>The first video takes patience, because the engine has to be downloaded.</p>
+<p>&quot;No upload&quot; is about your files, not about everything. Toolipedia is paid for by ads, and ad networks may use cookies.</p>
+<p>How to check a &quot;no upload&quot; claim yourself</p>
+<p>You do not have to believe me, or any other site:</p>
+<p>Open the page and press F12.</p>
+<p>Go to the Network tab.</p>
+<p>Convert a file and look for a request about as large as your file.</p>
+<p>If you do not find one, your file most likely stayed with you. An even simpler test for image tools: load the page, switch off your Wi-Fi, and try the conversion.</p>
+<p>You can find all the tools at</p>
+<p>https://toolipedia.com</p>
+<p>. If one of them fails on a file, tell me in the comments which format it was and what went wrong.</p>
+<p>I build and run Toolipedia. AI tools helped me write the code and this article.</p></div>
+<a class="btn" href="https://dev.to/feiyang313/how-to-convert-heic-video-and-broken-csv-files-in-the-browser-with-no-upload-4al3" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

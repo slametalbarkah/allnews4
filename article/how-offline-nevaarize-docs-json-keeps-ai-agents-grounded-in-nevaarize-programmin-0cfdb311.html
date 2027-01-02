@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>How Offline nevaarize docs --json Keeps AI Agents Grounded in Nevaarize Programming Language — AllNews Portal</title>
+<meta name="description" content="If you work regularly alongside AI coding agents, you have already watched the exact same comedy unfold ten times.
+You ask an agent to use a lesser-known l">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/how-offline-nevaarize-docs-json-keeps-ai-agents-grounded-in-nevaarize-programmin-0cfdb311.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>How Offline nevaarize docs --json Keeps AI Agents Grounded in Nevaarize Programming Language</h1>
+<div class="meta">DEV Community · 2027-01-02 02:29 UTC</div>
+
+<div class="content"><p>If you work regularly alongside AI coding agents, you have already watched the exact same comedy unfold ten times.</p>
+<p>You ask an agent to use a lesser-known language or a brand new standard library module.</p>
+<p>Instead of admitting it is unsure, the agent confidently invents a plausible-sounding method name from memory, writes twenty lines around it, runs the script, hits an error, apologizes, and guesses a slightly different spelling on the next turn.</p>
+<p>That frustration gets ten times worse when a language evolves quickly across releases and online documentation lags behind whatever version is actually installed on your machine.</p>
+<p>In</p>
+<p>Nevaarize</p>
+<p>, commit</p>
+<p>ca7f3c9</p>
+<p>logged under task 284 solved that problem straight at the source by embedding machine-readable</p>
+<p>--json</p>
+<p>documentation directly inside the</p>
+<p>nevaarize</p>
+<p>binary.</p>
+<p>Five Fast Queries Straight from the Binary</p>
+<p>You do not need a browser, a docs server, or a network connection to inspect the exact API contract of your installed Nevaarize version.</p>
+<p>nevaarize docs --json</p>
+<p>nevaarize docs list --json</p>
+<p>nevaarize docs module json --json</p>
+<p>nevaarize docs search atomic --json</p>
+<p>nevaarize docs aot</p>
+<p>Every command returns crisp structured JSON following the</p>
+<p>nevaarize.docs.v1</p>
+<p>schema, complete with clear JSON error envelopes whenever a topic or module name does not exist.</p>
+<p>Instead of dumping ten thousand words of Markdown into an agent&#x27;s context window, the agent asks one laser-focused query like</p>
+<p>nevaarize docs module edit --json</p>
+<p>and gets only the exact methods, signatures, capability bits, and examples it needs right now.</p>
+<p>Eliminating Documentation Drift at the Root</p>
+<p>One of my favorite details inside commit</p>
+<p>ca7f3c9</p>
+<p>was tiny and easy to overlook.</p>
+<p>Previously, the embedded docs hardcoded the module count inside prose.</p>
+<p>Task 284 replaced that hardcoded count with the live module registry size directly from the runtime.</p>
+<p>Later, when</p>
+<p>stdlib edit</p>
+<p>,</p>
+<p>stdlib task</p>
+<p>,</p>
+<p>stdlib lock</p>
+<p>, and</p>
+<p>stdlib websocket</p>
+<p>rounded out the standard library to 22 native modules, commit</p>
+<p>ff972aa</p>
+<p>synced the terminal directory and 1,748 example count right alongside them.</p>
+<p>Because documentation lives inside the same binary and passes automated tests in</p>
+<p>tests/docs/runDocsTests.nva</p>
+<p>, docs and runtime stay locked together instead of drifting quietly apart.</p>
+<p>Why Offline JSON Beats Web Search for Coding Agents</p>
+<p>Think about what happens when an AI agent relies on web search to learn a library API.</p>
+<p>It burns latency making HTTP searches.</p>
+<p>It risks pulling cached snippets from an older version like</p>
+<p>v0.8.x</p>
+<p>when you have</p>
+<p>v0.11.1</p>
+<p>installed locally.</p>
+<p>It wastes thousands of context tokens skimming navigation menus, cookie banners, and duplicate prose.</p>
+<p>Compare that with running</p>
+<p>nevaarize docs module crypto --json</p>
+<p>locally on Linux x86-64.</p>
+<p>It executes in roughly a millisecond, returns clean deterministic JSON, requires zero internet access, and guarantees 100 percent accuracy against the exact binary about to execute the script.</p>
+<p>Humans Love Fast Offline Terminal Lookup Too</p>
+<p>What surprised me most after shipping</p>
+<p>docs --json</p>
+<p>was how often</p>
+<p>I</p>
+<p>reached for</p>
+<p>nevaarize docs</p>
+<p>myself instead of opening a browser tab.</p>
+<p>When you are deep inside tmux or SSH on a remote Linux VPS, running</p>
+<p>nevaarize docs module time</p>
+<p>or</p>
+<p>nevaarize docs search parseIso8601</p>
+<p>answers your question immediately without breaking focus or hunting for a browser window.</p>
+<p>Once again, making the tool friendlier for AI agents quietly made it nicer for humans at the exact same time.</p>
+<p>Pairing docs --json with nevaarize.json and llms.txt</p>
+<p>For agents browsing the public web documentation before installing the binary, the website also publishes machine-readable manifests at</p>
+<p>https://www.nevaarize.com/nevaarize.json</p>
+<p>and</p>
+<p>https://www.nevaarize.com/llms.txt</p>
+<p>, added across commits</p>
+<p>6550667</p>
+<p>and</p>
+<p>c6b91fb</p>
+<p>.</p>
+<p>That gives you one smooth continuum. Online manifests help agents discover what Nevaarize supports, and offline</p>
+<p>nevaarize docs --json</p>
+<p>grounds every single line of code against the exact local binary.</p>
+<p>Zero Hallucination Starts with Easy Ground Truth</p>
+<p>Asking an AI agent never to guess APIs only works when verifying the real API is actually cheaper and faster than guessing.</p>
+<p>If checking documentation takes thirty seconds and three web requests, agents guess.</p>
+<p>If checking documentation takes one millisecond straight from the binary, verifying becomes the effortless default habit.</p>
+<p>Checking Exact Capability Bits Before Running Scripts</p>
+<p>Every module output from</p>
+<p>nevaarize docs module &lt;name&gt; --json</p>
+<p>documents its exact capability bits, default limits, and failure contracts right at the top.</p>
+<p>That means an agent writing an HTTP client, CSV exporter, or file editor immediately sees whether a method expects</p>
+<p>PascalCase</p>
+<p>or</p>
+<p>camelCase</p>
+<p>, whether</p>
+<p>sleep</p>
+<p>takes milliseconds or seconds, and whether a path resolves relative to the source file directory.</p>
+<p>Those tiny upfront facts eliminate almost all of the common first-try bugs.</p>
+<p>Try It on Linux x86-64 or Docker</p>
+<p>On Linux x86-64, run</p>
+<p>nevaarize docs --json</p>
+<p>straight from your terminal.</p>
+<p>On macOS, Windows, or ARM, run it inside Docker using</p>
+<p>docker compose run --rm nevaarize docs --json</p>
+<p>.</p>
+<p>Inspect commit</p>
+<p>ca7f3c9</p>
+<p>and</p>
+<p>core/src/docs.cpp</p>
+<p>at</p>
+<p>github.com/gtkrshnaaa/nevaarize</p>
+<p>.</p>
+<p>Complete web documentation and machine-readable manifests live at</p>
+<p>nevaarize.com</p>
+<p>.</p>
+<p>A Pattern Worth Copying Into Any CLI Tool</p>
+<p>Even if you never write a programming language, consider adding</p>
+<p>--json</p>
+<p>and embedded docs to your own internal CLI tools.</p>
+<p>Shipping concise, version-matched JSON schemas straight inside the binary cuts down guesswork, speeds up automation, saves context tokens for AI agents, and gives tired humans a fast offline answer right where they already work.</p>
+<p>Inspecting Real JSON Output from nevaarize docs</p>
+<p>When you run</p>
+<p>nevaarize docs list --json</p>
+<p>or</p>
+<p>nevaarize docs module json --json</p>
+<p>, the returned envelope uses a consistent</p>
+<p>nevaarize.docs.v1</p>
+<p>schema.</p>
+<p>Every response includes clear fields for</p>
+<p>kind</p>
+<p>,</p>
+<p>name</p>
+<p>,</p>
+<p>summary</p>
+<p>,</p>
+<p>source</p>
+<p>, and</p>
+<p>content</p>
+<p>, so scripts and coding agents can parse results deterministically instead of scraping fragile ANSI terminal formatting.</p>
+<p>When you query an unknown module or topic, you still receive valid structured JSON with an explicit</p>
+<p>error</p>
+<p>field rather than noisy unstructured text.</p>
+<p>Combining docs search with Targeted Reading</p>
+<p>Instead of reading every module file one by one, start with a keyword search straight from the binary.</p>
+<p>nevaarize docs search atomic --json</p>
+<p>nevaarize docs search pointer --json</p>
+<p>Search returns only the matching topics, module names, and matching lines, keeping both human attention and AI agent context windows razor-sharp.</p>
+<p>Why Embedded Docs Never Rot</p>
+<p>External wiki pages go stale the moment someone renames a method and forgets to update a separate documentation repository.</p>
+<p>Because Nevaarize compiles its terminal docs right inside the executable and tests them through</p>
+<p>tests/docs/runDocsTests.nva</p>
+<p>, adding or renaming a stdlib method gets checked right beside the code change itself.</p>
+<p>If a doc disagrees with the binary, the docs test gate catches it immediately before the release ships.</p>
+<p>One Habit Worth Adopting Today</p>
+<p>Next time you open a Nevaarize session on Linux x86-64 or inside Docker, try running</p>
+<p>nevaarize docs --json</p>
+<p>before writing your first import line.</p>
+<p>Once you feel how calm instant offline verification is, guessing API signatures from memory starts feeling unnecessarily slow.</p>
+<p>How Offline Docs Pair with</p>
+<p>-e</p>
+<p>and</p>
+<p>stdlib edit</p>
+<p>When an agent queries</p>
+<p>nevaarize docs module edit --json</p>
+<p>, it immediately learns exact parameter order and return keys for</p>
+<p>replaceUnique</p>
+<p>,</p>
+<p>previewReplace</p>
+<p>, and</p>
+<p>findLines</p>
+<p>.</p>
+<p>On the very next command, it executes a crisp curly-brace</p>
+<p>-e</p>
+<p>one-liner that edits the target file atomically and prints back the unified diff.</p>
+<p>No browser tabs, no hallucinated methods, and zero wasted retry loops. That tight offline feedback loop is a huge part of why pairing AI coding agents with Nevaarize feels genuinely refreshing on Linux x86-64.</p></div>
+<a class="btn" href="https://dev.to/gtkrshnaaa/how-offline-nevaarize-docs-json-keeps-ai-agents-grounded-in-nevaarize-programming-language-5599" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

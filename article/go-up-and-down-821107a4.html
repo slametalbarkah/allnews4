@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Go Up and Down — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://wenhaochai.com/blogs/go-up-and-down.html
+Comments URL:
+https://news.ycombinator.com/item?id=51155344
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/go-up-and-down-821107a4.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Go Up and Down</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 02:17 UTC</div>
+<img class="hero" src="https://wenhaochai.com/assets/img/og/blog/go-up-and-down.png" alt="Go Up and Down" loading="lazy">
+<div class="content"><p>Everyone cares about scaling up, but scaling down is really fun too. Ten years after AlphaGo Zero, we reproduced it on 9x9 with 24M parameters and 400 searches per move, at a cost of 6.55e19 FLOPs, a little under four days on one H100. Our final recipe reaches the same strength with 635K parameters and 6.2e14 FLOPs, 18 minutes on a single GPU. That is 1/105,600 of the compute (Figure 1).</p>
+<p>大家都关心 scale up，其实 scale down 也很有趣。AlphaGo Zero 发表已经十年，我们在 9x9 上复现了它：24M 参数，每手搜索 400 次，总共 6.55e19 FLOPs，单张 H100 要训练近四天。到了我们最后的配方，同样的棋力只需要 635K 参数和 6.2e14 FLOPs，单卡 18 分钟训练完，算力是原来的 1/105,600（图 1）。</p>
+<p>I have played Go since I was a kid and am an amateur 1 dan, and on 9x9 this 635K network now beats me. This post first asks where the 105,600x comes from, then whether a network trained only on 9x9 can play on 19x19, and finally how much of the advantage is left when we scale up on 19x19. Code and trained models are on GitHub.</p>
+<p>我从小下围棋，业余 1 段，现在在 9x9 上已经下不过这个 635K 的网络。本文先分析这 105,600 倍是从哪里来的，再看只在 9x9 上训练的网络能不能直接下 19x19，最后在 19x19 上把算力加大，看这个优势还剩多少。代码和网络都在 GitHub 上。</p>
+<p>How AlphaGo Zero trainsAlphaGo Zero 是怎么训练的</p>
+<p>AlphaGo Zero uses no human games. It starts from a random network and plays against itself. The network looks at a position and gives two things: a probability for every next move, called the policy, and the chance to win from here, called the value. Before every move, a search looks a few steps ahead. It tries a move, lets the network estimate the win rate of the new position, and averages all the estimates found behind the same move. That average is the Q value of the move. The move that comes out of the search is usually better than the network&#x27;s first guess. Figure 2 is from a game that our 9x9 network played against itself. The network&#x27;s first idea is the move with the question mark, at 30%. The search looks ahead and finds a win rate of only 56% for it, while a move that the network gave 5% has 70%, so that move is played.</p>
+<p>AlphaGo Zero 不看人类棋谱，从随机的网络开始，自己和自己下棋。网络看一个局面，给出两样东西：下一手该下哪里的概率，叫 policy；当前局面的胜率，叫 value。每走一手之前，先用搜索往后想几步：试一手棋，让网络估计新局面的胜率，再把同一手棋下面的估计平均起来，这就是它的 Q 值。搜索之后选出的棋，一般比网络的直觉更好。图 2 是我们的 9x9 网络自己下的一盘棋。网络的第一直觉是带问号的那一手，给了 30% 的概率。搜索往后一看，它的胜率只有 56%，而网络只给了 5% 概率的另一手有 70%，于是改下这一手。</p>
+<p>So training means that the network chases the search. The policy learns the share of the searches that each move got. In Figure 2, 96 of the 128 searches went to the better move, so its target is 75%. The value learns who won the game in the end. When the network gets stronger, the search gets stronger with it, the games get better, and the next round trains on them. Almost all of the compute goes into this loop, and so do all of our changes: which games we play, which network we use, and which targets it learns.</p>
+<p>所以训练就是让网络去追搜索。Policy 学的是每个走法占了多少次搜索，图 2 里 128 次搜索有 96 次给了更好的那一手，所以它的目标是 75%；value 学这盘棋最后谁赢。网络变强，搜索也跟着变强，下出更好的棋，再拿来训练，这样一圈一圈转下去。算力几乎都花在这个循环里，我们的改动也都在这个循环里：下什么样的棋，用什么样的网络，学什么样的目标。</p>
+<p>Where the 100,000x comes from10 万倍的来源</p>
+<p>First, two terms. How many times less compute we need at one fixed strength is a compute reduction. If the same factor holds at every scale, so that the whole curve shifts left on a log axis, it is a compute multiplier. What we have on 9x9 is the former. Compute in this post counts every FLOP of a training run, including self-play, updates, and the smaller networks of the early stages.</p>
+<p>先区分两个概念。在固定的棋力上，算力省了多少倍，叫 compute reduction；如果在每个规模上都省同样的倍数，也就是整条曲线在对数坐标里平行左移，才叫 compute multiplier。我们在 9x9 上得到的是前者。本文的算力包括一次训练里的每一个 FLOP，self-play、参数更新和前期的小网络都算在内。</p>
+<p>The 100,000x is many gains added up, and it does not come from any single change. 1.1 to the 121st power is about 100,000, so 121 changes that each save 10% would be enough. I think this is what recursive self-improvement (RSI) looks like today, here with over 150 agents and more than 5,000 training runs. Figure 3 shows 13 milestones along the way. A transformer of the right size, a mixed value target, and fewer searches gave the first 66x or so. Experts, search tree reuse, and still fewer searches brought it to about 10,000x. The last factor of about ten came from networks that grow deeper during training, local attention, lookup tables, and many small changes.</p>
+<p>这 10 万倍是很多收益叠加出来的，不是靠某一个改动。1.1 的 121 次方约等于 10 万，也就是说，攒够 121 个各省 10% 的改动就能到。我觉得 RSI（recursive self-improvement）目前也就是这个样子，在这里是 150 多个 agent 和 5,000 多次训练。图 3 是这条路上的 13 个里程碑。大小合适的 transformer、混合的价值目标和更少的搜索，带来了最初的约 66 倍。加上专家和搜索树复用，并且继续减少搜索，到了约 10,000 倍。最后的约 10 倍来自训练中逐步变深的网络、局部 attention、查找表和许多小改动。</p>
+<p>First, where the compute was saved. The 105,600x is the product of two numbers: about 160x fewer forward passes of the network, and about 670x less compute per pass. Forward passes here include both self-play and training, with one training sample counted as 3 passes. There are fewer of them mainly because we search 6 times per move where AlphaGo Zero searches 400 times, which alone is about 67x. A forward pass went from 3.8e9 to 5.7e6 FLOPs mainly because the network is smaller, 635K parameters where it used to be 24M.</p>
+<p>先看算力省在了哪里。105,600 倍是两个数的乘积：网络前向的次数少了约 160 倍，每次前向便宜了约 670 倍。这里的前向包括 self-play 和训练，训练一个样本按 3 次前向算。次数变少，主要是因为每手的搜索从 400 次减到了 6 次，这一项就是约 67 倍。每次前向从 3.8e9 FLOPs 降到 5.7e6 FLOPs，主要是因为网络小了，从 24M 参数到 635K。</p>
+<p>So the question becomes why the strength did not drop with so little search and such a small network. To answer it, we start from the final recipe, put one part at a time back to its old form, train 4 networks with the same total FLOPs, and see how much strength is lost (Figure 4). The parts fall into three groups: data, architecture and optimizer, and objective. Near our working point, 12 Elo are worth about 10% of compute.</p>
+<p>于是问题变成，搜索这么少，网络这么小，为什么棋力没有掉？为了回答这个问题，我们从最终的配方出发，每次把一个部件换回原来的做法，总 FLOPs 不变，重新训练 4 个网络，看棋力低多少（图 4）。这些部件可以分成三类：数据、架构与优化器、训练目标。在我们的工作点附近，12 Elo 大约相当于 10% 的算力。</p>
+<p>Data数据</p>
+<p>The largest effect comes from the variety of the openings. Every one of our self-play games begins with a few random moves before normal play starts, and half of the games branch off from the middle of another game. Without both, the network loses 373 Elo. Without the random openings alone it loses about 250, and without the branches alone only about 10, so the random openings are what matters. This is easy to understand. The stronger a network gets, the more it repeats the same openings against itself. It sees fewer and fewer kinds of positions, and it cannot play the ones it has never seen.</p>
+<p>影响最大的是开局的多样性。我们的每一盘 self-play 都先随机下几手，再开始正常对局，另外有一半的棋会从别的对局中途分叉出去。把这两项都去掉，棋力低 373 Elo。单独去掉随机开局低约 250 Elo，单独去掉分叉只低约 10 Elo，所以关键是随机开局。这个结果不难理解：网络越强，自己和自己下就越容易反复走同样的开局，见到的局面越来越窄，到了没见过的局面就不会下了。</p>
+<p>The number of searches is a question of data too. In self-play, the role of search is policy improvement: as long as its move distribution is a bit better than the network&#x27;s own, the network has something to learn. Searches per move and the number of games then compete for the same compute, and more games are the better deal: with 24 searches in place of 6, the network loses 59 Elo. Part of what makes 6 enough is search tree reuse. We keep the subtree after each move, so the 6 new searches stand on about 16 visits, and a fresh tree at every move costs 44 Elo. Ending decided games early is worth another 19.</p>
+<p>搜索次数也是数据的问题。在 self-play 里，搜索的作用是 policy improvement：只要搜索得到的走法分布比网络自己的好一点，网络就有东西可学。这样看，每手搜多少次和总共下多少盘，是在分同一份算力，而多下几盘更划算，把 6 次搜索换成 24 次要低 59 Elo。6 次能够用，一部分靠的是搜索树复用。下完一手之后保留对应的子树，新的 6 次搜索就建立在约 16 次访问之上，如果每手都重新建树，要低 44 Elo。另外，胜负已定的对局提前结束，值 19 Elo。</p>
+<p>Architecture and optimizer架构与优化器</p>
+<p>The size of the network should follow the budget, and a small budget wants a small network. At a budget of 1e17 FLOPs, a network that is 2.8x more expensive per pass ends 105 Elo below one of the right size. At that size, we replace the ResNet with a transformer that has one token per point of the board. The largest gain in the architecture comes from the experts. The feed-forward part of each layer becomes 8 small experts, each token uses one of them, and this is worth 94 Elo over a dense layer of equal cost. Next come the parts that deal with local shape. The 3x3 convolution in every layer is worth 54 Elo, lookup tables for stone patterns and the last two moves 37, and attention that only sees a 5x5 neighborhood in most layers 15.</p>
+<p>网络的大小要跟着预算走，预算小，网络就应该小。在 1e17 FLOPs 的预算下，一个单次前向贵 2.8 倍的网络，会比大小合适的网络低 105 Elo。在这个大小上，我们用 transformer 代替 ResNet，棋盘上每个交叉点是一个 token。架构里收益最大的是专家：每层的前馈网络换成 8 个小专家，每个 token 只用其中一个，和同样开销的稠密层相比高 94 Elo。其次是和局部形状有关的几处，每层的 3x3 卷积值 54 Elo，记住棋形和最近两手棋的查找表值 37 Elo，让大部分层的 attention 只看 5x5 的邻域值 15 Elo。</p>
+<p>The network also grows deeper during training, from 4 to 8 to 16 layers, which is worth 28 Elo, since early games are close to random and a shallow network is enough for them. The optimizer is Muon, 61 Elo ahead of AdamW. Some parts helped when they came in and do nothing in the final recipe. Letting the middle layers work on a coarser grid was worth about 12 Elo at the time, and today the network is just as strong without it.</p>
+<p>网络还会在训练中变深，从 4 层到 8 层再到 16 层，值 28 Elo，因为早期的棋接近随机，浅网络就够用了。优化器用 Muon，比 AdamW 高 61 Elo。也有一些部件在加进来的时候有用，到了最终的配方里已经没有作用，比如让中间几层在更粗的网格上计算，当时值约 12 Elo，现在去掉它棋力不变。</p>
+<p>Objective训练目标</p>
+<p>The policy target is the other part with a large effect. In AlphaGo Zero, the network learns the visit counts of the search, which is how often each move was searched. With only 6 searches, visit counts are very coarse and say little. We use the Q values of the search instead, its estimate of how good each move is, to correct the network&#x27;s own move distribution. Figure 5 is a real example. In 6 searches, A was searched 3 times and B only 2 times, but B has the higher Q value, and a search of 128 also picks B. Going back to visit counts costs 333 Elo. So we can search this little because we get more information out of every search.</p>
+<p>策略目标是另一个影响很大的部件。AlphaGo Zero 让网络学搜索的访问次数，也就是每个走法被搜了多少次。只搜 6 次的时候，访问次数非常粗，能说明的东西很少。我们改用搜索给出的 Q 值，也就是每个走法的估值，去修正网络原来的走法分布。图 5 是一个真实的例子：6 次搜索里 A 被搜了 3 次，B 只有 2 次，但 B 的 Q 值更高，再用 128 次搜索去看，选的也是 B。如果换回访问次数，棋力低 333 Elo。所以搜索能减到这么少，靠的是从每一次搜索里取出更多信息。</p>
+<p>We changed the value target as well. AlphaGo Zero learns from the game outcome alone; we mix it with the search&#x27;s own value estimate, and going back costs 78 Elo. The interesting part is how it works together with the number of passes over the data. On an early recipe, the mixed target alone changed nothing, four passes over each position alone lost 15 Elo, and the two together gained 76. Our explanation is that the outcome is a noisy label, so repeated passes overfit to it, and the mixed target has less noise and can be read more often. AlphaGo Zero spends about 99% of its compute on playing and only about 1% on updating the network, while ours is split half and half.</p>
+<p>价值目标也做了改动。AlphaGo Zero 用终局的胜负作为目标，我们把它和搜索给出的估值混合起来，换回去要低 78 Elo。有意思的是它和学习次数的关系。在早期的一版配方上，只换目标，棋力不变；只把每个局面多学几遍，到 4 遍，低 15 Elo；两个一起改，高 76 Elo。我们的解释是，胜负这个信号噪声很大，同一个局面反复学就会过拟合，混合之后噪声小了，才经得起多学几遍。AlphaGo Zero 约 99% 的算力花在下棋上，只有约 1% 用来更新网络，而我们是各占一半。</p>
+<p>From 9x9 to 19x19从 9x9 到 19x19</p>
+<p>A network that was trained only on 9x9 can play on 19x19 without any further training. For a transformer, a bigger board is just a longer sequence. 81 tokens become 361, and the weights stay as they are. This is the same problem as running a language model on a longer context than it was trained on, and the difficulty is the same too: position encoding. In the whole network, only two tables depend on the size of the board. One is the absolute position. We keep the four lines along each edge, and since the 11x11 points in the middle have no counterpart on 9x9, they all share the average of the old 3x3 center. The other is the relative distance. The largest distance on 9x9 is 8, and anything farther is treated as 8. With these two tables changed, the network can play on 19x19, and Figure 6 shows how it comes up with one move.</p>
+<p>只在 9x9 上训练的网络，不需要任何额外训练就可以下 19x19。对 transformer 来说，棋盘变大只是序列从 81 个 token 变成 361 个，权重不用动。这和把语言模型用到比训练时更长的上下文是同一个问题，难点也一样，在位置编码。整个网络里只有两张表和棋盘大小有关。一张是绝对位置，靠边的四条线直接沿用，中间 11x11 个点在 9x9 上没有对应，就统一取原来中心 3x3 的平均。另一张是相对距离，9x9 上最远是 8，更远的都按 8 处理。改完这两张表，网络就能在 19x19 上下棋，图 6 是它想一手棋的完整过程。</p>
+<p>It plays better than we expected. KataGo has a network that imitates human players. Against its 1 dan, ours wins 28 of 32 games, and against its 3 dan, 21 of 32. It also makes real use of the whole board. In the layers that can see all of it, 38% of the attention goes farther than the largest distance on 9x9. If we only let the network look through 9x9 windows, it falls from about 7,500 Elo to between 1,000 and 1,500. Figure 7 is a full game against a 7,113 Elo KataGo, with 600 searches per move on both sides. Our network plays White. At one point it gives itself only a 19% chance to win, and then it comes back and wins. Training on 9x9 alone does have a limit, though. At 7,000 to 7,500 Elo it stops improving, and from there the network has to train on the big board.</p>
+<p>它下得比我们预想的好。KataGo 有一个模仿人类棋手的网络，和它的 1 段下 32 盘，我们赢 28 盘；和 3 段下 32 盘，赢 21 盘。它也确实用到了全局的信息：在能看到整个棋盘的那些层里，38% 的 attention 落在比 9x9 的最远距离还要远的地方。如果限制它只能看 9x9 的窗口，棋力会从约 7,500 Elo 掉到 1,000 到 1,500 Elo。图 7 是一盘完整的对局，它执白对 7,113 Elo 的 KataGo，双方每手搜索 600 次，它对自己胜率的估计一度只有 19%，最后翻盘赢了。不过只靠 9x9 训练，到 7,000 到 7,500 Elo 就不再涨了，再往上需要在大棋盘上训练。</p>
+<p>Scaling up on 19x19Scale up 到 19x19</p>
+<p>The next question is whether the compute reduction on 9x9 is still there at a larger scale. On 19x19 we compare with KataGo. It is a very strong baseline, and already in 2019 it needed about 50x less compute than ELF OpenGo. We measure strength in KataGo&#x27;s official Elo, with 600 searches per move on both sides, and we count the compute that we spent on 9x9 (Figure 8). With 1.1e16 FLOPs, which is 1 hour and 45 minutes on one GPU, we reach 9,772 Elo, and KataGo needs about 1,000x more compute for the same strength. At 1e18 FLOPs the factor is 260x. At 1e19 FLOPs we are at 12,051 Elo, and the factor is 140x.</p>
+<p>接下来的问题是，9x9 上的 compute reduction 到了更大的规模还在不在。19x19 上我们和 KataGo 比，它是很强的基线，2019 年就比 ELF OpenGo 省了约 50 倍算力。棋力用 KataGo 的官方 Elo，双方每手搜索 600 次，我们在 9x9 阶段花的算力也计入（图 8）。用 1.1e16 FLOPs，也就是单卡 1 小时 45 分钟，我们到 9,772 Elo，KataGo 达到同样的棋力需要约 1,000 倍的算力。到 1e18 FLOPs，差距是 260 倍；到 1e19 FLOPs，我们有 12,051 Elo，差距是 140 倍。</p>
+<p>At larger scale the two curves are parallel, and the compute multiplier is about 140x. At small scale the factor is larger. Where does the extra come from? We can split the factor at every scale into three: how many moves are played, how many forward passes a move takes, and how much compute a forward pass takes. These are data efficiency, search efficiency, and compute efficiency. KataGo&#x27;s numbers are worked out from its published settings.</p>
+<p>往上放大，两条曲线是平行的，compute multiplier 约为 140 倍。小规模上的倍数更大，大在哪里？我们可以把每个规模上的倍数拆成三项：下了多少手棋，每手棋要多少次前向，每次前向要多少算力，分别对应数据效率、搜索效率和计算效率。KataGo 的数字按它公开的设置推算。</p>
+<p>In data efficiency we have no advantage: from 1e18 FLOPs on, both sides play almost the same number of moves to reach the same strength. In search efficiency, we search 6 times per move. KataGo averages 225 to 330, more at larger scales, so the gap is there at every scale and goes from about 37x to about 55x. What shrinks is compute efficiency. One of our forward passes is about 23x cheaper at 1.1e16 FLOPs, about 7x cheaper at 1e18, and only about 3x cheaper at 1e19.</p>
+<p>数据效率上，我们没有优势：从 1e18 FLOPs 开始，达到同样的棋力，两边下的棋几乎一样多。搜索效率上，我们每手搜索 6 次，KataGo 平均要 225 到 330 次，随规模变多，所以差距从约 37 倍到约 55 倍，在每个规模上都在。变小的是计算效率：每次前向，我们在 1.1e16 FLOPs 时便宜约 23 倍，到 1e18 时约 7 倍，到 1e19 时只剩约 3 倍。</p>
+<p>So searching less still works at scale, but the advantage of a small network does not last. To keep getting stronger, our networks have to grow faster than KataGo&#x27;s. I suspect that this has to do with how we picked the changes. Most of them were selected in runs of a few minutes, where they make small networks stronger. How to get more out of every FLOP of a large network is something such runs cannot show. Jones (2021) found on Hex that scaling laws from small boards predict large boards. To find changes that still help at scale, though, you have to run the experiments on 19x19.</p>
+<p>所以搜得少这件事放大以后仍然成立，小网络的优势却没有保住：要继续变强，我们的网络比 KataGo 的网络长得更快。这和我们挑选改动的方式可能有关：绝大部分改动是在几分钟的小实验里选出来的，它们让小网络变强，而怎样让大网络的每一个 FLOP 更有用，在这样的实验里看不到。Jones (2021) 在 Hex 上发现，小棋盘的 scaling law 可以预测大棋盘，但要找到放大之后仍然有效的改动，还是得直接在 19x19 上做实验。</p>
+<p>Play against it来下一盘</p>
+<p>Both networks can be played below on 9x9 or 19x19. The 9x9 model is the 635K network above, and the 19x19 model is a 1.3M-parameter network trained for 1 hour 45 minutes on one GPU; both run locally in your browser. Good luck, I lost.</p>
+<p>下面可以直接和两个网络下棋，棋盘可以选 9x9 或者 19x19。9x9 是前面的 635K 网络，19x19 是单卡训练 1 小时 45 分钟的 1.3M 网络，都在你的浏览器里本地运行。祝你好运，反正我输了。</p>
+<p>After this project I think Go is a very clean environment for studying RSI. Winning is the signal, so there is no judge and no leaked test set, and the network generates all of its data from random weights. Agents that do research need cheap experiments, fast and accurate evaluation, and a way to confirm and merge small gains, and Go offers all of this.</p>
+<p>做完这个项目，我觉得围棋是研究 RSI 很干净的环境。胜负就是信号，不需要 judge，也没有测试集泄漏的问题；数据全部由网络从随机权重开始自己生成。让 agent 自己做研究需要便宜的实验、又快又准的评测，以及能够确认并合并小收益的流程，这些在围棋上都可以做到。</p>
+<p>This is the first post in the GO series and lays the groundwork for what follows. Training code, launch scripts for the main results, and four trained networks are on GitHub, and every 9x9 training run is recorded here. Take it and do your own research with it.</p>
+<p>这是 GO 系列的第一篇，为后续的研究打一些基础。训练代码、主要结果的启动脚本和四个训练好的网络都在 GitHub 上，9x9 的每一次训练都记录在实验页，欢迎拿去做自己的研究。</p>
+<p>Acknowledgements致谢</p>
+<p>We thank Mingyang Deng, Jiacheng You, Zhuorui Ye, and Bo Peng for helpful discussions.</p>
+<p>感谢 Mingyang Deng、Jiacheng You、Zhuorui Ye 和 Bo Peng 的有益讨论。</p>
+<p>Citation引用</p>
+<p>@misc{chai2027goupanddown,</p>
+<p>title        = {GO Up and Down},</p>
+<p>author       = {Chai, Wenhao},</p>
+<p>year         = {2027},</p>
+<p>howpublished = {Blog post},</p>
+<p>url          = {https://wenhaochai.com/blogs/go-up-and-down.html}</p>
+<p>}</p>
+<p>The stone sounds are by Jordan Seaward, from KaTrain (licences).</p></div>
+<a class="btn" href="https://wenhaochai.com/blogs/go-up-and-down.html" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Tiny 2B model trained in Lean and Python semantics — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://huggingface.co/Vlaus/MiniCPM-VL
+Comments URL:
+https://news.ycombinator.com/item?id=51155332
+Points: 1
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/tiny-2b-model-trained-in-lean-and-python-semantics-8fdf7c2e.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Tiny 2B model trained in Lean and Python semantics</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 02:16 UTC</div>
+<img class="hero" src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Vlaus/MiniCPM-VL.png" alt="Tiny 2B model trained in Lean and Python semantics" loading="lazy">
+<div class="content"><p>Run this model with HF Jobs</p>
+<p>Run Vlaus/MiniCPM-VL on Hugging Face&#x27;s managed compute, monitor its progress, and retrieve the results when it&#x27;s done.</p>
+<p>Paste one of these prompts into your coding agent:</p>
+<p>Fine-tune on my dataset</p>
+<p>Use HF Jobs and TRL to fine-tune https://huggingface.co/Vlaus/MiniCPM-VL. Ask me which dataset to train on, then push the fine-tuned model to a new model repo. Run `hf jobs --help` first to learn the CLI.</p>
+<p>Run batch inference</p>
+<p>Use HF Jobs to run batch inference with https://huggingface.co/Vlaus/MiniCPM-VL on the inputs in a mounted HF Bucket. Ask me which Bucket to use, then write the outputs back to it and keep each input ID. Run `hf jobs --help` first to learn the CLI.</p>
+<p>Evaluate on a benchmark</p>
+<p>Use HF Jobs to evaluate https://huggingface.co/Vlaus/MiniCPM-VL. Ask me which benchmark to run, then save the scores and the per-example results to a new dataset repo. Run `hf jobs --help` first to learn the CLI.</p>
+<p>Quantize for lower memory use</p>
+<p>Use HF Jobs to create a 4-bit version of https://huggingface.co/Vlaus/MiniCPM-VL. Push it to a new model repo, then reload it from there and report its memory footprint. Run `hf jobs --help` first to learn the CLI.</p>
+<p>MiniCPM-VL (Vlaus)</p>
+<p>Website · Release Post (X / Twitter) · miniCodeProps-40 Manifest &amp; Proofs</p>
+<p>MiniCPM-VL is a very small (2.52B, LlamaForCausalLM) open-weight Apache-2.0 specialist model for formal verification, Lean 4 theorem proving, agentic tool-calling, and Python semantics reasoning, post-trained from openbmb/MiniCPM5-2B by Vlaus.</p>
+<p>Designed to reason about Lean and Python programs, it runs locally on Apple Silicon or a single GPU. MiniCPM-VL pairs full-context software &amp; systems verification in Lean 4.24.0 with Mathlib Olympiad proving, structured &lt;tool_call&gt; agent workflows, and Python edge-case code review &amp; scripting inside a compact 5.03 GB BF16 footprint.</p>
+<p>MiniCPM-VL outperforms MiniCPM5-2B across all Lean benchmarks and Python code review (and leads comparable ~2B peers on software-verification Lean benchmarks), and we believe it also performs better on Python scripting when given an adequate reasoning budget. We chose MiniCPM5-2B because it is a compact 2B (BF16) model with strong reasoning benchmarks, even though the base MiniCPM5-2B has little to no prior knowledge of Lean.</p>
+<p>Highlights</p>
+<p>- Leads ~2B Peers in Full-Context Software &amp; Systems Verification (Lean 4.24.0)</p>
+<p>- Strong Mathlib Proving &amp; Unique Induction Synthesis</p>
+<p>- Outperforms RAW_BASE &amp; Qwen/Qwen3.5-2B on Python Code Review &amp; Scripting</p>
+<p>Model Specifications</p>
+<p>Benchmarks</p>
+<p>All evaluations below were run in native BF16 against real Lean 4.24.0 / CPython 3 verifiers with strict zero-sorry, zero-admit, zero-axiom, and zero-native_decide checking. External baselines were run in their native prompt/completion format (e.g., Nabu-2B raw state + &quot;:::&quot; completion with add_special_tokens=False, multi-goals joined with \n, pre-temperature logprob BFS) under matched low-budget local Lean call limits.</p>
+<p>1. Public Lean 4 Benchmarks (~2B Class)</p>
+<p>- Note on miniCodeProps-40 subset selection: From all 201 problems in elohn/miniCodeProps, we filtered to the 136 problems whose := by sorry stub compiles cleanly in pure Core leanprover/lean4:v4.24.0 (no Mathlib) and took 40 evenly spaced indices in original dataset order ([round(i * 135 / 39) for i in range(40)], frozen before evaluation; 28/40 are score=5). All 40 indices, problem IDs, and compiler-verified Lean 4.24.0 proofs are published in benchmarks/minicodeprops_40_manifest.json.</p>
+<p>- Note on Nabu-2B: Nabu-2B is a step-level tactic prover (goal_state + &quot;:::&quot; → next tactic) that sees only the tactic goal state rather than surrounding file definitions, and was evaluated here under a low local budget (32–64 total Lean calls/theorem). It may perform better when evaluated with its authors&#x27; full tree-search harness and budgets (16 tactics/expansion, up to 640 Lean calls/search across 1–32 searches; see Uncharted Intelligence — Nabu).</p>
+<p>- *Kimina-Prover-RL-1.7B is a whole-proof long-CoT math RL specialist; under a 512t incremental BFS step budget, 90.1% of its raw candidates overflowed &lt;think&gt; or re-emitted full theorem headers (when parsed, its per-call validity was 27.2%).</p>
+<p>- †MiniCPM-VL uniquely solved induction_11div10tonmn1ton (11 ∣ 10^n - (-1)^n) in 2–3 calls (0.9s Lean CPU) on both miniF2F-orig and miniF2F-v2c, where Nabu-2B failed across all 3 formulations (orig, v2s, v2c).</p>
+<p>- ‡On miniF2F-v2s-24/v2c-24, MiniCPM-VL ran without empty-queue root-retry resampling and exited early after averaging 12.9–14.0 of its 32 allowed Lean calls (Nabu-2B remains stronger on pure Mathlib Olympiad step search due to dense proof-replay training on Qwen3.5-2B).</p>
+<p>2. Internal Comparison Benchmarks (Reference Only)</p>
+<p>Note: The tables below report internal held-out suites used only for relative model-to-model comparison during development. For independent evaluation and external comparisons, please rely on the public benchmarks above.</p>
+<p>Lean 4 Systems, Frontier Math &amp; Agentic Comparison (BF16)</p>
+<p>Python Edge-Case Code Review &amp; Scripting (temp=0.0, BF16)</p>
+<p>Training</p>
+<p>MiniCPM-VL was post-trained from openbmb/MiniCPM5-2B through a 3-stage verification-grounded pipeline: (1) full-parameter foundation SFT on 8K-context sequences, (2) surgical Soft-KL + compiler-verified on-policy rejection fine-tuning (RFT), and (3) multi-round deterministic zero-retraining weight-space surgery.</p>
+<p>1. Training Corpus Overview</p>
+<p>Training separates authentic chain-of-thought reasoning traces (enable_thinking=True) from direct code completion (enable_thinking=False) across five high-level corpus families:</p>
+<p>- Multi-Turn Agentic &amp; Formal-Verification Reasoning (enable_thinking=True): Long-horizon tool-calling trajectories, compiler error-recovery workflows, and formal-verification reasoning traces.</p>
+<p>- Mathlib Proving, Live-Goal Steps &amp; Proof Repair (enable_thinking=True): Multi-turn Mathlib theorem-proving trajectories (including davinci-prover/agentic-prover-SFT), interactive proof-state step completions, and compiler-error repair traces (including ethduke/lean4-proof-repair).</p>
+<p>- Frontier Mathematics Lean 4 Corpus (enable_thinking=False): sorry-free Lean 4 formalizations sourced from public research-level mathematics repositories across whole-module, theorem-proof, and tactic-block tasks.</p>
+<p>- Operational-Semantics &amp; Systems Lean 4 Corpus (enable_thinking=False): Pure Lean 4 operational-semantics modules and theorem completions focused on software and programming-language semantics.</p>
+<p>- Compiler-Verified Core Lean &amp; On-Policy RFT Data (Dual Mode): Lean 4.24.0 verified no-Mathlib Core Lean proofs, atomic tactic steps, and on-policy multi-turn trajectories verified directly by the Lean compiler.</p>
+<p>All evaluation benchmarks were strictly held out with file-disjoint splits and zero sorry / admit / axiom / native_decide placeholders.</p>
+<p>2. Three-Stage Training Recipe</p>
+<p>Untouched openbmb/MiniCPM5-2B (θ₀)</p>
+<p>│</p>
+<p>▼  Stage 1: Full-Parameter Foundation SFT (8K context)</p>
+<p>• BF16 compute + FP32 master weights with dual-mode ChatML supervision</p>
+<p>• Balanced multi-domain sampling with Soft-KL anchor regularization to θ₀</p>
+<p>│</p>
+<p>▼  Stage 2: Surgical Multi-Domain Soft-KL LoRA + Compiler-Verified RFT</p>
+<p>• Targeted Lean 4.24.0 compiler-verified SFT and on-policy rejection fine-tuning</p>
+<p>• Multi-domain Soft-KL anchors with automatic regression rollback guard</p>
+<p>│</p>
+<p>▼  Stage 3: 8-Round Deterministic Zero-Retraining Weight-Space Surgery</p>
+<p>│</p>
+<p>▼  Final Release: Vlaus/MiniCPM-VL (BF16, 5.03 GB, Apache-2.0)</p>
+<p>Usage &amp; Recommended Inference Settings</p>
+<p>Important Serving Guidance:</p>
+<p>- Always use max_tokens ≥ 2560 (recommended 3072–4096) when enable_thinking=True so &lt;think&gt; reasoning finishes cleanly before emitting code/proofs.</p>
+<p>- Pair any temperature &gt; 0.2 with min_p = 0.06 and repetition_penalty = 1.06 to prevent tail-token drift across the 130,560-token vocabulary.</p>
+<p>- For best results on Lean 4 or Python coding, run a 2–4 turn compiler/test feedback loop feeding errors inside &lt;tool_response&gt;...&lt;/tool_response&gt;.</p>
+<p>1. vLLM / OpenAI-Compatible Server (Linux GPU / NeuroHub — dev.novastep.tech/en)</p>
+<p>vllm serve Vlaus/MiniCPM-VL \</p>
+<p>--dtype bfloat16 \</p>
+<p>--max-model-len 32768 \</p>
+<p>--served-model-name MiniCPM-VL</p>
+<p>from openai import OpenAI</p>
+<p>client = OpenAI(base_url=&quot;http://127.0.0.1:8000/v1&quot;, api_key=&quot;EMPTY&quot;)</p>
+<p>resp = client.chat.completions.create(</p>
+<p>model=&quot;MiniCPM-VL&quot;,</p>
+<p>messages=[</p>
+<p>{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are an expert Lean 4.24.0 theorem prover. Reason inside &lt;think&gt;...&lt;/think&gt; and output ONLY a sorry-free ```lean4 ... ``` proof.&quot;},</p>
+<p>{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Prove in Lean 4.24.0 (core only, no Mathlib):\n```lean4\ntheorem rev_append {α : Type} (xs ys : List α) : (xs ++ ys).reverse = ys.reverse ++ xs.reverse := by\n  sorry\n```&quot;},</p>
+<p>],</p>
+<p>temperature=0.2,</p>
+<p>top_p=0.9,</p>
+<p>max_tokens=2560,</p>
+<p>extra_body={&quot;min_p&quot;: 0.06, &quot;repetition_penalty&quot;: 1.06},</p>
+<p>)</p>
+<p>print(resp.choices[0].message.content)</p>
+<p>2. Hugging Face transformers</p>
+<p>import torch</p>
+<p>from transformers import AutoModelForCausalLM, AutoTokenizer</p>
+<p>model_id = &quot;Vlaus/MiniCPM-VL&quot;</p>
+<p>tok = AutoTokenizer.from_pretrained(model_id)</p>
+<p>model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map=&quot;auto&quot;)</p>
+<p>messages = [</p>
+<p>{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a helpful coding and formal verification assistant.&quot;},</p>
+<p>{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Implement an O(1) LRUCache in Python 3 that safely handles capacity &lt;= 0.&quot;},</p>
+<p>]</p>
+<p>prompt = tok.apply_chat_template(messages, tokenize=False, add_generation_prompt=True, enable_thinking=True)</p>
+<p>inputs = tok(prompt, return_tensors=&quot;pt&quot;, add_special_tokens=False).to(model.device)</p>
+<p>out = model.generate(</p>
+<p>**inputs,</p>
+<p>max_new_tokens=2560,</p>
+<p>do_sample=True,</p>
+<p>temperature=0.2,</p>
+<p>top_p=0.9,</p>
+<p>min_p=0.06,</p>
+<p>repetition_penalty=1.06,</p>
+<p>eos_token_id=[1, 130073],</p>
+<p>)</p>
+<p>print(tok.decode(out[0][inputs[&quot;input_ids&quot;].shape[1]:], skip_special_tokens=False))</p>
+<p>3. Apple Silicon (mlx-lm, Native BF16, ~5.0 GB Metal RAM)</p>
+<p>from mlx_lm import generate, load</p>
+<p>from mlx_lm.sample_utils import make_logits_processors, make_sampler</p>
+<p>model, tok = load(&quot;Vlaus/MiniCPM-VL&quot;)</p>
+<p>prompt = tok.apply_chat_template(</p>
+<p>[</p>
+<p>{&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are an expert Lean 4.24.0 theorem prover.&quot;},</p>
+<p>{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Prove in Lean 4.24.0 (core only): theorem add_zero_left (n : Nat) : 0 + n = n := by sorry&quot;},</p>
+<p>],</p>
+<p>tokenize=False,</p>
+<p>add_generation_prompt=True,</p>
+<p>enable_thinking=True,</p>
+<p>)</p>
+<p>sampler = make_sampler(temp=0.2, top_p=0.9, min_p=0.06)</p>
+<p>lp = make_logits_processors(repetition_penalty=1.06, repetition_context_size=64)</p>
+<p>print(generate(model, tok, prompt=prompt, max_tokens=2560, sampler=sampler, logits_processors=lp))</p>
+<p>Pure-Code Completion Mode (enable_thinking=False): For fast direct Lean completion without &lt;think&gt; latency (e.g., completing a proof body inside a large .lean module), pass enable_thinking=False to apply_chat_template.</p>
+<p>Limitations &amp; Safety</p>
+<p>- Always Verify Formal Outputs with the Lean Kernel: Treat every generated Lean proof or tactic as untrusted until type-checked by lean with zero sorry/admit/axiom and verified via #print axioms.</p>
+<p>- 2B Capacity Boundaries: Cross-file repository-scale formal verification and deep multi-step competition Mathlib search (miniF2F-v2s/v2c) remain challenging at the 2B scale; pair with external search or larger models for repository-wide verification.</p>
+<p>- Python Code Review Scope: Strong on classic CPython traps (14/25, 0 loops, 0 echoes), but may miss subtle runtime quirks (1 == True dict collisions, defaultdict read-insertion) and occasionally raises minor nitpicks on clean zero-bug code. Do not rely on it as a sole security/static analyzer.</p>
+<p>License &amp; Attribution</p>
+<p>Released under the Apache License 2.0. See NOTICE for full upstream attributions (openbmb/MiniCPM5-2B, GAIR-NLP/daVinci-prover, ethduke/lean4-proof-repair, and Apache-2.0 Frontier Math Lean 4 repositories).</p>
+<p>- Downloads last month</p>
+<p>-</p>
+<p>Model tree for Vlaus/MiniCPM-VL</p>
+<p>Base model</p>
+<p>openbmb/MiniCPM5-2B</p></div>
+<a class="btn" href="https://huggingface.co/Vlaus/MiniCPM-VL" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>

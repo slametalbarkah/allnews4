@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Pairing AI Agents with Curly-Brace One-Liners and stdlib edit in Nevaarize Programming Language — AllNews Portal</title>
+<meta name="description" content="If you enjoy building software alongside AI coding agents, trying a small curly-brace scripting runtime with built-in editing helpers is genuinely fun.
+Not">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/pairing-ai-agents-with-curly-brace-one-liners-and-stdlib-edit-in-nevaarize-progr-fc4cdf22.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Pairing AI Agents with Curly-Brace One-Liners and stdlib edit in Nevaarize Programming Language</h1>
+<div class="meta">DEV Community · 2027-01-02 02:30 UTC</div>
+
+<div class="content"><p>If you enjoy building software alongside AI coding agents, trying a small curly-brace scripting runtime with built-in editing helpers is genuinely fun.</p>
+<p>Not because you have to throw away Bash, Python, or Node.</p>
+<p>Simply because watching how cleanly</p>
+<p>-e</p>
+<p>, offline</p>
+<p>docs --json</p>
+<p>, and atomic</p>
+<p>stdlib edit</p>
+<p>click together inside one tiny static Linux x86-64 binary gives you a surprisingly snappy feedback loop.</p>
+<p>The Three-Step Agent Loop in Practice</p>
+<p>Whenever an agent needs to inspect a repository, reshape JSON, or make a surgical edit to a file, the whole workflow collapses into three tiny commands straight inside the single</p>
+<p>nevaarize</p>
+<p>binary.</p>
+<p>First, verify the exact module API offline if unsure.</p>
+<p>nevaarize docs module edit --json</p>
+<p>Second, inspect or preview the change using a curly-brace</p>
+<p>-e</p>
+<p>one-liner with zero throwaway files and zero indentation traps inside shell quotes.</p>
+<p>nevaarize -e</p>
+<p>&#x27;import stdlib edit as ed; r = ed.findLines(&quot;README.md&quot;, &quot;Nevaarize&quot;); print(len(r))&#x27;</p>
+<p>Third, apply a uniqueness-checked atomic edit that preserves original CRLF or LF line endings and prints back the exact unified diff.</p>
+<p>nevaarize -e</p>
+<p>&#x27;import stdlib edit as ed; r = ed.replaceUnique(&quot;app.nva&quot;, &quot;oldToken&quot;, &quot;newToken&quot;); print(r[&quot;ok&quot;], r[&quot;diff&quot;])&#x27;</p>
+<p>No temporary script files left behind.</p>
+<p>No blind string replacements that accidentally hit two functions at once.</p>
+<p>No silent line-ending corruption turning a one-line fix into a massive diff.</p>
+<p>Why Curly Braces Remove Shell Friction</p>
+<p>Inside a Bash single-quoted command, curly braces</p>
+<p>{ ... }</p>
+<p>and semicolons let an agent pack an entire loop, conditional, or small typed helper neatly onto one line.</p>
+<p>nevaarize -e</p>
+<p>&#x27;nums = [1, 2, 3, 4, 5, 6]; print(nums.filter(x =&gt; x % 2 == 0).map(x =&gt; x * 10))&#x27;</p>
+<p>That prints</p>
+<p>[20, 40, 60]</p>
+<p>.</p>
+<p>Nothing breaks if the shell collapses whitespace, and a human scanning the command before approving it can read the entire transformation left to right in two seconds.</p>
+<p>Combining Pipes, JSON, and Regex Without Extra Glue</p>
+<p>Agents frequently inspect API responses, logs, and config files coming out of</p>
+<p>curl</p>
+<p>,</p>
+<p>git</p>
+<p>, or test runners.</p>
+<p>With</p>
+<p>io.ReadStdin</p>
+<p>,</p>
+<p>stdinLines</p>
+<p>,</p>
+<p>stdlib json</p>
+<p>, and bounded</p>
+<p>stdlib regex</p>
+<p>, Nevaarize handles those pipes smoothly in one shot.</p>
+<p>printf</p>
+<p>&#x27;{&quot;status&quot;:&quot;ok&quot;,&quot;items&quot;:[1,2,3]}\n&#x27;</p>
+<p>|</p>
+<p>nevaarize -e</p>
+<p>&#x27;import stdlib io as io; import stdlib json as j; print(j.StringifyPretty(j.ParseJSONString(io.ReadStdin())))&#x27;</p>
+<p>Because</p>
+<p>stdlib json</p>
+<p>sorts map keys deterministically and enforces strict RFC 8259 validation, agents get consistent, predictable output on every single call.</p>
+<p>Instant Self-Checking with -grammar and fmt</p>
+<p>When an agent edits or writes a full</p>
+<p>.nva</p>
+<p>script, two built-in checks keep quality tight before execution ever happens.</p>
+<p>nevaarize -grammar scripts/publishDevto.nva</p>
+<p>nevaarize fmt --check scripts/publishDevto.nva</p>
+<p>If an identifier sneaks in with an underscore, a signature mixes typed and untyped parameters, or an import is wrong,</p>
+<p>-grammar</p>
+<p>reports the exact line and column immediately.</p>
+<p>Once</p>
+<p>-grammar</p>
+<p>and</p>
+<p>fmt --check</p>
+<p>pass, the script is clean, formatted, and ready to execute or commit.</p>
+<p>Real Proof Inside This Writing Repository</p>
+<p>This entire Dev.to workflow actually runs on that exact pairing.</p>
+<p>We wrote</p>
+<p>scripts/publishDevto.nva</p>
+<p>using clean typed-first</p>
+<p>camelCase</p>
+<p>Nevaarize.</p>
+<p>It parses Markdown frontmatter, validates required fields, builds RFC 8259 JSON payloads, extracts returned article IDs and URLs from stdin, and writes</p>
+<p>devto_id</p>
+<p>back into frontmatter atomically via</p>
+<p>stdlib edit</p>
+<p>.</p>
+<p>Even our automated style audits and index generator for all 52 tutorial drafts ran straight through</p>
+<p>nevaarize - &lt;&lt; &#x27;NVA&#x27;</p>
+<p>heredocs right inside the terminal.</p>
+<p>Zero Bloat Means Snappy Iteration</p>
+<p>When an agent runs twenty small verification commands across a long task, startup latency compounds fast.</p>
+<p>A single static C++26 binary that starts in roughly a millisecond on Linux x86-64 keeps the whole loop feeling crisp without dragging in virtual environments, node modules, or background daemons.</p>
+<p>And on macOS, Windows, or ARM, running the exact same workflow inside Docker keeps your host spotless while giving agents a reproducible Linux x86-64 sandbox.</p>
+<p>Safe Defaults Protect You When Moving Fast</p>
+<p>High-speed automation feels calm only when the runtime fails closed on mistakes.</p>
+<p>Bounded regex step budgets stop runaway patterns from hanging.</p>
+<p>Strict JSON depth caps prevent stack overflows.</p>
+<p>Atomic</p>
+<p>WriteFileAtomic</p>
+<p>and</p>
+<p>stdlib edit</p>
+<p>protect files from half-written corruption.</p>
+<p>Capability bits for filesystem reads, writes, network access, and environment variables keep side effects explicit and auditable.</p>
+<p>Knowing When to Hand Off to Another Tool</p>
+<p>Pairing AI agents with Nevaarize shines for text transforms, JSON and CSV pipelines, atomic file edits, repo audits, CLI tooling, and standalone ELF64 utilities.</p>
+<p>When a task genuinely calls for Playwright browser screenshots, pandas analytics, or specialized third-party SDKs, reach straight for the right tool in that ecosystem.</p>
+<p>Mixing fast zero-dependency primitives with established ecosystems gives you the best of both worlds.</p>
+<p>Try This Workflow Yourself Today</p>
+<p>On Linux x86-64, install Nevaarize once and try handing your favorite coding agent three tiny instructions.</p>
+<p>Ask it to inspect</p>
+<p>nevaarize docs module edit --json</p>
+<p>.</p>
+<p>Ask it to count lines matching a keyword using</p>
+<p>-e</p>
+<p>.</p>
+<p>Ask it to preview a unique replacement with</p>
+<p>ed.previewReplace</p>
+<p>before touching disk.</p>
+<p>On macOS, Windows, or ARM, run the same three steps inside Docker using</p>
+<p>docker compose run --rm nevaarize</p>
+<p>.</p>
+<p>Explore the repository at</p>
+<p>github.com/gtkrshnaaa/nevaarize</p>
+<p>and browse full guides at</p>
+<p>nevaarize.com</p>
+<p>.</p>
+<p>Why This Feels Like a Fresh Way to Work</p>
+<p>Trying a new language alongside an AI agent flips the usual learning curve upside down.</p>
+<p>Instead of spending two evenings memorizing every stdlib signature before doing anything useful, both you and the agent stay grounded by offline</p>
+<p>docs --json</p>
+<p>, verify instantly with</p>
+<p>-grammar</p>
+<p>, move fast with curly-brace</p>
+<p>-e</p>
+<p>one-liners, and edit files safely with</p>
+<p>stdlib edit</p>
+<p>.</p>
+<p>Instead of spending two evenings memorizing every stdlib signature before doing anything useful, both you and the agent stay grounded by offline</p>
+<p>docs --json</p>
+<p>, verify instantly with</p>
+<p>-grammar</p>
+<p>, move fast with curly-brace</p>
+<p>-e</p>
+<p>one-liners, and edit files safely with</p>
+<p>stdlib edit</p>
+<p>.</p>
+<p>It is compact, fast, honest, and genuinely fun to explore.</p>
+<p>Keeping Human Review Fast and Effortless</p>
+<p>The goal of pairing AI agents with better tooling is never removing the human from the loop.</p>
+<p>When an agent runs a single readable curly-brace command instead of a sprawling shell hack, you can audit what it intends to do in two seconds.</p>
+<p>When it edits a file through</p>
+<p>ed.previewReplace</p>
+<p>first and prints a clean unified diff, you see the exact lines changing before anything lands in Git.</p>
+<p>When it checks</p>
+<p>.nva</p>
+<p>code with</p>
+<p>nevaarize -grammar</p>
+<p>and</p>
+<p>nevaarize fmt --check</p>
+<p>, diffs stay minimal, naming stays</p>
+<p>camelCase</p>
+<p>, and obvious mistakes get stopped automatically.</p>
+<p>Handling Unexpected Engine Issues Responsibly</p>
+<p>Any real language under active development occasionally reveals a surprising edge case or divergence between JIT and True AOT.</p>
+<p>Because Nevaarize keeps</p>
+<p>--eval-oracle</p>
+<p>right beside the JIT compiler and logs redacted crash records locally if anything ever faults, capturing a tiny clean reproduction stays straightforward.</p>
+<p>That transparency helps both users and maintainers keep the engine getting tighter release after release.</p>
+<p>Making It Part of Your Own Toolkit</p>
+<p>You do not need to rewrite an entire existing repo to enjoy this workflow.</p>
+<p>Keep Bash, Python, Node, Go, or Rust right where they shine, and try dropping Nevaarize in for quick JSON transforms, atomic file edits, regex extraction, and standalone Linux ELF64 helpers whenever a fast single static binary fits the job cleanly.</p></div>
+<a class="btn" href="https://dev.to/gtkrshnaaa/pairing-ai-agents-with-curly-brace-one-liners-and-stdlib-edit-in-nevaarize-programming-language-17d0" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 02:34 UTC · 23,460 articles in database</footer>
+</body>
+</html>
