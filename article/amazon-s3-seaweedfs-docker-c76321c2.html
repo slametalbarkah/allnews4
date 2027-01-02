@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>無料でAmazon S3互換の分散ファイルシステムを構築できる「SeaweedFS」、Dockerでセルフホスト可能 — AllNews Portal</title>
+<meta name="description" content="データ保存先として定番のクラウドストレージAmazon S3ですがコストやセキュリティ面から開発環境や自社サーバーに同等の仕組みを用意したい場面があります。そこで、Dockerを使ってAmazon S3互換の分散ファイルシステムを手軽にセルフホストでき、大量の小さなファイルも高速に扱える無料のオープンソースソ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/amazon-s3-seaweedfs-docker-c76321c2.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · GIGAZINE</small></div></header>
+<main class="wrap">
+<article>
+<h1>無料でAmazon S3互換の分散ファイルシステムを構築できる「SeaweedFS」、Dockerでセルフホスト可能</h1>
+<div class="meta">GIGAZINE · 2027-01-02 09:00 UTC</div>
+<img class="hero" src="https://i.gzn.jp/img/2027/01/02/seaweedfs/00.png" alt="無料でAmazon S3互換の分散ファイルシステムを構築できる「SeaweedFS」、Dockerでセルフホスト可能" loading="lazy">
+<div class="content"><p>無料でAmazon S3互換の分散ファイルシステムを構築できる「SeaweedFS」、Dockerでセルフホスト可能</p>
+<p>データ保存先として定番のクラウドストレージAmazon S3ですがコストやセキュリティ面から開発環境や自社サーバーに同等の仕組みを用意したい場面があります。そこで、Dockerを使ってAmazon S3互換の分散ファイルシステムを手軽にセルフホストでき、大量の小さなファイルも高速に扱える無料のオープンソースソフトが「SeaweedFS」です。</p>
+<p>SeaweedFS</p>
+<p>https://seaweedfs.github.io/</p>
+<p>GitHub - seaweedfs/seaweedfs: SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.</p>
+<p>https://github.com/seaweedfs/seaweedfs</p>
+<p>・目次</p>
+<p>◆SeaweedFSのセルフホスト構築方法</p>
+<p>◆Web管理画面からのファイル操作とクラスター監視</p>
+<p>◆Amazon S3互換エンドポイントの操作とユーザー権限管理</p>
+<p>◆大量の小さなファイルを高速に扱う仕組みと主な機能</p>
+<p>◆SeaweedFSのセルフホスト構築方法</p>
+<p>今回はWindows 11のPowerShellとDocker Desktopを用意した環境で構築します。まず「Windows」＋「R」キーを押して「wt」と入力し「OK」をクリック。</p>
+<p>公式Dockerイメージ「chrislusf/seaweedfs」では1台構成の「weed mini」が自動で起動する仕組みです。起動したPowerShellで「docker run -d --name weed-mini -p 8333:8333 -p 8888:8888 -p 9333:9333 -p 12535:12535 -v weed-data:/data -e TZ=Asia/Tokyo -e AWS_ACCESS_KEY_ID=admin -e AWS_SECRET_ACCESS_KEY=secret -e S3_BUCKET=my-bucket chrislusf/seaweedfs」を実行し、コンテナが起動したことを確認。</p>
+<p>認証用の環境変数を省くとアクセス制限なしの「Allow All」モードで起動し、ユーザーやアクセスキーを登録すると署名付き認証が必須になります。なおDocker Compose構成やWindows向け単体バイナリも利用可能。これで準備完了です。</p>
+<p>◆Web管理画面からのファイル操作とクラスター監視</p>
+<p>「weed mini」を起動すると、APIの接続先となるS3エンドポイントに加えてFiler UI・Admin UI・Master UIの3種類のWeb管理画面が使えます。ブラウザで「http://localhost:8888」にアクセスしてファイル管理画面のFiler UIを開くと、保存単位であるバケットが並ぶ「buckets」フォルダーが表示されます。</p>
+<p>「buckets」から「my-bucket」を開き、ファイルをドラッグ＆ドロップしてアップロード。</p>
+<p>ブラウザで「http://localhost:12535」を開くと管理画面のAdmin UIが表示され、データの保管領域であるボリュームの数・ディスク使用量・稼働中のタスク数などのシステム状態を確認可能。</p>
+<p>左側のメニューから「Users」を開けばS3ユーザーや認証情報も管理できます。</p>
+<p>同じくメニューで「Cluster」や「Storage」を展開して「Volumes」などを開くと、複数台のサーバーをまとめたクラスター構成やボリュームの配置を監視可能。</p>
+<p>◆Amazon S3互換エンドポイントの操作とユーザー権限管理</p>
+<p>S3エンドポイントは「http://localhost:8333」で稼働し、コマンドラインツールのAWS CLIから接続先を指定して操作できます。</p>
+<p>PowerShellで「$env:AWS_ACCESS_KEY_ID=&quot;admin&quot;; $env:AWS_SECRET_ACCESS_KEY=&quot;secret&quot;」を実行して認証情報を設定したあと「aws --endpoint-url http://localhost:8333 s3 ls」でバケット一覧を確認。</p>
+<p>続けてテストファイル「test-upload.txt」を用意し「aws --endpoint-url http://localhost:8333 s3 cp test-upload.txt s3://my-bucket/」でアップロードしたあと「aws --endpoint-url http://localhost:8333 s3 ls s3://my-bucket/」で保存されたことを確認。</p>
+<p>Filer UIを再読み込みすると送信したファイルが反映されています。</p>
+<p>管理用の「weed shell」ではバケットごとに読み取り専用の「readonly」・読み書き用の「readwrite」・管理者用の「admin」の権限でユーザーを追加できます。さらに起動オプションでJSONファイルを読み込めば、大規模な認証設定にも対応可能です。PowerShellで「docker exec -it weed-mini weed shell」を実行し、起動したシェル上で「s3.user.provision -name alice -bucket my-bucket -role readwrite」を入力してユーザーを追加。</p>
+<p>◆大量の小さなファイルを高速に扱う仕組みと主な機能</p>
+<p>SeaweedFSは小さなファイルを1冊のノートへ追記するようにボリュームにまとめ、1ファイルあたり16バイトの索引だけをメモリ上に保持します。目的のファイルを1回のディスク読み込みで取得でき、ディスク上の管理情報も1ファイルあたり40バイトに抑えています。</p>
+<p>記事作成時点で最新のバージョン4.59が搭載する主な機能は以下の通りです。</p>
+<p>・S3互換API：バケットやデータ本体であるオブジェクトに対する73件の操作をはじめ、権限管理のIAM・一時的な認証情報を発行するSTS・履歴管理のバージョニング・削除を防ぐObject Lock・暗号化のSSEに対応。さらにHTTPで外部へ自動送信するWebhookやデータ配信基盤のApache Kafkaへのイベント通知も利用可能</p>
+<p>・マルチプロトコル：ローカルフォルダーのように扱えるFUSEマウントやファイル転送規格のWebDAV・SFTPに対応するほか、クラウド連携機能の「Cloud Drive」や「Cloud Tier」を搭載</p>
+<p>・分析とAI機能：データ分析向け形式のApache IcebergやLanceを扱う「S3 Tables」をサポート。また別プロセスで動作するプログラミング言語Rust製の「weed-vector」により、意味の近さからデータを探すベクトル検索にも対応</p>
+<p>・拡張性：主要部分はGo言語で開発されており、Rust版のボリュームサーバーも選択可能。さらにコンテナ管理のKubernetes向けに、導入パッケージであるHelmチャートや運用を自動化するOperatorを提供</p>
+<p>Dockerイメージはlinux/amd64やlinux/arm64を含む6種類のアーキテクチャに対応しており、単体バイナリはLinux・macOS・Windows・FreeBSD・OpenBSD向けを配布しています。なおDockerイメージ内のRust製コンポーネントはlinux/amd64とlinux/arm64向けのみに同梱され、実行ファイルが提供される「weed-vector」もLinux・macOS・Windows版に限られるため、その他の環境ではソースコードからのビルドが必要です。またAmazon S3の機能のうち静的ウェブサイトホスティングやデータ抽出のS3 Select、別バケットへ自動複製するバケットレプリケーションAPIには未対応です。</p>
+<p>「weed mini」は管理役のMasterが1台だけの構成のため、障害時にも稼働を止めない高可用性を求める場合は各機能を個別に構築する必要があります。信頼できないネットワーク上で運用する際は管理画面のパスワードを設定する「WEED_ADMIN_PASSWORD」を使うか、未認証の管理画面をローカル接続のみに制限する「-admin.allowInsecureBind=false」を指定するよう推奨されています。また個別に構築したMasterで容量の小さいディスク上に多数のバケットを作る場合は、ボリューム容量の上限を決める「-volumeSizeLimitMB」の引き下げが有効です。</p>
+<p>ライセンスは商用利用も可能なApache License 2.0で、オープンソース版はすべて無料です。高度な復元機能などを搭載した有料版「SeaweedFS Enterprise」も、開発・テスト用途であれば初回起動から1カ月間・最大25TBまで無料で試用できます。</p>
+<p>in ソフトウェア, レビュー, Posted by darkhorse_logmk</p>
+<p>You can read the machine translated English article SeaweedFS, a free distributed file syste….</p></div>
+<a class="btn" href="https://gigazine.net/news/20270102-seaweedfs" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

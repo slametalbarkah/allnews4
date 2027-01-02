@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>How to stop an AI agent making duplicate payments — AllNews Portal</title>
+<meta name="description" content="Agents retry when unsure, and retries can pay twice. Idempotency keys, status checks and tool wording that keep one intended payment to one payment.
+Requir">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/how-to-stop-an-ai-agent-making-duplicate-payments-b183d132.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>How to stop an AI agent making duplicate payments</h1>
+<div class="meta">DEV Community · 2027-01-02 10:00 UTC</div>
+
+<div class="content"><p>Agents retry when unsure, and retries can pay twice. Idempotency keys, status checks and tool wording that keep one intended payment to one payment.</p>
+<p>Require an idempotency key on every payment request, so a retry with the same key returns the original payment instead of creating a new one, and give the agent a way to read a payment&#x27;s status so it checks before it tries again.</p>
+<p>Why is this harder than it sounds?</p>
+<p>Models retry. A timeout, an unfamiliar status or a long wait for approval all look like failure to an agent that wants to finish its task, and the natural next step is to call the tool again. Without protection, every retry is a new payment. A related failure is concurrency: two tool calls in flight at once can each see the same &#x27;spent so far&#x27; and both squeeze under a limit only one of them fits, which a payment service has to handle in one atomic operation.</p>
+<p>How do you do it?</p>
+<p>Make the idempotency key required.</p>
+<p>The payment tool&#x27;s schema should require a key the agent generates per intended payment. Stripe&#x27;s API uses the same pattern for the same reason.</p>
+<p>Reuse the key on retries.</p>
+<p>Tell the agent explicitly: a retry of the same payment reuses its key, and a new key means a new payment that will spend again.</p>
+<p>Give the agent a status check.</p>
+<p>Expose</p>
+<p>get_payment</p>
+<p>or</p>
+<p>list_payments</p>
+<p>, and instruct the agent to call it before concluding a payment failed.</p>
+<p>Name waiting states clearly.</p>
+<p>Statuses like</p>
+<p>awaiting_approval</p>
+<p>and submitted should be distinct from failed, and the tool result should say whether to wait.</p>
+<p>Enforce limits atomically.</p>
+<p>The check that a payment fits the daily cap and the update to today&#x27;s total must be one operation, or concurrent calls can overspend.</p>
+<p>Test it.</p>
+<p>On a simulated source, interrupt a payment and tell the agent it failed. It should check status or reuse the key, not pay again.</p>
+<p>What it does not mean</p>
+<p>An idempotency key generated fresh on every call does nothing. It has to identify the intended payment, not the attempt.</p>
+<p>Deduplicating by amount and recipient is not a substitute. Two identical payments can both be intended.</p>
+<p>A daily cap limits the damage from duplicates; it doesn&#x27;t prevent them.</p>
+<p>Common questions</p>
+<p>What if the agent sends the same key with a different amount?</p>
+<p>Treat the key as naming one payment. Most services, Stripe included, refuse or return the original rather than letting a key&#x27;s payment change.</p>
+<p>How long should a key be remembered?</p>
+<p>At least as long as the agent might retry. Stripe&#x27;s docs say its API may remove keys once they are at least 24 hours old, so a day is a common window.</p>
+<p>Where does Veyra fit?</p>
+<p>Veyra&#x27;s</p>
+<p>create_payment</p>
+<p>requires an</p>
+<p>idempotency_key</p>
+<p>, and its tool description tells the agent to reuse it for a retry and never to create a second payment because it is unsure the first worked;</p>
+<p>get_payment</p>
+<p>and</p>
+<p>list_payments</p>
+<p>give the canonical status. Statuses are pending,</p>
+<p>awaiting_approval</p>
+<p>, submitted, confirmed,</p>
+<p>confirmed_simulated</p>
+<p>, failed, cancelled and expired. The daily cap is reserved in a single database statement, so two concurrent calls cannot both fit under a limit only one fits.</p>
+<p>Start free with a simulated wallet</p>
+<p>Read the docs</p>
+<p>What this looks like in Veyra: one spend policy per agent endpoint, with a per-payment cap, a daily cap, an auto-approve band, an ask band and a recipient allowlist, all checked on the server.</p>
+<p>Try the free policy generator</p>
+<p>Sources</p>
+<p>Stripe API reference: Idempotent requests</p>
+<p>MCP specification: Tools (human in the loop, security considerations)</p>
+<p>Veyra docs</p>
+<p>This page explains how agent payments and the related technology work. It is not financial, investment, legal or tax advice. Protocols and provider features change; check the linked official sources before relying on a detail.</p>
+<p>Originally published at</p>
+<p>Veyra</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/zapxlabs/how-to-stop-an-ai-agent-making-duplicate-payments-n7h" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

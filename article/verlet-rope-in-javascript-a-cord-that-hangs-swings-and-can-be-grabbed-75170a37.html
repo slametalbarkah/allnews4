@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Verlet rope in JavaScript: a cord that hangs, swings and can be grabbed — AllNews Portal</title>
+<meta name="description" content="A rope is hard to animate with keyframes and easy to simulate. Treat it as a row of points joined by links of fixed length, let gravity pull the points, an">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/verlet-rope-in-javascript-a-cord-that-hangs-swings-and-can-be-grabbed-75170a37.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Verlet rope in JavaScript: a cord that hangs, swings and can be grabbed</h1>
+<div class="meta">DEV Community · 2027-01-02 10:00 UTC</div>
+
+<div class="content"><p>A rope is hard to animate with keyframes and easy to simulate. Treat it as a row of points joined by links of fixed length, let gravity pull the points, and push each pair of neighbours back to the right distance a few times a frame. The method is Verlet integration, and it is stable enough that a cord can be grabbed, stretched and thrown without blowing up.</p>
+<p>Tug uses it for a light switch on a pull cord, Caret for an ink ribbon that trails the pointer, and Ensign for bunting on a sagging string:</p>
+<p>https://motionmart.store/p/tug/pull-cord</p>
+<p>,</p>
+<p>https://motionmart.store/p/caret/trail-cursor</p>
+<p>and</p>
+<p>https://motionmart.store/p/ensign/bunting</p>
+<p>Points that remember where they were</p>
+<p>A Verlet point stores its position and its position one step ago. There is no velocity variable: the velocity is the difference between the two. To step a point, move it by that difference, times a damping factor just under 1 that stands in for air drag, and add gravity times dt². Because the velocity is derived, moving a point directly (to satisfy a link, or to follow a finger) updates its velocity for free.</p>
+<p>const</p>
+<p>G</p>
+<p>=</p>
+<p>1400</p>
+<p>;</p>
+<p>// gravity, px per second squared</p>
+<p>const</p>
+<p>DAMP</p>
+<p>=</p>
+<p>0.985</p>
+<p>;</p>
+<p>// keeps 98.5% of the motion each step</p>
+<p>function</p>
+<p>integrate</p>
+<p>(</p>
+<p>points</p>
+<p>,</p>
+<p>dt</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>g</p>
+<p>=</p>
+<p>G</p>
+<p>*</p>
+<p>dt</p>
+<p>*</p>
+<p>dt</p>
+<p>;</p>
+<p>for</p>
+<p>(</p>
+<p>const</p>
+<p>p</p>
+<p>of</p>
+<p>points</p>
+<p>)</p>
+<p>{</p>
+<p>if</p>
+<p>(</p>
+<p>p</p>
+<p>.</p>
+<p>pinned</p>
+<p>)</p>
+<p>continue</p>
+<p>;</p>
+<p>const</p>
+<p>vx</p>
+<p>=</p>
+<p>(</p>
+<p>p</p>
+<p>.</p>
+<p>x</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>px</p>
+<p>)</p>
+<p>*</p>
+<p>DAMP</p>
+<p>,</p>
+<p>vy</p>
+<p>=</p>
+<p>(</p>
+<p>p</p>
+<p>.</p>
+<p>y</p>
+<p>-</p>
+<p>p</p>
+<p>.</p>
+<p>py</p>
+<p>)</p>
+<p>*</p>
+<p>DAMP</p>
+<p>;</p>
+<p>p</p>
+<p>.</p>
+<p>px</p>
+<p>=</p>
+<p>p</p>
+<p>.</p>
+<p>x</p>
+<p>;</p>
+<p>p</p>
+<p>.</p>
+<p>py</p>
+<p>=</p>
+<p>p</p>
+<p>.</p>
+<p>y</p>
+<p>;</p>
+<p>p</p>
+<p>.</p>
+<p>x</p>
+<p>+=</p>
+<p>vx</p>
+<p>;</p>
+<p>p</p>
+<p>.</p>
+<p>y</p>
+<p>+=</p>
+<p>vy</p>
+<p>+</p>
+<p>g</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>Links of fixed length</p>
+<p>After the step, neighbours sit at the wrong distance. For each link, measure the distance, work out how far off it is, and move both ends half of that along the line between them. A pinned point does not move, so its partner takes the whole correction. Fixing one link disturbs the next, so repeat the pass over the whole chain several times a frame. More passes make a stiffer rope; the Tug pull cord runs 14.</p>
+<p>function</p>
+<p>solve</p>
+<p>(</p>
+<p>points</p>
+<p>,</p>
+<p>seg</p>
+<p>,</p>
+<p>passes</p>
+<p>=</p>
+<p>14</p>
+<p>)</p>
+<p>{</p>
+<p>for</p>
+<p>(</p>
+<p>let</p>
+<p>k</p>
+<p>=</p>
+<p>0</p>
+<p>;</p>
+<p>k</p>
+<p>&lt;</p>
+<p>passes</p>
+<p>;</p>
+<p>k</p>
+<p>++</p>
+<p>)</p>
+<p>{</p>
+<p>for</p>
+<p>(</p>
+<p>let</p>
+<p>i</p>
+<p>=</p>
+<p>1</p>
+<p>;</p>
+<p>i</p>
+<p>&lt;</p>
+<p>points</p>
+<p>.</p>
+<p>length</p>
+<p>;</p>
+<p>i</p>
+<p>++</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>a</p>
+<p>=</p>
+<p>points</p>
+<p>[</p>
+<p>i</p>
+<p>-</p>
+<p>1</p>
+<p>]</p>
+<p>,</p>
+<p>b</p>
+<p>=</p>
+<p>points</p>
+<p>[</p>
+<p>i</p>
+<p>]</p>
+<p>;</p>
+<p>const</p>
+<p>dx</p>
+<p>=</p>
+<p>b</p>
+<p>.</p>
+<p>x</p>
+<p>-</p>
+<p>a</p>
+<p>.</p>
+<p>x</p>
+<p>,</p>
+<p>dy</p>
+<p>=</p>
+<p>b</p>
+<p>.</p>
+<p>y</p>
+<p>-</p>
+<p>a</p>
+<p>.</p>
+<p>y</p>
+<p>;</p>
+<p>const</p>
+<p>d</p>
+<p>=</p>
+<p>Math</p>
+<p>.</p>
+<p>hypot</p>
+<p>(</p>
+<p>dx</p>
+<p>,</p>
+<p>dy</p>
+<p>)</p>
+<p>||</p>
+<p>1</p>
+<p>;</p>
+<p>const</p>
+<p>diff</p>
+<p>=</p>
+<p>(</p>
+<p>d</p>
+<p>-</p>
+<p>seg</p>
+<p>)</p>
+<p>/</p>
+<p>d</p>
+<p>;</p>
+<p>// &gt; 0 when the link is too long</p>
+<p>const</p>
+<p>wa</p>
+<p>=</p>
+<p>a</p>
+<p>.</p>
+<p>pinned</p>
+<p>?</p>
+<p>0</p>
+<p>:</p>
+<p>0.5</p>
+<p>,</p>
+<p>wb</p>
+<p>=</p>
+<p>b</p>
+<p>.</p>
+<p>pinned</p>
+<p>?</p>
+<p>0</p>
+<p>:</p>
+<p>0.5</p>
+<p>;</p>
+<p>const</p>
+<p>sum</p>
+<p>=</p>
+<p>wa</p>
+<p>+</p>
+<p>wb</p>
+<p>||</p>
+<p>1</p>
+<p>;</p>
+<p>a</p>
+<p>.</p>
+<p>x</p>
+<p>+=</p>
+<p>dx</p>
+<p>*</p>
+<p>diff</p>
+<p>*</p>
+<p>(</p>
+<p>wa</p>
+<p>/</p>
+<p>sum</p>
+<p>)</p>
+<p>;</p>
+<p>a</p>
+<p>.</p>
+<p>y</p>
+<p>+=</p>
+<p>dy</p>
+<p>*</p>
+<p>diff</p>
+<p>*</p>
+<p>(</p>
+<p>wa</p>
+<p>/</p>
+<p>sum</p>
+<p>)</p>
+<p>;</p>
+<p>b</p>
+<p>.</p>
+<p>x</p>
+<p>-=</p>
+<p>dx</p>
+<p>*</p>
+<p>diff</p>
+<p>*</p>
+<p>(</p>
+<p>wb</p>
+<p>/</p>
+<p>sum</p>
+<p>)</p>
+<p>;</p>
+<p>b</p>
+<p>.</p>
+<p>y</p>
+<p>-=</p>
+<p>dy</p>
+<p>*</p>
+<p>diff</p>
+<p>*</p>
+<p>(</p>
+<p>wb</p>
+<p>/</p>
+<p>sum</p>
+<p>)</p>
+<p>;</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>Grabbing the end</p>
+<p>To drag the rope, pin its last point to the pointer while it is held: each frame, set that point’s position (not its previous position) to the pointer before solving. The gap between its two positions then carries the speed of the hand, so when you let go and unpin it, the rope swings on with the throw.</p>
+<p>A rope that is pulled past a set length can trigger an action. That is how the pull cord switches the light: past the click, it toggles, and the cord springs back and settles by itself.</p>
+<p>Drawing a smooth cord</p>
+<p>Straight lines between the points show corners. Draw a quadratic curve through the midpoints instead: each point becomes a control point and each midpoint an anchor, which gives a smooth line through any number of segments. The same string works as an SVG path’s d attribute or with a canvas Path2D.</p>
+<p>let</p>
+<p>d</p>
+<p>=</p>
+<p>`M${P[0].x} ${P[0].y}`</p>
+<p>;</p>
+<p>for</p>
+<p>(</p>
+<p>let</p>
+<p>i</p>
+<p>=</p>
+<p>1</p>
+<p>;</p>
+<p>i</p>
+<p>&lt;</p>
+<p>P</p>
+<p>.</p>
+<p>length</p>
+<p>-</p>
+<p>1</p>
+<p>;</p>
+<p>i</p>
+<p>++</p>
+<p>)</p>
+<p>{</p>
+<p>const</p>
+<p>mx</p>
+<p>=</p>
+<p>(</p>
+<p>P</p>
+<p>[</p>
+<p>i</p>
+<p>]</p>
+<p>.</p>
+<p>x</p>
+<p>+</p>
+<p>P</p>
+<p>[</p>
+<p>i</p>
+<p>+</p>
+<p>1</p>
+<p>]</p>
+<p>.</p>
+<p>x</p>
+<p>)</p>
+<p>/</p>
+<p>2</p>
+<p>,</p>
+<p>my</p>
+<p>=</p>
+<p>(</p>
+<p>P</p>
+<p>[</p>
+<p>i</p>
+<p>]</p>
+<p>.</p>
+<p>y</p>
+<p>+</p>
+<p>P</p>
+<p>[</p>
+<p>i</p>
+<p>+</p>
+<p>1</p>
+<p>]</p>
+<p>.</p>
+<p>y</p>
+<p>)</p>
+<p>/</p>
+<p>2</p>
+<p>;</p>
+<p>d</p>
+<p>+=</p>
+<p>` Q${P[i].x} ${P[i].y} ${mx} ${my}`</p>
+<p>;</p>
+<p>}</p>
+<p>const</p>
+<p>end</p>
+<p>=</p>
+<p>P</p>
+<p>[</p>
+<p>P</p>
+<p>.</p>
+<p>length</p>
+<p>-</p>
+<p>1</p>
+<p>]</p>
+<p>;</p>
+<p>d</p>
+<p>+=</p>
+<p>` L${end.x} ${end.y}`</p>
+<p>;</p>
+<p>rope</p>
+<p>.</p>
+<p>setAttribute</p>
+<p>(</p>
+<p>&#x27;d&#x27;</p>
+<p>,</p>
+<p>d</p>
+<p>)</p>
+<p>;</p>
+<p>Good to know</p>
+<p>Clamp dt (for example to 1/30 of a second) so a slow frame or a tab coming back from the background does not fling the rope.</p>
+<p>Ten to twenty points are enough for a cord on screen. Fewer, longer segments cost less to compute and look stiffer.</p>
+<p>Give the first point a fixed anchor and re-pin it at the start of every pass, so rounding never lets the rope drift off its hook.</p>
+<p>With reduced motion, solve the rope once into its resting shape, draw that, and let the action happen at once.</p>
+<p>Cloth is the same method in two directions: a grid of points linked to the right and below. The waving flag guide shows it.</p>
+<p>Questions</p>
+<p>What is Verlet integration?</p>
+<p>A way to step a simulation that stores each point’s current and previous position instead of a velocity. The velocity is the difference between them, which makes constraints easy to apply and keeps the simulation stable.</p>
+<p>How many constraint passes does a rope need?</p>
+<p>Enough that it does not visibly stretch. Between 8 and 15 passes a frame suit a short interface rope; the Tug pull cord uses 14. More passes make it stiffer and cost a little more.</p>
+<p>Why does my Verlet rope explode?</p>
+<p>Usually a sign error in the constraint, so too-long links push their ends apart instead of together, or a very large time step. Check that a long link pulls both ends toward each other, and clamp dt.</p>
+<p>This article was created with the help of AI and checked against working code.</p>
+<p>Originally published at</p>
+<p>motionmart.store</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/motionmart/verlet-rope-in-javascript-a-cord-that-hangs-swings-and-can-be-grabbed-5ekm" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

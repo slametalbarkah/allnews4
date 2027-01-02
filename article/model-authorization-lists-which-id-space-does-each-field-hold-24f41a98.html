@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Model Authorization Lists: Which ID Space Does Each Field Hold? — AllNews Portal</title>
+<meta name="description" content="An authorization block for a model carries two identifier lists, and the admin editor maps them into two differently named fields. If a value is copied und">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/model-authorization-lists-which-id-space-does-each-field-hold-24f41a98.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Model Authorization Lists: Which ID Space Does Each Field Hold?</h1>
+<div class="meta">DEV Community · 2027-01-02 09:59 UTC</div>
+
+<div class="content"><p>An authorization block for a model carries two identifier lists, and the admin editor maps them into two differently named fields. If a value is copied under the wrong key, a group ID can land in the member field or a member ID in the group field; the cited mapping does not document server behavior for such a value. The takeaway: translate</p>
+<p>group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>, then resolve every ID in the collection named by its source key. Treat editor state as editor state, not as the server&#x27;s access-control decision.</p>
+<p>AI assistance disclosure: this article was drafted with AI assistance. The team preparing material on this project commissioned this article. All records and ID values below are invented, hypothetical illustrations; nothing here was executed or observed in a live deployment.</p>
+<p>The mapping, and why the key name matters</p>
+<p>In the pinned revision of MonkeyAI&#x27;s admin UI, the model editor maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>(</p>
+<p>models-page.tsx, lines 319–325</p>
+<p>). The same source states that a missing list becomes an empty array, that</p>
+<p>enabled</p>
+<p>is read separately, and that these fields describe editor state rather than the server&#x27;s access-control decision.</p>
+<p>Each key names a collection for resolution:</p>
+<p>Payload key</p>
+<p>Editor field</p>
+<p>Identifier space named by the key</p>
+<p>authorization.group_ids</p>
+<p>groupIds</p>
+<p>Groups</p>
+<p>authorization.user_ids</p>
+<p>memberIds</p>
+<p>Members</p>
+<p>enabled</p>
+<p>separate enablement flag</p>
+<p>Not a membership list</p>
+<p>In this record shape, the key name is the supplied signal for which collection an ID belongs to; a bare number does not carry that context.</p>
+<p>Worked example: translate one hypothetical record</p>
+<p>All records, IDs, names, and the hand-check rule below are hypothetical. The expected values are calculated from the cited mapping and are not observed editor or server behavior.</p>
+<p>Suppose a reviewer is handed this record for a model named</p>
+<p>atlas-mini</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;model&quot;</p>
+<p>:</p>
+<p>&quot;atlas-mini&quot;</p>
+<p>,</p>
+<p>&quot;enabled&quot;</p>
+<p>:</p>
+<p>true</p>
+<p>,</p>
+<p>&quot;authorization&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;group_ids&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>12</p>
+<p>,</p>
+<p>19</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;user_ids&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>205</p>
+<p>,</p>
+<p>207</p>
+<p>]</p>
+<p>}</p>
+<p>}</p>
+<p>Assume, also hypothetically, that the deployment&#x27;s group list is exactly</p>
+<p>[12, 19]</p>
+<p>(Design review and Platform) and its member list is exactly</p>
+<p>[205, 207]</p>
+<p>(R. Okafor and L. Marchetti). For this walkthrough, use this hypothetical hand-check rule: translate each list, then require each ID to exist in the collection named by its original key; an ID absent from that collection is an unmatched value.</p>
+<p>Read</p>
+<p>group_ids</p>
+<p>as the source for</p>
+<p>groupIds</p>
+<p>:</p>
+<p>groupIds = [12, 19]</p>
+<p>.</p>
+<p>Read</p>
+<p>user_ids</p>
+<p>as the source for</p>
+<p>memberIds</p>
+<p>:</p>
+<p>memberIds = [205, 207]</p>
+<p>.</p>
+<p>Read</p>
+<p>enabled</p>
+<p>separately:</p>
+<p>true</p>
+<p>.</p>
+<p>Resolve IDs in their named collections: 12 and 19 match group records; 205 and 207 match member records.</p>
+<p>Calculated expectation, not observation:</p>
+<p>groupIds = [12, 19]</p>
+<p>,</p>
+<p>memberIds = [205, 207]</p>
+<p>,</p>
+<p>enabled = true</p>
+<p>, and every ID resolves in its named collection. That is translation consistency only. Because the cited lines distinguish editor state from the server&#x27;s access-control decision, this calculation does not establish that the model is usable or granted to anyone.</p>
+<p>Counterexample: one changed value</p>
+<p>Change exactly one input value in the hypothetical record: replace</p>
+<p>19</p>
+<p>with</p>
+<p>205</p>
+<p>in</p>
+<p>group_ids</p>
+<p>. Keep</p>
+<p>user_ids</p>
+<p>,</p>
+<p>enabled</p>
+<p>, and both assumed lists fixed.</p>
+<p>&quot;authorization&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;group_ids&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>12</p>
+<p>,</p>
+<p>205</p>
+<p>]</p>
+<p>,</p>
+<p>&quot;user_ids&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>205</p>
+<p>,</p>
+<p>207</p>
+<p>]</p>
+<p>}</p>
+<p>Applying the same hand-check rule:</p>
+<p>groupIds = [12, 205]</p>
+<p>.</p>
+<p>memberIds = [205, 207]</p>
+<p>.</p>
+<p>enabled = true</p>
+<p>(unchanged).</p>
+<p>Under the fixed hypothetical lists, group 12 resolves, but 205 is present in the member list and absent from the</p>
+<p>[12, 19]</p>
+<p>group list. So</p>
+<p>groupIds</p>
+<p>now contains one unmatched ID. This is a calculated mismatch; it is not a claim about what the editor displays or what the server rejects. The cited lines document the field mapping and the editor-state distinction, not validation or enforcement for an unmatched ID.</p>
+<p>If the deployment&#x27;s real group list differs from the hypothetical list, two cases remain:</p>
+<p>If the deployment&#x27;s group records...</p>
+<p>Settled by the mapping and the list</p>
+<p>Not settled by the supplied source</p>
+<p>include a group with ID 205</p>
+<p>groupIds</p>
+<p>names an existing group</p>
+<p>whether the server grants access through that entry</p>
+<p>do not include a group with ID 205</p>
+<p>groupIds</p>
+<p>contains an unmatched ID under the hand-check rule</p>
+<p>how the server handles an unmatched ID</p>
+<p>The observation that settles group existence is the deployment&#x27;s group list itself. For the administrative path, the setup guide puts adding a member under System → Members / Groups and grants a team model to a member or group under Resources → Models (</p>
+<p>README, self-host section</p>
+<p>). For an access outcome, the guide describes a member signing in to the client and selecting the model in a conversation; if the model is missing, it advises checking whether the model is enabled and accessible to the member or group. Those are checks to perform in a deployment, not results reported here.</p>
+<p>Limits of this check</p>
+<p>It verifies field translation and, when the relevant lists are supplied, ID resolution. It does not verify enforcement; use a server-side observation or the member-side client check above.</p>
+<p>The mapping is pinned to commit</p>
+<p>1c519dd74bd790bde9ce1c561c6760c425aea3ce</p>
+<p>; a different revision requires re-reading lines 319–325 before trusting the table.</p>
+<p>If the same numeric ID exists in both groups and members, resolution alone cannot tell whether an ID in</p>
+<p>groupIds</p>
+<p>was intended as a group or copied from member space; the key name and the original record are the evidence.</p>
+<p>For a record with only one list, the resolve-by-key rule is the same, but there is only one namespace to check.</p>
+<p>The cited lines do not specify how an unmatched ID is displayed or validated; observing that would require separate source evidence or a UI observation.</p></div>
+<a class="btn" href="https://dev.to/tariqahmed71/model-authorization-lists-which-id-space-does-each-field-hold-3i2" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

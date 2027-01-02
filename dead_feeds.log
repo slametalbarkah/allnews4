@@ -1750,3 +1750,57 @@
 2027-01-02T03:15:56.376743+00:00 | https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=es&gl=ES&ceid=ES%3Aes | HTTP 429
 2027-01-02T03:15:56.628661+00:00 | https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=es&gl=ES&ceid=ES%3Aes | HTTP 429
 2027-01-02T03:16:24.230324+00:00 | https://lenta.ru/rss/news | HTTPSConnectionPool(host='lenta.ru', port=443): Max retries exceeded with url: /rss/news (Caused by ConnectTimeoutError(<HTTPSConnection(host='lenta.ru', port=443) at 0x7fc0567b6310>, 'Connection to lenta.ru timed out. (connect timeout=12)'))
+2027-01-02T10:00:56.730019+00:00 | https://www.france24.com/en/rss | HTTP 403
+2027-01-02T10:00:56.855730+00:00 | https://www.france24.com/en/asia-pacific/rss | HTTP 403
+2027-01-02T10:00:56.937238+00:00 | https://www.france24.com/en/middle-east/rss | HTTP 403
+2027-01-02T10:01:20.844175+00:00 | https://www.euronews.com/rss?format=mrss&level=theme&name=green | HTTP 404
+2027-01-02T10:01:20.928457+00:00 | https://www.politico.com/rss/politicopicks.xml | HTTP 403
+2027-01-02T10:01:20.945185+00:00 | https://www.politico.eu/feed | HTTP 403
+2027-01-02T10:01:20.982660+00:00 | https://www.euronews.com/rss?format=mrss&level=theme&name=next | HTTP 404
+2027-01-02T10:01:26.971473+00:00 | https://www.ctvnews.ca/rss/ctvnews-ca-top-stories-public-rss-1.822009 | HTTP 404
+2027-01-02T10:01:33.610305+00:00 | https://indianexpress.com/feed | HTTP 403
+2027-01-02T10:01:35.042474+00:00 | https://www.cbc.ca/webfeed/rss/rss-topstories | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2027-01-02T10:01:35.088306+00:00 | https://www.cbc.ca/webfeed/rss/rss-world | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2027-01-02T10:01:35.474543+00:00 | https://www.cbc.ca/webfeed/rss/rss-canada | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2027-01-02T10:01:35.731693+00:00 | https://www.cbc.ca/webfeed/rss/rss-business | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2027-01-02T10:01:38.000196+00:00 | https://www.cbc.ca/webfeed/rss/rss-technology | HTTPSConnectionPool(host='www.cbc.ca', port=443): Read timed out. (read timeout=12)
+2027-01-02T10:01:39.585904+00:00 | https://www.arabnews.com/rss.xml | HTTP 403
+2027-01-02T10:01:39.795423+00:00 | https://gulfnews.com/rss | HTTP 404
+2027-01-02T10:01:39.961794+00:00 | https://www.khaleejtimes.com/rss | HTTP 403
+2027-01-02T10:01:40.134441+00:00 | https://www.haaretz.com/srv/htz-world-news-rss | HTTP 403
+2027-01-02T10:01:40.650139+00:00 | https://www.rte.ie/feeds/rss?index=%2Fnews%2F | HTTP 404
+2027-01-02T10:01:41.285400+00:00 | https://www.news24.com/news24/rss | HTTP 404
+2027-01-02T10:01:41.700886+00:00 | https://www.irishtimes.com/rss/irishtimes/news/world.rss | HTTP 404
+2027-01-02T10:01:47.132159+00:00 | https://venturebeat.com/feed | HTTP 429
+2027-01-02T10:01:49.680935+00:00 | https://www.yahoo.com/news/rss | HTTP 403
+2027-01-02T10:01:49.911245+00:00 | https://finance.yahoo.com/news/rssindex | HTTP 404
+2027-01-02T10:01:50.928192+00:00 | https://www.forbes.com/real-time/feed2 | HTTP 404
+2027-01-02T10:01:51.696543+00:00 | https://www.bloomberg.com/feed/podcast/etf-report.xml | HTTP 403
+2027-01-02T10:01:53.053892+00:00 | https://www.coindesk.com/arc/outboundfeeds/rss | HTTP 429
+2027-01-02T10:01:54.135426+00:00 | https://www.scientificamerican.com/feed | HTTP 404
+2027-01-02T10:01:57.611261+00:00 | https://www.ign.com/feed.xml | HTTP 404
+2027-01-02T10:01:59.093209+00:00 | https://www.espn.com/espn/rss/news | HTTP 202
+2027-01-02T10:02:01.109105+00:00 | https://www.autoblog.com/rss.xml | HTTP 403
+2027-01-02T10:02:04.375365+00:00 | https://www.publico.es/rss | HTTP 404
+2027-01-02T10:02:04.483673+00:00 | https://www.eleconomista.es/rss/rss-seleccion-ee.php | HTTP 403
+2027-01-02T10:02:05.637027+00:00 | https://www.infobae.com/feeds/rss | HTTP 404
+2027-01-02T10:02:05.832584+00:00 | https://www.milenio.com/rss | HTTP 404
+2027-01-02T10:02:05.998468+00:00 | https://www.excelsior.com.mx/rss.xml | HTTP 404
+2027-01-02T10:02:07.744640+00:00 | https://www.latercera.com/arc/outboundfeeds/rss | HTTP 404
+2027-01-02T10:02:08.366988+00:00 | https://www.emol.com/rss/rss.asp | ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+2027-01-02T10:02:12.794796+00:00 | https://www.lesechos.fr/rss/rss_une.xml | HTTP 403
+2027-01-02T10:02:13.264696+00:00 | https://www.leparisien.fr/arc/outboundfeeds/rss?outputType=xml | HTTP 403
+2027-01-02T10:02:14.234390+00:00 | https://www.lesoir.be/rss2/2/cible_principale | HTTP 403
+2027-01-02T10:02:15.749499+00:00 | https://www.rtbf.be/rss/actualites | HTTP 404
+2027-01-02T10:02:17.712212+00:00 | https://www.zeit.de/index/xml | HTTP 403
+2027-01-02T10:02:23.209559+00:00 | https://rss.focus.de/fol/XML/rss_folnews.xml | HTTP 404
+2027-01-02T10:02:30.030028+00:00 | https://www.diepresse.com/rss/home | HTTP 403
+2027-01-02T10:02:34.022178+00:00 | https://www.publico.pt/rss | HTTP 202
+2027-01-02T10:02:34.225559+00:00 | https://www.estadao.com.br/arc/outboundfeeds/rss | HTTP 404
+2027-01-02T10:02:34.432551+00:00 | https://expresso.pt/rss | HTTP 403
+2027-01-02T10:02:35.950354+00:00 | https://www.lastampa.it/rss/homepage.xml | HTTPSConnectionPool(host='feed.lastampa.it', port=443): Max retries exceeded with url: /notizie_principali.rss (Caused by SSLError(SSLError(1, '[SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)')))
+2027-01-02T10:02:40.688095+00:00 | https://wyborcza.pl/0,0.xml | HTTP 404
+2027-01-02T10:02:48.175544+00:00 | https://www.kathimerini.gr/infeeds/rss/nx-kathimerini-rss.xml | HTTP 404
+2027-01-02T10:02:59.285590+00:00 | https://www.cna.com.tw/rss/aall.xml | HTTP 404
+2027-01-02T10:03:06.046002+00:00 | https://www.alarabiya.net/feed/rss2/ar/latest-news.xml | HTTP 403
+2027-01-02T10:03:09.515043+00:00 | https://kyivindependent.com/feed | HTTP 404

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Faster Go maps with Swiss Tables (2025) — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://go.dev/blog/swisstable
+Comments URL:
+https://news.ycombinator.com/item?id=51158173
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/faster-go-maps-with-swiss-tables-2025-c609f13d.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Faster Go maps with Swiss Tables (2025)</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 09:35 UTC</div>
+<img class="hero" src="https://go.dev/doc/gopher/gopher5logo.jpg" alt="Faster Go maps with Swiss Tables (2025)" loading="lazy">
+<div class="content"><p>The Go Blog</p>
+<p>Faster Go maps with Swiss Tables</p>
+<p>The hash table is a central data structure in computer science, and it provides the implementation for the map type in many languages, including Go.</p>
+<p>The concept of a hash table was first described by Hans Peter Luhn in 1953 in an internal IBM memo that suggested speeding up search by placing items into “buckets” and using a linked list for overflow when buckets already contain an item. Today we would call this a hash table using chaining.</p>
+<p>In 1954, Gene M. Amdahl, Elaine M. McGraw, and Arthur L. Samuel first used an “open addressing” scheme when programming the IBM 701. When a bucket already contains an item, the new item is placed in the next empty bucket. This idea was formalized and published in 1957 by W. Wesley Peterson in “Addressing for Random-Access Storage”. Today we would call this a hash table using open addressing with linear probing.</p>
+<p>With data structures that have been around this long, it’s easy to think that they must be “done”; that we know everything there is to know about them and they can’t be improved anymore.</p>
+<p>That’s not true!</p>
+<p>Computer science research continues to make advancements in fundamental algorithms, both in terms of algorithmic complexity and taking advantage of modern CPU hardware.</p>
+<p>For example, Go 1.19 switched the sort package from a traditional quicksort, to pattern-defeating quicksort, a novel sorting algorithm from Orson R. L. Peters, first described in 2015.</p>
+<p>Like sorting algorithms, hash table data structures continue to see improvements. In 2017, Sam Benzaquen, Alkis Evlogimenos, Matt Kulukundis, and Roman Perepelitsa at Google presented a new C++ hash table design, dubbed “Swiss Tables”. In 2018, their implementation was open sourced in the Abseil C++ library.</p>
+<p>Go 1.24 includes a completely new implementation of the built-in map type, based on the Swiss Table design. In this blog post we’ll look at how Swiss Tables improve upon traditional hash tables, and at some of the unique challenges in bringing the Swiss Table design to Go’s maps.</p>
+<p>Open-addressed hash table</p>
+<p>Swiss Tables are a form of open-addressed hash table, so let’s do a quick overview of how a basic open-addressed hash table works.</p>
+<p>In an open-addressed hash table, all items are stored in a single backing array.</p>
+<p>We’ll call each location in the array a slot.</p>
+<p>The slot to which a key belongs is primarily determined by the hash function, hash(key).</p>
+<p>The hash function maps each key to an integer, where the same key always maps to the same integer, and different keys ideally follow a uniform random distribution of integers.</p>
+<p>The defining feature of open-addressed hash tables is that they resolve collisions by storing the key elsewhere in the backing array.</p>
+<p>So, if the slot is already full (a collision), then a probe sequence is used to consider other slots until an empty slot is found.</p>
+<p>Let’s take a look at a sample hash table to see how this works.</p>
+<p>Example</p>
+<p>Below you can see a 16-slot backing array for a hash table, and the key (if any) stored in each slot. The values are not shown, as they are not relevant to this example.</p>
+<p>To insert a new key, we use the hash function to select a slot.</p>
+<p>Since there are only 16 slots, we need to restrict to this range, so we’ll use hash(key) % 16 as the target slot.</p>
+<p>Suppose we want to insert key 98 and hash(98) % 16 = 7.</p>
+<p>Slot 7 is empty, so we simply insert 98 there.</p>
+<p>On the other hand, suppose we want to insert key 25 and hash(25) % 16 = 3.</p>
+<p>Slot 3 is a collision because it already contains key 56.</p>
+<p>Thus we cannot insert here.</p>
+<p>We use a probe sequence to find another slot. There are a variety of well-known probe sequences. The original and most straightforward probe sequence is linear probing, which simply tries successive slots in order.</p>
+<p>So, in the hash(25) % 16 = 3 example, since slot 3 is in use, we would consider slot 4 next, which is also in use.</p>
+<p>So too is slot 5.</p>
+<p>Finally, we’d get to empty slot 6, where we’d store key 25.</p>
+<p>Lookup follows the same approach. A lookup of key 25 would start at slot 3, check whether it contains key 25 (it does not), and then continue linear probing until it finds key 25 in slot 6.</p>
+<p>This example uses a backing array with 16 slots. What happens if we insert more than 16 elements? If the hash table runs out of space, it will grow, usually by doubling the size of the backing array. All existing entries are reinserted into the new backing array.</p>
+<p>Open-addressed hash tables don’t actually wait until the backing array is completely full to grow because as the array gets more full, the average length of each probe sequence increases. In the example above using key 25, we must probe 4 different slots to find an empty slot. If the array had only one empty slot, the worst case probe length would be O(n). That is, you may need to scan the entire array. The proportion of used slots is called the load factor, and most hash tables define a maximum load factor (typically 70-90%) at which point they will grow to avoid the extremely long probe sequences of very full hash tables.</p>
+<p>Swiss Table</p>
+<p>The Swiss Table design is also a form of open-addressed hash table. Let’s see how it improves over a traditional open-addressed hash table. We still have a single backing array for storage, but we will break the array into logical groups of 8 slots each. (Larger group sizes are possible as well. More on that below.)</p>
+<p>In addition, each group has a 64-bit control word for metadata.</p>
+<p>Each of the 8 bytes in the control word corresponds to one of the slots in the group.</p>
+<p>The value of each byte denotes whether that slot is empty, deleted, or in use.</p>
+<p>If it is in use, the byte contains the lower 7 bits of the hash for that slot’s key (called h2).</p>
+<p>Insertion works as follows:</p>
+<p>- Compute hash(key) and break the hash into two parts: the upper 57-bits (called h1) and the lower 7 bits (called h2).</p>
+<p>- The upper bits (h1) are used to select the first group to consider: h1 % 2 in this case, as there are only 2 groups.</p>
+<p>- Within a group, all slots are equally eligible to hold the key. We must first determine whether any slot already contains this key, in which case this is an update rather than a new insertion.</p>
+<p>- If no slot contains the key, then we look for an empty slot to place this key.</p>
+<p>- If no slot is empty, then we continue the probe sequence by searching the next group.</p>
+<p>Lookup follows the same basic process. If we find an empty slot in step 4, then we know an insertion would have used this slot and can stop the search.</p>
+<p>Step 3 is where the Swiss Table magic happens.</p>
+<p>We need to check whether any slot in a group contains the desired key.</p>
+<p>Naively, we could just do a linear scan and compare all 8 keys.</p>
+<p>However, the control word lets us do this more efficiently.</p>
+<p>Each byte contains the lower 7 bits of the hash (h2) for that slot.</p>
+<p>If we determine which bytes of the control word contain the h2 we are looking for, we’ll have a set of candidate matches.</p>
+<p>In other words, we want to do a byte-by-byte equality comparison within the control word.</p>
+<p>For example, if we are looking for key 32, where h2 = 89, the operation we want looks like so.</p>
+<p>This is an operation supported by SIMD hardware, where a single instruction performs parallel operations on independent values within a larger value (vector). In this case, we can implement this operation using a set of standard arithmetic and bitwise operations when special SIMD hardware is not available.</p>
+<p>The result is a set of candidate slots.</p>
+<p>Slots where h2 does not match do not have a matching key, so they can be skipped.</p>
+<p>Slots where h2 does match are potential matches, but we must still check the entire key, as there is potential for collisions (1/128 probability of collision with a 7-bit hash, so still quite low).</p>
+<p>This operation is very powerful, as we have effectively performed 8 steps of a probe sequence at once, in parallel. This speeds up lookup and insertion by reducing the average number of comparisons we need to perform. This improvement to probing behavior allowed both the Abseil and Go implementations to increase the maximum load factor of Swiss Table maps compared to prior maps, which lowers the average memory footprint.</p>
+<p>Go challenges</p>
+<p>Go’s built-in map type has some unusual properties that pose additional challenges to adopting a new map design. Two were particularly tricky to deal with.</p>
+<p>Incremental growth</p>
+<p>When a hash table reaches its maximum load factor, it needs to grow the backing array. Typically this means the next insertion doubles the size of the array, and copies all entries to the new array. Imagine inserting into a map with 1GB of entries. Most insertions are very fast, but the one insertion that needs to grow the map from 1GB to 2GB will need to copy 1GB of entries, which will take a long time.</p>
+<p>Go is frequently used for latency-sensitive servers, so we don’t want operations on built-in types that can have arbitrarily large impact on tail latency. Instead, Go maps grow incrementally, so that each insertion has an upper bound on the amount of growth work it must do. This bounds the latency impact of a single map insertion.</p>
+<p>Unfortunately, the Abseil (C++) Swiss Table design assumes all at once growth, and the probe sequence depends on the total group count, making it difficult to break up.</p>
+<p>Go’s built-in map addresses this with another layer of indirection by splitting each map into multiple Swiss Tables. Rather than a single Swiss Table implementing the entire map, each map consists of one or more independent tables that cover a subset of the key space. An individual table stores a maximum of 1024 entries. A variable number of upper bits in the hash are used to select which table a key belongs to. This is a form of extendible hashing, where the number of bits used increases as needed to differentiate the total number of tables.</p>
+<p>During insertion, if an individual table needs to grow, it will do so all at once, but other tables are unaffected. Thus the upper bound for a single insertion is the latency of growing a 1024-entry table into two 1024-entry tables, copying 1024 entries.</p>
+<p>Modification during iteration</p>
+<p>Many hash table designs, including Abseil’s Swiss Tables, forbid modifying the map during iteration. The Go language spec explicitly allows modifications during iteration, with the following semantics:</p>
+<p>- If an entry is deleted before it is reached, it will not be produced.</p>
+<p>- If an entry is updated before it is reached, the updated value will be produced.</p>
+<p>- If a new entry is added, it may or may not be produced.</p>
+<p>A typical approach to hash table iteration is to simply walk through the backing array and produce values in the order they are laid out in memory. This approach runs afoul of the above semantics, most notably because insertions may grow the map, which would shuffle the memory layout.</p>
+<p>We can avoid the impact of shuffle during growth by having the iterator keep a reference to the table it is currently iterating over. If that table grows during iteration, we keep using the old version of the table and thus continue to deliver keys in the order of the old memory layout.</p>
+<p>Does this work with the above semantics? New entries added after growth will be missed entirely, as they are only added to the grown table, not the old table. That’s fine, as the semantics allow new entries not to be produced. Updates and deletions are a problem, though: using the old table could produce stale or deleted entries.</p>
+<p>This edge case is addressed by using the old table only to determine the iteration order. Before actually returning the entry, we consult the grown table to determine whether the entry still exists, and to retrieve the latest value.</p>
+<p>This covers all the core semantics, though there are even more small edge cases not covered here. Ultimately, the permissiveness of Go maps with iteration results in iteration being the most complex part of Go’s map implementation.</p>
+<p>Future work</p>
+<p>In microbenchmarks, map operations are up to 60% faster than in Go 1.23. Exact performance improvement varies quite a bit due to the wide variety of operations and uses of maps, and some edge cases do regress compared to Go 1.23. Overall, in full application benchmarks, we found a geometric mean CPU time improvement of around 1.5%.</p>
+<p>There are more map improvements we want to investigate for future Go releases. For example, we may be able to increase the locality of operations on maps that are not in the CPU cache.</p>
+<p>We could also further improve the control word comparisons. As described above, we have a portable implementation using standard arithmetic and bitwise operations. However, some architectures have SIMD instructions that perform this sort of comparison directly. Go 1.24 already uses 8-byte SIMD instructions for amd64, but we could extend support to other architectures. More importantly, while standard instructions operate on up to 8-byte words, SIMD instructions nearly always support at least 16-byte words. This means we could increase the group size to 16 slots, and perform 16 hash comparisons in parallel instead of 8. This would further decrease the average number of probes required for lookups.</p>
+<p>Acknowledgements</p>
+<p>A Swiss Table-based Go map implementation has been a long time coming, and involved many contributors.</p>
+<p>I want to thank YunHao Zhang (@zhangyunhao116), PJ Malloy (@thepudds), and @andy-wm-arthur for building initial versions of a Go Swiss Table implementation.</p>
+<p>Peter Mattis (@petermattis) combined these ideas with solutions to the Go challenges above to build github.com/cockroachdb/swiss, a Go-spec compliant Swiss Table implementation.</p>
+<p>The Go 1.24 built-in map implementation is heavily based on Peter’s work.</p>
+<p>Thank you to everyone in the community that contributed!</p>
+<p>Next article: From unique to cleanups and weak: new low-level tools for efficiency</p>
+<p>Previous article: Testing concurrent code with testing/synctest</p>
+<p>Blog Index</p></div>
+<a class="btn" href="https://go.dev/blog/swisstable" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>AI swarm for testing ideas with synthetic customers — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/alexisvalentino/CrucibleFishSwarm
+Comments URL:
+https://news.ycombinator.com/item?id=51158254
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/ai-swarm-for-testing-ideas-with-synthetic-customers-cde57c35.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>AI swarm for testing ideas with synthetic customers</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 09:46 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/ff5e19e08c35dbda7419438395987bf0130fbd29b3b3311c82d9b079e3d3f1d1/alexisvalentino/CrucibleFishSwarm" alt="AI swarm for testing ideas with synthetic customers" loading="lazy">
+<div class="content"><p>CrucibleFishSwarm is an open-source app for exploring product and startup ideas before you commit time or money. Think of it as a flight simulator for product decisions.</p>
+<p>Who it’s for: Founders exploring a startup idea, small business owners weighing a change, and teams inside larger organizations deciding whether to pilot a new product or service.</p>
+<p>For example, a grocery store considering same-day delivery can compare what happens if customers place small orders versus doing their full weekly shop. That helps the owner decide what minimum order to test in one neighborhood before offering delivery storewide.</p>
+<p>The goal is to find the assumption to test next with real customers, not to predict whether your launch will succeed.</p>
+<p>Quick start · How a run works · Try the Windows installer</p>
+<p>The studio is where you brief Tin, consult specialists, and revisit saved runs.</p>
+<p>The full 11-agent roster: Tin, nine core specialists, and optional sales specialist Maya. See Agents and Waves for their roles.</p>
+<p>flowchart LR</p>
+<p>A[Define the idea] --&gt; B[Review assumptions]</p>
+<p>B --&gt;|Revise| A</p>
+<p>B --&gt;|Approve| C[Compare scenarios]</p>
+<p>C --&gt; D[Check and review findings]</p>
+<p>D --&gt; E[Test with real customers]</p>
+<p>- Define the idea. Give Tin, the lead assistant, an idea or a public website. Tin asks for missing details about the offer, customers, pricing, and barriers to adoption. You review the assumptions before approving the run.</p>
+<p>- Compare scenarios. AI helps research the market and explain the results. A separate Python engine calculates how simulated customers might discover, try, pay for, or stop using the product as assumptions change. Past launches provide context, not odds of success.</p>
+<p>- Review the findings. A run that passes its checks gives you a nine-tab Results Workbench, a PDF brief, and a full PDF report. If required checks fail, you can still inspect the draft, but it isn’t marked ready.</p>
+<p>- Test with real customers. The report proposes a pilot with criteria for proceeding, revising, or stopping. You can use actual pilot counts to update selected estimates.</p>
+<p>View a sample full simulation report (PDF, 28 pages). This example models a home-care concierge service in Metro Manila; the figures are simulated, not observed customer results.</p>
+<p>On Windows, try the portable app or installer. No installation is needed for the portable app. This unsigned demo may trigger a Windows SmartScreen warning.</p>
+<p>To run from source, you’ll need Node.js 20+ and Python 3.10+:</p>
+<p>cp .env.example .env</p>
+<p># Add GEMINI_API_KEY to .env</p>
+<p>pip install -r requirements.txt</p>
+<p>npm install</p>
+<p>npm run dev</p>
+<p>Open http://127.0.0.1:5173. Gemini is recommended for online research; configure your primary and fast/utility model IDs. Without a model key, use Offline mode for simulations, charts, PDFs, and saved runs.</p>
+<p>Enter your base URL, API key, primary model, and fast / utility model. You can use the same ID for both models. A fallback model is optional.</p>
+<p>Use provider web search is on by default for new profiles. Automatic uses built-in search on recognized OpenAI, Anthropic, and OpenRouter endpoints. For custom gateways, open Advanced search options and choose a native tool only if the gateway supports it. Otherwise, use Brave Search (separate key) or try the experimental Chromium-based browser harness.</p>
+<p>Test connection checks model access. Test web search checks for usable citations. If a run cannot use web evidence, it finishes with local research instead. Gemini uses Google grounding independently of these settings.</p>
+<p>The deterministic engine in server/engine/ runs:</p>
+<p>- seeded 7-state rules simulations;</p>
+<p>- adaptive customer journey cohorts;</p>
+<p>- paired A/B scenarios;</p>
+<p>- pricing, supply, friction, and lever sweeps;</p>
+<p>- L2-Ridge historical scoring on 158 blind-coded launches;</p>
+<p>- analog search across 711 curated launches;</p>
+<p>- audit reconciliation, charts, Bayesian pilot updates, and dual PDFs.</p>
+<p>The model provider never supplies chart numbers or simulation probabilities directly.</p>
+<p>- Synthetic customers are fictional profiles under stated assumptions.</p>
+<p>- Historical scoring is directional and is not a launch-success probability.</p>
+<p>- Live web evidence is source-linked but still requires primary-source review.</p>
+<p>- Runs are saved locally. Online modes send relevant prompts and context to the selected service.</p>
+<p>npm run typecheck</p>
+<p>npm test</p>
+<p>npm run test:providers:e2e</p>
+<p>npm run build</p>
+<p>npm run test:providers:e2e covers OpenAI-compatible and Anthropic-compatible fixture runs from intake through approval, waves, both PDFs, and follow-ups. Real-provider smoke tests are still required before shipping a provider integration.</p>
+<p>The desktop/ folder contains the Electron and PyInstaller packaging pipeline. To run the desktop source without rebuilding an EXE:</p>
+<p>cd desktop</p>
+<p>node .\node_modules\electron\dist\electron.exe .</p>
+<p>To build the Windows installer and portable EXE, follow Contributing.</p>
+<p>MIT License — Copyright (c) 2026 Alexis Valentino.</p></div>
+<a class="btn" href="https://github.com/alexisvalentino/CrucibleFishSwarm" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

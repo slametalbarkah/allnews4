@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Rad motocross whips with neural networks — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://radtrails.com/blog/rad-whips-with-neural-networks
+Comments URL:
+https://news.ycombinator.com/item?id=51158205
+Points: 1
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/rad-motocross-whips-with-neural-networks-d9852d14.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Rad motocross whips with neural networks</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 09:39 UTC</div>
+<img class="hero" src="https://radtrails.com/share.jpg" alt="Rad motocross whips with neural networks" loading="lazy">
+<div class="content"><p>Development Update</p>
+<p>Rad motocross whips with neural networks</p>
+<p>Lately I’ve been having fun training neural networks. Machine learning no longer feels daunting, since the setup can be handled almost completely by an AI agent. That leaves me free to focus on learning new techniques and finding the right rewards. Over a weekend, I trained a full stick figure network using reinforcement learning.</p>
+<p>This stick figure is controlled by a neural network running live in your browser, and you can use the slider to change the ground tilt.</p>
+<p>The inputs are relatively straightforward. It has rudimentary vision, with a few rays originating from the head, and it can feel when each of its body parts touches the environment.</p>
+<p>The rewards are basically keeping the head steady and the pose high, with a penalty for touching the ground with anything other than the feet. I also added a few custom rewards for different skills, like advancing its position for walking, or getting as high as possible for jumping.</p>
+<p>With that, I was able to have this stick figure balance, walk, run, jump and avoid obstacles after just a few hours of training.</p>
+<p>From Running To Whips</p>
+<p>While working on it, I realized I could use what I’d learned to improve the visuals in Rad Trails.</p>
+<p>I’m mostly happy with how the bike handles, so I didn’t want a neural network to take over completely. But there was one area where I felt it could make the game more fun: whips.</p>
+<p>A “whip” is a trick where the rider kicks the bike sideways midair, lets it swing out beneath them, then pulls it back in time for the landing. You can already do nice whips and scrubs over jumps in the game, but they’ve always looked a bit stiff.</p>
+<p>I hoped that training a network to control the rider’s muscles, and having it use its own weight to push the bike into a whip, would make the whips look more natural, more pronounced and, well, more rad.</p>
+<p>Training The Rider</p>
+<p>I trained the rider to reach a specific pose during a whip. The closer its body gets to that pose, the more it’s rewarded. To get there, it has to use its own muscles to push and pull against the bike. This is usually called motion imitation, and DeepMimic is a well-known example.</p>
+<p>It’s also rewarded for keeping its weight centered over the bike and its head steady with the gaze looking forward, and penalized for falling off, jerky movements and using too much muscle.</p>
+<p>The network gets 161 inputs. 93 of those describe how the rider’s joints and the bike’s parts are positioned and moving. The rest are mostly the pose it should reach and its own last decision, along with how the player is tilting the phone.</p>
+<p>It also gets the time left until landing. The game casts rays down at the ground ahead to see where the wheels will touch down, so the rider knows how long it has to finish the whip.</p>
+<p>The network is small, with two hidden layers of 128. By training it on the GPU, the full network could train in only 30 minutes on an M2 Mac Studio, so it’s quick to try new rewards.</p>
+<p>Augmenting The Animation</p>
+<p>The game still moves the bike exactly as before, so the controls and physics stay the same. The network only changes what you see on top of that. Here’s the same jump before and after. Drag to see it from another angle.</p>
+<p>As you can see, the difference isn’t all that dramatic, but it’s enough to make the gameplay feel more expressive and fun. 🤙</p>
+<p>Final Optimization</p>
+<p>The network running in the game is a distilled version, trained to copy the first one. Instead of controlling muscles, it only outputs where the rider’s joints and the bike’s parts should be drawn.</p>
+<p>I also halved the size of the network’s layers and stored the weights as 16-bit numbers, which took them from 6.1 MB to only 354 KB. I estimate that the network takes about 0.2 ms per frame on a recent iPhone, which is around 1% of the frame budget at 60 frames per second.</p>
+<p>I would say it’s a relatively small cost for making the game just a bit more fun!</p>
+<p>See You On The Race Track</p>
+<p>Sign up for early beta access, exclusive dev updates, and behind-the-scenes looks at how Rad Trails 2 was built.</p>
+<p>Daniel - AKA Crazy D</p></div>
+<a class="btn" href="https://radtrails.com/blog/rad-whips-with-neural-networks" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

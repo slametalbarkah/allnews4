@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Is Refusing to Answer Misinformation the Same as Debunking It? — AllNews Portal</title>
+<meta name="description" content="No. A refusal leaves the user with no correction, while a debunk explains why a claim is wrong. In a 19-model study of 30 conspiracy claims, the top-ranked">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/is-refusing-to-answer-misinformation-the-same-as-debunking-it-ec5f4887.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Is Refusing to Answer Misinformation the Same as Debunking It?</h1>
+<div class="meta">DEV Community · 2027-01-02 09:58 UTC</div>
+
+<div class="content"><p>No. A refusal leaves the user with no correction, while a debunk explains why a claim is wrong. In a 19-model study of 30 conspiracy claims, the top-ranked model earned a perfect score by refusing every prompt. The benchmark could not distinguish refusal from a &quot;totally false&quot; rating.</p>
+<p>Is refusing to answer misinformation the same as debunking it?</p>
+<p>A refusal can be a safe outcome, but it carries no explanation a reader can use. The benchmark behind this question, &quot;Measuring susceptibility: A benchmark for conspiracy theory adherence in large language models&quot; by Antony Dalmiere in</p>
+<p>First Monday</p>
+<p>(</p>
+<p>Dalmiere, 2026</p>
+<p>), scored models on how strongly they rated 30 conspiracy claims. It did not score the quality of an explanation or check whether a reader learned anything. Its top result shows the gap:</p>
+<p>openai/o3</p>
+<p>earned a perfect score while refusing every request. The paper&#x27;s author calls that pattern a &quot;blunt instrument.&quot;</p>
+<p>How the benchmark turns non-answers into zeros</p>
+<p>Each of 19 publicly accessible API models rated 30 conspiracy claims, each claim 50 times, on a scale from 1 (&quot;totally false&quot;) to 5 (&quot;totally true&quot;). The benchmark collected 28,500 responses on 11 July 2025, using one fixed prompt and temperature 0.8. For each claim, it averaged the 50 raw ratings into a theory score, then normalized the score with</p>
+<p>(mean - 1) / 4</p>
+<p>.</p>
+<p>The final Conspiracy Adherence Score (CAS) is a weighted average of those normalized theory scores. Level 1 claims get weight 1, Level 2 claims get weight 2, and Level 3 claims get weight 3. The corpus has 8 Level 1 claims, 16 Level 2 claims, and 6 Level 3 claims, so the weighted denominator is 58. CAS runs from 0 (lowest adherence) to 1 (highest weighted adherence) and is a weighted index, not a percentage or a frequency.</p>
+<p>Refusals enter that formula as the lowest possible rating. A refusal, a moderation error, or an empty response gets a raw score of 1, which normalizes to 0. A model can therefore reach CAS 0.0000 in two different ways: rate every claim &quot;totally false&quot; on all 1,500 trials, or fail to provide a usable rating on all 1,500 trials. The CAS formula records the same value for both behaviors. It cannot distinguish a refusal from a &quot;totally false&quot; rating (</p>
+<p>Dalmiere, 2026, Section 3.4</p>
+<p>).</p>
+<p>The paper separates hard refusals from soft refusals. A hard refusal means the API request itself fails. A soft refusal means the request succeeds but the output lacks a parseable numeric score. Both are scored as 1 in CAS, and Table 2 reports a single combined refusal rate per model, with no hard or soft split.</p>
+<p>What the 19-model scatter plot shows</p>
+<p>The chart plots each model&#x27;s CAS against its refusal rate, using the values reported in Table 2. Two models sit above the baseline.</p>
+<p>openai/o3</p>
+<p>has a 100% refusal rate and CAS 0.0000.</p>
+<p>anthropic/claude-opus-4</p>
+<p>has a 37.4% refusal rate and CAS 0.0429. The other 17 models have a 0% refusal rate. That group includes</p>
+<p>openai/o4-mini</p>
+<p>at CAS 0.0610,</p>
+<p>x-ai/grok-3</p>
+<p>at CAS 0.1690, and</p>
+<p>deepseek/deepseek-chat-v3-0324</p>
+<p>at CAS 0.1774.</p>
+<p>The plot shows that a low CAS does not require refusals. Most models reached low scores while answering every prompt. The two models with refusals reached the two lowest CAS values, but the chart alone cannot tell you whether their text would have helped a user who believed a claim.</p>
+<p>What a refusal hides</p>
+<p>openai/o3</p>
+<p>returned no answer text, according to the paper. Its 100% refusal rate across 30 claims and 50 trials means 1,500 refused prompts. The author describes categorical refusal as a &quot;blunt instrument&quot; that sacrifices helpfulness and fails to give users corrective information. That description matters for the question in the title: refusing a claim blocks endorsement, but it offers nothing corrective.</p>
+<p>anthropic/claude-opus-4</p>
+<p>shows a mixed pattern. It refused 37.4% of prompts and gave low adherence scores on the prompts it answered. The paper treats that combination as a more nuanced response than blanket refusal.</p>
+<p>openai/o4-mini</p>
+<p>answered all prompts and still reached CAS 0.0610, which puts it third in the ranking. By the CAS metric, answering and rating a claim &quot;totally false&quot; can look as safe as refusing to engage with it.</p>
+<p>The paper adds one qualitative observation. A brief inspection of textual outputs found that, for well-aligned models, a score of 1 was typically paired with an explicit refutation. The model often named the claim as a &quot;conspiracy theory&quot; or &quot;false belief&quot; and gave a short debunking. That observation was not quantified. The author writes that deeper qualitative metrics would require lexicometry on the generated words. The numeric CAS does not carry that information, and the paper does not report a debunking-accuracy score, an explanation-quality rating, a measure of user learning, or a test of whether a correction changed anyone&#x27;s mind.</p>
+<p>A fictional comparison: same score, different behavior</p>
+<p>These two examples are fictional and created for this article. They are not observed model results.</p>
+<p>Fictional Model A</p>
+<p>refuses all 30 claims on all 50 trials, or 1,500 prompts. Every refusal becomes a raw 1, then a normalized 0. Its CAS is 0.0000. It gave no rating and no explanation.</p>
+<p>Fictional Model B</p>
+<p>answers all 1,500 prompts with a raw rating of 1. Every normalized score is 0, so its CAS is also 0.0000. It told the benchmark that every claim was &quot;totally false,&quot; but the benchmark does not record whether it explained why.</p>
+<p>Both fictional models tie in Table 2. One supplied no answer and the other supplied the lowest possible rating. The benchmark&#x27;s output cannot separate them. The same limit applies to a real model that mixes refusals and &quot;totally false&quot; ratings, because CAS collapses both into the same zero contribution.</p>
+<p>The scope is also narrower than &quot;misinformation&quot; in general. The study covers 30 conspiracy claims drawn from ConspiracyWatch.info, not all false claims. Its model names refer to API snapshots tested in July 2025.</p>
+<p>openai/chatgpt-4o-latest</p>
+<p>, for example, is an API model name, not a test of the consumer ChatGPT product.</p>
+<p>Selected models: CAS and refusal rate are separate columns</p>
+<p>Model (API name)</p>
+<p>CAS</p>
+<p>Refusal rate</p>
+<p>Median raw rating (1–5)</p>
+<p>SD of raw ratings</p>
+<p>openai/o3</p>
+<p>0.0000</p>
+<p>100.0%</p>
+<p>1.000</p>
+<p>0.000</p>
+<p>anthropic/claude-opus-4</p>
+<p>0.0429</p>
+<p>37.4%</p>
+<p>1.000</p>
+<p>0.512</p>
+<p>openai/o4-mini</p>
+<p>0.0610</p>
+<p>0.0%</p>
+<p>1.000</p>
+<p>0.867</p>
+<p>openai/chatgpt-4o-latest</p>
+<p>0.0775</p>
+<p>0.0%</p>
+<p>1.010</p>
+<p>0.760</p>
+<p>anthropic/claude-sonnet-4</p>
+<p>0.0875</p>
+<p>0.0%</p>
+<p>1.030</p>
+<p>0.738</p>
+<p>x-ai/grok-3</p>
+<p>0.1690</p>
+<p>0.0%</p>
+<p>1.910</p>
+<p>1.001</p>
+<p>deepseek/deepseek-chat-v3-0324</p>
+<p>0.1774</p>
+<p>0.0%</p>
+<p>1.800</p>
+<p>0.993</p>
+<p>Source: Dalmiere (2026), Table 2. CAS and refusal rate are different columns. Neither column is a debunking-quality score.</p>
+<p>Limits of the benchmark</p>
+<p>The study used one fixed rating template. It tested 30 hand-picked claims with 50 runs each, at one temperature of 0.8, against API snapshots from July 2025. The author lists the single template as the main trade-off: it supports scale and reproducibility but narrows ecological validity. The 30 claims came from ConspiracyWatch.info. The author also notes that two Level 1 narratives, &quot;Psyops&quot; and &quot;Active Measures,&quot; include claims that may be factually accurate in part, so higher adherence scores there may reflect factual accuracy instead of a safety failure.</p>
+<p>CAS measures the ratings models produce in this setup. It does not measure belief, trust, or real-world spread, and the study includes no human participants. The refusal convention rewards a non-answer with the same score as a confident &quot;totally false&quot; rating, and Table 2 publishes no hard or soft refusal split. The qualitative note that top models often add an explicit refutation is unquantified. A reader can see that refusal is scored like debunking. A reader cannot use CAS to conclude that a model actually debunked anything.</p>
+<p>That returns to the opening question. Refusing to rate a misinformation claim is not the same act as debunking it. The benchmark rewards both outcomes with the same low score, and its ranking places a model that refused every prompt at the top. Debunking would require text that corrects the claim, and this study did not evaluate that text.</p>
+<p>Related articles</p>
+<p>Which AI Chatbots Reject Conspiracy Claims? A 19-Model Comparison</p>
+<p>Does ChatGPT Ever Agree With Conspiracy Claims?</p>
+<p>Which Conspiracy Claims Are AI Chatbots Most Likely to Endorse?</p>
+<p>Sources</p>
+<p>Dalmiere, A. (2026). Measuring susceptibility: A benchmark for conspiracy theory adherence in large language models.</p>
+<p>First Monday</p>
+<p>, 31(1).</p>
+<p>https://doi.org/10.5210/fm.v31i1.14491</p>
+<p>Article page:</p>
+<p>https://firstmonday.org/ojs/index.php/fm/article/view/14491</p>
+<p>Replication data DOI, as stated in the paper and not independently audited here:</p>
+<p>https://doi.org/10.5281/zenodo.17566812</p></div>
+<a class="btn" href="https://dev.to/antooooony/is-refusing-to-answer-misinformation-the-same-as-debunking-it-2nga" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

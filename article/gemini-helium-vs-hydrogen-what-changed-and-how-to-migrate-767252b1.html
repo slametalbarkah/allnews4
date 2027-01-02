@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Gemini Helium vs Hydrogen: What Changed and How to Migrate — AllNews Portal</title>
+<meta name="description" content="Google released Gemini Helium on 18 December 2026 as the successor to Gemini 4 Hydrogen, its fast, high-volume model. The model card says Helium is adapted">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/gemini-helium-vs-hydrogen-what-changed-and-how-to-migrate-767252b1.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Gemini Helium vs Hydrogen: What Changed and How to Migrate</h1>
+<div class="meta">DEV Community · 2027-01-02 09:59 UTC</div>
+
+<div class="content"><p>Google released Gemini Helium on 18 December 2026 as the successor to Gemini 4 Hydrogen, its fast, high-volume model. The model card says Helium is adapted from Hydrogen, and Vercel&#x27;s AI Gateway notes that it ships at the same input and output token prices. So on paper this is a free upgrade: change one string, get a better model.</p>
+<p>In practice the switch is not a one-line change. Helium drops several request parameters that Hydrogen accepted, some of them now return HTTP 400, and the defaults for thinking, video and PDF input are different. This guide covers what changed, what it costs, which requests will break, and a safe order for migrating. It is the same kind of checklist we wrote for</p>
+<p>moving from Claude Opus 5.5 to Opus 5.6</p>
+<p>, and more model updates live on the</p>
+<p>AI Updates topic page</p>
+<p>.</p>
+<p>Helium vs Hydrogen at a glance</p>
+<p>Gemini 4 Hydrogen</p>
+<p>Gemini Helium</p>
+<p>Model ID</p>
+<p>gemini-4-hydrogen</p>
+<p>gemini-helium</p>
+<p>Role</p>
+<p>Fast, high-volume model</p>
+<p>Its successor, same role</p>
+<p>Token prices</p>
+<p>Same input and output prices as Helium</p>
+<p>$1.50 input, $7.50 output per 1M tokens (Standard, paid tier)</p>
+<p>Context window</p>
+<p>Not stated</p>
+<p>1,048,576 tokens, shared by input, thinking and output</p>
+<p>Thinking control</p>
+<p>thinking_level</p>
+<p>thinking_level</p>
+<p>with five levels,</p>
+<p>high</p>
+<p>by default;</p>
+<p>thinking_budget</p>
+<p>removed</p>
+<p>Sampling parameters</p>
+<p>Accepted</p>
+<p>Ignored or rejected</p>
+<p>Explicit context caching</p>
+<p>Not stated</p>
+<p>Not supported; implicit caching only</p>
+<p>Knowledge cutoff</p>
+<p>Not stated</p>
+<p>March 2026</p>
+<p>&quot;Not stated&quot; means Google&#x27;s Helium pages do not give the Hydrogen figure. The Helium documentation is written as a diff against Hydrogen, so the rest of this article follows that diff.</p>
+<p>What Helium costs</p>
+<p>On the Gemini API paid tier, per million tokens, Google lists these prices for Helium:</p>
+<p>Tier</p>
+<p>Input</p>
+<p>Output (includes thinking)</p>
+<p>Cached input</p>
+<p>Standard</p>
+<p>$1.50</p>
+<p>$7.50</p>
+<p>$0.075</p>
+<p>Batch and Flex</p>
+<p>$0.75</p>
+<p>$3.75</p>
+<p>$0.0375</p>
+<p>Priority</p>
+<p>$2.70</p>
+<p>$13.50</p>
+<p>$0.135</p>
+<p>Three details matter for your bill:</p>
+<p>Thinking tokens are output tokens.</p>
+<p>Google says it counts and bills every token the model processes, thinking included. Since the default thinking level is</p>
+<p>high</p>
+<p>(more on that below), a request that was cheap on a lower setting can cost more after the switch if you let the default apply.</p>
+<p>Batch is half price.</p>
+<p>If the work can wait, such as nightly classification or document extraction, the Batch or Flex tier halves both input and output.</p>
+<p>Free-tier data is used to improve Google&#x27;s products.</p>
+<p>The pricing table says so for the free tier and says the paid tier is not used that way. Keep production traffic on a paid key.</p>
+<p>Grounding with Google Search and with Google Maps each include 5,000 free requests a month, then cost $14 per 1,000.</p>
+<p>The breaking changes</p>
+<p>These are the request shapes that worked on Hydrogen and fail or behave differently on Helium, according to Google&#x27;s AI Studio and Google Cloud migration pages.</p>
+<p>1.</p>
+<p>thinking_budget</p>
+<p>is gone; use</p>
+<p>thinking_level</p>
+<p>Helium controls reasoning only through</p>
+<p>thinking_level</p>
+<p>, with five values:</p>
+<p>minimal</p>
+<p>,</p>
+<p>low</p>
+<p>,</p>
+<p>medium</p>
+<p>,</p>
+<p>high</p>
+<p>(the default) and</p>
+<p>xhigh</p>
+<p>. The Google Cloud guide says</p>
+<p>thinking_budget</p>
+<p>is deprecated and returns HTTP 400 there.</p>
+<p>minimal</p>
+<p>is described as near-off thinking and is the option for the lowest latency.</p>
+<p>One subtle change: Google Cloud&#x27;s guide says Helium&#x27;s</p>
+<p>MEDIUM</p>
+<p>is calibrated slightly higher than Hydrogen&#x27;s</p>
+<p>MEDIUM</p>
+<p>, and tells you to rebenchmark existing workloads. So the same level name can mean more thinking tokens, which means more latency and cost. Measure it rather than assume it.</p>
+<p>In the Interactions API the level goes in</p>
+<p>generation_config</p>
+<p>:</p>
+<p>from</p>
+<p>google</p>
+<p>import</p>
+<p>genai</p>
+<p>client</p>
+<p>=</p>
+<p>genai</p>
+<p>.</p>
+<p>Client</p>
+<p>(</p>
+<p>)</p>
+<p>interaction</p>
+<p>=</p>
+<p>client</p>
+<p>.</p>
+<p>interactions</p>
+<p>.</p>
+<p>create</p>
+<p>(</p>
+<p>model</p>
+<p>=</p>
+<p>&quot;gemini-helium&quot;</p>
+<p>,</p>
+<p>input</p>
+<p>=</p>
+<p>&quot;Summarise this incident report in five bullet points.&quot;</p>
+<p>,</p>
+<p>generation_config</p>
+<p>=</p>
+<p>{</p>
+<p>&quot;thinking_level&quot;</p>
+<p>:</p>
+<p>&quot;low&quot;</p>
+<p>}</p>
+<p>,</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>interaction</p>
+<p>.</p>
+<p>output_text</p>
+<p>)</p>
+<p>If you relied on Hydrogen&#x27;s behaviour without setting a level, set one explicitly now. Leaving it out gives you</p>
+<p>high</p>
+<p>.</p>
+<p>2. Sampling parameters no longer do anything</p>
+<p>Google&#x27;s guidance is to remove</p>
+<p>temperature</p>
+<p>,</p>
+<p>top_p</p>
+<p>and</p>
+<p>top_k</p>
+<p>from requests. The two pages describe the failure slightly differently. The Google Cloud guide says they are ignored and the model runs at fixed values (</p>
+<p>temperature=1.0</p>
+<p>,</p>
+<p>top_p=0.95</p>
+<p>,</p>
+<p>top_k=64</p>
+<p>). The AI Studio page says in-range</p>
+<p>temperature</p>
+<p>and</p>
+<p>top_p</p>
+<p>values are ignored, out-of-range values return 400, and</p>
+<p>top_k</p>
+<p>returns 400 in the Interactions API whatever its value.</p>
+<p>Either way, a request that sets</p>
+<p>temperature=0</p>
+<p>to get repeatable output is no longer getting what it asks for. If your tests or evals depend on deterministic answers, expect them to become flaky and move that guarantee somewhere else, such as structured output with a strict schema.</p>
+<p>frequency_penalty</p>
+<p>and</p>
+<p>presence_penalty</p>
+<p>are unsupported and return 400, according to the Google Cloud guide. So do prefilled model turns, the trick of starting the assistant&#x27;s reply for it to force a format.</p>
+<p>3. Explicit caching returns 400; implicit caching is automatic</p>
+<p>Helium does not support explicit context caches (</p>
+<p>cachedContents</p>
+<p>,</p>
+<p>caches.create</p>
+<p>). The Google Cloud guide says passing</p>
+<p>cached_content</p>
+<p>returns HTTP 400. Instead, implicit caching is on by default for prompts of at least 4,096 tokens and gives a 95% discount on cached input tokens when the cache is hit.</p>
+<p>That changes how you get cache hits. You no longer create a cache and reference it; you make requests whose long prefix is byte-for-byte the same each time and let the server match it. Put the system prompt, tool definitions and large reference documents first, and the part that changes per request last. Our</p>
+<p>prompt caching explainer</p>
+<p>covers why prefix order decides the hit rate.</p>
+<p>4. Tools must be declared</p>
+<p>The AI Studio page warns against prompting the model to write raw-text JSON tool calls when no tools are declared, because that can return</p>
+<p>MALFORMED_FUNCTION_CALL</p>
+<p>. If you built a home-made tool protocol on top of plain text, move it to native function declarations. If you need a refresher on how the declare, call, return loop works, see</p>
+<p>how LLM tool calling works</p>
+<p>.</p>
+<p>A related rule from the Google Cloud guide: thought signatures must be sent back unchanged. If you drop the signature on an active</p>
+<p>functionCall</p>
+<p>, or modify it, the request fails with 400. This bites teams that rebuild conversation history from their own database and strip fields they don&#x27;t recognise. Store the model&#x27;s turns as returned and replay them as they are, or use</p>
+<p>previous_interaction_id</p>
+<p>in the Interactions API so the server keeps the state for you.</p>
+<p>5. Video and PDF defaults changed</p>
+<p>Video</p>
+<p>now defaults to</p>
+<p>&quot;auto&quot;</p>
+<p>processing, which routes short clips through static processing and long videos through agentic processing. Google says this saves up to 88% of tokens on long recordings. You can set</p>
+<p>&quot;processing&quot;: &quot;static&quot;</p>
+<p>on a video part to override it. The Google Cloud guide also notes that an explicit</p>
+<p>media_processing=&quot;AUTO&quot;</p>
+<p>combined with certain</p>
+<p>video_metadata</p>
+<p>fields returns 400, and recommends passing</p>
+<p>STATIC</p>
+<p>explicitly when you use</p>
+<p>video_metadata</p>
+<p>.</p>
+<p>PDFs</p>
+<p>, when you omit processing options, are sent as rendered 288 DPI page images only. If your pipeline depended on the extracted text layer, for example to copy exact figures out of a table, set</p>
+<p>content_layers</p>
+<p>to</p>
+<p>[&quot;page_image&quot;, &quot;page_text&quot;]</p>
+<p>as the AI Studio page describes, and check its document processing page for where the field goes in your SDK.</p>
+<p>If you extract data from documents, rerun your extraction evals after the switch. A default change like this can shift accuracy without any error showing up.</p>
+<p>Output length and long decodes</p>
+<p>The context window is 1,048,576 tokens, and it is shared across input, thinking and output. A single foreground request can produce up to 65,536 output tokens, according to both the AI Studio and Google Cloud pages. Setting</p>
+<p>max_output_tokens</p>
+<p>above 65,536 turns on long decodes, which run in the background and can go up to the full window. (The model card mentions a higher synchronous default; when the card and the API docs disagree, design against the API docs and test.)</p>
+<p>If you are coming from an older model where you capped</p>
+<p>max_output_tokens</p>
+<p>low to protect latency, revisit that cap. With</p>
+<p>high</p>
+<p>thinking by default, a tight cap can cut the answer off after the model has spent the budget on reasoning.</p>
+<p>What the benchmarks say</p>
+<p>Google&#x27;s model card compares Helium with Hydrogen and with other vendors&#x27; models, as of December 2026. A few rows that matter for typical engineering use:</p>
+<p>Benchmark</p>
+<p>Helium</p>
+<p>Hydrogen</p>
+<p>Artificial Analysis Index v5.1</p>
+<p>55</p>
+<p>50</p>
+<p>SWE-sweep (mini-SWE harness)</p>
+<p>9.1%</p>
+<p>5.3%</p>
+<p>Terminal-Bench 4.1</p>
+<p>60.0%</p>
+<p>59.7%</p>
+<p>AutomationBench v1.5 (Pass^5)</p>
+<p>52.0%</p>
+<p>44.0%</p>
+<p>GraphWalks, 256k to 1M context</p>
+<p>86.8%</p>
+<p>58.5%</p>
+<p>The long-context row is the biggest jump: if you feed Hydrogen very large inputs and find it loses track, Helium is worth testing first on those jobs. Terminal work barely moves. On the same card, Claude Sonnet 5.5 scores 63.9% on Terminal-Bench 4.1, ahead of both. These are vendor-run numbers, so treat them as a reason to test, not a result for your workload.</p>
+<p>Google is also clear about where Helium should not be your only model. The Google Cloud guide says to keep complex reasoning and planning on</p>
+<p>gemini-4-neon</p>
+<p>or</p>
+<p>gemini-4-carbon</p>
+<p>, and the AI Studio page suggests pairing one of those with Helium in the same workflow: the larger model plans, Helium does the high-volume steps.</p>
+<p>A safe migration order</p>
+<p>Search your code for the removed parameters.</p>
+<p>thinking_budget</p>
+<p>,</p>
+<p>temperature</p>
+<p>,</p>
+<p>top_p</p>
+<p>,</p>
+<p>top_k</p>
+<p>,</p>
+<p>frequency_penalty</p>
+<p>,</p>
+<p>presence_penalty</p>
+<p>,</p>
+<p>cached_content</p>
+<p>or</p>
+<p>caches.create</p>
+<p>, and any prefilled assistant turns. Each one is either ignored or a 400 on Helium.</p>
+<p>Set</p>
+<p>thinking_level</p>
+<p>explicitly</p>
+<p>on every call. Start where you were on Hydrogen, then test one step lower; since</p>
+<p>medium</p>
+<p>is calibrated higher on Helium, check whether the lower level keeps your quality bar.</p>
+<p>Reorder prompts for implicit caching.</p>
+<p>Stable content first, changing content last, and check the cached token counts in the usage metadata after a day of traffic.</p>
+<p>Check your multimodal inputs.</p>
+<p>Decide whether PDFs need the text layer and whether any video requests use</p>
+<p>video_metadata</p>
+<p>.</p>
+<p>Change the model ID</p>
+<p>behind a flag:</p>
+<p>-    model=&quot;gemini-4-hydrogen&quot;,</p>
+<p>+    model=&quot;gemini-helium&quot;,</p>
+<p>If you call it through Vercel&#x27;s AI Gateway, the ID there is</p>
+<p>google/gemini-helium</p>
+<p>.</p>
+<p>Run your evals and compare cost per task</p>
+<p>, not cost per token. Higher default thinking can raise output tokens even at the same price per token.</p>
+<p>Shift traffic gradually</p>
+<p>and watch the error rate for 400s, which point straight at a parameter you missed.</p>
+<p>Google&#x27;s pages do not give a shutdown date for Hydrogen, and the Google Cloud guide still lists it as an available model, so there is no deadline forcing a rushed switch. That is the best reason to do it properly now.</p>
+<p>When to stay on Hydrogen for now</p>
+<p>Your product depends on</p>
+<p>temperature=0</p>
+<p>style repeatability and you have no other way to get it yet.</p>
+<p>You rely on explicit caches with long lifetimes that your traffic pattern cannot reproduce through implicit caching.</p>
+<p>You need a region or feature that the Helium documentation does not list for your platform. Check the Google Cloud guide for your endpoint before moving.</p>
+<p>For everything else, especially long-context jobs, agent steps and batch extraction, Helium gives you a stronger model at the same token price. The work is in removing the old knobs, not in adding new ones.</p>
+<p>Sources</p>
+<p>What&#x27;s new in Gemini Helium</p>
+<p>, Gemini API (Google AI Studio)</p>
+<p>Developer&#x27;s guide to Gemini Helium</p>
+<p>, Google Cloud Documentation</p>
+<p>Gemini Helium model card</p>
+<p>, Google DeepMind</p>
+<p>Gemini Helium now available on AI Gateway</p>
+<p>, Vercel</p>
+<p>Originally published on</p>
+<p>EduGeek</p>
+<p>, where I write practical guides on system design, AI engineering, DevOps and cloud.</p></div>
+<a class="btn" href="https://dev.to/pavan_yn/gemini-helium-vs-hydrogen-what-changed-and-how-to-migrate-ph0" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

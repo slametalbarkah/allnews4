@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Triage a Model-Editor Export: Empty Lists vs Missing Keys — AllNews Portal</title>
+<meta name="description" content="A model-access review often starts with an export of admin records. Two rows that both render as
+groupIds: []
+can mean different things: the stored list is">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/triage-a-model-editor-export-empty-lists-vs-missing-keys-2a0ad446.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Triage a Model-Editor Export: Empty Lists vs Missing Keys</h1>
+<div class="meta">DEV Community · 2027-01-02 09:59 UTC</div>
+
+<div class="content"><p>A model-access review often starts with an export of admin records. Two rows that both render as</p>
+<p>groupIds: []</p>
+<p>can mean different things: the stored list is empty, or the export never carried the field at all. MonkeyAI&#x27;s model editor normalizes both cases to an empty array, so the distinction has to be made from the raw payload, before the review, not from the rendered screen. Below is a hand-checkable triage over five hypothetical records, the follow-up count it produces, one changed input that moves that count, and the part of the question it still cannot settle.</p>
+<p>What the editor mapping fixes, and what it leaves open</p>
+<p>The model editor maps</p>
+<p>authorization.group_ids</p>
+<p>to</p>
+<p>groupIds</p>
+<p>and</p>
+<p>authorization.user_ids</p>
+<p>to</p>
+<p>memberIds</p>
+<p>, substitutes an empty array for either missing list, and reads the model&#x27;s</p>
+<p>enabled</p>
+<p>flag as a separate field (</p>
+<p>models-page.tsx, lines 319–325</p>
+<p>). Two consequences matter for a reviewer:</p>
+<p>An omitted list and an explicitly empty list are indistinguishable after the mapping.</p>
+<p>enabled</p>
+<p>is never implied by the lists: a record can name recipients and still be disabled, or be enabled with nothing named.</p>
+<p>The same source states that these fields describe editor state, not the server&#x27;s access-control decision. The setup guide describes the intended sequence separately: add a member under System → Members / Groups, grant the team model under Resources → Models, then have the member sign in and select the model in a conversation; if a model is missing, it advises checking whether it is enabled and accessible to the member or group (</p>
+<p>README, self-host section</p>
+<p>).</p>
+<p>The prerequisite for the triage below is the raw export or payload rather than a screenshot, because only the raw form shows which keys were absent before the mapping filled them.</p>
+<p>Worked triage over five hypothetical records</p>
+<p>Assume an admin exports five model records and wants to know which ones need a question asked before the review can close. The rule below is a hypothetical triage rule written for this article, not a MonkeyAI feature, and the records are invented:</p>
+<p>enabled</p>
+<p>is false → bucket</p>
+<p>disabled</p>
+<p>; record the lists but do not triage them.</p>
+<p>enabled</p>
+<p>is true and at least one list carries a value → bucket</p>
+<p>named</p>
+<p>; the next step is a membership lookup for the group IDs.</p>
+<p>enabled</p>
+<p>is true and no list carries a value → bucket</p>
+<p>follow-up</p>
+<p>, split by the raw export: a list key present as</p>
+<p>[]</p>
+<p>is</p>
+<p>empty</p>
+<p>, a missing key or missing</p>
+<p>authorization</p>
+<p>object is</p>
+<p>unreported</p>
+<p>.</p>
+<p>Record</p>
+<p>enabled</p>
+<p>Raw</p>
+<p>authorization</p>
+<p>in export</p>
+<p>After mapping (</p>
+<p>groupIds</p>
+<p>/</p>
+<p>memberIds</p>
+<p>)</p>
+<p>Bucket</p>
+<p>R1</p>
+<p>atlas-chat</p>
+<p>true</p>
+<p>group_ids: [&quot;g_ops&quot;]</p>
+<p>,</p>
+<p>user_ids: []</p>
+<p>[&quot;g_ops&quot;]</p>
+<p>/</p>
+<p>[]</p>
+<p>named</p>
+<p>R2</p>
+<p>atlas-embed</p>
+<p>true</p>
+<p>group_ids: []</p>
+<p>,</p>
+<p>user_ids: [&quot;m_ana&quot;]</p>
+<p>[]</p>
+<p>/</p>
+<p>[&quot;m_ana&quot;]</p>
+<p>named</p>
+<p>R3</p>
+<p>atlas-vision</p>
+<p>true</p>
+<p>group_ids: []</p>
+<p>,</p>
+<p>user_ids: []</p>
+<p>[]</p>
+<p>/</p>
+<p>[]</p>
+<p>follow-up: empty</p>
+<p>R4</p>
+<p>atlas-code</p>
+<p>false</p>
+<p>group_ids: [&quot;g_ops&quot;]</p>
+<p>,</p>
+<p>user_ids: []</p>
+<p>[&quot;g_ops&quot;]</p>
+<p>/</p>
+<p>[]</p>
+<p>disabled</p>
+<p>R5</p>
+<p>atlas-draft</p>
+<p>true</p>
+<p>no</p>
+<p>authorization</p>
+<p>key</p>
+<p>[]</p>
+<p>/</p>
+<p>[]</p>
+<p>follow-up: unreported</p>
+<p>Calculated result by the rule: named = 2 (R1, R2), disabled = 1 (R4), follow-up = 2 (R3 as empty, R5 as unreported). The number to clear before closing the review is</p>
+<p>2 follow-ups</p>
+<p>, and they are not the same question. R3 asks whether the stored list is genuinely empty. R5 asks whether the list was dropped somewhere before the export. R1 and R2 are not settled either — they only produce lookup keys.</p>
+<p>One changed input, and the limits of the count</p>
+<p>Change R5 only: suppose the raw export carries</p>
+<p>authorization: { group_ids: [&quot;g_fin&quot;], user_ids: [] }</p>
+<p>. Re-running the same rule moves R5 to</p>
+<p>named</p>
+<p>, so the follow-up count goes from 2 to 1, and the single remaining follow-up (R3) is the &quot;empty&quot; kind — the open question narrows to whether the stored list is empty. Nothing else about R1–R4 changes.</p>
+<p>A second change shows that</p>
+<p>enabled</p>
+<p>is its own axis: setting R4&#x27;s</p>
+<p>enabled</p>
+<p>to true does not change the follow-up count at all, because R4 already names</p>
+<p>g_ops</p>
+<p>and would simply move from disabled to named. The disabled count drops from 1 to 0 while the follow-up count stays at 2.</p>
+<p>What the result does not prove</p>
+<p>Named is not access.</p>
+<p>R1 and R2 tell you which group IDs and member IDs the editor shows. They do not tell you which members belong to</p>
+<p>g_ops</p>
+<p>, and, per the source, editor state is not the server&#x27;s access decision.</p>
+<p>Follow-up is not a verdict.</p>
+<p>For R3 and R5, the observation that would settle the bucket is the stored authorization object as read into the editor, or the server&#x27;s decision for a specific named member. The cited source does not say where that stored record is displayed, so treat &quot;request the stored record&quot; as a request rather than a known screen path.</p>
+<p>The client selector is a separate observation.</p>
+<p>The setup guide&#x27;s last step is a member signing in and selecting the model in a conversation; that observation is not contained in the admin export and should not be inferred from it.</p>
+<p>This triage is not applicable when the goal is to answer &quot;can member X use model Y right now&quot; — that requires the membership data, the stored record, and the server-side decision, none of which the editor mapping supplies. It is also not a cost review: the billing details page defines separate category filters (model, tool, environment, other) and entry type filters (charge, grant, reset, refund, adjustment) that do not specify how amounts are calculated (</p>
+<p>billing-details-page.tsx, lines 88–89</p>
+<p>), so a list of named recipients says nothing about spend.</p>
+<p>AI assistance and review: this draft was prepared with AI assistance. The five records, the triage rule, and the counts are hypothetical illustrations, not observed data, and no tool was run. A human should check the cited source lines and field names, confirm that the example still reflects the version in use, and review DEV&#x27;s current AI-content policy before any public posting. The team preparing material on this project commissioned this article.</p>
+<p>This article was created with AI assistance.</p></div>
+<a class="btn" href="https://dev.to/meipham261/triage-a-model-editor-export-empty-lists-vs-missing-keys-4lpm" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

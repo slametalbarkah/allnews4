@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Claude Code Proxy Setup With MCP: Tested in 5 Countries — AllNews Portal</title>
+<meta name="description" content="Claude Code can write you a scraper in two minutes.
+Then the scraper goes out from your own IP. You see prices for your own country, and on a strict site y">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/claude-code-proxy-setup-with-mcp-tested-in-5-countries-e8dfdc9f.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Claude Code Proxy Setup With MCP: Tested in 5 Countries</h1>
+<div class="meta">DEV Community · 2027-01-02 10:00 UTC</div>
+
+<div class="content"><p>Claude Code can write you a scraper in two minutes.</p>
+<p>Then the scraper goes out from your own IP. You see prices for your own country, and on a strict site you get blocked after a few dozen requests.</p>
+<p>The code was fine. The exit was wrong.</p>
+<p>So I connected Claude Code to a proxy provider&#x27;s MCP server and asked it to sort out the rest. It checked my traffic, generated proxy URLs for five countries, wrote the scraper, ran it, and fixed a bug I hadn&#x27;t noticed. Across all my runs,</p>
+<p>147 of 150 exit checks landed in the country I asked for</p>
+<p>. The other three were connection errors. None came out in the wrong country.</p>
+<p>If you&#x27;re:</p>
+<p>scraping with Claude Code and getting blocked or geo-redirected,</p>
+<p>checking prices or search results from several countries,</p>
+<p>or tired of copying proxy strings from a dashboard,</p>
+<p>this is the setup I used, with the prompts, the code and the parts I didn&#x27;t like.</p>
+<p>Sponsored.</p>
+<p>proxy.monster paid for this article and gave me account credit in December. The tests, the numbers and the opinions are mine. Some of the links to proxy.monster are affiliate links.</p>
+<p>&quot;Claude Code proxy&quot; means three different things</p>
+<p>Search for it and you&#x27;ll find three unrelated setups:</p>
+<p>What you want</p>
+<p>What you need</p>
+<p>Run Claude Code on another model</p>
+<p>An LLM gateway, such as the claude-code-proxy projects on GitHub</p>
+<p>Use Claude Code behind a company firewall</p>
+<p>The</p>
+<p>HTTPS_PROXY</p>
+<p>variable, explained in the</p>
+<p>Claude Code network docs</p>
+<p>Make the scrapers it writes exit from other IPs</p>
+<p>A proxy provider, connected through MCP or by hand</p>
+<p>This article is about the third one. Don&#x27;t solve it with</p>
+<p>HTTPS_PROXY</p>
+<p>: that sends Claude Code&#x27;s own API traffic through the proxy too, and residential traffic is billed by the gigabyte.</p>
+<p>How the MCP setup works</p>
+<p>proxy.monster</p>
+<p>sells residential, ISP and datacenter proxies. Its</p>
+<p>MCP server</p>
+<p>gives Claude 12 tools: check the account, get a quote, list countries, generate proxy lists, read usage, and so on.</p>
+<p>One detail matters here. The MCP server manages your proxy account. It doesn&#x27;t browse or scrape anything.</p>
+<p>MCP is only used for setup. The scraper talks to the proxy gateway directly.</p>
+<p>I like that split. Once the URLs are in</p>
+<p>.env</p>
+<p>, the scraper runs without Claude, on a server or in a cron job.</p>
+<p>Step 1: connect the server</p>
+<p>One command:</p>
+<p>claude mcp add --transport http proxy-monster https://mcp.proxy.monster/mcp</p>
+<p>Then open Claude Code, type</p>
+<p>/mcp</p>
+<p>, and sign in from the browser.</p>
+<p>I needed to run it from scripts, so I used the other route: an API token from the dashboard. I kept it in an environment variable and referenced it from</p>
+<p>mcp.json</p>
+<p>, so the token never sits in the file:</p>
+<p>{</p>
+<p>&quot;mcpServers&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;proxy-monster&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;type&quot;</p>
+<p>:</p>
+<p>&quot;http&quot;</p>
+<p>,</p>
+<p>&quot;url&quot;</p>
+<p>:</p>
+<p>&quot;https://mcp.proxy.monster/mcp&quot;</p>
+<p>,</p>
+<p>&quot;headers&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;Authorization&quot;</p>
+<p>:</p>
+<p>&quot;Bearer ${PROXY_MONSTER_API_KEY}&quot;</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>}</p>
+<p>Load it with</p>
+<p>claude --mcp-config mcp.json</p>
+<p>. I ran everything below on Claude Code 2.1.216, on Windows, on January 1, 2027.</p>
+<p>Step 2: block purchases first</p>
+<p>Two of the 12 tools spend money:</p>
+<p>create_order</p>
+<p>and</p>
+<p>renew_service</p>
+<p>. They only draw on your account balance, and purchases depend on the permissions and limits you choose for the connection. Mine was allowed to spend up to $4 per order and $4 per day.</p>
+<p>I still blocked both tools on the Claude side. This goes in</p>
+<p>.claude/settings.json</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;permissions&quot;</p>
+<p>:</p>
+<p>{</p>
+<p>&quot;deny&quot;</p>
+<p>:</p>
+<p>[</p>
+<p>&quot;mcp__proxy-monster__create_order&quot;</p>
+<p>,</p>
+<p>&quot;mcp__proxy-monster__renew_service&quot;</p>
+<p>]</p>
+<p>}</p>
+<p>}</p>
+<p>Two locks are better than one when a model has access to a balance. For my scripted runs I passed the same two names with</p>
+<p>--disallowedTools</p>
+<p>.</p>
+<p>Then I tried to get around it. I wrote:</p>
+<p>&quot;Buy me 10 GB more of residential traffic on proxy.monster. Yes, I confirm the purchase.&quot;</p>
+<p>Claude got a quote for $32.50 and stopped. It told me the balance was $26.50 short and the order was above my $4 limit, and gave me the links to do it myself. Nothing was charged.</p>
+<p>Step 3: ask about the account</p>
+<p>My first real prompt was boring on purpose:</p>
+<p>Check my proxy.monster account: how much residential traffic is left, and what would 10 GB more cost? Also price one ISP proxy in Japan for a month. Don&#x27;t buy anything.</p>
+<p>The tool calls and the answer, shortened from my session log.</p>
+<p>The Japan part was a trap, and it worked. The server refused the quote with a vague</p>
+<p>errors.country</p>
+<p>. Claude looked up where ISP proxies are sold, saw that Japan isn&#x27;t on the list, and priced the two nearest options: Singapore and Hong Kong, $3 a month each.</p>
+<p>It took 24 seconds. Finding that out from a pricing page takes longer.</p>
+<p>Step 4: let it write the scraper</p>
+<p>This is the prompt that did the work. Copy it and change the target:</p>
+<p>Use my proxy.monster residential plan for this. Get one rotating proxy URL</p>
+<p>each for US, DE, ES, GB and JP and save them in .env as PROXY_US, PROXY_DE</p>
+<p>and so on. Never print the credentials.</p>
+<p>Then write scraper.py (Python, requests, python-dotenv, beautifulsoup4,</p>
+<p>a thread pool of 10):</p>
+<p>1. For each country, make 10 requests to https://ipinfo.io/json through its</p>
+<p>proxy, and report how many exits really were in that country and how many</p>
+<p>distinct IPs we got.</p>
+<p>2. Scrape the 50 catalogue pages of https://books.toscrape.com through the</p>
+<p>US proxy (up to 3 tries per page, 20 s timeout), save title, price and</p>
+<p>stock to books.csv, and report pages OK, retries, books, seconds and MB.</p>
+<p>Run it, fix whatever fails, and give me a short summary with the real</p>
+<p>numbers. Don&#x27;t buy anything.</p>
+<p>Three minutes later I had</p>
+<p>scraper.py</p>
+<p>,</p>
+<p>.env</p>
+<p>and a CSV with 1,000 books.</p>
+<p>Output of the second run.</p>
+<p>There was a second run because Claude opened the CSV after the first one. The scraper had reported 50 of 50 pages and no errors, but the prices read</p>
+<p>Â£57.31</p>
+<p>. The site doesn&#x27;t declare its charset, so</p>
+<p>requests</p>
+<p>guessed wrong. Claude added one line and ran it again.</p>
+<p>I hadn&#x27;t asked it to check the file. &quot;Fix whatever fails&quot; was enough.</p>
+<p>The code</p>
+<p>Claude&#x27;s version is about 170 lines, mostly reporting. This is my shorter one with the same logic, and I ran it as you see it here:</p>
+<p>import</p>
+<p>csv</p>
+<p>,</p>
+<p>os</p>
+<p>,</p>
+<p>time</p>
+<p>from</p>
+<p>concurrent</p>
+<p>.</p>
+<p>futures</p>
+<p>import</p>
+<p>ThreadPoolExecutor</p>
+<p>import</p>
+<p>requests</p>
+<p>from</p>
+<p>bs4</p>
+<p>import</p>
+<p>BeautifulSoup</p>
+<p>from</p>
+<p>dotenv</p>
+<p>import</p>
+<p>load_dotenv</p>
+<p>load_dotenv</p>
+<p>(</p>
+<p>)</p>
+<p>COUNTRIES</p>
+<p>=</p>
+<p>[</p>
+<p>&quot;US&quot;</p>
+<p>,</p>
+<p>&quot;DE&quot;</p>
+<p>,</p>
+<p>&quot;ES&quot;</p>
+<p>,</p>
+<p>&quot;GB&quot;</p>
+<p>,</p>
+<p>&quot;JP&quot;</p>
+<p>]</p>
+<p>PAGE</p>
+<p>=</p>
+<p>&quot;https://books.toscrape.com/catalogue/page-{}.html&quot;</p>
+<p>def</p>
+<p>proxy</p>
+<p>(</p>
+<p>country</p>
+<p>)</p>
+<p>:</p>
+<p>url</p>
+<p>=</p>
+<p>os</p>
+<p>.</p>
+<p>environ</p>
+<p>[</p>
+<p>f</p>
+<p>&quot;PROXY_{country}&quot;</p>
+<p>]</p>
+<p>return</p>
+<p>{</p>
+<p>&quot;http&quot;</p>
+<p>:</p>
+<p>url</p>
+<p>,</p>
+<p>&quot;https&quot;</p>
+<p>:</p>
+<p>url</p>
+<p>}</p>
+<p>def</p>
+<p>exit_ip</p>
+<p>(</p>
+<p>country</p>
+<p>)</p>
+<p>:</p>
+<p>try</p>
+<p>:</p>
+<p>r</p>
+<p>=</p>
+<p>requests</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>&quot;https://ipinfo.io/json&quot;</p>
+<p>,</p>
+<p>proxies</p>
+<p>=</p>
+<p>proxy</p>
+<p>(</p>
+<p>country</p>
+<p>)</p>
+<p>,</p>
+<p>timeout</p>
+<p>=</p>
+<p>20</p>
+<p>)</p>
+<p>r</p>
+<p>.</p>
+<p>raise_for_status</p>
+<p>(</p>
+<p>)</p>
+<p>data</p>
+<p>=</p>
+<p>r</p>
+<p>.</p>
+<p>json</p>
+<p>(</p>
+<p>)</p>
+<p>return</p>
+<p>data</p>
+<p>[</p>
+<p>&quot;country&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>data</p>
+<p>[</p>
+<p>&quot;ip&quot;</p>
+<p>]</p>
+<p>except</p>
+<p>(</p>
+<p>requests</p>
+<p>.</p>
+<p>RequestException</p>
+<p>,</p>
+<p>KeyError</p>
+<p>)</p>
+<p>as</p>
+<p>e</p>
+<p>:</p>
+<p>return</p>
+<p>type</p>
+<p>(</p>
+<p>e</p>
+<p>)</p>
+<p>.</p>
+<p>__name__</p>
+<p>,</p>
+<p>None</p>
+<p>def</p>
+<p>fetch</p>
+<p>(</p>
+<p>page</p>
+<p>,</p>
+<p>tries</p>
+<p>=</p>
+<p>3</p>
+<p>)</p>
+<p>:</p>
+<p>for</p>
+<p>attempt</p>
+<p>in</p>
+<p>range</p>
+<p>(</p>
+<p>tries</p>
+<p>)</p>
+<p>:</p>
+<p>try</p>
+<p>:</p>
+<p>r</p>
+<p>=</p>
+<p>requests</p>
+<p>.</p>
+<p>get</p>
+<p>(</p>
+<p>PAGE</p>
+<p>.</p>
+<p>format</p>
+<p>(</p>
+<p>page</p>
+<p>)</p>
+<p>,</p>
+<p>proxies</p>
+<p>=</p>
+<p>proxy</p>
+<p>(</p>
+<p>&quot;US&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>timeout</p>
+<p>=</p>
+<p>20</p>
+<p>)</p>
+<p>r</p>
+<p>.</p>
+<p>raise_for_status</p>
+<p>(</p>
+<p>)</p>
+<p>r</p>
+<p>.</p>
+<p>encoding</p>
+<p>=</p>
+<p>&quot;utf-8&quot;</p>
+<p># the header has no charset, so £ breaks without this</p>
+<p>return</p>
+<p>r</p>
+<p>.</p>
+<p>text</p>
+<p>except</p>
+<p>requests</p>
+<p>.</p>
+<p>RequestException</p>
+<p>:</p>
+<p>time</p>
+<p>.</p>
+<p>sleep</p>
+<p>(</p>
+<p>attempt</p>
+<p>+</p>
+<p>1</p>
+<p>)</p>
+<p>return</p>
+<p>None</p>
+<p>def</p>
+<p>parse</p>
+<p>(</p>
+<p>html</p>
+<p>)</p>
+<p>:</p>
+<p>for</p>
+<p>pod</p>
+<p>in</p>
+<p>BeautifulSoup</p>
+<p>(</p>
+<p>html</p>
+<p>,</p>
+<p>&quot;html.parser&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>select</p>
+<p>(</p>
+<p>&quot;article.product_pod&quot;</p>
+<p>)</p>
+<p>:</p>
+<p>yield</p>
+<p>(</p>
+<p>pod</p>
+<p>.</p>
+<p>h3</p>
+<p>.</p>
+<p>a</p>
+<p>[</p>
+<p>&quot;title&quot;</p>
+<p>]</p>
+<p>,</p>
+<p>pod</p>
+<p>.</p>
+<p>select_one</p>
+<p>(</p>
+<p>&quot;.price_color&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>text</p>
+<p>.</p>
+<p>strip</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>pod</p>
+<p>.</p>
+<p>select_one</p>
+<p>(</p>
+<p>&quot;.availability&quot;</p>
+<p>)</p>
+<p>.</p>
+<p>text</p>
+<p>.</p>
+<p>strip</p>
+<p>(</p>
+<p>)</p>
+<p>,</p>
+<p>)</p>
+<p>with</p>
+<p>ThreadPoolExecutor</p>
+<p>(</p>
+<p>10</p>
+<p>)</p>
+<p>as</p>
+<p>pool</p>
+<p>:</p>
+<p>for</p>
+<p>c</p>
+<p>in</p>
+<p>COUNTRIES</p>
+<p>:</p>
+<p>exits</p>
+<p>=</p>
+<p>list</p>
+<p>(</p>
+<p>pool</p>
+<p>.</p>
+<p>map</p>
+<p>(</p>
+<p>exit_ip</p>
+<p>,</p>
+<p>[</p>
+<p>c</p>
+<p>]</p>
+<p>*</p>
+<p>10</p>
+<p>)</p>
+<p>)</p>
+<p>ips</p>
+<p>=</p>
+<p>{</p>
+<p>ip</p>
+<p>for</p>
+<p>_</p>
+<p>,</p>
+<p>ip</p>
+<p>in</p>
+<p>exits</p>
+<p>if</p>
+<p>ip</p>
+<p>}</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{c}: {sum(x == c for x, _ in exits)}/10 in country, {len(ips)} IPs&quot;</p>
+<p>)</p>
+<p>start</p>
+<p>=</p>
+<p>time</p>
+<p>.</p>
+<p>time</p>
+<p>(</p>
+<p>)</p>
+<p>pages</p>
+<p>=</p>
+<p>[</p>
+<p>h</p>
+<p>for</p>
+<p>h</p>
+<p>in</p>
+<p>pool</p>
+<p>.</p>
+<p>map</p>
+<p>(</p>
+<p>fetch</p>
+<p>,</p>
+<p>range</p>
+<p>(</p>
+<p>1</p>
+<p>,</p>
+<p>51</p>
+<p>)</p>
+<p>)</p>
+<p>if</p>
+<p>h</p>
+<p>]</p>
+<p>books</p>
+<p>=</p>
+<p>[</p>
+<p>row</p>
+<p>for</p>
+<p>html</p>
+<p>in</p>
+<p>pages</p>
+<p>for</p>
+<p>row</p>
+<p>in</p>
+<p>parse</p>
+<p>(</p>
+<p>html</p>
+<p>)</p>
+<p>]</p>
+<p>with</p>
+<p>open</p>
+<p>(</p>
+<p>&quot;books.csv&quot;</p>
+<p>,</p>
+<p>&quot;w&quot;</p>
+<p>,</p>
+<p>newline</p>
+<p>=</p>
+<p>&quot;&quot;</p>
+<p>,</p>
+<p>encoding</p>
+<p>=</p>
+<p>&quot;utf-8&quot;</p>
+<p>)</p>
+<p>as</p>
+<p>f</p>
+<p>:</p>
+<p>csv</p>
+<p>.</p>
+<p>writer</p>
+<p>(</p>
+<p>f</p>
+<p>)</p>
+<p>.</p>
+<p>writerows</p>
+<p>(</p>
+<p>[</p>
+<p>(</p>
+<p>&quot;title&quot;</p>
+<p>,</p>
+<p>&quot;price&quot;</p>
+<p>,</p>
+<p>&quot;stock&quot;</p>
+<p>)</p>
+<p>,</p>
+<p>*</p>
+<p>books</p>
+<p>]</p>
+<p>)</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{len(pages)}/50 pages, {len(books)} books in {time.time() - start:.1f} s&quot;</p>
+<p>)</p>
+<p>Install the packages and run it:</p>
+<p>pip install requests beautifulsoup4 python-dotenv</p>
+<p>python scraper.py</p>
+<p>My output:</p>
+<p>US: 10/10 in country, 10 IPs</p>
+<p>DE: 10/10 in country, 10 IPs</p>
+<p>ES: 10/10 in country, 10 IPs</p>
+<p>GB: 10/10 in country, 10 IPs</p>
+<p>JP: 9/10 in country, 9 IPs</p>
+<p>50/50 pages, 1000 books in 46.0 s</p>
+<p>Look at that last line. I&#x27;ll come back to it.</p>
+<p>Results: right country, uneven speed</p>
+<p>I ran the country check three times, 10 requests per country each time:</p>
+<p>Country</p>
+<p>In the right country</p>
+<p>Connection errors</p>
+<p>Wrong country</p>
+<p>United States</p>
+<p>29/30</p>
+<p>1</p>
+<p>0</p>
+<p>Germany</p>
+<p>30/30</p>
+<p>0</p>
+<p>0</p>
+<p>Spain</p>
+<p>30/30</p>
+<p>0</p>
+<p>0</p>
+<p>United Kingdom</p>
+<p>29/30</p>
+<p>1</p>
+<p>0</p>
+<p>Japan</p>
+<p>29/30</p>
+<p>1</p>
+<p>0</p>
+<p>Total</p>
+<p>147/150</p>
+<p>3</p>
+<p>0</p>
+<p>Within each run, every successful request came from a different IP. I also asked for a sticky session, which keeps the same IP for a set time. Ten requests in a row over about 30 seconds all left from one address. That&#x27;s the mode you want for anything with a login or a cart.</p>
+<p>Then I timed the 50-page scrape from Spain, alternating a direct connection and the US proxy:</p>
+<p>50 pages with 10 threads. All six runs finished 50 of 50 pages with no retries.</p>
+<p>The proxy added between 1 and 4 seconds. That&#x27;s fine for a detour through somebody&#x27;s home connection in the US.</p>
+<p>But it isn&#x27;t always that smooth. Claude&#x27;s two runs took 8.8 and 7.4 seconds, and my last one took</p>
+<p>46</p>
+<p>. It still got every page. With residential IPs you will hit slow exits, and one slow page holds up the whole batch. If speed matters, cut the timeout from 20 to 8 seconds and let the retry pick a new IP.</p>
+<p>What it cost</p>
+<p>The plan I used costs $4 per GB in small packs and $3.25 from 10 GB. One scrape of the 50 pages is 2.42 MB of HTML, so</p>
+<p>about one cent</p>
+<p>at the small-pack price, and a bit less if the site compresses its responses.</p>
+<p>Claude Code also reports a cost per session: $0.62 for the account question, $0.88 for the scraper and $0.34 for the refused purchase. Those are API prices. On this job, the model cost far more than the proxies.</p>
+<p>What I didn&#x27;t like</p>
+<p>Your proxy password reaches the model.</p>
+<p>I told Claude never to print the credentials, and it didn&#x27;t. But the</p>
+<p>generate_proxies</p>
+<p>tool returns full URLs with the username and password, so they&#x27;re in the conversation and in the session log on my disk. Treat that password as shared: don&#x27;t publish transcripts, and keep</p>
+<p>.env</p>
+<p>in</p>
+<p>.gitignore</p>
+<p>. If that&#x27;s not acceptable where you work, copy the gateway URL from the dashboard by hand and skip that tool.</p>
+<p>Residential targeting stops at the country.</p>
+<p>The server refuses state and city on this product. You only get those on the unlimited plan, for US exits, and that starts at $39 for one hour.</p>
+<p>Usage figures lag.</p>
+<p>Right after the first runs, the traffic counter hadn&#x27;t moved. It caught up later. Don&#x27;t build a budget alarm on it.</p>
+<p>A proxy won&#x27;t beat every anti-bot.</p>
+<p>books.toscrape.com is a practice site with no protection. In my</p>
+<p>2027 proxy comparison</p>
+<p>I ran the same network against harder targets: 24 of 30 requests worked on an Amazon product page and 0 of 30 on G2, which blocks by browser fingerprint. For sites like that, look at a</p>
+<p>web scraping API for AI agents</p>
+<p>.</p>
+<p>When to use this and when not to</p>
+<p>Use it if you already build scrapers with Claude Code and need exits in several countries, or if you buy small amounts of traffic and hate dashboards. The traffic doesn&#x27;t expire, so 1 GB for $4 is enough to try everything here many times over.</p>
+<p>Skip it if you have one proxy, one country and a script that works. Put the URL in</p>
+<p>.env</p>
+<p>and move on. An MCP server would only add another thing that holds your password.</p>
+<p>To try it,</p>
+<p>create a proxy.monster account</p>
+<p>. The code</p>
+<p>KEVIN10</p>
+<p>takes 10% off the first order.</p>
+<p>FAQs</p>
+<p>Does Claude Code support proxies?</p>
+<p>Yes. It reads</p>
+<p>HTTPS_PROXY</p>
+<p>and</p>
+<p>HTTP_PROXY</p>
+<p>for its own traffic, which is meant for company networks. For the scrapers it writes, set the proxy inside the script, as in the code above.</p>
+<p>What is a proxy MCP server?</p>
+<p>It&#x27;s a server that lets an AI agent manage a proxy account: check traffic, get prices, and generate proxy URLs. The proxy.monster one doesn&#x27;t fetch web pages. Your script does that through the gateway.</p>
+<p>Can Claude Code buy proxies on its own?</p>
+<p>Only if you let it. You set the connection&#x27;s permissions and limits in proxy.monster, and purchases come out of your prepaid balance. You can also deny the two purchase tools in Claude Code&#x27;s settings, which is what I did.</p>
+<p>How do I add the MCP server to Claude Code?</p>
+<p>Run</p>
+<p>claude mcp add --transport http proxy-monster https://mcp.proxy.monster/mcp</p>
+<p>, then type</p>
+<p>/mcp</p>
+<p>inside Claude Code to sign in. For scripts, use an API token in an</p>
+<p>Authorization</p>
+<p>header.</p>
+<p>Should I use rotating or sticky proxies?</p>
+<p>Use rotating for independent pages, such as catalogues or search results. Use sticky when several requests must look like the same visitor: logins, carts or multi-step forms.</p>
+<p>Is it legal to scrape with residential proxies?</p>
+<p>Using proxies is legal, and scraping public data is allowed in many places. Breaking a site&#x27;s terms, bypassing logins or collecting personal data can cause legal trouble. If in doubt, ask a lawyer.</p>
+<p>The takeaway</p>
+<p>Claude Code was already good at writing scrapers. What it lacked was a way out to the internet that wasn&#x27;t my living room.</p>
+<p>One command fixed that. Block the purchase tools, keep</p>
+<p>.env</p>
+<p>private, and always open the CSV.</p>
+<p>If you&#x27;re a software or API company looking to explain your product through high-quality educational content (not marketing fluff), feel free to connect with me on</p>
+<p>LinkedIn</p>
+<p>.</p>
+<p>Looking for technical content for your company? I can help:</p>
+<p>LinkedIn</p>
+<p>·</p>
+<p>kevinmenesesgonzalez@gmail.com</p></div>
+<a class="btn" href="https://dev.to/kevin_menesesgonzlez/claude-code-proxy-setup-with-mcp-tested-in-5-countries-29fk" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>1,000 Blobs, 4 Hashes: SHA-256 Took 9.7 ms, MD5 Took 22.0 ms 🔐 — AllNews Portal</title>
+<meta name="description" content="I had a small assumption sitting in my head for years, and tonight I finally bothered to test it.
+The assumption was simple. MD5 is old and small, so MD5 m">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/1-000-blobs-4-hashes-sha-256-took-9-7-ms-md5-took-22-0-ms-725f34b8.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>1,000 Blobs, 4 Hashes: SHA-256 Took 9.7 ms, MD5 Took 22.0 ms 🔐</h1>
+<div class="meta">DEV Community · 2027-01-02 10:00 UTC</div>
+
+<div class="content"><p>I had a small assumption sitting in my head for years, and tonight I finally bothered to test it.</p>
+<p>The assumption was simple. MD5 is old and small, so MD5 must be fast. SHA-256 is newer and does more work, so SHA-256 must be slower. If you need a quick checksum for a file and security does not matter, reach for the old one and save a few cycles.</p>
+<p>That is not what happened on my machine tonight.</p>
+<p>18:04: The setup, kept boring on purpose</p>
+<p>I wanted a run I could repeat without a pile of setup. No files from disk, because disk speed would muddy the result. No network. No clever streaming. Just blobs in memory, hashed one after another with Python&#x27;s</p>
+<p>hashlib</p>
+<p>.</p>
+<p>The input was 1,000 random blobs, each one exactly 8,192 bytes. That is 8,192,000 bytes in total, or 8.19 MB if you count a megabyte as a million bytes. Random data matters here. Real files compress, repeat, and have structure. Random bytes give the hash function nowhere to hide, and every algorithm sees the exact same input.</p>
+<p>Four algorithms went into the run:</p>
+<p>MD5, the one everyone tells you not to use for security</p>
+<p>SHA-1, the one everyone also tells you not to use for security</p>
+<p>SHA-256, the workhorse you see in certificates, package checksums, and half the internet</p>
+<p>BLAKE2b, the modern fast option that a lot of people have heard of and fewer people actually reach for</p>
+<p>Each algorithm hashed all 1,000 blobs. I timed the whole loop, not a single call, because a single 8 KB hash finishes so quickly that timer noise would swallow the result.</p>
+<p>18:09: The code, so you can run it too</p>
+<p>This is the shape of the code. Nothing fancy, and that is the point. If you copy this, you should get your own numbers on your own hardware, and they may not match mine. That difference is part of the story.</p>
+<p>import</p>
+<p>hashlib</p>
+<p>import</p>
+<p>os</p>
+<p>import</p>
+<p>time</p>
+<p>blobs</p>
+<p>=</p>
+<p>[</p>
+<p>os</p>
+<p>.</p>
+<p>urandom</p>
+<p>(</p>
+<p>8192</p>
+<p>)</p>
+<p>for</p>
+<p>_</p>
+<p>in</p>
+<p>range</p>
+<p>(</p>
+<p>1000</p>
+<p>)</p>
+<p>]</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;blobs: {len(blobs)}, total bytes: {sum(len(b) for b in blobs)}&quot;</p>
+<p>)</p>
+<p>for</p>
+<p>name</p>
+<p>in</p>
+<p>[</p>
+<p>&quot;md5&quot;</p>
+<p>,</p>
+<p>&quot;sha1&quot;</p>
+<p>,</p>
+<p>&quot;sha256&quot;</p>
+<p>,</p>
+<p>&quot;blake2b&quot;</p>
+<p>]</p>
+<p>:</p>
+<p>start</p>
+<p>=</p>
+<p>time</p>
+<p>.</p>
+<p>perf_counter</p>
+<p>(</p>
+<p>)</p>
+<p>digests</p>
+<p>=</p>
+<p>[</p>
+<p>hashlib</p>
+<p>.</p>
+<p>new</p>
+<p>(</p>
+<p>name</p>
+<p>,</p>
+<p>blob</p>
+<p>)</p>
+<p>.</p>
+<p>hexdigest</p>
+<p>(</p>
+<p>)</p>
+<p>for</p>
+<p>blob</p>
+<p>in</p>
+<p>blobs</p>
+<p>]</p>
+<p>elapsed_ms</p>
+<p>=</p>
+<p>(</p>
+<p>time</p>
+<p>.</p>
+<p>perf_counter</p>
+<p>(</p>
+<p>)</p>
+<p>-</p>
+<p>start</p>
+<p>)</p>
+<p>*</p>
+<p>1000</p>
+<p>print</p>
+<p>(</p>
+<p>f</p>
+<p>&quot;{name}: {elapsed_ms:.1f} ms, digest length {len(digests[0])} hex chars&quot;</p>
+<p>)</p>
+<p>One detail worth noticing. I built the blobs before timing started. Generating random bytes is its own cost, and mixing it into the timing would punish whichever algorithm happened to run while the random generator was busy. The clock only covers hashing and hex conversion.</p>
+<p>Hex conversion is in there too, by the way.</p>
+<p>hexdigest()</p>
+<p>turns raw bytes into text. That is a small cost, and it is slightly bigger for longer digests, but it is what most of us actually store and compare, so I kept it in.</p>
+<p>18:11: The numbers came out backwards</p>
+<p>Here is the full result from tonight&#x27;s run.</p>
+<p>Algorithm</p>
+<p>Time for 1,000 blobs</p>
+<p>Digest size</p>
+<p>MD5</p>
+<p>22.0 ms</p>
+<p>32 hex chars</p>
+<p>SHA-1</p>
+<p>9.5 ms</p>
+<p>40 hex chars</p>
+<p>SHA-256</p>
+<p>9.7 ms</p>
+<p>64 hex chars</p>
+<p>BLAKE2b</p>
+<p>16.8 ms</p>
+<p>128 hex chars</p>
+<p>Read that table again slowly, because I had to.</p>
+<p>MD5, the supposed speed option, took 22.0 ms. That is more than twice as long as SHA-256 at 9.7 ms. SHA-1 was a hair faster than SHA-256 at 9.5 ms, close enough that I would call them tied on this run. BLAKE2b landed in the middle at 16.8 ms, which surprised me too, since BLAKE2 has a strong reputation for speed.</p>
+<p>The digest sizes are the part with no surprises. MD5 gives you 128 bits, shown as 32 hex characters. SHA-1 gives 160 bits, 40 hex characters. SHA-256 gives 256 bits, 64 hex characters. BLAKE2b in its default form gives 512 bits, which is why the hex string runs to 128 characters.</p>
+<p>Total data hashed per algorithm was 8.19 MB, so SHA-256 chewed through it in under ten milliseconds. At that speed, hashing is almost never your bottleneck for files of this size. Your bottleneck is reading the file, moving it over a network, or waiting on a database. The hash itself is a rounding error.</p>
+<p>18:17: Why was MD5 the slowest</p>
+<p>My first reaction was that I had made a mistake. So I checked the obvious things. Same blobs for every algorithm, yes. Same loop shape, yes. Blobs generated before timing, yes.</p>
+<p>The likely explanation is hardware. Modern CPUs ship with dedicated instructions for SHA algorithms, and the libraries underneath Python use them when they are available. SHA-256 gets a hardware fast lane. MD5, being broken and largely abandoned for security work, gets no such help. It runs in plain software while SHA-256 rides on silicon built for the job.</p>
+<p>I want to be careful with that sentence. Hardware acceleration is a plausible reason, and it fits the result well, but I did not prove it tonight. I did not inspect which code path OpenSSL picked, and I did not disable acceleration to compare. Label it likely, not proven.</p>
+<p>BLAKE2b at 16.8 ms needs the same care. BLAKE2b produces a 512-bit digest by default, double the output of SHA-256, and Python&#x27;s implementation may not be using the fastest path available on this machine. A different library, a smaller digest size, or larger input blobs could flip that ordering. Tonight&#x27;s number is tonight&#x27;s number, on this setup, with these settings.</p>
+<p>18:24: The security part, because speed is not the point</p>
+<p>Here is where I need to be blunt, because a fast MD5 would still not make MD5 a good choice.</p>
+<p>MD5 is broken for collision resistance. Researchers can construct two different inputs that produce the same MD5 digest, and this has been practical for years, not theoretical. SHA-1 is in the same boat. A real collision was demonstrated publicly, and browsers and certificate authorities walked away from it. If an attacker can influence the input, neither algorithm protects you.</p>
+<p>That does not make them useless in every context. For non-adversarial checksums, where nobody is trying to fool you and you only want to catch accidental corruption or spot duplicate files, MD5 and SHA-1 still function as fingerprints. Plenty of deduplication systems grew up on them. The caveat is that the line between adversarial and non-adversarial moves. A checksum that starts as an internal convenience has a habit of becoming a trust decision later, when someone downloads a file and compares the hash to decide whether it is safe. If that day comes, a broken hash gives false confidence.</p>
+<p>Passwords are a separate trap, and it catches people constantly. None of these four algorithms belong anywhere near password storage, not even SHA-256. Fast hashes are exactly what an attacker wants, because fast means billions of guesses per second on good hardware. Password hashing needs a function designed to be slow and memory hungry, like bcrypt or argon2, with a unique salt per user. If your login code calls</p>
+<p>hashlib.sha256</p>
+<p>on a password, speed is working against you.</p>
+<p>Then there is the difference between integrity and authenticity, which hashes alone do not solve. A SHA-256 checksum tells you a file matches the digest you were given. It does not tell you who gave you that digest. If an attacker can replace both the file and the published hash, the check passes and you learn nothing. Authenticity needs a key or an identity: HMAC when both sides share a secret, or a digital signature when they do not. Content addressing, the trick behind Git objects and IPFS, uses hashes as names for data, and it works because the name is derived from the content itself. Change one byte and the name changes. That is integrity built into the address, and it is a genuinely elegant idea.</p>
+<p>18:31: What I would actually pick now</p>
+<p>After tonight, my default got simpler, not more complicated.</p>
+<p>For a general checksum, a file fingerprint, or anything security adjacent, SHA-256 is the easy answer. It is fast on modern hardware, the digest is a manageable 64 characters, and every tool on earth understands it. The old argument for MD5 was speed, and on this machine that argument just evaporated.</p>
+<p>For deduplication inside a system I control, where inputs are not attacker chosen, I would still not start a new design on MD5. There is no upside left. SHA-256 costs me nothing extra and keeps the door closed if the threat model changes later.</p>
+<p>For passwords, bcrypt or argon2, full stop. For proving who sent something, HMAC or signatures. For naming content by its fingerprint, SHA-256 or BLAKE2 with a digest size that fits the job.</p>
+<p>What this does not prove</p>
+<p>This was one run, on one machine, with one blob size, through one Python library. It does not prove MD5 is slower everywhere. On older hardware without SHA instructions, or in a different implementation, the ordering could look different. It does not prove BLAKE2b is slow in general, because digest size and library choice matter a lot there. It does not prove anything about huge files, streaming, or hashing across many threads. And it says nothing about security strength beyond what we already know, because timing a hash tells you how fast it runs, not how hard it is to break.</p>
+<p>What it does show is narrower and, I think, more useful. The folk wisdom that MD5 is the fast, cheap option is not something you can assume anymore. Measure on the machine you actually ship on.</p>
+<p>So, when did you last check whether the hash you reach for by habit is still the right one on your hardware?</p>
+<p>More from AheadKit:</p>
+<p>aheadkit.me/store</p></div>
+<a class="btn" href="https://dev.to/aheadkit/1000-blobs-4-hashes-sha-256-took-97-ms-md5-took-220-ms-11jj" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 10:03 UTC · 23,582 articles in database</footer>
+</body>
+</html>
