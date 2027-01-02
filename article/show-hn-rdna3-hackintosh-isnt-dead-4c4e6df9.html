@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Show HN: Rdna3 Hackintosh Isnt Dead — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://github.com/vv1raq/Navi3Darwin
+Comments URL:
+https://news.ycombinator.com/item?id=51162149
+Points: 2
+# Comments: 1">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/show-hn-rdna3-hackintosh-isnt-dead-4c4e6df9.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Show HN: Rdna3 Hackintosh Isnt Dead</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 17:01 UTC</div>
+<img class="hero" src="https://opengraph.githubassets.com/9b658a189bd24e55bac66ce0ccc4f3779cee70bb49c8f4793283b0daa2ac6cd9/vv1raq/Navi3Darwin" alt="Show HN: Rdna3 Hackintosh Isnt Dead" loading="lazy">
+<div class="content"><p>Experimental macOS driver for AMD RDNA 3 (Navi 3x) GPUs.</p>
+<p>Main target: AMD RX 7800 XT (Navi 32, 0x747E)</p>
+<p>Status: pre-alpha / experimental (no hardware-validated acceleration, Metal, or display output yet)</p>
+<p>Current version: 0.0.1f</p>
+<p>Pre-built releases: Navi3Darwin (KEXT, .pkg, runtime, plugin, docs) · naviprobe (GUI installers for macOS + Windows)</p>
+<p>Navi3Darwin is an independent, from-scratch driver project for AMD Radeon RX 7000 series GPUs (Navi 31/32/33) on macOS. It is not based on or derived from any existing third-party macOS GPU driver project.</p>
+<p>Apple&#x27;s native AMD stack ends at RDNA 2 (Navi 2x); RDNA 3 devices are not initialized by AMDRadeonX6000. This project implements its own kernel-mode and user-mode components for RDNA 3 bring-up.</p>
+<p>Pre-alpha. Core driver logic is implemented and host-tested; real hardware validation is the next milestone.</p>
+<p>Validated on host (macOS): make test (C mock tests + remu ISA oracle + Rust tests + optional software Vulkan test), make test-kext, make test-metal-plugin, make metal-plugin-bundle, make kext / Xcode KEXT build.</p>
+<p>Not validated: real RDNA 3 hardware bring-up, firmware load on hardware, ring submission on hardware, display output, Metal acceleration.</p>
+<p>Next milestone (RX 7800 XT): KEXT loads, IP discovery succeeds, PSP reports SOS alive.</p>
+<p>- Claims the RDNA 3 PCIe device, maps MMIO/BARs, allocates DMA memory.</p>
+<p>- Loads/bundles Navi 31/32/33 firmware blobs (driver/kext/Resources/).</p>
+<p>- Implements PSP bootstrap, IP discovery, SMU mailbox, GMC/GPUVM, IH/interrupts, GFX/MES/SDMA rings, DCN display paths, and N48N kernel ABI for the RADV path.</p>
+<p>- Safe Probe is enabled by default. The KEXT reports PCI identity and BAR sizes in IORegistry without opening the provider or enabling MMIO, DMA, power management, the accelerator or user clients. See the boot diagnostics checklist.</p>
+<p>- Only an explicit boolean RDNA3SafeProbe=false permits IP discovery, which writes MMIO index registers. Hardware bring-up additionally requires RDNA3Bringup=true and matching IP versions.</p>
+<p>- Rust runtime/CLI (rdna3ctl) in runtime/ for KEXT ABI and PM4 command buffers.</p>
+<p>- The accel feature enables the Vulkan/RADV bridge and the msl2spirv CLI. The CLI and Metal library loader share the AIR and LLVM input path.</p>
+<p>- Objective-C Metal plugin (runtime/metal_plugin/) exposes a Metal-shaped API on top of the bridge (experimental, not hardware-validated).</p>
+<p>git clone https://github.com/vv1raq/Navi3Darwin.git</p>
+<p>cd Navi3Darwin</p>
+<p>make test</p>
+<p>make test runs:</p>
+<p>- make test-c — C driver tests against the mock HAL/register layer.</p>
+<p>- make test-remu — RDNA3 ISA oracle tests (optional; clones/builds remu if needed; skips gracefully if unavailable).</p>
+<p>- make test-rust — Rust runtime tests (cargo test + cargo test --features accel).</p>
+<p>- make test-vulkan-soft — software Vulkan smoke test (lavapipe/SwiftShader; skips if no ICD is available).</p>
+<p>Useful targets:</p>
+<p>- make test-kext — C++ KEXT mock/lifecycle/ABI tests.</p>
+<p>- make test-metal-plugin — syntax-check Objective-C Metal plugin against macOS SDK.</p>
+<p>- make check-kext — verify a built RDNA3Driver.kext bundle/firmware.</p>
+<p>You can compile shaders and inspect libraries without loading the KEXT or installing an RDNA 3 GPU. Run these commands from the repository root with Rust and Cargo installed.</p>
+<p>cd runtime</p>
+<p>cargo build --features accel --bin msl2spirv</p>
+<p>target/debug/msl2spirv --help</p>
+<p>From runtime/, substitute your file and function names below. Use --entry to select one function for output. The optional --validate flag runs spirv-val from SPIRV-Tools before writing the file. The default target is Vulkan 1.1. MSL mesh, object and ray tracing entries use SPIR-V 1.4 with Vulkan 1.2 validation.</p>
+<p>target/debug/msl2spirv shader.metal --entry twice -o twice.spv</p>
+<p>target/debug/msl2spirv library.metallib --list</p>
+<p>target/debug/msl2spirv library.metallib --entry add_one --validate -o add.spv</p>
+<p>target/debug/msl2spirv compute.air --validate -o compute.spv</p>
+<p>target/debug/msl2spirv shader.ll --stage kernel --entry main -o main.spv</p>
+<p>Listing a metallib directory does not compile its functions. AIR translation supports kernel buffers and scalar thread IDs. Graphics stage inputs and outputs or unsupported intrinsics can prevent translation even when a function appears in the list. See the compiler guide for a sample shader, validation tests and known limitations.</p>
+<p>make kext</p>
+<p># or:</p>
+<p>xcodebuild -project RDNA3Driver.xcodeproj -scheme RDNA3Driver -configuration Release CODE_SIGNING_ALLOWED=NO build</p>
+<p>Output: build/DerivedData/Build/Products/Release/RDNA3Driver.kext (with make kext).</p>
+<p>The checked-in project builds unsigned. Loading a KEXT requires appropriate macOS security/kext consent settings. Hardware initialization is controlled by RDNA3Bringup in driver/kext/Info.plist (default false).</p>
+<p>Verify bundle/firmware:</p>
+<p>./tools/check-kext-bundle.sh --device 0x747E</p>
+<p># or: make check-kext</p>
+<p>See docs/BRINGUP_RX7800XT.md and docs/RECOVERY_RUNBOOK.md.</p>
+<p>Two CLI-based installation methods are provided in this repo:</p>
+<p>Builds a standard macOS installer package that installs the KEXT to /Library/Extensions.</p>
+<p># Build the KEXT first</p>
+<p>make kext</p>
+<p># Create the installer package</p>
+<p>./tools/make-installer-pkg.sh --kext build/DerivedData/Build/Products/Release/RDNA3Driver.kext --version 0.0.1e</p>
+<p># Output: dist/Navi3Darwin-0.0.1e.pkg</p>
+<p># Install (requires root; SIP/kext consent must be configured)</p>
+<p>sudo installer -pkg dist/Navi3Darwin-0.0.1e.pkg -target /</p>
+<p>The .pkg only installs the KEXT. It does not disable SIP, modify OpenCore, or load the kext automatically.</p>
+<p>A flexible script for both legacy system installs and OpenCore/Hackintosh EFI installs. Also installs the optional Metal plugin and rdna3ctl runtime.</p>
+<p># System install (legacy kext flow, /Library/Extensions)</p>
+<p>sudo ./tools/install-macos.sh --profile dev \</p>
+<p>--kext /path/to/RDNA3Driver.kext \</p>
+<p>--runtime-bin /path/to/rdna3ctl \</p>
+<p>--target system</p>
+<p># OpenCore/Hackintosh install (EFI/OC/Kexts)</p>
+<p>sudo ./tools/install-macos.sh --profile dev \</p>
+<p>--kext /path/to/RDNA3Driver.kext \</p>
+<p>--target efi \</p>
+<p>--efi /Volumes/EFI</p>
+<p>Options:</p>
+<p>Important: The OpenCore path only copies the KEXT to EFI/OC/Kexts. You must still add/enable RDNA3Driver.kext in your config.plist (Kernel → Add) and reboot. This project is pre-alpha and may panic; keep a known-good EFI backup.</p>
+<p>The kext automatically records startup milestones in the kernel log as</p>
+<p>RDNA3: BOOT events. Each record includes a sequence number, PCI device ID,</p>
+<p>stage, state, signed driver result and cached subsystem flags. Recording</p>
+<p>these events requires no extra GPU register reads. Safe Probe stays enabled</p>
+<p>by default. A pci-only ready event confirms PCI identification only.</p>
+<p>After startup or a reboot, run from the checkout on macOS:</p>
+<p>bash tools/collect-bringup.sh --boot-only --stage rx7900xt --last 1h</p>
+<p>Read ~/rdna3-bringup/rx7900xt/boot-summary.txt. This mode works without</p>
+<p>rdna3ctl and does not open a driver client. Use a new stage name for</p>
+<p>each capture. Review host metadata and logs before sharing them.</p>
+<p>For cold boot, restart and firmware failure checks, follow the</p>
+<p>RX 7900 XT validation procedure.</p>
+<p>Add --panic /path/to/report.panic to include a separate summary of a</p>
+<p>saved panic report. The collector does not copy the full report.</p>
+<p>- begin with no later record identifies the last observed stage. A panic</p>
+<p>can prevent log persistence. Include the macOS panic report if available.</p>
+<p>- waiting indicates pending firmware. polling indicates interrupt fallback.</p>
+<p>- failed records the driver error. The summary preserves the first failure</p>
+<p>per observed startup sequence even if cleanup also fails.</p>
+<p>- engines ready indicates the startup checks completed, including a GFX</p>
+<p>fence. It does not certify display output or Metal support.</p>
+<p>While the service exists, inspect RDNA3BootStage, RDNA3BootState,</p>
+<p>RDNA3BootSequence, RDNA3BootFailure, RDNA3BootError (signed 32-bit</p>
+<p>code stored as an unsigned number) and RDNA3CleanupIncomplete in IORegistry.</p>
+<p>For a saved text log, run awk -f tools/boot-summary.awk kernel.log.</p>
+<p>A cross-platform GUI installer is maintained in a separate repository:</p>
+<p>🔗 vv1raq/naviprobe — &quot;Installer Navi3Darwin Driver&quot;</p>
+<p>📦 Pre-built assets: Navi3Darwin Releases (.tar.gz + .pkg) · naviprobe Releases (naviprobe.exe, Navi3Darwin-Installer.zip)</p>
+<p>Pre-built downloads (recommended):</p>
+<p>- macOS installer app: Navi3Darwin-&lt;version&gt;-Installer.zip from naviprobe releases — contains Navi3Darwin Installer.app with embedded payload</p>
+<p>- Windows installer: naviprobe.exe or naviprobe-&lt;version&gt;-windows-x86_64.zip from naviprobe releases</p>
+<p>- Driver artifacts (KEXT, plugin, runtime): Navi3Darwin-&lt;version&gt;-macos.tar.gz from Navi3Darwin releases</p>
+<p>- System .pkg installer: Navi3Darwin-&lt;version&gt;.pkg from Navi3Darwin releases</p>
+<p>Build from source (if needed):</p>
+<p># macOS installer app (from naviprobe repo, requires built driver artifacts)</p>
+<p>cd ../Navi3Darwin</p>
+<p>make kext</p>
+<p>cd runtime &amp;&amp; cargo build --release --features accel</p>
+<p>cd ../.. &amp;&amp; make metal-plugin-bundle</p>
+<p>cd naviprobe</p>
+<p>./macos/build.sh --version 0.0.1f --zip</p>
+<p># Output: build/Navi3Darwin Installer.app, dist/Navi3Darwin-&lt;version&gt;-Installer.zip# Windows installer (from naviprobe repo)</p>
+<p>cd naviprobe</p>
+<p>cargo build --manifest-path windows/Cargo.toml --release</p>
+<p># Output: build/windows/release/naviprobe.exe</p>
+<p>All installers and KEXTs are unsigned / not notarized (ad-hoc signed on macOS). Loading requires appropriate macOS kext consent / policy. Pre-alpha — may hang or panic.</p>
+<p>cd runtime &amp;&amp; cargo build --release --features accel</p>
+<p>cd ..</p>
+<p>make metal-plugin-bundle</p>
+<p>Output: build/Navi3MetalPlugin.metalplugin.</p>
+<p>Also supported: user functions taking thread, device and threadgroup references, device pointers and constant T&amp;; pointer offsets; struct/class member functions; namespace (flattened); [[function_constant(n)]] as specialization constant n.</p>
+<p>Known gaps:</p>
+<p>- Inline constexpr sampler declarations and argument buffers are rejected.</p>
+<p>- Indexing a [[threadgroup(n)]] pointer parameter produces invalid SPIR-V.</p>
+<p>- The Metal runtime does not pass function constant values yet, so they read as zero/false.</p>
+<p>- Device pointer parameters need the Vulkan variablePointersStorageBuffer feature.</p>
+<p>- This is a subset of MSL, not the whole language or standard library.</p>
+<p>Testers with RX 7000 series cards (RX 7600 / 7700 XT / 7800 XT / 7900 XTX / etc.) willing to test bring-up in a controlled macOS/Hackintosh environment.</p>
+<p>Please open an issue with:</p>
+<p>- exact GPU model and PCI ID</p>
+<p>- macOS version and boot setup</p>
+<p>- relevant boot log (dmesg / Console)</p>
+<p>- result (panic, PSP timeout, IP discovery failure, etc.)</p>
+<p>- No real RDNA 3 hardware validation yet.</p>
+<p>- No confirmed 3D/compute acceleration, Metal output, or display output on hardware.</p>
+<p>- Vulkan/Metal bridge is implemented but not end-to-end hardware-verified.</p>
+<p>- CAMetalLayer/IOSurface/standalone presenter path exists but is not hardware-verified.</p>
+<p>- MSL and AIR support is partial. SPIR-V validation checks the generated module without executing it on a GPU.</p>
+<p>- DCN cold bring-up/power management/HDMI/full DML path is incomplete.</p>
+<p>- KEXT is unsigned; pre-built artifacts are published on the Releases page (.tar.gz with KEXT, Metal plugin, rdna3ctl, docs, tools; .pkg installer).</p>
+<p>- User clients do not enforce privilege checks yet.</p>
+<p>- Experimental software: may hang or panic.</p>
+<p>mesa-patches/ contains the RADV macOS backend patch series on a pinned Mesa commit: 0001-0009 from Cobalt64 (MIT), plus 0010-0011 from this project. driver/native/ provides the kernel-side N48N ABI.</p>
+<p>N48N highlights:</p>
+<p>- ABI 1.0 selectors 0..8 (Hello/QueryInfo/ReadRegs/BoCreate/BoFree/GemVa/Ctx/Submit/WaitSeq)</p>
+<p>- host-memory import (selector 21, ABI 1.9)</p>
+<p>- scanout/WSI selectors 9..14 (software-tracked state machine; real DCN programming still pending)</p>
+<p>- GFX/COMPUTE + SDMA submit routing</p>
+<p>- VRAM/GTT BO path with fallback where allowed</p>
+<p>Status/details: docs/DRIVER.md and mesa-patches/README.txt.</p>
+<p>BSD-3-Clause.</p></div>
+<a class="btn" href="https://github.com/vv1raq/Navi3Darwin" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

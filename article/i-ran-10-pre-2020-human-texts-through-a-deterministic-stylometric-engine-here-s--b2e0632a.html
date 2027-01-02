@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>I Ran 10 Pre-2020 Human Texts Through a Deterministic Stylometric Engine — Here&#x27;s What Still Triggered AI Signals — AllNews Portal</title>
+<meta name="description" content="Every number in this study comes from running a pure, deterministic TypeScript stylometric engine offline across 241 years of verified human writing—warts,">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/i-ran-10-pre-2020-human-texts-through-a-deterministic-stylometric-engine-here-s--b2e0632a.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>I Ran 10 Pre-2020 Human Texts Through a Deterministic Stylometric Engine — Here&#x27;s What Still Triggered AI Signals</h1>
+<div class="meta">DEV Community · 2027-01-02 17:17 UTC</div>
+
+<div class="content"><p>Every number in this study comes from running a pure, deterministic TypeScript stylometric engine offline across 241 years of verified human writing—warts, regex edge cases, and all.</p>
+<p>The Short Version</p>
+<p>Every few months, a viral screenshot makes the rounds: a black-box AI detector declares the 1787 U.S. Constitution &quot;95% AI-generated,&quot; or flags a student&#x27;s original essay with an opaque red percentage and zero explanation.</p>
+<p>When we built</p>
+<p>DetectLens</p>
+<p>— a free zero-login AI text &amp; C2PA image detector</p>
+<p>(</p>
+<p>detectlens.online</p>
+<p>) — we wanted to stress-test our own deterministic stylometric layer against the hardest fairness benchmark in AI detection:</p>
+<p>prose written years, or centuries, before ChatGPT existed.</p>
+<p>We took</p>
+<p>10 verifiable pre-2020 human texts</p>
+<p>spanning 1776 to 2017 (87 sentences total)—covering constitutional law, civic rhetoric, Gothic fiction, 19th-century science, political oratory, colloquial dialect, literary criticism, an IETF networking RFC, the Bitcoin whitepaper, and the 2017 Transformer paper—plus</p>
+<p>2 modern calibration controls</p>
+<p>(an unedited synthetic LLM-cliché essay and a human-edited engineering postmortem).</p>
+<p>We ran all 12 samples offline through DetectLens&#x27;s deterministic stylometric engine (</p>
+<p>stylometrics.ts</p>
+<p>, &lt;5ms per run, zero external API calls, zero LLM stochasticity). Here is what actually happened:</p>
+<p>0 out of 10 pre-2020 human texts scored</p>
+<p>likely_ai</p>
+<p>(≥65%).</p>
+<p>Document scores ranged from</p>
+<p>26%</p>
+<p>(</p>
+<p>Frankenstein</p>
+<p>, 1818) to</p>
+<p>49%</p>
+<p>(</p>
+<p>Attention Is All You Need</p>
+<p>, 2017), with a mean of</p>
+<p>42.2%</p>
+<p>.</p>
+<p>9 out of 10 formal historical texts landed in the</p>
+<p>mixed</p>
+<p>band (40%–49%)</p>
+<p>—not because they contained AI clichés (9 of 10 had</p>
+<p>0</p>
+<p>cliché density</p>
+<p>), but because formal civic, legal, and scientific English deliberately avoids contractions and conversational markers while relying on em-dashes and structured clauses.</p>
+<p>Out of 87 pre-2020 human sentences, 47 (54.0%) scored</p>
+<p>human</p>
+<p>, 39 (44.8%) scored</p>
+<p>mixed</p>
+<p>, and exactly 1 sentence (1.1%) crossed the</p>
+<p>ai</p>
+<p>threshold (</p>
+<p>≥66%</p>
+<p>).</p>
+<p>The twist:</p>
+<p>That single</p>
+<p>66%</p>
+<p>(</p>
+<p>ai</p>
+<p>) sentence came from</p>
+<p>Vaswani et al. (2017), *&quot;Attention Is All You Need&quot;</p>
+<p>—the Google paper that literally invented the Transformer architecture behind modern LLMs. Two sentences later in the exact same abstract, their concrete benchmark result (</p>
+<p>41.8 BLEU</p>
+<p>on</p>
+<p>WMT 2014</p>
+<p>in</p>
+<p>3.5 days on eight GPUs</p>
+<p>) plunged to **26% (</p>
+<p>human</p>
+<p>)</p>
+<p>—a **40-point swing inside a single paragraph</p>
+<p>*.</p>
+<p>Calibration controls separated cleanly:</p>
+<p>Our synthetic LLM-cliché control hit</p>
+<p>99% (</p>
+<p>likely_ai</p>
+<p>)</p>
+<p>, while our human-edited engineering postmortem landed at</p>
+<p>36% (</p>
+<p>likely_human</p>
+<p>)</p>
+<p>.</p>
+<p>We also caught real bugs in our own heuristics</p>
+<p>—including</p>
+<p>H.M.S.</p>
+<p>splitting a Darwin sentence in half and a 42-character heading-colon regex misfiring on</p>
+<p>Huckleberry Finn</p>
+<p>—demonstrating in real time why</p>
+<p>sentence-level transparency beats opaque black-box percentages.</p>
+<p>Epistemic Ground Rule:</p>
+<p>AI text detection is heuristic and probabilistic—never proof of authorship. Formal human prose and ESL writing overlap statistically with LLMs; edited AI prose can score low. Never use any detector score alone to accuse someone of misconduct.</p>
+<p>What Peer-Reviewed Benchmarks Already Show About Third-Party Detectors</p>
+<p>Before looking at our local run, it helps to anchor the conversation in</p>
+<p>real, published, peer-reviewed and investigative data</p>
+<p>rather than internet folklore.</p>
+<p>Study / Investigation</p>
+<p>Detectors Evaluated</p>
+<p>Corpus / Test Setup</p>
+<p>Verified Published Findings</p>
+<p>Source</p>
+<p>Liang et al. (2023)</p>
+<p>,</p>
+<p>Patterns</p>
+<p>(Stanford)</p>
+<p>7 popular GPT detectors (incl. GPTZero, ZeroGPT, Originality.ai, Crossplag, Sapling)</p>
+<p>91 human-written TOEFL (ESL) essays vs. 88 native U.S. 8th-grade essays</p>
+<p>61.22% average false-positive rate</p>
+<p>on human TOEFL essays;</p>
+<p>19.78% (18/91)</p>
+<p>unanimously flagged by all 7 detectors;</p>
+<p>97.80% (89/91)</p>
+<p>flagged by ≥1 detector. Native U.S. 8th-grade essays saw only</p>
+<p>~5% FPR</p>
+<p>.</p>
+<p>DOI: 10.1016/j.patter.2023.100779</p>
+<p>·</p>
+<p>arXiv:2304.02819</p>
+<p>Weber-Wulff et al. (2023)</p>
+<p>,</p>
+<p>Int. J. Educational Integrity</p>
+<p>14 systems (incl. Turnitin, GPTZero, Compilatio, PlagiarismCheck, public tools)</p>
+<p>Standardized human, raw AI, manually edited AI, paraphrased, and machine-translated texts</p>
+<p>Concluded tested tools were</p>
+<p>&quot;neither accurate nor reliable.&quot;</p>
+<p>All 14 scored</p>
+<p>below 80% overall accuracy</p>
+<p>. Average detection fell from</p>
+<p>~74%</p>
+<p>on raw ChatGPT output to</p>
+<p>~42%</p>
+<p>under light manual editing and</p>
+<p>~26%</p>
+<p>under QuillBot paraphrasing.</p>
+<p>DOI: 10.1007/s40979-023-00146-z</p>
+<p>·</p>
+<p>arXiv:2306.15666</p>
+<p>Dugan et al. (2024)</p>
+<p>,</p>
+<p>ACL 2024</p>
+<p>(</p>
+<p>RAID Benchmark</p>
+<p>, UPenn)</p>
+<p>Commercial &amp; open-source detectors (GPTZero, Originality.ai, Winston AI, ZeroGPT, GLTR, etc.)</p>
+<p>&gt;6M generations &amp; human baselines across domains, decoding strategies, and adversarial attacks</p>
+<p>Table 4 (naive-threshold FPR on human RAID splits):</p>
+<p>GPTZero: 0.03%</p>
+<p>,</p>
+<p>Originality.ai: 0.47%</p>
+<p>,</p>
+<p>Winston AI: 0.75%</p>
+<p>,</p>
+<p>ZeroGPT: 1.71%</p>
+<p>, whereas uncalibrated open-source metric baselines spiked to</p>
+<p>20%–100% FPR</p>
+<p>. Even commercial tools showed substantial domain-dependent FPR swings.</p>
+<p>ACL Anthology 2024.acl-long.674</p>
+<p>·</p>
+<p>arXiv:2405.07940</p>
+<p>Benj Edwards (July 2023)</p>
+<p>,</p>
+<p>Ars Technica</p>
+<p>ZeroGPT, GPTZero, and perplexity-based detectors</p>
+<p>U.S. Constitution (1787), Book of Genesis, canonical public-domain texts</p>
+<p>Perplexity-based tools such as ZeroGPT flagged sections of the 1787 U.S. Constitution at</p>
+<p>92%–96%+ AI certainty</p>
+<p>because iconic texts appear heavily in LLM training corpora (artificially lowering model perplexity) and exhibit rigid legal uniformity.</p>
+<p>Ars Technica (July 2023)</p>
+<p>Geoffrey A. Fowler (April 2023)</p>
+<p>,</p>
+<p>The Washington Post</p>
+<p>Turnitin AI-writing detector (pre-release)</p>
+<p>16 student essay samples (human, AI, and mixed) with 5 high-school volunteers</p>
+<p>Got</p>
+<p>over half (10 of 16)</p>
+<p>at least partly wrong (only</p>
+<p>6/16</p>
+<p>completely accurate) and falsely flagged an original human essay by high-school senior Lucy Goetz.</p>
+<p>The Washington Post (April 2023)</p>
+<p>Look closely at the contrast between</p>
+<p>Liang (2023)</p>
+<p>and</p>
+<p>RAID (ACL 2024)</p>
+<p>: modern commercial detectors genuinely improved their aggregate false-positive rates on clean mainstream English benchmarks (0.03%–1.71% in RAID Table 4). Yet whenever text drifts out of distribution—ESL phrasing, formal legal statutes, dense technical specs, or canonical prose memorized in LLM pretraining—opaque probability scores still misfire unpredictably.</p>
+<p>Methodology: Testing an Explainable Stylometric Engine Offline</p>
+<p>In production on</p>
+<p>detectlens.online</p>
+<p>(Cloudflare Workers), DetectLens runs a hybrid pipeline: a fast, deterministic stylometric core (</p>
+<p>stylometrics.ts</p>
+<p>) that always generates sentence-level highlights and plain-English reasons, optionally blended with a server-side calibration layer (</p>
+<p>engine.server.ts</p>
+<p>).</p>
+<p>For this study, we intentionally isolated</p>
+<p>only the pure, deterministic</p>
+<p>analyzeStylometrics()</p>
+<p>engine</p>
+<p>—executed locally in read-only mode on Node.js v22.24.0 (</p>
+<p>--experimental-strip-types</p>
+<p>). Zero API keys, zero neural randomness. Anyone with the source file gets the exact same integers down to the last percentage point.</p>
+<p>How the 6 Deterministic Signals Work</p>
+<p>stylometrics.ts</p>
+<p>scores every document and every individual sentence from six transparent linguistic measurements:</p>
+<p>Sentence-Length Burstiness (</p>
+<p>0–100</p>
+<p>, higher = more human-like variation):</p>
+<p>Coefficient of variation (</p>
+<p>σ / μ</p>
+<p>) of sentence word counts normalized against</p>
+<p>0.68</p>
+<p>.</p>
+<p>Lexical Diversity (</p>
+<p>0–100</p>
+<p>):</p>
+<p>Moving-Average Type-Token Ratio (</p>
+<p>MATTR</p>
+<p>, 40-token sliding window).</p>
+<p>LLM Cliché Density (</p>
+<p>0–100</p>
+<p>):</p>
+<p>Weighted match rate across curated English + multilingual cliché phrases (e.g.,</p>
+<p>&quot;plays a pivotal role&quot;</p>
+<p>,</p>
+<p>&quot;it is important to note&quot;</p>
+<p>,</p>
+<p>&quot;ever-evolving landscape&quot;</p>
+<p>,</p>
+<p>&quot;not only&quot;</p>
+<p>).</p>
+<p>Structural Symmetry &amp; Predictability (</p>
+<p>0–100</p>
+<p>):</p>
+<p>Combines low burstiness, bigram repetition, formulaic transition openers (</p>
+<p>Furthermore,</p>
+<p>,</p>
+<p>Moreover,</p>
+<p>,</p>
+<p>As a result,</p>
+<p>), heading-colon templates (</p>
+<p>^[^:]{3,42}:\s+[A-Z]</p>
+<p>), em-dash frequency (</p>
+<p>—</p>
+<p>/</p>
+<p>--</p>
+<p>), rule-of-three parallel lists, modern contrastive antithesis (</p>
+<p>&quot;not just X — it&#x27;s Y&quot;</p>
+<p>), abstract elevation adverbs (</p>
+<p>ultimately</p>
+<p>,</p>
+<p>significantly</p>
+<p>,</p>
+<p>fundamentally</p>
+<p>), and multi-paragraph length symmetry.</p>
+<p>Human-Voice &amp; Specificity Dampeners:</p>
+<p>Reduces AI probability for contractions (</p>
+<p>don&#x27;t</p>
+<p>,</p>
+<p>I&#x27;ve</p>
+<p>), conversational discourse markers (</p>
+<p>honestly</p>
+<p>,</p>
+<p>turns out</p>
+<p>), concrete dates/years/metrics, direct quotes, exclamations/questions, and extreme short/long sentence bursts (</p>
+<p>≤7</p>
+<p>or</p>
+<p>≥36</p>
+<p>words).</p>
+<p>Transparent Thresholds:</p>
+<p>Document verdict:</p>
+<p>&lt; 38%</p>
+<p>=</p>
+<p>likely_human</p>
+<p>·</p>
+<p>38%–64%</p>
+<p>=</p>
+<p>mixed</p>
+<p>·</p>
+<p>≥ 65%</p>
+<p>=</p>
+<p>likely_ai</p>
+<p>Sentence label:</p>
+<p>&lt; 42%</p>
+<p>=</p>
+<p>human</p>
+<p>·</p>
+<p>42%–65%</p>
+<p>=</p>
+<p>mixed</p>
+<p>·</p>
+<p>≥ 66%</p>
+<p>=</p>
+<p>ai</p>
+<p>Confidence:</p>
+<p>high</p>
+<p>when</p>
+<p>wordCount &gt;= 120 &amp;&amp; sentenceCount &gt;= 5</p>
+<p>(all 12 benchmark texts qualified for</p>
+<p>high</p>
+<p>confidence).</p>
+<p>Complete Benchmark Results (10 Verified Pre-2020 Human Texts + 2 Controls)</p>
+<p>#</p>
+<p>Text (Author / Publication)</p>
+<p>Year</p>
+<p>Genre</p>
+<p>Words / Sents</p>
+<p>AI Score</p>
+<p>Verdict</p>
+<p>Burstiness</p>
+<p>Predictability</p>
+<p>MATTR</p>
+<p>Cliché</p>
+<p>Highest Sent.</p>
+<p>Top Triggered Signals</p>
+<p>1</p>
+<p>U.S. Declaration of Independence</p>
+<p>(Opening)</p>
+<p>1776</p>
+<p>Civic Manifesto</p>
+<p>327w / 5s</p>
+<p>46%</p>
+<p>mixed</p>
+<p>59</p>
+<p>38</p>
+<p>79</p>
+<p>0</p>
+<p>46%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Formal structure,</p>
+<p>--</p>
+<p>em-dash cadence</p>
+<p>2</p>
+<p>U.S. Constitution</p>
+<p>(Preamble &amp; Art. I, Sec. 1–2)</p>
+<p>1787</p>
+<p>Constitutional Law</p>
+<p>300w / 8s</p>
+<p>41%</p>
+<p>mixed</p>
+<p>52</p>
+<p>33</p>
+<p>70</p>
+<p>0</p>
+<p>44%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Formal statutory clauses, zero contractions</p>
+<p>3</p>
+<p>Mary Shelley — *Frankenstein</p>
+<p>*</p>
+<p>(Ch. 5 Opening)</p>
+<p>1818</p>
+<p>Gothic Fiction</p>
+<p>203w / 8s</p>
+<p>26%</p>
+<p>likely_human</p>
+<p>100</p>
+<p>7</p>
+<p>87</p>
+<p>0</p>
+<p>34%</p>
+<p>(</p>
+<p>human</p>
+<p>)</p>
+<p>All 8 sentences</p>
+<p>human</p>
+<p>; extreme length swings</p>
+<p>4</p>
+<p>Charles Darwin — *On the Origin of Species</p>
+<p>*</p>
+<p>(Intro)</p>
+<p>1859</p>
+<p>Natural Science</p>
+<p>183w / 6s*</p>
+<p>42%</p>
+<p>mixed</p>
+<p>66*</p>
+<p>26</p>
+<p>87</p>
+<p>0</p>
+<p>50%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Em-dash cadence (</p>
+<p>—</p>
+<p>),</p>
+<p>H.M.S.</p>
+<p>split quirk*</p>
+<p>5</p>
+<p>Abraham Lincoln — *Gettysburg Address</p>
+<p>*</p>
+<p>(Bliss Copy)</p>
+<p>1863</p>
+<p>Political Oratory</p>
+<p>264w / 10s</p>
+<p>40%</p>
+<p>mixed</p>
+<p>100</p>
+<p>20</p>
+<p>80</p>
+<p>0</p>
+<p>40%</p>
+<p>(</p>
+<p>human</p>
+<p>)</p>
+<p>All 10 sentences</p>
+<p>human</p>
+<p>; 7 em-dashes + 0 contractions</p>
+<p>6</p>
+<p>Mark Twain — *Huckleberry Finn</p>
+<p>*</p>
+<p>(Ch. 1 Opening)</p>
+<p>1884</p>
+<p>Colloquial Fiction</p>
+<p>187w / 10s</p>
+<p>44%</p>
+<p>mixed</p>
+<p>79</p>
+<p>27</p>
+<p>70</p>
+<p>0</p>
+<p>54%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Heading-colon regex hit (</p>
+<p>is this: Tom</p>
+<p>), em-dashes</p>
+<p>7</p>
+<p>George Orwell — *Politics &amp; the English Language</p>
+<p>*</p>
+<p>(Opening)</p>
+<p>1946</p>
+<p>Critical Essay</p>
+<p>296w / 12s</p>
+<p>46%</p>
+<p>mixed</p>
+<p>54</p>
+<p>32</p>
+<p>82</p>
+<p>0</p>
+<p>54%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Abstract elevation (</p>
+<p>&quot;ultimately&quot;</p>
+<p>), em-dash</p>
+<p>8</p>
+<p>Jon Postel — *IETF RFC 791: Internet Protocol</p>
+<p>*</p>
+<p>(Sec. 1.1–1.4)</p>
+<p>1981</p>
+<p>Technical Spec</p>
+<p>235w / 13s</p>
+<p>40%</p>
+<p>mixed</p>
+<p>57</p>
+<p>35</p>
+<p>77</p>
+<p>0</p>
+<p>41%</p>
+<p>(</p>
+<p>human</p>
+<p>)</p>
+<p>All 13 sentences</p>
+<p>human</p>
+<p>; dense domain bigrams</p>
+<p>9</p>
+<p>Satoshi Nakamoto — *Bitcoin Whitepaper</p>
+<p>*</p>
+<p>(Abstract)</p>
+<p>2008</p>
+<p>Systems / Crypto</p>
+<p>179w / 8s</p>
+<p>48%</p>
+<p>mixed</p>
+<p>54</p>
+<p>29</p>
+<p>83</p>
+<p>7</p>
+<p>52%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Only pre-2020 cliché hit (</p>
+<p>&quot;not only&quot;</p>
+<p>)</p>
+<p>10</p>
+<p>Vaswani et al. — *&quot;Attention Is All You Need&quot;</p>
+<p>*</p>
+<p>(Abstract)</p>
+<p>2017</p>
+<p>Pre-LLM ML Paper</p>
+<p>166w / 7s</p>
+<p>49%</p>
+<p>mixed</p>
+<p>47</p>
+<p>33</p>
+<p>90</p>
+<p>0</p>
+<p>66%</p>
+<p>(</p>
+<p>ai</p>
+<p>)</p>
+<p>Abstract elevation (</p>
+<p>&quot;significantly&quot;</p>
+<p>) + uniform rhythm</p>
+<p>C1</p>
+<p>Control A: Synthetic LLM-Cliché Essay</p>
+<p>(Unedited)</p>
+<p>2026</p>
+<p>AI Calibration Control</p>
+<p>125w / 6s</p>
+<p>99%</p>
+<p>likely_ai</p>
+<p>31</p>
+<p>73</p>
+<p>100</p>
+<p>100</p>
+<p>98%</p>
+<p>(</p>
+<p>ai</p>
+<p>)</p>
+<p>12+ clichés, transition openers, rule-of-three, antithesis</p>
+<p>C2</p>
+<p>Control B: Human-Edited Engineering Postmortem</p>
+<p>2026</p>
+<p>Human Calibration Control</p>
+<p>128w / 8s</p>
+<p>36%</p>
+<p>likely_human</p>
+<p>46</p>
+<p>29</p>
+<p>100</p>
+<p>0</p>
+<p>51%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>Contractions (</p>
+<p>I&#x27;ve</p>
+<p>), concrete times/ms, varied voice</p>
+<p>*Darwin note:</p>
+<p>splitSentences()</p>
+<p>split on</p>
+<p>H.M.S.</p>
+<p>, producing 6 chunks instead of 5 and inflating burstiness to 66—analyzed transparently below.</p>
+<p>Aggregate Pre-2020 Summary (</p>
+<p>n = 10</p>
+<p>texts,</p>
+<p>87</p>
+<p>sentences)</p>
+<p>Document-level</p>
+<p>likely_ai</p>
+<p>false positives (</p>
+<p>≥65%</p>
+<p>):</p>
+<p>0 / 10 (0%)</p>
+<p>Mean pre-2020 AI score:</p>
+<p>42.2%</p>
+<p>(vs.</p>
+<p>99%</p>
+<p>on Control A and</p>
+<p>36%</p>
+<p>on Control B)</p>
+<p>Sentence-level distribution across all 87 pre-2020 sentences:</p>
+<p>47</p>
+<p>human</p>
+<p>(54.0%)</p>
+<p>,</p>
+<p>39</p>
+<p>mixed</p>
+<p>(44.8%)</p>
+<p>,</p>
+<p>1</p>
+<p>ai</p>
+<p>(1.1%)</p>
+<p>—</p>
+<p>Attention Is All You Need</p>
+<p>(2017), Sentence 4.</p>
+<p>Sentence-by-Sentence Forensics: Highlights &amp; Bugs Caught in the Open</p>
+<p>1. Vaswani et al. —</p>
+<p>&quot;Attention Is All You Need&quot;</p>
+<p>Abstract (2017) ·</p>
+<p>49% AI (</p>
+<p>mixed</p>
+<p>)</p>
+<p>The paper that invented the Transformer produced</p>
+<p>the highest overall score among all 10 pre-2020 texts (49%)</p>
+<p>, the</p>
+<p>lowest burstiness (47)</p>
+<p>, and the</p>
+<p>only pre-2020 sentence out of 87 to cross the</p>
+<p>ai</p>
+<p>threshold (</p>
+<p>66%</p>
+<p>)</p>
+<p>:</p>
+<p>Sentence 4 —</p>
+<p>66%</p>
+<p>(</p>
+<p>ai</p>
+<p>)</p>
+<p>· Reasons:</p>
+<p>Abstract elevation phrasing</p>
+<p>,</p>
+<p>Uniform sentence rhythm</p>
+<p>&gt;</p>
+<p>&quot;Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring **significantly</p>
+<p>* less time to train.&quot;*</p>
+<p>Sentence 6 (two sentences later) —</p>
+<p>26%</p>
+<p>(</p>
+<p>human</p>
+<p>)</p>
+<p>· Reason:</p>
+<p>Natural rhythm and varied phrasing</p>
+<p>&gt;</p>
+<p>&quot;On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.&quot;</p>
+<p>A 40-percentage-point drop inside the exact same abstract.</p>
+<p>Sentence 4 stacked</p>
+<p>&quot;significantly&quot;</p>
+<p>(</p>
+<p>+10</p>
+<p>) with a 25-word length right near the abstract&#x27;s 23.7-word mean (</p>
+<p>+11</p>
+<p>), whereas Sentence 6 broke the medium-sentence band (40 words) and anchored on a concrete year (</p>
+<p>2014</p>
+<p>), hardware count, and exact BLEU score.</p>
+<p>1-Word Ablation:</p>
+<p>Swapping just</p>
+<p>&quot;significantly&quot;</p>
+<p>→</p>
+<p>&quot;far&quot;</p>
+<p>in Sentence 4 drops Sentence 4 from</p>
+<p>66%</p>
+<p>(</p>
+<p>ai</p>
+<p>) →</p>
+<p>55%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>(-11 pts) and the whole abstract from</p>
+<p>49%</p>
+<p>→</p>
+<p>47%</p>
+<p>.</p>
+<p>2. Mark Twain —</p>
+<p>Huckleberry Finn</p>
+<p>Ch. 1 (1884) ·</p>
+<p>44% AI (</p>
+<p>mixed</p>
+<p>)</p>
+<p>— Regex Misfire Caught Immediately</p>
+<p>Sentence 7 —</p>
+<p>54%</p>
+<p>(</p>
+<p>mixed</p>
+<p>)</p>
+<p>· Reason:</p>
+<p>Structured heading-colon template</p>
+<p>&gt;</p>
+<p>&quot;Now the way that the book winds up is this: Tom and me found the money that the robbers hid in the cave, and it made us rich.&quot;</p>
+<p>Look at the prefix before the colon:</p>
+<p>&quot;Now the way that the book winds up is this&quot;</p>
+<p>is</p>
+<p>exactly 42 characters long</p>
+<p>, followed by</p>
+<p>: Tom</p>
+<p>(capital</p>
+<p>T</p>
+<p>). Our heading-colon regex (</p>
+<p>/^[^:]{3,42}:\s+[A-Z]/</p>
+<p>) is meant to catch LLM bullet templates like</p>
+<p>&quot;Key Takeaway: Organizations must...&quot;</p>
+<p>—and it fired right on its 42-character boundary on Mark Twain&#x27;s folksy storytelling colon! On a black-box detector,</p>
+<p>&quot;44% AI&quot;</p>
+<p>on</p>
+<p>Huckleberry Finn</p>
+<p>is a mystery; with sentence reasons exposed, any developer spots the regex quirk in three seconds.</p>
+<p>3. Charles Darwin —</p>
+<p>On the Origin of Species</p>
+<p>Intro (1859) ·</p>
+<p>42% AI (</p>
+<p>mixed</p>
+<p>)</p>
+<p>— Abbreviation Split Bug</p>
+<p>splitSentences()</p>
+<p>protects common abbreviations (</p>
+<p>Mr.</p>
+<p>,</p>
+<p>Dr.</p>
+<p>,</p>
+<p>e.g.</p>
+<p>,</p>
+<p>etc.</p>
+<p>), but missed British naval prefixes (</p>
+<p>H.M.S.</p>
+<p>), splitting</p>
+<p>&quot;When on board H.M.S. &#x27;Beagle,&#x27;...&quot;</p>
+<p>into a 4-word standalone chunk and inflating burstiness to</p>
+<p>66</p>
+<p>. Meanwhile, Darwin&#x27;s 1837/1844 autobiographical sentences both scored</p>
+<p>33% (</p>
+<p>human</p>
+<p>)</p>
+<p>.</p>
+<p>4. Abraham Lincoln —</p>
+<p>Gettysburg Address</p>
+<p>(1863) ·</p>
+<p>40% AI (</p>
+<p>mixed</p>
+<p>)</p>
+<p>Despite 10/10</p>
+<p>human</p>
+<p>Sentences</p>
+<p>Every single one of Lincoln&#x27;s 10 sentences scored</p>
+<p>human</p>
+<p>(</p>
+<p>31%–40%</p>
+<p>)</p>
+<p>, and burstiness hit</p>
+<p>100/100</p>
+<p>. Yet his</p>
+<p>7 em-dashes</p>
+<p>across 10 sentences (</p>
+<p>emDashRate = 0.7</p>
+<p>,</p>
+<p>+28</p>
+<p>to macro structure) plus zero contractions (</p>
+<p>can not</p>
+<p>vs</p>
+<p>can&#x27;t</p>
+<p>) nudged the blended document score two points above the 38% cutoff into</p>
+<p>mixed</p>
+<p>(</p>
+<p>40%</p>
+<p>). Similarly,</p>
+<p>13/13 sentences in Jon Postel&#x27;s IETF RFC 791 (1981)</p>
+<p>scored</p>
+<p>human</p>
+<p>(</p>
+<p>33%–41%</p>
+<p>), while exact technical bigram repetition (</p>
+<p>&quot;internet protocol&quot;</p>
+<p>,</p>
+<p>&quot;internet datagrams&quot;</p>
+<p>) kept the macro document score at</p>
+<p>40%</p>
+<p>.</p>
+<p>5. Satoshi Nakamoto (2008,</p>
+<p>48%</p>
+<p>), Orwell (1946,</p>
+<p>46%</p>
+<p>), U.S. Constitution (1787,</p>
+<p>41%</p>
+<p>), &amp;</p>
+<p>Frankenstein</p>
+<p>(1818,</p>
+<p>26%</p>
+<p>)</p>
+<p>Satoshi Nakamoto</p>
+<p>had the only pre-2020 cliché hit (</p>
+<p>&quot;not only&quot;</p>
+<p>, density</p>
+<p>7</p>
+<p>, Sentence 5 =</p>
+<p>52%</p>
+<p>), while his terse 6-word Sentence 7 (</p>
+<p>&quot;The network itself requires minimal structure.&quot;</p>
+<p>) dropped to</p>
+<p>34% (</p>
+<p>human</p>
+<p>)</p>
+<p>.</p>
+<p>George Orwell</p>
+<p>hit</p>
+<p>0</p>
+<p>clichés, with</p>
+<p>&quot;ultimately&quot;</p>
+<p>pushing Sentence 5 to</p>
+<p>54%</p>
+<p>(</p>
+<p>mixed</p>
+<p>).</p>
+<p>U.S. Constitution</p>
+<p>scored</p>
+<p>41% (</p>
+<p>mixed</p>
+<p>)</p>
+<p>with</p>
+<p>0</p>
+<p>clichés and 5/8 sentences</p>
+<p>human</p>
+<p>(</p>
+<p>34%</p>
+<p>)—compared to 92%–96%+ AI false positives reported on perplexity detectors in</p>
+<p>Ars Technica</p>
+<p>.</p>
+<p>Mary Shelley&#x27;s *Frankenstein</p>
+<p>* crushed the benchmark at</p>
+<p>26% (</p>
+<p>likely_human</p>
+<p>)</p>
+<p>, Predictability</p>
+<p>7/100</p>
+<p>, Burstiness</p>
+<p>100/100</p>
+<p>, pairing 1–2 word exclamations (</p>
+<p>&quot;Beautiful!&quot;</p>
+<p>,</p>
+<p>&quot;Great God!&quot;</p>
+<p>,</p>
+<p>16%</p>
+<p>) with a 63-word Gothic climax (</p>
+<p>24%</p>
+<p>).</p>
+<p>Before → After: How Editing 2 Stiff Phrases Drops a Sentence by 54 Points</p>
+<p>To test whether sentence-level flags actually lead to better prose (rather than awkward synonym-swapping), we edited</p>
+<p>only Sentence 2</p>
+<p>of a 5-sentence engineering update (</p>
+<p>76 words</p>
+<p>):</p>
+<p>Before (Sentence 2):</p>
+<p>&quot;Furthermore, it is important to note that a uniform TTL policy plays a crucial role in stabilizing read latency during peak traffic windows.&quot;</p>
+<p>→</p>
+<p>98% (</p>
+<p>ai</p>
+<p>)</p>
+<p>(</p>
+<p>AI phrasing marker: &quot;it is important to note&quot;</p>
+<p>,</p>
+<p>Formulaic transition opener</p>
+<p>)</p>
+<p>After (Sentence 2 — 12 words shorter, identical fact):</p>
+<p>&quot;A uniform TTL policy stabilized read latency during peak traffic windows.&quot;</p>
+<p>→</p>
+<p>44% (</p>
+<p>mixed</p>
+<p>)</p>
+<p>(</p>
+<p>-54 pts</p>
+<p>)</p>
+<p>Whole-Document Shift:</p>
+<p>69% (</p>
+<p>likely_ai</p>
+<p>) → 44% (</p>
+<p>mixed</p>
+<p>)</p>
+<p>(</p>
+<p>-25 pts</p>
+<p>), Cliché Density</p>
+<p>59 → 0</p>
+<p>.</p>
+<p>Cutting two pieces of throat-clearing boilerplate didn&#x27;t just move the memo out of</p>
+<p>likely_ai</p>
+<p>—it made the English tighter and clearer.</p>
+<p>Why Formal Human Prose Collides With LLMs: 4 Structural Reasons</p>
+<p>The Formal-Voice Vacuum:</p>
+<p>Legal statutes, RFCs, academic abstracts, and ESL essays strip out contractions and colloquial markers—moving clean formal prose closer to default RLHF assistant tone.</p>
+<p>Punctuation Colonization:</p>
+<p>LLMs over-sampled em-dashes and topic-colon structures from classic essays and technical writing; penalizing those patterns puts Lincoln, Darwin, Jefferson, and Mark Twain in the blast radius.</p>
+<p>Abstract Elevation vs. Concrete Grounding:</p>
+<p>In</p>
+<p>Attention Is All You Need</p>
+<p>, broad qualitative claims (</p>
+<p>&quot;superior... significantly less&quot;</p>
+<p>) hit</p>
+<p>66%</p>
+<p>, while concrete empirical numbers (</p>
+<p>41.8 BLEU</p>
+<p>,</p>
+<p>WMT 2014</p>
+<p>,</p>
+<p>3.5 days on eight GPUs</p>
+<p>) plunged to</p>
+<p>26%</p>
+<p>.</p>
+<p>Explainability Turns a Black Box Into a Linter:</p>
+<p>Showing exact triggered signals lets a human distinguish real cliché bloat from a benign colon or em-dash quirk in seconds.</p>
+<p>Builder Disclosure, Honest Limitations, &amp; Try It Yourself</p>
+<p>Transparent Builder Disclosure:</p>
+<p>I help build</p>
+<p>DetectLens</p>
+<p>(</p>
+<p>detectlens.online</p>
+<p>) — a free zero-login</p>
+<p>AI text &amp; C2PA image detector</p>
+<p>running on Cloudflare Workers (with 9 detection languages, sentence-level highlighting, optional signed-in PDF/DOCX/URL scanning + C2PA/EXIF image forensics, and an open-source-style browser extension).</p>
+<p>Running this benchmark openly exposed four real bugs/limitations in our deterministic layer:</p>
+<p>Formal zero-cliché prose clusters in</p>
+<p>mixed</p>
+<p>(</p>
+<p>40%–49%</p>
+<p>) instead of</p>
+<p>likely_human</p>
+<p>(</p>
+<p>&lt;38%</p>
+<p>).</p>
+<p>splitSentences()</p>
+<p>missed</p>
+<p>H.M.S.</p>
+<p>in Darwin.</p>
+<p>The 42-character heading-colon regex fired on Mark Twain (</p>
+<p>&quot;...is this: Tom&quot;</p>
+<p>).</p>
+<p>Lincoln&#x27;s 7 em-dashes pushed a 10/10-</p>
+<p>human</p>
+<p>-sentence speech from 37% to 40%.</p>
+<p>Even with those open flaws,</p>
+<p>0/10 pre-2020 texts were misclassified as</p>
+<p>likely_ai</p>
+<p>, and every signal was auditable.</p>
+<p>👉</p>
+<p>Test your own README, RFC, or draft (free, zero login, up to 10,000 characters, 3 guest scans/IP/day, 9 languages):</p>
+<p>https://detectlens.online</p>
+<p>Discussion question for fellow devs:</p>
+<p>If you&#x27;ve built text classifiers, NLP tokenizers, or prose linters before, how would you fix the 42-character heading-colon false trigger on</p>
+<p>Huckleberry Finn</p>
+<p>(</p>
+<p>&quot;Now the way that the book winds up is this: Tom...&quot;</p>
+<p>) without missing actual LLM bullet-heading templates (</p>
+<p>&quot;Key Takeaway: Organizations must...&quot;</p>
+<p>)?</p></div>
+<a class="btn" href="https://dev.to/mc_d/i-ran-10-pre-2020-human-texts-through-a-deterministic-stylometric-engine-heres-what-still-544b" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

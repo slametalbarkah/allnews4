@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Debugging LibreHealth Radiology: Fixing Bower Dependencies and OHIFViewer Connectivity — AllNews Portal</title>
+<meta name="description" content="During the early stages of my Google Summer of Code (GSoC) 2026 journey with LibreHealth, I had the opportunity to explore the LibreHealth Radiology codeba">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/debugging-librehealth-radiology-fixing-bower-dependencies-and-ohifviewer-connect-5fcca05f.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Debugging LibreHealth Radiology: Fixing Bower Dependencies and OHIFViewer Connectivity</h1>
+<div class="meta">DEV Community · 2027-01-02 17:14 UTC</div>
+
+<div class="content"><p>During the early stages of my Google Summer of Code (GSoC) 2026 journey with LibreHealth, I had the opportunity to explore the LibreHealth Radiology codebase and contribute to resolving infrastructure and dependency-related issues.</p>
+<p>In May 2026, two of my contributions to the</p>
+<p>lh-radiology</p>
+<p>repository were successfully merged. These contributions focused on fixing legacy frontend dependencies, resolving OHIFViewer connectivity issues and improving the Docker Compose configuration.</p>
+<p>In this article, I&#x27;ll walk through both problems, their solutions and what I learned from working with an existing open-source healthcare application.</p>
+<p>Understanding the Technology Stack</p>
+<p>LibreHealth Radiology integrates multiple technologies to support radiology workflows and medical imaging.</p>
+<p>Some of the key technologies involved in these contributions were:</p>
+<p>OHIFViewer:</p>
+<p>A web-based medical imaging viewer.</p>
+<p>Orthanc:</p>
+<p>A DICOM server for storing and retrieving medical images.</p>
+<p>Bower:</p>
+<p>A frontend dependency management tool.</p>
+<p>Docker Compose:</p>
+<p>Used to configure and manage multiple containerized services.</p>
+<p>LibreHealth Toolkit:</p>
+<p>A platform supporting healthcare applications.</p>
+<p>MySQL:</p>
+<p>A relational database management system.</p>
+<p>Working with these technologies provided an opportunity to understand how different components of a healthcare application interact.</p>
+<p>Contribution 1: Fixing Bower Dependency Resolution</p>
+<p>Merge Request !79</p>
+<p>Understanding the Problem</p>
+<p>The LibreHealth Radiology application uses Bower to manage several legacy frontend dependencies.</p>
+<p>During Docker builds, Bower attempted to resolve these dependencies through its central package registry. Issues with registry availability prevented the required packages from being resolved successfully.</p>
+<p>The dependency configuration was maintained in:</p>
+<p>omod/bower.json</p>
+<p>For example, the original jQuery dependency was specified as:</p>
+<p>&quot;jquery&quot;</p>
+<p>:</p>
+<p>&quot;1.8.1&quot;</p>
+<p>This required Bower to resolve the package name through its registry.</p>
+<p>Implementing the Solution</p>
+<p>Instead of relying on registry-based package resolution, I updated the dependencies to reference their GitHub repositories directly while preserving their existing version requirements.</p>
+<p>For example:</p>
+<p>Before:</p>
+<p>&quot;jquery&quot;</p>
+<p>:</p>
+<p>&quot;1.8.1&quot;</p>
+<p>After:</p>
+<p>&quot;jquery&quot;</p>
+<p>:</p>
+<p>&quot;https://github.com/jquery/jquery.git#1.8.1&quot;</p>
+<p>The same approach was applied to seven dependencies:</p>
+<p>Dependency</p>
+<p>Retained Version</p>
+<p>jQuery</p>
+<p>1.8.1</p>
+<p>DataTables</p>
+<p>1.10.12</p>
+<p>DataTables Responsive</p>
+<p>2.1.0</p>
+<p>Moment.js</p>
+<p>2.13.0</p>
+<p>TinyMCE</p>
+<p>4.3.8</p>
+<p>jQuery Date Range Picker</p>
+<p>0.4.0</p>
+<p>Font Awesome</p>
+<p>4.6.3</p>
+<p>The primary objective was to bypass the problematic Bower registry without introducing breaking changes caused by dependency upgrades.</p>
+<p>This was a targeted compatibility fix rather than a complete migration to a modern package management system.</p>
+<p>Result</p>
+<p>The contribution was merged into the</p>
+<p>master</p>
+<p>branch by Saptarshi Purkayastha on May 15, 2026.</p>
+<p>The post-merge GitLab pipeline successfully passed its test, build and package stages.</p>
+<p>View Merge Request !79</p>
+<p>Contribution 2: Fixing OHIFViewer ECONNREFUSED</p>
+<p>Merge Request !80</p>
+<p>Understanding the Problem</p>
+<p>The second contribution focused on an</p>
+<p>ECONNREFUSED</p>
+<p>issue affecting OHIFViewer.</p>
+<p>This error generally indicates that a network connection could not be established because the destination refused the connection.</p>
+<p>The existing OHIFViewer configuration contained hardcoded external DICOMweb endpoints. Additionally, the Docker Compose setup used an older Orthanc image and required changes to the LibreHealth Toolkit service configuration.</p>
+<p>The affected files were:</p>
+<p>Viewers/config/publicOrthancDICOMWeb.json</p>
+<p>docker-compose.yml</p>
+<p>1. Updating DICOMweb Endpoints</p>
+<p>The original viewer configuration pointed to:</p>
+<p>http://dicomweb.ohif.org</p>
+<p>I updated it to reference the Orthanc service within the Docker network.</p>
+<p>The updated endpoint configuration was:</p>
+<p>{</p>
+<p>&quot;wadoUriRoot&quot;</p>
+<p>:</p>
+<p>&quot;http://orthanc:8042/wado&quot;</p>
+<p>,</p>
+<p>&quot;qidoRoot&quot;</p>
+<p>:</p>
+<p>&quot;http://orthanc:8042/dicom-web&quot;</p>
+<p>,</p>
+<p>&quot;wadoRoot&quot;</p>
+<p>:</p>
+<p>&quot;http://orthanc:8042/dicom-web&quot;</p>
+<p>}</p>
+<p>Docker&#x27;s internal service discovery allows containers on a shared network to communicate using their service names.</p>
+<p>This removes the dependency on the hardcoded external DICOMweb server for communication within the Docker environment.</p>
+<p>2. Updating the Orthanc Docker Image</p>
+<p>The existing Docker Compose configuration used the following image:</p>
+<p>image</p>
+<p>:</p>
+<p>jodogne/orthanc-plugins</p>
+<p>I replaced it with:</p>
+<p>image</p>
+<p>:</p>
+<p>orthancteam/orthanc:latest</p>
+<p>I also introduced environment configuration for enabling the DICOMweb plugin and configuring cross-origin resource sharing (CORS) for the local development environment.</p>
+<p>These changes were intended to support communication between OHIFViewer and Orthanc.</p>
+<p>3. Updating LibreHealth Toolkit</p>
+<p>Previously, Docker Compose was configured to build the LibreHealth Toolkit image locally.</p>
+<p>I updated the configuration to use the existing image from the LibreHealth GitLab Container Registry:</p>
+<p>image</p>
+<p>:</p>
+<p>registry.gitlab.com/librehealth/toolkit/lh-toolkit-docker:latest</p>
+<p>This allowed Docker Compose to retrieve the available container image instead of building it locally.</p>
+<p>I also introduced a MySQL connection alias to support the Toolkit&#x27;s existing database configuration.</p>
+<p>links</p>
+<p>:</p>
+<p>-</p>
+<p>mysql:db</p>
+<p>Understanding the Updated Architecture</p>
+<p>The updated setup can be represented conceptually as:</p>
+<p>Docker Environment</p>
+<p>OHIFViewer          LibreHealth Toolkit</p>
+<p>|                       |</p>
+<p>v                       v</p>
+<p>Orthanc                  MySQL</p>
+<p>DICOM Server              Database</p>
+<p>Each service has a specific responsibility, while Docker Compose manages their configuration and communication.</p>
+<p>Result</p>
+<p>The contribution was approved and merged by Robby O&#x27;Connor on May 26, 2026.</p>
+<p>The post-merge GitLab pipeline successfully passed all three stages: test, build and package.</p>
+<p>View Merge Request !80</p>
+<p>Merge Request Summary</p>
+<p>Contribution</p>
+<p>Merged On</p>
+<p>Pipeline Status</p>
+<p>MR !79 — Bower dependency fix</p>
+<p>May 15, 2026</p>
+<p>Passed</p>
+<p>MR !80 — OHIFViewer connectivity fix</p>
+<p>May 26, 2026</p>
+<p>Passed</p>
+<p>What I Learned</p>
+<p>Working on these two contributions helped me strengthen my understanding of:</p>
+<p>Docker networking and internal service discovery.</p>
+<p>Legacy frontend dependency management.</p>
+<p>Debugging build-time and runtime errors.</p>
+<p>Docker Compose and container registries.</p>
+<p>DICOMweb and medical imaging infrastructure.</p>
+<p>Database service integration.</p>
+<p>GitLab CI/CD pipelines.</p>
+<p>Open-source collaboration and code review.</p>
+<p>These contributions also highlighted the importance of understanding existing architectural decisions before introducing changes.</p>
+<p>Maintaining a legacy application requires balancing compatibility, reliability and modernization. While these fixes addressed specific issues, migrating legacy dependencies and pinning container image versions remain important considerations for long-term maintenance.</p>
+<p>Final Thoughts</p>
+<p>My experience with LibreHealth has extended beyond machine learning and medical imaging model development into infrastructure, software maintenance and DevOps.</p>
+<p>These early contributions helped establish a stronger foundation for my GSoC 2026 project and encouraged me to continue exploring different areas of open-source healthcare technology.</p>
+<p>A big thank you to Saptarshi Purkayastha, Robby O&#x27;Connor and the LibreHealth community for their support and guidance.</p>
+<p>I look forward to continuing my open-source journey, solving meaningful problems and building reliable software.</p>
+<p>Keep learning. Keep building. Keep contributing.</p>
+<p>References and Links</p>
+<p>Merge Request !79 — Bower Dependency Fix</p>
+<p>Merge Request !80 — OHIFViewer ECONNREFUSED Fix</p>
+<p>MR !79 — Successful Pipeline</p>
+<p>MR !80 — Successful Pipeline</p>
+<p>LibreHealth Radiology Repository</p>
+<p>Connect with Me</p>
+<p>LinkedIn</p>
+<p>GitLab</p>
+<p>X (Twitter)</p></div>
+<a class="btn" href="https://dev.to/tejas_sa88/debugging-librehealth-radiology-fixing-bower-dependencies-and-ohifviewer-connectivity-2eg4" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

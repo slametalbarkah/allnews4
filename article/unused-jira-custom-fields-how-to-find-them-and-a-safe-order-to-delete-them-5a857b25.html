@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Unused Jira custom fields: how to find them and a safe order to delete them — AllNews Portal</title>
+<meta name="description" content="Disclosure: we are Grandia Solutions, a Jira consulting and app team. This is a shortened version of
+our guide
+.
+Quick answer:
+on Jira Premium and Enterpri">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/unused-jira-custom-fields-how-to-find-them-and-a-safe-order-to-delete-them-5a857b25.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Unused Jira custom fields: how to find them and a safe order to delete them</h1>
+<div class="meta">DEV Community · 2027-01-02 17:12 UTC</div>
+
+<div class="content"><p>Disclosure: we are Grandia Solutions, a Jira consulting and app team. This is a shortened version of</p>
+<p>our guide</p>
+<p>.</p>
+<p>Quick answer:</p>
+<p>on Jira Premium and Enterprise, the Site optimizer lists custom fields that no space, context or screen uses, with a last-used date. On other plans you check each candidate yourself. A deleted field is kept for 60 days and can be restored.</p>
+<p>I use Atlassian&#x27;s current wording: &quot;space&quot; for project, &quot;work item&quot; for issue. Everything about Jira below comes from Atlassian&#x27;s documentation, read on 2027-01-02.</p>
+<p>1. Find candidates with the Site optimizer</p>
+<p>Atlassian&#x27;s &quot;Optimize fields per space&quot; page describes it: Settings, System, Site optimizer, then Fields per space and Review. &quot;Review and clean up&quot; shows custom fields that aren&#x27;t used in any spaces, contexts or screens. You review each field&#x27;s type, contexts, screens, last-used date and recommendation, select the ones you don&#x27;t need and choose Move to trash. The page says the feature is only on Jira Premium and Enterprise; another Atlassian page calls it an Enterprise tool, so check your plan.</p>
+<p>2. No Site optimizer? Audit per field</p>
+<p>The pages I read describe no built-in unused-field report outside the optimizer, so this part is my own routine, not Atlassian&#x27;s:</p>
+<p>List suspects from Settings, Work items, Fields. Skip fields marked LOCKED: those come from Jira or an app and can&#x27;t be edited.</p>
+<p>Search values in JQL, for example</p>
+<p>&quot;Cost centre&quot; is not empty</p>
+<p>. Atlassian says custom fields can be searched by name or numeric ID.</p>
+<p>Search your filters, dashboards and automation rules for the field name.</p>
+<p>Ask whoever owns the reports.</p>
+<p>3. Delete in an order you can undo</p>
+<p>Atlassian&#x27;s &quot;Delete or restore a field&quot;: Settings, Fields, More actions, Delete. The field is tagged for deletion in 60 days, and once tagged it is removed from automations, advanced workflow functions and apps that use it, and from screens and configurations. Restore it from the Deleted fields tab and it returns to all its places with its data. Atlassian recommends a site backup if you want to keep field data for the record.</p>
+<p>My suggested order: check, take the field off its screens, wait one reporting cycle, delete, then re-check your main reports after a week.</p>
+<p>4. Why it matters</p>
+<p>Jira limits a space to 700 fields (fields in the field configuration schemes of that space). Trashed fields don&#x27;t count, and there is no site-wide limit.</p>
+<p>The full guide has the safe-delete table, a copyable checklist and a FAQ:</p>
+<p>Find and remove unused custom fields in Jira Cloud</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/grandiasolutions/unused-jira-custom-fields-how-to-find-them-and-a-safe-order-to-delete-them-1574" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

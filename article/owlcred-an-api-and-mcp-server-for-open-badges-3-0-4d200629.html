@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>OwlCred, an API and MCP Server for Open Badges 3.0 — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://owlcred.com/blog/launching-owlcred-january-1-2027
+Comments URL:
+https://news.ycombinator.com/item?id=51162401
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/owlcred-an-api-and-mcp-server-for-open-badges-3-0-4d200629.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>OwlCred, an API and MCP Server for Open Badges 3.0</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 17:16 UTC</div>
+<img class="hero" src="https://owlcred.com/og-image.png" alt="OwlCred, an API and MCP Server for Open Badges 3.0" loading="lazy">
+<div class="content"><p>Launching OwlCred on January 1, 2027</p>
+<p>Today, January 1, 2027, we are launching OwlCred.</p>
+<p>OwlCred is an API and hosted MCP server for issuing signed Open Badges 3.0 and W3C Verifiable Credentials. You send one HTTP request, or ask Claude or Cursor over MCP, and OwlCred signs the credential with your workspace Ed25519 key, renders a baked PNG and PDF, puts up a public verification page, and emails the recipient a link they can add straight to LinkedIn.</p>
+<p>Why we started this</p>
+<p>We started OwlCred after looking at what it takes to give people real, verifiable certificates at the end of a workshop, coding bootcamp, or technical course.</p>
+<p>Right now most teams end up on one of two paths, and both are frustrating.</p>
+<p>The first path is building it in-house. Generating a PDF with a student name takes an afternoon, so plenty of engineers start there. Then someone asks how an employer can check if the certificate is authentic, how to add it to LinkedIn, or how to revoke one issued by mistake. Pretty quickly you are dealing with W3C Verifiable Credentials specs, JSON-LD canonicalization, Ed25519 key custody, PNG iTXt chunks, and bitstring revocation lists. Most teams want to award certificates without spending three weeks maintaining cryptographic plumbing.</p>
+<p>The second path is buying legacy badging software. Almost every established vendor puts you through a sales call and a $3,000 to $6,000 annual contract. Need API access? Upgrade to a higher tier. Want verification pages on your own domain? Extra add-on. Want to test it on a weekend for a 40-person hackathon? Wait for an account executive on Tuesday.</p>
+<p>Issuing verifiable badges should work like sending a transactional email. You should be able to sign up in two minutes, test as much as you want for free, and pay a few cents per badge only when your volume grows.</p>
+<p>Why the market needed simpler tooling</p>
+<p>Open Badges 3.0 is a genuinely solid open standard. A credential signed under W3C Verifiable Credentials 2.0 belongs to the person who earned it. The cryptographic proof is baked right inside the PNG file, and anyone can check the signature against your public did:web document years later, even offline.</p>
+<p>Most of the friction has been the software wrapped around the standard: heavy drag-and-drop portals, hidden annual quotes, and APIs locked behind enterprise tiers.</p>
+<p>A lot of credentials today come from AI workshops on Luma, cohort-based courses, developer relations teams, open-source projects, small training businesses, and software products that issue certificates directly inside their app. Those teams want predictable pricing, working defaults, and badges their learners actually own.</p>
+<p>That is why we kept pricing plain:</p>
+<p>- Free ($0/month): 100 live credentials every month, unlimited sandbox test badges, full REST API, webhooks, and the hosted MCP server.</p>
+<p>- Pay-As-You-Go ($0/month + $0.10/credential): After the first 100 free live credentials each month, pay $0.10 per live credential through Stripe metered billing. No annual contract, and public verification is always free.</p>
+<p>- Custom domain and white-label (+$39/month optional): Run verification pages on verify.yourdomain.com with automatic TLS, your own From: email address, and OwlCred branding removed.</p>
+<p>Built API-first and agentic-first</p>
+<p>We started with the API and built the web console on top of it. Everything in OwlCred runs over straightforward /v1 REST endpoints with SHA-256 hashed live and test keys, Idempotency-Key support, batch CSV and JSON issuance, code-based Satori and SVG templates, and signed webhooks. For teams using no-code tools or CI pipelines, we also built integrations for n8n, Zapier, and GitHub Actions.</p>
+<p>We also built OwlCred so AI agents can run it directly.</p>
+<p>Setting up a credential program usually involves a pile of tedious clicking: creating courses, matching skill frameworks, adjusting certificate layouts, uploading a CSV of attendees, and chasing renewals. Our hosted MCP server at https://owlcred.com/mcp exposes 23 tools and 3 built-in prompts. You can connect Claude or Cursor, paste your course list and a Luma guest export, preview a badge design, and issue the whole batch in plain English. It runs over standard Streamable HTTP with no local install required, and it is included on every plan.</p>
+<p>Send us your feedback and feature requests</p>
+<p>The core issuance pipeline, Open Badges 3.0 signing, custom domains, Stripe metered billing, and the hosted MCP server are all live today. Next on our list are learner wallets, verification analytics, and deeper LMS plugins.</p>
+<p>What we build first depends on what people actually need. If you try OwlCred and run into a bug, want a specific integration or template style, or have any feature request at all, please email hello@owlcred.com. Every message goes straight to our team, and we read and reply to every one.</p>
+<p>Thanks for checking out OwlCred, and happy New Year.</p>
+<p>Write to hello@owlcred.com with what you are building, integrations you want next, or anything that feels rough.</p></div>
+<a class="btn" href="https://owlcred.com/blog/launching-owlcred-january-1-2027" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

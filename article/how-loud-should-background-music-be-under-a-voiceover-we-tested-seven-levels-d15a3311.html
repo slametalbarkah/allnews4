@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>How loud should background music be under a voiceover? We tested seven levels — AllNews Portal</title>
+<meta name="description" content="Keep background music about 20 dB quieter than the voice. If you want it more present, 15 dB is as close as we&#x27;d go while someone is speaking. Let it come ">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/how-loud-should-background-music-be-under-a-voiceover-we-tested-seven-levels-d15a3311.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>How loud should background music be under a voiceover? We tested seven levels</h1>
+<div class="meta">DEV Community · 2027-01-02 17:12 UTC</div>
+
+<div class="content"><p>Keep background music about 20 dB quieter than the voice. If you want it more present, 15 dB is as close as we&#x27;d go while someone is speaking. Let it come up in the gaps, where it isn&#x27;t competing with anything.</p>
+<p>We didn&#x27;t take that number on trust. We mixed the same voiceovers with music at seven levels, then counted how many words speech recognition got wrong, first with no other noise and then with simulated café chatter. You can hear three of the mixes below.</p>
+<p>Hear 3, 10 and 20 dB</p>
+<p>Only the music changes. The voice stays at the same level in all three. Listen on your phone&#x27;s speaker as well as on headphones.</p>
+<p>Music 3 dB below the voice</p>
+<p>Music 10 dB below</p>
+<p>Music 20 dB below</p>
+<p>The voice is Heart, from Voiceen&#x27;s library. We wrote the music with code for this test.</p>
+<p>Don&#x27;t ask only whether you can make out the words. You can in all three. Ask which one you&#x27;d want to listen to for ten minutes.</p>
+<p>What the test showed</p>
+<p>With no other noise, the music did almost no damage. The larger of our two speech recognition models missed no more than one word out of 138 at any level, even with the music exactly as loud as the voice.</p>
+<p>Then we added the chatter, 3 dB quieter than the voice, because plenty of people watch videos on a bus or in a coffee shop:</p>
+<p>Words wrong out of 138, two voices, with café noise, 2 January 2027</p>
+<p>Music level</p>
+<p>Larger model</p>
+<p>Smaller model</p>
+<p>No music</p>
+<p>3</p>
+<p>25</p>
+<p>25 dB below the voice</p>
+<p>4</p>
+<p>28</p>
+<p>20 dB below</p>
+<p>3</p>
+<p>30</p>
+<p>15 dB below</p>
+<p>2</p>
+<p>28</p>
+<p>10 dB below</p>
+<p>5</p>
+<p>27</p>
+<p>6 dB below</p>
+<p>8</p>
+<p>26</p>
+<p>3 dB below</p>
+<p>11</p>
+<p>45</p>
+<p>As loud as the voice</p>
+<p>15</p>
+<p>50</p>
+<p>From 15 dB down, adding music made no clear difference. Differences of a few words are chance. At 3 dB, both models made clearly more mistakes than without music.</p>
+<p>So why 20 and not 15? Software doesn&#x27;t get tired, and it doesn&#x27;t have hearing loss. The web accessibility guidelines ask for background sound</p>
+<p>at least 20 dB below the speech</p>
+<p>so that people with hearing problems can follow it. They describe that as</p>
+<p>about four times quieter</p>
+<p>. It&#x27;s their strictest level, AAA, and it covers audio-only recordings, but it&#x27;s a sensible target for a video too.</p>
+<p>How to set it in any video editor</p>
+<p>Set the voice first, with the music muted. Descript suggests</p>
+<p>about -16 LUFS</p>
+<p>for dialogue.</p>
+<p>Bring the music to the same loudness as the voice. Use your editor&#x27;s loudness meter, or its normalize or match loudness button.</p>
+<p>Pull the music&#x27;s volume down by 20 dB.</p>
+<p>Play the busiest sentence on a phone speaker. If you have to concentrate, take off another 3 dB.</p>
+<p>Step 2 is the one people skip. &quot;Set the music to -20 dB&quot; means nothing on its own, because one track can be far louder than another before you touch it. The 20 dB is the gap between the two, not a position on a slider.</p>
+<p>If your editor shows percentages, 20 dB down is 10% of full volume on a simple linear slider. Some sliders aren&#x27;t linear, so check by ear.</p>
+<p>Do it with one FFmpeg command</p>
+<p>FFmpeg</p>
+<p>is free, and it does the matching for you:</p>
+<p>ffmpeg -i voice.mp3 -i music.mp3 -filter_complex</p>
+<p>&quot;[0]loudnorm=I=-16:TP=-1.5,aformat=channel_layouts=stereo[v];[1]loudnorm=I=-36:TP=-1.5[m];[v][m]amix=inputs=2:duration=first:normalize=0&quot;</p>
+<p>-ar 48000 mix.wav</p>
+<p>The voice goes to -16 LUFS and the music to -36, which makes the 20 dB gap. On our files they came out at -16.2 and -36.1, and the finished mix at -16.2. The aformat part keeps stereo music in stereo when the voice is mono. Keep normalize=0. Without it, FFmpeg turned the whole mix down by 6 dB. The music has to be at least as long as the voice, and it will stop when the voice does, so add a fade in your editor.</p>
+<p>Let the music rise when nobody is talking</p>
+<p>Ducking means the voice automatically pushes the music down. You get a proper intro and the words stay clear. Many editors have it as a button. Here it is with three seconds of music before the first word:</p>
+<p>Music 10 dB below in the intro, about 20 dB below under speech</p>
+<p>ffmpeg -i voice.mp3 -i music.mp3 -filter_complex</p>
+<p>&quot;[0]loudnorm=I=-16:TP=-1.5,aformat=channel_layouts=stereo,aresample=48000,adelay=3000:all=1,apad=pad_dur=3,asplit[v][k];[1]loudnorm=I=-26:TP=-1.5,aresample=48000[m];[m][k]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=600[d];[v][d]amix=inputs=2:duration=first:normalize=0&quot;</p>
+<p>mix.wav</p>
+<p>In our mix the music dropped by about 11 dB whenever the voice spoke. The release value, 600 milliseconds, controls how quickly it comes back. Make it longer if you hear the music pumping between words.</p>
+<p>The voice matters more than the last few decibels</p>
+<p>With café noise and no music at all, the smaller model got 5 of 69 words wrong with one of our voices and 20 of 69 with the other, reading the same script at the same loudness. Changing the music from 10 to 25 dB below moved that by two words at most. If a voiceover is hard to follow, try another voice before you reach for the music slider.</p>
+<p>That&#x27;s quick with an AI voice. On</p>
+<p>Voiceen</p>
+<p>, our own tool, you paste the script, pick a voice and download the MP3, then generate it again with a second voice and put both under the same music. It makes the voice, not the music: you&#x27;ll need a track you have the rights to use.</p>
+<p>Create a free account</p>
+<p>and you get 5,000 characters, enough for 13 takes of our 24-second test script, with no card.</p>
+<p>For the rest of the job, see</p>
+<p>voiceovers for YouTube</p>
+<p>and</p>
+<p>how to make the script sound natural</p>
+<p>.</p>
+<p>How we tested: on 2 January 2027 we ran the open Kokoro-82M model behind Voiceen&#x27;s Heart and Michael voices on a cloud computer, not through voiceen.com. The script had 69 words. Music: one instrumental bed at 100 beats per minute with drums, bass, chords and a melody. Music with singing would probably interfere more, and we didn&#x27;t test it. Café noise: 12 overlapping recordings of AI voices. Levels are integrated LUFS. Speech recognition: Whisper small.en (larger) and tiny.en (smaller), one run each. No listening panel took part, so the test measures which words can be made out, not which mix sounds best.</p>
+<p>Originally published on the</p>
+<p>Voiceen blog</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/voiceen/how-loud-should-background-music-be-under-a-voiceover-we-tested-seven-levels-3age" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

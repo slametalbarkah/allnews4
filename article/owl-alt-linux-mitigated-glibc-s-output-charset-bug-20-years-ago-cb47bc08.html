@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Owl/ALT Linux mitigated glibc&#x27;s OUTPUT_CHARSET bug 20 years ago — AllNews Portal</title>
+<meta name="description" content="Article URL:
+https://www.openwall.com/lists/oss-security/2026/12/31/4
+Comments URL:
+https://news.ycombinator.com/item?id=51162188
+Points: 1
+# Comments: 0">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/owl-alt-linux-mitigated-glibc-s-output-charset-bug-20-years-ago-cb47bc08.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · Hacker News: Newest</small></div></header>
+<main class="wrap">
+<article>
+<h1>Owl/ALT Linux mitigated glibc&#x27;s OUTPUT_CHARSET bug 20 years ago</h1>
+<div class="meta">Hacker News: Newest · 2027-01-02 17:03 UTC</div>
+
+<div class="content"><p>Message-ID: &lt;20261231063315.GA20987@openwall.com&gt;</p>
+<p>Date: Thu, 31 Dec 2026 07:33:15 +0100</p>
+<p>From: Solar Designer &lt;solar@...nwall.com&gt;</p>
+<p>To: oss-security@...ts.openwall.com</p>
+<p>Cc: Özgün Kültekin &lt;ozgun@...efield.co&gt;,</p>
+<p>&quot;Dmitry V. Levin&quot; &lt;ldv@...linux.org&gt;,</p>
+<p>Gleb Fotengauer-Malinovskiy &lt;glebfm@...linux.org&gt;</p>
+<p>Subject: Re: The GNU C Library security advisories update for 2026-12-08</p>
+<p>On Tue, Dec 29, 2026 at 08:52:39PM +0000, Sam James wrote:</p>
+<p>&gt; Siddhesh Poyarekar &lt;siddhesh.poyarekar@...il.com&gt; writes:</p>
+<p>&gt;</p>
+<p>&gt; &gt; The following security advisories have been published:</p>
+<p>&gt; &gt;</p>
+<p>&gt; &gt; GLIBC-SA-2026-0033</p>
+<p>&gt; &gt; ==================</p>
+<p>&gt; &gt;</p>
+<p>&gt; &gt; Privilege escalation in AT_SECURE programs using OUTPUT_CHARSET</p>
+<p>&gt; &gt; environment variable</p>
+<p>&gt; &gt;</p>
+<p>&gt; &gt; The OUTPUT_CHARSET environment variable is not sanitized and is passed</p>
+<p>&gt; &gt; to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44,</p>
+<p>&gt; &gt; which may allow an attacker to pass a crafted value for the environment</p>
+<p>&gt; &gt; variable, resulting in a privilege escalation.</p>
+<p>&gt; &gt;</p>
+<p>&gt; &gt; The attacker must have access to influence the environment on the target</p>
+<p>&gt; &gt; system to exploit this, and must also have access to execute standard</p>
+<p>&gt; &gt; setuid programs on that system.</p>
+<p>&gt; &gt;</p>
+<p>&gt; &gt; CVE-Id: CVE-2026-136270</p>
+<p>&gt; &gt; Public-Date: 2026-12-08</p>
+<p>&gt; &gt; Vulnerable-Commit: c90a2db6e0c4661091a9c5b1454a9beffc611e9e</p>
+<p>&gt; &gt; (glibc-2.1.9000-385)</p>
+<p>&gt; &gt; Fix-Commit: 360590d3b2339f1418e82806c334a3dffc7313e7 (2.45)</p>
+<p>&gt; &gt; CVSS: CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H - 7.8</p>
+<p>&gt; &gt; Reported-By: ozgun kultekin, wakefield (wakefield.co)</p>
+<p>&gt;</p>
+<p>&gt; The writeup for this one is now available:</p>
+<p>&gt; https://wakefield.co/research/glibc-local-privilege-escalation</p>
+<p>Dmitry V. Levin patched this for Owl and ALT Linux over 21 years ago:</p>
+<p>https://github.com/openwall/Owl/commit/03b1fd005496961bd951c3e794861884455e61ca</p>
+<p>commit 03b1fd005496961bd951c3e794861884455e61ca</p>
+<p>Author: Dmitry V. Levin &lt;ldv@...linux.org&gt;</p>
+<p>Date:   Sun May 15 19:44:16 2005 +0000</p>
+<p>- Reworked sanitize-env patch to take into account AT_SECURE value</p>
+<p>of the auxiliary vector in addition to AT_*ID values.</p>
+<p>- Removed unneeded __locale_getenv() function which was introduced</p>
+<p>in 2.3.3.2004061600-owl1.</p>
+<p>CVS-ID: packages/glibc/glibc-2.3.5-owl-alt-sanitize-env.diff 1.2</p>
+<p>CVS-ID: packages/glibc/glibc.spec 1.91</p>
+<p>-            outcharset = getenv (&quot;OUTPUT_CHARSET&quot;);</p>
+<p>-+            outcharset = __locale_getenv (&quot;OUTPUT_CHARSET&quot;);</p>
+<p>++            outcharset = __secure_getenv (&quot;OUTPUT_CHARSET&quot;);</p>
+<p>As you can see, we had first hardened this differently, with our custom</p>
+<p>__locale_getenv() thing you can see being removed above.  That earlier</p>
+<p>code only protected against path traversal via locale-related env vars,</p>
+<p>not against seemingly valid settings (unless they just happen to contain</p>
+<p>path traversal characters in them).  Luckily, the above is when we</p>
+<p>reconsidered that.</p>
+<p>This patch - with __libc_secure_getenv() these days - got inherited by</p>
+<p>Rocky Linux SIG/Security and CIQ&#x27;s RLC Pro Hardened.</p>
+<p>We didn&#x27;t have OUTPUT_CHARSET in UNSECURE_ENVVARS until this recent</p>
+<p>attack discovery, but per my understanding the __libc_secure_getenv()</p>
+<p>alone, which covers SUID (and any AT_SECURE) exec, is sufficient:</p>
+<p>This is different from the LANGUAGE and LANG issues that were also</p>
+<p>patched in glibc recently.  No sane restricted ssh or sudo setup</p>
+<p>would explicitly allow OUTPUT_CHARSET, unlike some presumably did for</p>
+<p>LANGUAGE and LANG.  OUTPUT_CHARSET is a legacy feature that no one</p>
+<p>setting something like this up would think of:</p>
+<p>https://www.linux.org.tw/CLDP/HOWTO/Unicode-HOWTO-3.html</p>
+<p>&quot;GNU gettext has the ability to convert translations to the right</p>
+<p>encoding. Until glibc-2.2 is released, all you have to do is to set the</p>
+<p>OUTPUT_CHARSET environment variable.</p>
+<p>$ export OUTPUT_CHARSET=UTF-8</p>
+<p>glibc-2.2 will not need this OUTPUT_CHARSET variable; it will correctly</p>
+<p>infer it from the LC_CTYPE environment variable.&quot;</p>
+<p>So glibc with the owl-alt-sanitize-env patch hasn&#x27;t been vulnerable to</p>
+<p>CVE-2026-136270 for 21+ years, and CIQ&#x27;s RLC Pro Hardened not at all.</p>
+<p>Some other glibc CVEs this patch happened to address proactively were</p>
+<p>CVE-2010-3847 and CVE-2010-3856:</p>
+<p>https://lists.openwall.net/full-disclosure/2010/10/18/7</p>
+<p>https://lists.openwall.net/full-disclosure/2010/10/22/15</p>
+<p>and CVE-2025-4802:</p>
+<p>https://www.openwall.com/lists/oss-security/2025/05/17/2</p>
+<p>Alexander</p>
+<p>Powered by blists - more mailing lists</p>
+<p>Please check out the Open Source Software Security Wiki, which is counterpart to this mailing list.</p>
+<p>Confused about mailing lists and their use? Read about mailing lists on Wikipedia and check out these guidelines on proper formatting of your messages.</p></div>
+<a class="btn" href="https://www.openwall.com/lists/oss-security/2026/12/31/4" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Malicious npm packages and leaked API keys threaten AI agents — AllNews Portal</title>
+<meta name="description" content="A fake Web3 accelerator slipped malicious npm packages into the AI‑credit pipeline, while a legacy console exposed the API keys that power dozens of agents">
+<link rel="canonical" href="https://slametalbarkah.github.io/allnews4/article/malicious-npm-packages-and-leaked-api-keys-threaten-ai-agents-f894bb99.html">
+<style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6f9;color:#1b2430;line-height:1.6}
+    header{background:#0f172a;color:#fff;padding:18px 20px}
+    header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+    header a{color:#fff;text-decoration:none;font-weight:700;font-size:1.25rem}
+    header small{color:#94a3b8}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.06);display:flex;flex-direction:column}
+    .card img{width:100%;height:170px;object-fit:cover;background:#e2e8f0}
+    .card-body{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .meta{font-size:.78rem;color:#64748b}
+    .card h2{margin:0;font-size:1.03rem;line-height:1.35}
+    .card h2 a{color:#0f172a;text-decoration:none}
+    .card h2 a:hover{color:#2563eb}
+    .card p{margin:0;font-size:.9rem;color:#475569}
+    .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 36px}
+    .pager a,.pager span{padding:8px 14px;border-radius:6px;background:#fff;border:1px solid #cbd5e1;text-decoration:none;color:#0f172a;font-size:.9rem}
+    .pager .active{background:#0f172a;color:#fff;border-color:#0f172a}
+    article{background:#fff;border-radius:12px;padding:24px;margin:24px 0;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+    article h1{margin:0 0 10px;font-size:1.65rem;line-height:1.3}
+    article img.hero{width:100%;max-height:420px;object-fit:cover;border-radius:8px;margin:14px 0}
+    article .content p{margin:0 0 14px}
+    .btn{display:inline-block;padding:8px 14px;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;font-size:.9rem;margin-top:8px}
+    footer{text-align:center;color:#64748b;font-size:.82rem;padding:20px}
+    </style>
+</head>
+<body>
+<header><div class="wrap"><a href="../index.html">AllNews Portal</a><small>News · DEV Community</small></div></header>
+<main class="wrap">
+<article>
+<h1>Malicious npm packages and leaked API keys threaten AI agents</h1>
+<div class="meta">DEV Community · 2027-01-02 17:17 UTC</div>
+
+<div class="content"><p>A fake Web3 accelerator slipped malicious npm packages into the AI‑credit pipeline, while a legacy console exposed the API keys that power dozens of agents.</p>
+<p>Fake accelerator turned npm registry into a weapon</p>
+<p>In mid‑October a fraudulent Web3 accelerator advertised free AI credits for Anthropic Claude and Google Gemini. The promotion was a lure for developers to add a handful of npm packages to their projects. Those packages carried information‑stealing malware for Windows and macOS, as well as backdoors that intercepted traffic destined for AI providers.</p>
+<p>The malicious code silently collected environment variables, browser cookies and stored API tokens before forwarding them to a command‑and‑control server. Because the packages were installed as regular development dependencies, any AI agent that invoked a toolchain – for example a code‑generation plugin – automatically inherited the compromised runtime.</p>
+<p>Attack vector: npm install of seemingly legitimate AI‑credit packages</p>
+<p>Payload: credential grabbers and network traffic hijackers</p>
+<p>Impact: agents could exfiltrate keys and send poisoned requests to model APIs</p>
+<p>OpenCode console breach exposed third‑party API keys</p>
+<p>A separate incident on October 16 involved the OpenCode Console, a hosted workspace that stores OpenAI, Anthropic or Google API keys for team members. An intruder gained access to the legacy system and extracted the stored keys, which were then usable from any compromised agent or script.</p>
+<p>Because the console injects the real keys only at request time, the breach did not affect the host machines directly. However, any agent that relied on the console’s “saved key” feature could now call the providers with the attacker’s credentials, opening the door to unauthorized model usage and data leakage.</p>
+<p>Leak source: legacy console database</p>
+<p>Stolen data: third‑party AI provider API keys</p>
+<p>Consequence: unlimited model calls and potential data exfiltration</p>
+<p>Why supply‑chain and credential exposure matter for autonomous agents</p>
+<p>Both stories illustrate a common pattern: agents are granted too much implicit trust in the software they run and the secrets they consume. When a toolchain pulls in a compromised npm package, the agent’s sandbox is effectively broken before it ever receives a prompt. When a console leaks keys, the agent can indiscriminately speak to external APIs without any additional validation.</p>
+<p>Autonomous agents amplify these risks because they can operate without human oversight for long periods. The Chinese‑speaking criminal who let agents scrape more than 1,200 sites showed that once an agent’s environment is poisoned, it can be weaponised at scale. Governance layers that assume agents only act on well‑formed prompts are no longer sufficient.</p>
+<p>Supply‑chain attacks inject malicious code into the agent’s execution path.</p>
+<p>Exposed API keys let attackers consume paid models and steal generated data.</p>
+<p>Unmonitored autonomous loops can propagate the breach rapidly.</p>
+<p>Concrete steps to sandbox agents and enforce zero‑trust</p>
+<p>Start by isolating each agent in a sealed microVM that sees only a dedicated workspace directory. The microVM should run a minimal kernel and have no access to the host filesystem beyond explicitly mounted paths. Network egress must be limited to an allow‑list of trusted endpoints – for example only the official Anthropic or OpenAI API hosts.</p>
+<p>Treat every secret as a placeholder inside the sandbox. Store real API keys on the host and let an egress broker inject them only on outbound calls. This way, even if an attacker compromises the agent’s runtime, they never gain direct access to the credentials.</p>
+<p>Enable checkpointing before any risky operation, such as executing third‑party code or invoking a tool that contacts external services. If unexpected behaviour is observed, rewind the checkpoint and fork the machine to try an alternate approach without re‑exposing the secret.</p>
+<p>Create a sealed sandbox with egress allow‑list:</p>
+<p>kosa8 sandbox create sealed --egress-allow api.anthropic.com</p>
+<p>Checkpoint before tool execution:</p>
+<p>kosa8 checkpoint sealed --label &quot;before npm install&quot;</p>
+<p>If something goes wrong, rewind:</p>
+<p>kosa8 rewind sealed</p>
+<p>and optionally fork for parallel testing</p>
+<p>Monday‑morning checklist for teams running agents</p>
+<p>Review all npm dependencies that your agents import. Pin versions, enable provenance verification, and run a static‑analysis scan on each package before allowing it in the sandbox.</p>
+<p>Audit your secret storage. Move any API keys out of shared consoles into host‑only vaults, and verify that the egress broker is the sole path for keys to leave the sandbox.</p>
+<p>Enable tamper‑evident audit logging for every agent action. Run a verification command at the end of each day to confirm the log’s integrity.</p>
+<p>Run</p>
+<p>kosa8 audit verify</p>
+<p>daily.</p>
+<p>Lock down bind mounts with</p>
+<p>kosa8 daemon start --allow-mount DIR</p>
+<p>.</p>
+<p>Require a two‑person approval for any operation that modifies the workspace or network configuration.</p>
+<p>Takeaways</p>
+<p>Isolate each agent in a sealed microVM with a strict egress allow‑list.</p>
+<p>Never store real API keys inside the sandbox; inject them via an egress broker.</p>
+<p>Checkpoint before running third‑party code and rewind on anomalies.</p>
+<p>Audit npm dependencies and enforce provenance checks.</p>
+<p>Log every action and verify the audit trail each day.</p>
+<p>FAQ</p>
+<p>How can I prevent my agents from exposing stored API keys?</p>
+<p>Store keys on the host outside the sandbox and use an egress broker to inject them only when a request leaves the VM. The sandbox should only contain a placeholder.</p>
+<p>Can I test multiple code changes without risking my production agent?</p>
+<p>Yes. Use checkpointing to capture a clean state, then fork the sealed machine into several live copies. Each fork can try a different approach, and you can discard the ones that fail without affecting the original.</p>
+<p>Where kosa8 fits</p>
+<p>kosa8 provides each AI agent its own sealed microVM that sees only a single workspace folder, with a closed network that can be opened to an explicit allow‑list. API keys stay on the host and are injected by an egress broker, so no real secrets ever reside inside the sandbox. The platform can checkpoint a running machine in under a second, rewind instantly, and fork multiple live copies for parallel testing, all while keeping a tamper‑evident audit log.</p>
+<p>kosa8 sandbox create sealed --egress-allow api.anthropic.com</p>
+<p>Sources</p>
+<p>Fake Web3 Accelerator Uses npm Packages to Spread Malware and Hijack AI Agent Traffic</p>
+<p>, The Hacker News</p>
+<p>OpenCode Console Breach May Have Exposed OpenAI, Anthropic, and Google API Keys</p>
+<p>, The Hacker News</p>
+<p>Hackers Use Autonomous AI Agents to Breach Company Websites, Target Over 1,200 Sites</p>
+<p>, The Hacker News</p>
+<p>First published on</p>
+<p>kosa8.com</p>
+<p>.</p>
+<p>This article was written with AI assistance and reviewed by the kosa8 team. It was first published at</p>
+<p>kosa8.com</p>
+<p>.</p></div>
+<a class="btn" href="https://dev.to/drew_60e8126e2de2f177050e/malicious-npm-packages-and-leaked-api-keys-threaten-ai-agents-1o14" target="_blank" rel="noopener nofollow">Baca Sumber Asli</a>
+<a class="btn" style="background:#334155" href="../index.html">Kembali ke Beranda</a>
+</article>
+</main>
+<footer>Updated 2027-01-02 17:19 UTC · 23,679 articles in database</footer>
+</body>
+</html>
